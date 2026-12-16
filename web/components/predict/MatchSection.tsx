@@ -22,7 +22,8 @@ function SwapButton({ onSwap, className }: { onSwap: () => void; className: stri
 
 function TeamSelect(props: { id: string; label: string; value: string; other: string; teams: Team[]; onChange: (id: string) => void }) {
   return (
-    <div className="flex min-w-0 flex-col gap-1">
+    // Phones: label beside the select, so the select gets the row's width and team names fit. From 1024px: label above.
+    <div className="grid min-w-0 grid-cols-[3.75rem_minmax(0,1fr)] items-center gap-2 lg:flex lg:flex-col lg:items-stretch lg:gap-1">
       <label htmlFor={props.id} className="text-meta text-muted">
         {props.label}
       </label>
@@ -85,17 +86,19 @@ export function MatchSection(props: {
       </div>
       <form
         aria-label="Choose the match"
-        // Phones: the two selects share a row, wide enough for team names, and the swap ends the format row.
-        // From 1024px everything sits inline beside the title, with the swap between the selects. Each layout has
-        // its own swap button (the other is display: none), so the tab order follows what is on screen.
-        className="grid w-full grid-cols-2 items-end gap-x-2 gap-y-3 lg:flex lg:w-auto lg:flex-wrap lg:gap-3"
+        // Phones: one row per select, then the format toggles with the swap at the end of their row. From 1024px
+        // everything sits inline beside the title, with the swap between the selects. Each layout has its own swap
+        // button (the other is display: none), so the tab order follows what is on screen.
+        className="flex w-full flex-col gap-3 lg:w-auto lg:flex-row lg:flex-wrap lg:items-end"
         onSubmit={(e) => e.preventDefault()}
       >
         <TeamSelect id="team-1" label="Team 1" value={team1.id} other={team2.id} teams={props.teams} onChange={(id) => props.onTeam(1, id)} />
         <SwapButton onSwap={props.onSwap} className="hidden lg:inline-flex" />
         <TeamSelect id="team-2" label="Team 2" value={team2.id} other={team1.id} teams={props.teams} onChange={(id) => props.onTeam(2, id)} />
-        <fieldset className="m-0 flex flex-col gap-1 border-0 p-0">
-          <legend className="mb-1 p-0 text-meta text-muted">Format</legend>
+        <div className="flex items-center justify-between gap-3 lg:contents">
+        {/* The floated legend joins the flex row like any child, so "Format" can sit beside the toggles on phones. */}
+        <fieldset className="m-0 flex min-w-0 items-center gap-2 border-0 p-0 lg:flex-col lg:items-start lg:gap-1">
+          <legend className="float-left w-[3.75rem] p-0 text-meta text-muted lg:w-auto">Format</legend>
           <div className="flex gap-0.5">
             {FORMATS.map((n, i) => {
               const pressed = props.bestOf === n;
@@ -114,7 +117,8 @@ export function MatchSection(props: {
             })}
           </div>
         </fieldset>
-        <SwapButton onSwap={props.onSwap} className="inline-flex justify-self-end lg:hidden" />
+        <SwapButton onSwap={props.onSwap} className="inline-flex lg:hidden" />
+        </div>
       </form>
     </section>
   );
