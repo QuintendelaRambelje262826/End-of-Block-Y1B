@@ -289,12 +289,13 @@ export type Role = z.infer<typeof RoleSchema>;
 export const PredictRequestSchema = z
   .object({
     /** The DLNS match being predicted; missing for a what-if between two teams. */
-    matchId: z.string().min(1).optional(),
-    team1Id: z.string().min(1),
-    team2Id: z.string().min(1),
+    matchId: z.string().min(1).max(64).optional(),
+    team1Id: z.string().min(1).max(64),
+    team2Id: z.string().min(1).max(64),
     bestOf,
     mapNumber: z.number().int().min(1).max(5),
-    draft: z.object({ format: formatSchema, steps: z.array(DraftStepSchema) }),
+    // At most 18 steps: a longer list is refused before its items are even looked at.
+    draft: z.object({ format: formatSchema, steps: z.array(DraftStepSchema).max(18) }),
   })
   .superRefine((r, ctx) => {
     if (r.team1Id === r.team2Id) ctx.addIssue({ code: "custom", path: ["team2Id"], message: "Choose two different teams" });

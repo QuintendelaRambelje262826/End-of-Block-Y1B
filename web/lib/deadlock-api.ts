@@ -20,7 +20,9 @@ export type RankInfo = { tier: number; name: string; badge: string | null };
 export type RankedHeroStats = Record<string, { wins: number; matches: number }>;
 
 /** Only images from the Deadlock API's bucket: next/image is allowed to load nothing else. */
-const bucketUrl = z.string().refine((u) => u.startsWith(`https://${imageHost}/assets-api-res/images/`));
+const bucketUrl = z
+  .string()
+  .refine((u) => /^https:\/\/[^/]+\/assets-api-res\/images\/(heroes|ranks)\/[^?#]+$/.test(u) && u.startsWith(`https://${imageHost}/`));
 
 const HeroSchema = z.object({ id: z.number().int().positive(), name: z.string().min(1), role: RoleSchema, icon: bucketUrl, card: bucketUrl });
 const RankInfoSchema = z.object({ tier: z.number().int().min(0).max(11), name: z.string().min(1), badge: bucketUrl.nullable() });

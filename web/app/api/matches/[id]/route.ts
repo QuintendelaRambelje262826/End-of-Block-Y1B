@@ -1,9 +1,7 @@
 import { dataset } from "@/lib/data";
 import { getMatch } from "@/lib/queries";
 
-export function generateStaticParams() {
-  return dataset.matches.map((m) => ({ id: m.id }));
-}
+// No generateStaticParams: an unknown id must not leave a cached page behind. The lookup is a cheap find.
 
 /** GET /api/matches/[id]: one match with its drafts and the head to head of its teams. */
 export async function GET(_request: Request, context: RouteContext<"/api/matches/[id]">) {

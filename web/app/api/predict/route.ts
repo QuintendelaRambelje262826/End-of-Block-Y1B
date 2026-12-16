@@ -7,10 +7,21 @@ import { PredictRequestSchema } from "@/lib/schemas";
  * the service failed ("unavailable"), or the JSON fallback has no win chance for this draft ("not_covered") or no
  * map for these two teams at all ("no_pair").
  */
+/** A full 18-step draft is about 1.5 KB; anything far bigger is not a prediction request. */
+const MAX_BODY_BYTES = 16_384;
+
 export async function POST(request: Request) {
+  const declared = Number(request.headers.get("content-length") ?? 0);
+  if (declared > MAX_BODY_BYTES) {
+    return Response.json({ error: "invalid_request", detail: "The body is too large." }, { status: 413 });
+  }
+  const text = await request.text();
+  if (text.length > MAX_BODY_BYTES) {
+    return Response.json({ error: "invalid_request", detail: "The body is too large." }, { status: 413 });
+  }
   let body: unknown;
   try {
-    body = await request.json();
+    body = JSON.parse(text);
   } catch {
     return Response.json({ error: "invalid_request", detail: "The body is not JSON." }, { status: 400 });
   }

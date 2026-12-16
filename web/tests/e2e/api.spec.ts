@@ -26,6 +26,9 @@ test("POST /api/predict validates the body and says why it has no answer", async
   expect((await request.post("/api/predict", { data: { team1Id: "a", team2Id: "a" } })).status()).toBe(400);
 
   const body = { team1Id: "brass-lanterns", team2Id: "velvet-syndicate", bestOf: 3, mapNumber: 1, draft: { format: "3-ban", steps: [] } };
+  const tooMany = Array.from({ length: 19 }, (_, i) => ({ step: 1 + (i % 18), team: 1, action: "ban" }));
+  expect((await request.post("/api/predict", { data: { ...body, draft: { format: "3-ban", steps: tooMany } } })).status()).toBe(400);
+  expect((await request.post("/api/predict", { data: { ...body, padding: "x".repeat(20_000) } })).status()).toBe(413);
   const ok = await request.post("/api/predict", { data: body });
   expect(ok.status()).toBe(200);
   expect((await ok.json()).pTeam1Map).toBeCloseTo(0.581, 6);

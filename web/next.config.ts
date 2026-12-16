@@ -7,7 +7,11 @@ const nextConfig: NextConfig = {
   // never contacts the Deadlock API. Only the asset folders of that bucket, so the server is no open proxy.
   // Hero art is never committed to this repo (Valve's terms; see design/README.md).
   images: {
-    remotePatterns: [{ protocol: "https", hostname: imageHost, pathname: "/assets-api-res/images/**" }],
+    // No query string (search: ""), so the optimiser can't be asked for endless variants of one image.
+    remotePatterns: [
+      { protocol: "https", hostname: imageHost, pathname: "/assets-api-res/images/heroes/**", search: "" },
+      { protocol: "https", hostname: imageHost, pathname: "/assets-api-res/images/ranks/**", search: "" },
+    ],
   },
   turbopack: {
     rules: {
