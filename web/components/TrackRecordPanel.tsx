@@ -27,19 +27,14 @@ function binWords(from: number, to: number) {
 
 function AccuracyRow({ label, value, range, domain, strong }: { label: string; value: number; range: [number, number]; domain: [number, number]; strong: boolean }) {
   const pos = (x: number) => ((x - domain[0]) / (domain[1] - domain[0])) * 100;
-  const tone = strong ? "230 237 243" : "154 164 178";
   return (
     <div className="grid grid-cols-[96px_minmax(0,1fr)_40px] items-center gap-2.5">
       <span className="text-meta">{label}</span>
-      <span className="relative h-4 rounded bg-raised">
-        <span
-          className="absolute top-[5px] h-1.5 rounded"
-          style={{
-            left: `${pos(range[0])}%`,
-            width: `${pos(range[1]) - pos(range[0])}%`,
-            background: `linear-gradient(90deg, rgb(${tone} / 0), rgb(${tone} / ${strong ? 0.45 : 0.5}) 25%, rgb(${tone} / ${strong ? 0.45 : 0.5}) 75%, rgb(${tone} / 0))`,
-          }}
-        />
+      <span className={`relative h-4 rounded bg-raised ${strong ? "text-ink" : "text-muted"}`}>
+        {/* The likely range: ticks at both ends joined by a line, like the bracket on the map bar. */}
+        <span className="absolute top-[3px] bottom-[3px] border-x-2 border-current" style={{ left: `${pos(range[0])}%`, width: `${pos(range[1]) - pos(range[0])}%` }}>
+          <span className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-current" />
+        </span>
         <span className={`absolute top-0.5 size-3 rounded-full ${strong ? "bg-ink" : "bg-muted"}`} style={{ left: `calc(${pos(value)}% - 6px)` }} />
       </span>
       <span className="text-right font-semibold tabular-nums">{pct(value)}</span>

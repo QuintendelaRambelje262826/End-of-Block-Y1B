@@ -54,7 +54,7 @@ export function HeroIcon({ hero, size, banned = false, alt = "" }: { hero: Hero;
       />
       {banned ? (
         <svg viewBox="0 0 40 40" className="absolute inset-0 size-full" aria-hidden="true">
-          <path d="M5 35 35 5" stroke="#e6edf3" strokeWidth="2" />
+          <path d="M5 35 35 5" stroke="var(--color-ink)" strokeWidth="2" />
         </svg>
       ) : null}
     </span>

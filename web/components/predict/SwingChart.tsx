@@ -167,7 +167,7 @@ export function StepStrip({ curve, steps, team1, team2, heroesById }: { curve: P
             {isDone && hero ? (
               <HeroIcon hero={hero} size={36} banned={s.action === "ban"} />
             ) : (
-              <span className={`flex size-9 flex-none items-center justify-center rounded ${isNow ? "font-bold shadow-[inset_0_0_0_2px_#0e1116]" : "bg-raised"}`}>
+              <span className={`flex size-9 flex-none items-center justify-center rounded ${isNow ? "font-bold shadow-[inset_0_0_0_2px_var(--color-ground)]" : "bg-raised"}`}>
                 {isNow ? "Now" : ""}
               </span>
             )}

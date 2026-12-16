@@ -55,7 +55,7 @@ export function HeroPool(props: {
             Search heroes
           </label>
           <span className="relative flex">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9aa4b2" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="absolute top-[13px] left-3">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="absolute top-[13px] left-3 text-muted">
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-3.5-3.5" />
             </svg>
@@ -99,7 +99,7 @@ export function HeroPool(props: {
               const isSelected = h.id === props.selectedHeroId;
               const state = use ? (use.action === "ban" ? "banned" : `picked by ${teamOf(use.side).name}`) : isSelected ? "selected" : "available";
               const badge = use ? (use.action === "ban" ? "Ban" : teamOf(use.side).code) : null;
-              const badgeTone = !use ? "" : use.action === "ban" ? "bg-ground text-ink" : use.side === 1 ? "bg-team-1 text-on-team" : "bg-team-2 text-on-team";
+              const badgeTone = !use ? "" : use.action === "ban" ? "bg-ground px-1 text-ink" : use.side === 1 ? "bg-team-1 px-1 text-on-team" : "hatch bg-team-2 p-0.5 text-on-team";
               return (
                 <button
                   key={h.id}
@@ -119,7 +119,11 @@ export function HeroPool(props: {
                     className={`block size-13 rounded ${use ? (use.action === "ban" ? "opacity-40 grayscale" : "opacity-45") : ""}`}
                   />
                   <span className="text-center text-meta leading-tight">{h.name}</span>{" "}
-                  {badge ? <span className={`absolute top-1 right-1 rounded px-1 text-meta leading-[18px] font-bold ${badgeTone}`}>{badge}</span> : null}
+                  {badge ? (
+                    <span className={`absolute top-1 right-1 rounded text-meta leading-[18px] font-bold ${badgeTone}`}>
+                      {use?.action === "pick" && use.side === 2 ? <span className="block rounded-[2px] bg-team-2 px-1 leading-[14px]">{badge}</span> : badge}
+                    </span>
+                  ) : null}
                 </button>
               );
             })}
