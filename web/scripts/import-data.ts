@@ -65,7 +65,7 @@ async function main() {
   const drafted = dataset.matches.flatMap((m) => m.maps).filter((map) => map.steps.length > 0).length;
   console.log(
     `Wrote ${values.out}: ${dataset.teams.length} teams, ${dataset.players.length} players, ${dataset.matches.length} matches, ` +
-      `${drafted} ${drafted === 1 ? "map" : "maps"} with a draft, data up to ${dataset.dataUpTo}.`,
+      `${drafted} ${drafted === 1 ? "map" : "maps"} with a draft, ${dataset.dataUpTo ? `data up to ${dataset.dataUpTo}` : "no finished match yet"}.`,
   );
 }
 

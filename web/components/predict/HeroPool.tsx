@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Hero, RankedHeroStats } from "@/lib/deadlock-api";
 import { currentStep, type DraftStep } from "@/lib/draft";
 import { formatCount } from "@/lib/format";
@@ -27,7 +27,8 @@ export function HeroPool(props: {
   team1: Team;
   team2: Team;
   selectedHeroId: number | null;
-  onSelect: (heroId: number) => void;
+  /** null clears the selection: clicking the selected hero again closes its detail. */
+  onSelect: (heroId: number | null) => void;
   onDraft: (heroId: number) => void;
   heroStatsDlns: Record<string, { maps: number; won: number }>;
   heroStatsRanked: RankedHeroStats | null;
@@ -104,8 +105,9 @@ export function HeroPool(props: {
                 // Starts with exactly what the tile shows, name and badge, then role and state (WCAG 2.5.3, label in name).
                 aria-label={`${h.name}${badge ? `, ${badge}` : ""}, ${h.role}, ${state}`}
                 aria-pressed={isSelected}
-                onClick={() => props.onSelect(h.id)}
-                className={`relative flex min-h-11 flex-col items-center gap-1.5 rounded px-1 pt-2.5 pb-2 text-ink ${isSelected ? "bg-raised-selected outline-2 -outline-offset-2 outline-ink" : "bg-raised hover:bg-raised-selected"}`}
+                onClick={() => props.onSelect(isSelected ? null : h.id)}
+                // The selected state is an inset ring, not an outline, so the focus outline still shows on top of it.
+                className={`relative flex min-h-11 flex-col items-center gap-1.5 rounded px-1 pt-2.5 pb-2 text-ink ${isSelected ? "bg-raised-selected shadow-[inset_0_0_0_2px_var(--color-ink)]" : "bg-raised hover:bg-raised-selected"}`}
               >
                 <Image
                   src={h.icon}
@@ -152,8 +154,31 @@ function HeroDetail(props: {
   onDraft: (heroId: number) => void;
 }) {
   const { hero, use, current, dlns, ranked } = props;
+  const panel = useRef<HTMLDivElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+
+  // While the panel sticks to the bottom of the screen, the page keeps that much room free when it scrolls a
+  // focused element into view, so the panel never hides the hero tile that has focus (WCAG 2.4.11, technique C43).
+  useEffect(() => {
+    const el = panel.current;
+    if (!el) return;
+    const root = document.documentElement;
+    const update = () => {
+      root.style.scrollPaddingBottom = getComputedStyle(el).position === "sticky" ? `${el.offsetHeight + 24}px` : "";
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    window.addEventListener("resize", update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", update);
+      root.style.scrollPaddingBottom = "";
+    };
+  }, []);
+
   const dlnsLine = dlns
-    ? `DLNS: picked in ${dlns.maps} maps, won ${dlns.won}${dlns.maps >= MIN_MAPS ? ` (${Math.round((dlns.won / dlns.maps) * 100)}%)` : ""}.`
+    ? `DLNS: picked in ${dlns.maps} ${dlns.maps === 1 ? "map" : "maps"}, won ${dlns.won}${dlns.maps >= MIN_MAPS ? ` (${Math.round((dlns.won / dlns.maps) * 100)}%)` : ""}.`
     : "DLNS: no picks in the data yet.";
   const rankedLine =
     ranked === undefined
@@ -163,10 +188,14 @@ function HeroDetail(props: {
         : `Ranked games, Phantom and up, last 30 days (Deadlock API): won ${toPercent(ranked.wins / ranked.matches)}% of ${formatCount(ranked.matches)}.`;
 
   return (
-    <div className="sticky bottom-3 z-10 flex flex-wrap items-center gap-x-4 gap-y-3 rounded bg-raised px-4 py-3 shadow-[0_8px_24px_rgb(0_0_0/0.45)]">
+    // Sticky only on screens at least 640px tall: on short or zoomed screens it would cover the hero grid (WCAG 1.4.10).
+    <div
+      ref={panel}
+      className="z-10 flex flex-wrap items-center gap-x-4 gap-y-3 rounded bg-raised px-4 py-3 shadow-[0_8px_24px_rgb(0_0_0/0.45)] [@media(min-height:40rem)]:sticky [@media(min-height:40rem)]:bottom-3"
+    >
       <Image src={hero.icon} alt="" width={56} height={56} className="size-14 rounded" />
       <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-0.5">
-        <h3 className="text-body font-semibold">
+        <h3 ref={heading} tabIndex={-1} className="text-body font-semibold">
           {hero.name}, {hero.role}
         </h3>
         <p>{dlnsLine}</p>
@@ -175,7 +204,15 @@ function HeroDetail(props: {
       {use ? (
         <p className="text-muted">{use.action === "ban" ? `Banned by ${props.teamOf(use.side).name} at step ${use.step}.` : `Picked by ${props.teamOf(use.side).name} at step ${use.step}.`}</p>
       ) : current ? (
-        <button type="button" onClick={() => props.onDraft(hero.id)} className="min-h-11 rounded bg-ink px-4 font-semibold text-ground">
+        <button
+          type="button"
+          onClick={() => {
+            props.onDraft(hero.id);
+            // The button gives way to "Picked by ...": keep the keyboard user in the panel instead of on <body>.
+            heading.current?.focus();
+          }}
+          className="min-h-11 rounded bg-ink px-4 font-semibold text-ground"
+        >
           {current.action === "ban" ? "Ban" : "Pick"} {hero.name} for {props.teamOf(current.team).name}, step {current.step}
         </button>
       ) : (

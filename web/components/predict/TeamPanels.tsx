@@ -9,6 +9,7 @@ import { averageRank, formLabel, type HeadToHead } from "@/lib/teams";
 const MIN_MAPS = 5;
 
 function FormChips({ form }: { form: readonly ("W" | "L")[] }) {
+  if (form.length === 0) return <span className="text-muted">No matches yet</span>;
   return (
     <span role="img" aria-label={formLabel(form)} className="inline-flex gap-[3px]">
       {form.map((f, i) => (

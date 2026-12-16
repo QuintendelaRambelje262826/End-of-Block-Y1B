@@ -41,36 +41,44 @@ function SplitBar({ left, height, label, children }: { left: number; height: "h-
   );
 }
 
+/** What the card says when it has no win chance; also announced by the page's live region. */
+export const OFFLINE_TEXT: Record<PredictError, { title: string; body: string }> = {
+  not_covered: {
+    title: "No win chance for this draft",
+    body: "Win chances are only available for the draft as recorded, step by step. Undo or reset the draft to see them again. Scoring any draft needs the live model, which is not connected yet.",
+  },
+  no_pair: {
+    title: "No win chance for these two teams yet",
+    body: "Without the live model, win chances only exist for DLNS matches as they happened. A what-if between any two teams needs the live model, which is not connected yet.",
+  },
+  unavailable: { title: "The model is not answering", body: "The team stats below still apply. Try again in a minute." },
+  network: { title: "Connection lost", body: "Check your connection and try again." },
+};
+
 function OfflinePanel(props: { error: PredictError | null; onRetry: () => void; onUndo: () => void; onReset: () => void; canUndo: boolean; canReset: boolean }) {
-  const text = {
-    not_covered: {
-      title: "No win chance for this draft",
-      body: "Win chances are only available for the draft as recorded, step by step. Undo or reset the draft to see them again. Scoring any draft needs the live model, which is not connected yet.",
-    },
-    no_pair: {
-      title: "No win chance for these two teams yet",
-      body: "Without the live model, win chances only exist for DLNS matches as they happened. A what-if between any two teams needs the live model, which is not connected yet.",
-    },
-    unavailable: { title: "The model is not answering", body: "The team stats below still apply. Try again in a minute." },
-    network: { title: "Connection lost", body: "Check your connection and try again." },
-  }[props.error ?? "unavailable"];
+  const text = OFFLINE_TEXT[props.error ?? "unavailable"];
+  // These buttons disappear once the win chance is back, so focus moves to the card's heading instead of <body>.
+  const thenFocusCard = (action: () => void) => () => {
+    action();
+    document.getElementById("pred-h")?.focus();
+  };
   return (
-    <div role="status" className="flex flex-col gap-3 rounded bg-raised p-4">
+    <div className="flex flex-col gap-3 rounded bg-raised p-4">
       <p className="text-title font-semibold">{text.title}</p>
       <p>{text.body}</p>
       <div className="flex flex-wrap gap-2">
         {props.error === "unavailable" || props.error === "network" ? (
-          <button type="button" onClick={props.onRetry} className="min-h-11 rounded bg-ink px-4 font-semibold text-ground">
+          <button type="button" onClick={thenFocusCard(props.onRetry)} className="min-h-11 rounded bg-ink px-4 font-semibold text-ground">
             Try again
           </button>
         ) : null}
         {props.canUndo ? (
-          <button type="button" onClick={props.onUndo} className="min-h-11 rounded bg-line px-4 text-ink hover:bg-field-border">
+          <button type="button" onClick={thenFocusCard(props.onUndo)} className="min-h-11 rounded bg-line px-4 text-ink hover:bg-field-border">
             Undo last step
           </button>
         ) : null}
         {props.canReset ? (
-          <button type="button" onClick={props.onReset} className="min-h-11 rounded bg-line px-4 text-ink hover:bg-field-border">
+          <button type="button" onClick={thenFocusCard(props.onReset)} className="min-h-11 rounded bg-line px-4 text-ink hover:bg-field-border">
             Reset draft
           </button>
         ) : null}
@@ -163,7 +171,7 @@ export function WinChanceCard(props: {
                 <>
                   {` On maps like this one, where the favourite had ${props.upset.band}, underdogs won `}
                   <a href="#track-record">
-                    {props.upset.underdogWins} of {props.upset.maps} test maps
+                    {props.upset.underdogWins} of {props.upset.maps} {props.upset.maps === 1 ? "test map" : "test maps"}
                   </a>
                   .
                 </>
@@ -226,7 +234,7 @@ export function WinChanceCard(props: {
                 {counts.meetings === 1 ? "meeting" : "meetings"}.
               </p>
               <p className="text-muted">
-                Before the draft: {b1}% map, {bs1}% series.
+                Before the draft: {team1.name} {b1}% for the map, {bs1}% for the series.
               </p>
             </div>
           </div>
@@ -237,7 +245,7 @@ export function WinChanceCard(props: {
 
   return (
     <section aria-labelledby="pred-h" aria-busy={props.status === "loading"} className="section-x flex flex-col gap-5 rounded bg-surface py-6">
-      <h2 id="pred-h" className="text-title font-semibold">
+      <h2 id="pred-h" tabIndex={-1} className="text-title font-semibold">
         Who wins the series
       </h2>
       <div className="grid grid-cols-2 items-center gap-4">

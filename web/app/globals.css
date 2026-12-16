@@ -108,6 +108,9 @@
     cursor: pointer;
     color: var(--color-muted);
     font-size: var(--text-meta);
+    /* A 44px target like every other control (build brief, section 11). */
+    min-height: 44px;
+    padding-block: 12px;
   }
   button:not(:disabled) {
     cursor: pointer;

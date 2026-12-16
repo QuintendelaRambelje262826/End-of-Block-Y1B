@@ -18,7 +18,8 @@ export default function TeamsPage() {
         <h2 id="teams-h" className="text-title font-semibold">
           All teams
         </h2>
-        <div className="overflow-x-auto">
+        {/* Scrolls sideways on phones, so it takes keyboard focus (WCAG 2.1.1). */}
+        <div className="thin-scroll overflow-x-auto" role="region" aria-label="Teams table" tabIndex={0}>
           <table className="data-table min-w-[520px]">
             <thead>
               <tr>

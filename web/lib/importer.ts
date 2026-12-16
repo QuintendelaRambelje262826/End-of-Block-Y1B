@@ -69,7 +69,7 @@ export function buildDataset(data: ExportData, options: BuildOptions): Dataset {
   const latest = data.matches.filter((m) => isFinished(m)).sort((a, b) => b.start.localeCompare(a.start))[0];
   return DatasetSchema.parse({
     sample: false,
-    dataUpTo: latest ? latest.shift : "no finished matches yet",
+    ...(latest ? { dataUpTo: latest.shift } : {}),
     generatedAt: options.generatedAt,
     teams: data.teams,
     players,

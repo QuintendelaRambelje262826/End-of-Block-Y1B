@@ -7,6 +7,8 @@ import { toPercent } from "@/lib/probability";
 import { rangesOverlap, wilson } from "@/lib/stats";
 
 const pct = (x: number) => `${toPercent(x)}%`;
+/** Observed shares and their ranges are facts, not win chances: 10 of 10 is 100%, so no 1 to 99% clamp. */
+const share = (x: number) => Math.round(x * 100);
 
 function floorTo(x: number, step: number) {
   return Math.floor(x / step + 1e-9) * step;
@@ -46,7 +48,8 @@ function AccuracyRow({ label, value, range, domain, strong }: { label: string; v
 }
 
 function CalibrationChart({ record }: { record: TrackRecord }) {
-  const bins = record.calibration.map((b) => {
+  // A bin without test maps has nothing to plot.
+  const bins = record.calibration.filter((b) => b.maps > 0).map((b) => {
     const said = b.meanPredicted ?? (b.from + Math.min(b.to, 1)) / 2;
     const observed = b.maps > 0 ? b.favouriteWon / b.maps : 0;
     return { ...b, said, observed, range: wilson(b.favouriteWon, b.maps) };
@@ -62,7 +65,7 @@ function CalibrationChart({ record }: { record: TrackRecord }) {
   const within = bins.filter((b) => b.range[0] <= b.said && b.said <= b.range[1]).length;
   const label =
     "Calibration: " +
-    bins.map((b) => `predictions of ${binWords(b.from, b.to)} came true ${toPercent(b.observed)} percent of the time`).join(", ") +
+    bins.map((b) => `predictions of ${binWords(b.from, b.to)} came true ${share(b.observed)} percent of the time`).join(", ") +
     (within === bins.length ? ". All within their likely ranges of the perfect line." : `. ${within} of ${bins.length} within their likely ranges of the perfect line.`);
 
   return (
@@ -182,10 +185,8 @@ export function TrackRecordPanel({ record, headingId = "track-h" }: { record: Tr
                         {binLabel(b.from, b.to)}
                       </th>
                       <td className="text-right">{b.maps}</td>
-                      <td className="text-right">{b.maps > 0 ? pct(b.favouriteWon / b.maps) : "none"}</td>
-                      <td className="text-right">
-                        {toPercent(r[0])}-{toPercent(r[1])}%
-                      </td>
+                      <td className="text-right">{b.maps > 0 ? `${share(b.favouriteWon / b.maps)}%` : "none"}</td>
+                      <td className="text-right">{b.maps > 0 ? `${share(r[0])}-${share(r[1])}%` : ""}</td>
                     </tr>
                   );
                 })}

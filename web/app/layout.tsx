@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#161b22", colorScheme: "dark" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  const dataLabel = dataset.sample ? "Sample data" : `Data up to ${dataset.dataUpTo}`;
+  const dataLabel = dataset.sample ? "Sample data" : dataset.dataUpTo ? `Data up to ${dataset.dataUpTo}` : "No finished matches yet";
   return (
     <html lang="en-GB" className={inter.variable}>
       <body className="min-h-screen">

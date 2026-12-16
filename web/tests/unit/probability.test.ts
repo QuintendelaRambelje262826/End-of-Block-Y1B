@@ -122,8 +122,9 @@ describe("20-cell strip", () => {
     expect(replayCells(64)).toBe(13);
     expect(replayCells(66)).toBe(13);
     expect(replayCells(50)).toBe(10);
-    expect(replayCells(1)).toBe(0);
-    expect(replayCells(99)).toBe(20);
+    expect(replayCells(1)).toBe(1);
+    expect(replayCells(99)).toBe(19);
+    expect(replayCells(98)).toBe(19);
   });
 });
 

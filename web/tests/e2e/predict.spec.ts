@@ -53,7 +53,7 @@ test("the draft simulator fills steps, and undo and reset walk back", async ({ p
   await page.getByRole("button", { name: "Pick Yamato for Velvet Syndicate, step 13" }).click();
   await expect(page.getByRole("list", { name: "Velvet Syndicate picks" })).toContainText("Yamato");
   await expect(page.getByText("Brass Lanterns pick", { exact: true })).toBeVisible();
-  await expect(page.getByText("No win chance for this draft")).toBeVisible();
+  await expect(page.getByText("No win chance for this draft", { exact: true })).toBeVisible();
   await expect(heroTiles(page).filter({ hasText: "Yamato" })).toHaveAccessibleName("Yamato, VLV, assassin, picked by Velvet Syndicate");
 
   await page.getByRole("button", { name: "Undo last step" }).click();
@@ -80,7 +80,7 @@ test("model offline: the card explains and the stats stay", async ({ page }) => 
     route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "model_unavailable", detail: "unavailable" }) }),
   );
   await page.getByRole("button", { name: "Undo", exact: true }).click();
-  await expect(page.getByText("The model is not answering")).toBeVisible();
+  await expect(page.getByText("The model is not answering", { exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Team comparison" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Rosters" })).toBeVisible();
 

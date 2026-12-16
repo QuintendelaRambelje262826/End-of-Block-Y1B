@@ -15,7 +15,7 @@ import { Suggestions } from "./Suggestions";
 import { StepStrip, SwingChart } from "./SwingChart";
 import { ComfortHeroes, Rosters, TeamComparison } from "./TeamPanels";
 import type { Pair, PredictData, PredictError, Status } from "./types";
-import { WinChanceCard } from "./WinChanceCard";
+import { OFFLINE_TEXT, WinChanceCard } from "./WinChanceCard";
 
 /** For "On maps like this one, where the favourite had 60 to 70%, underdogs won 12 of 38 test maps." */
 function upsetFacts(record: TrackRecord, pTeam1Map: number): { band: string; underdogWins: number; maps: number } | null {
@@ -130,15 +130,20 @@ export function PredictView({ data, trackRecordSlot }: { data: PredictData; trac
   const shared = samePair && predictedFor ? sharedSteps(predictedFor.steps, steps) : -1;
   const answeredCurve = view?.draftCurve ?? (view && predictedFor ? [{ step: doneCount(predictedFor.steps), pTeam1Map: view.pTeam1Map }] : []);
   const curve = tooLittle || !samePair ? [] : answeredCurve.filter((c) => c.step <= shared);
+  // Without the model's step-by-step curve there is nothing to chart (brief 6.5): the strip and the table stay.
+  const hasCurve = Boolean(view?.draftCurve) && curve.length > 0;
   const draftState = doneCount(steps) === 0 ? "draft not started" : isComplete(steps) ? "draft complete" : "draft in progress";
   const done = doneCount(viewSteps);
   const bans = viewSteps.filter((s) => s.action === "ban").length / 2;
   const h2h = headToHead(data.matches, team1.id, team2.id);
   const [m1, m2] = view ? percentPair(view.pTeam1Map) : [50, 50];
+  // One live region, always mounted: it announces new win chances, and also when there is none any more.
   const liveSummary =
-    !view || seriesP === null || status !== "ready"
-      ? ""
-      : tooLittle
+    status === "error"
+      ? `${OFFLINE_TEXT[error ?? "unavailable"].title}.`
+      : !view || seriesP === null || status !== "ready"
+        ? ""
+        : tooLittle
         ? "Not enough data to call this match."
         : `${team1.name} ${percentPair(seriesP)[0]}%, ${team2.name} ${percentPair(seriesP)[1]}% to win the series. Map ${mapNumber}: ${m1}% to ${m2}%.`;
 
@@ -253,13 +258,19 @@ export function PredictView({ data, trackRecordSlot }: { data: PredictData; trac
             <h3 className="text-body font-semibold">How the draft moved the win chance</h3>
             <p className="text-muted">{`${possessive(team1.name)} chance to win map ${mapNumber} after each step.`}</p>
           </div>
-          {curve.length === 0 ? (
-            <p className="text-muted">{tooLittle ? "Not enough DLNS data to chart the win chance." : "No win chances to chart for this draft yet."}</p>
+          {!hasCurve ? (
+            <p className="text-muted">
+              {tooLittle
+                ? "Not enough DLNS data to chart the win chance."
+                : view && !view.draftCurve
+                  ? "The model gives no win chance per step, so there is no chart; the table has the current chance."
+                  : "No win chances to chart for this draft yet."}
+            </p>
           ) : null}
           <p className="text-meta text-muted wide:hidden">Swipe sideways to see all {viewSteps.length} steps.</p>
           <div className="thin-scroll overflow-x-auto" role="region" aria-label="Draft swing chart" tabIndex={0}>
             <div className="min-w-[1000px]">
-              <SwingChart curve={curve} steps={viewSteps} team1={team1} team2={team2} heroesById={heroesById} mapNumber={mapNumber} />
+              {hasCurve ? <SwingChart curve={curve} steps={viewSteps} team1={team1} team2={team2} heroesById={heroesById} mapNumber={mapNumber} /> : null}
               <StepStrip curve={curve} steps={viewSteps} team1={team1} team2={team2} heroesById={heroesById} />
             </div>
           </div>

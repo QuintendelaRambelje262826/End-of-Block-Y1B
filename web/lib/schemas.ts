@@ -121,8 +121,8 @@ export const DatasetSchema = z
   .object({
     /** True for the sample data with fictional teams. */
     sample: z.boolean(),
-    /** Shown in the top bar, for example "Shift #68". */
-    dataUpTo: z.string().min(1),
+    /** The Shift of the latest finished match, for example "Shift #68"; missing when none is finished yet. */
+    dataUpTo: z.string().min(1).optional(),
     generatedAt: z.iso.datetime({ offset: true }),
     teams: z.array(TeamSchema).min(2),
     players: z.array(PlayerSchema),

@@ -131,9 +131,12 @@ export function frequencyPhrase(p: number, unit: { one: string; many: string } =
   return `${k} ${k === 1 ? unit.one : unit.many} in ${n}`;
 }
 
-/** Cells for team 1 in the "played 20 times" strip, from the shown percentage so the two always agree. */
+/**
+ * Cells for team 1 in the "played 20 times" strip, from the shown percentage so the two always agree. Never 0 or
+ * 20, like the percentages never reach 0 or 100: the sentences below always give the underdog at least 1 in 20.
+ */
 export function replayCells(team1Percent: number): number {
-  return Math.round(team1Percent / 5);
+  return Math.min(19, Math.max(1, Math.round(team1Percent / 5)));
 }
 
 /** The headline under the series numbers. Team names take a plural verb, as in British sport writing. */

@@ -23,7 +23,8 @@ export default async function HeroesPage() {
         <h2 id="heroes-h" className="text-title font-semibold">
           All heroes
         </h2>
-        <div className="overflow-x-auto">
+        {/* Scrolls sideways on phones, so it takes keyboard focus (WCAG 2.1.1). */}
+        <div className="thin-scroll overflow-x-auto" role="region" aria-label="Heroes table" tabIndex={0}>
           <table className="data-table min-w-[560px]">
             <thead>
               <tr>
