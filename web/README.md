@@ -44,7 +44,7 @@ Playwright uses your installed Chrome, as in JIJ. To use another Chromium, set
 | `components/predict/PredictView.tsx` | The page's state: teams, format, draft simulator, prediction requests |
 | `components/predict/*` | One file per section of the design (brief, section 8) |
 | `components/TrackRecordPanel.tsx` | "How sure is the model?", also on `/track-record` |
-| `app/api/predict`, `app/api/heroes`, `app/api/track-record` | Route handlers (brief, section 5) |
+| `app/api/*` | Route handlers (brief, section 5): predict, heroes, track-record, teams, matches; their logic is in `lib/queries.ts` |
 | `lib/probability.ts` | Series chance, whole percentages, confidence and frequency words (brief, section 9) |
 | `lib/draft.ts` | Draft orders from `pick_ban_order`, and the simulator's moves |
 | `lib/schemas.ts` | zod schemas for Person A's dataset and Person C's answers |

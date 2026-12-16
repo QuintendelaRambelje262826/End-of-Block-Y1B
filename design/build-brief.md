@@ -196,8 +196,8 @@ POST {MODEL_URL}/predict
 | Route | Returns | Notes |
 |---|---|---|
 | `GET /api/heroes` | heroes with id, name, role, portrait URLs | From the Deadlock API, cached for a day |
-| `GET /api/teams`, `/api/teams/[id]` | teams, records, form, comfort heroes, roster with ranks | Computed from `data/dlns.json`. Not built yet: the pages read the data on the server |
-| `GET /api/matches`, `/api/matches/[id]` | matches with drafts and head to head | `?status=upcoming` for the default match. Not built yet, as above |
+| `GET /api/teams`, `/api/teams/[id]` | teams, records, form, comfort heroes, roster with ranks | Computed from `data/dlns.json` (`lib/queries.ts`); `404 {"error":"not_found"}` for an unknown id |
+| `GET /api/matches`, `/api/matches/[id]` | matches with drafts and head to head | `?status=upcoming` or `?status=finished` (`400` otherwise); the list leaves drafts out, the detail has them |
 | `POST /api/predict` | `Prediction` | Proxies `MODEL_URL/predict`, 3 second timeout, falls back to the export. `400` for a malformed request; `503 {"error":"model_unavailable","detail":...}` on failure, with `detail` `"unavailable"` (service down) or `"not_covered"` (no win chance for this draft in the export) |
 | `GET /api/track-record` | `TrackRecord` | Cached; recomputed when the model changes |
 
