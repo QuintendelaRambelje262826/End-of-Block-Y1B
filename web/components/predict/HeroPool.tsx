@@ -90,52 +90,55 @@ export function HeroPool(props: {
       <p className="sr-only" aria-live="polite">
         {shown.length === props.heroes.length ? "" : `${shown.length} of ${props.heroes.length} heroes shown.`}
       </p>
-      {shown.length > 0 ? (
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(84px,1fr))] gap-2">
-          {shown.map((h) => {
-            const use = usage.get(h.id);
-            const isSelected = h.id === props.selectedHeroId;
-            const state = use ? (use.action === "ban" ? "banned" : `picked by ${teamOf(use.side).name}`) : isSelected ? "selected" : "available";
-            const badge = use ? (use.action === "ban" ? "Ban" : teamOf(use.side).code) : null;
-            const badgeTone = !use ? "" : use.action === "ban" ? "bg-ground text-ink" : use.side === 1 ? "bg-team-1 text-on-team" : "bg-team-2 text-on-team";
-            return (
-              <button
-                key={h.id}
-                type="button"
-                // Starts with exactly what the tile shows, name and badge, then role and state (WCAG 2.5.3, label in name).
-                aria-label={`${h.name}${badge ? `, ${badge}` : ""}, ${h.role}, ${state}`}
-                aria-pressed={isSelected}
-                onClick={() => props.onSelect(isSelected ? null : h.id)}
-                // The selected state is an inset ring, not an outline, so the focus outline still shows on top of it.
-                className={`relative flex min-h-11 flex-col items-center gap-1.5 rounded px-1 pt-2.5 pb-2 text-ink ${isSelected ? "bg-raised-selected shadow-[inset_0_0_0_2px_var(--color-ink)]" : "bg-raised hover:bg-raised-selected"}`}
-              >
-                <Image
-                  src={h.icon}
-                  alt=""
-                  width={52}
-                  height={52}
-                  className={`block size-13 rounded ${use ? (use.action === "ban" ? "opacity-40 grayscale" : "opacity-45") : ""}`}
-                />
-                <span className="text-center text-meta leading-tight">{h.name}</span>{" "}
-                {badge ? <span className={`absolute top-1 right-1 rounded px-1 text-meta leading-[18px] font-bold ${badgeTone}`}>{badge}</span> : null}
-              </button>
-            );
-          })}
-        </div>
-      ) : (
-        <p className="text-muted">{`No heroes match "${query}".`}</p>
-      )}
-      {selected ? (
-        <HeroDetail
-          hero={selected}
-          use={usage.get(selected.id)}
-          current={current}
-          teamOf={teamOf}
-          dlns={props.heroStatsDlns[String(selected.id)]}
-          ranked={props.heroStatsRanked ? (props.heroStatsRanked[String(selected.id)] ?? null) : undefined}
-          onDraft={props.onDraft}
-        />
-      ) : null}
+      {/* The sticky detail below is confined to this container: it never covers the heading or the filters. */}
+      <div className="flex flex-col gap-4">
+        {shown.length > 0 ? (
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(84px,1fr))] gap-2">
+            {shown.map((h) => {
+              const use = usage.get(h.id);
+              const isSelected = h.id === props.selectedHeroId;
+              const state = use ? (use.action === "ban" ? "banned" : `picked by ${teamOf(use.side).name}`) : isSelected ? "selected" : "available";
+              const badge = use ? (use.action === "ban" ? "Ban" : teamOf(use.side).code) : null;
+              const badgeTone = !use ? "" : use.action === "ban" ? "bg-ground text-ink" : use.side === 1 ? "bg-team-1 text-on-team" : "bg-team-2 text-on-team";
+              return (
+                <button
+                  key={h.id}
+                  type="button"
+                  // Starts with exactly what the tile shows, name and badge, then role and state (WCAG 2.5.3, label in name).
+                  aria-label={`${h.name}${badge ? `, ${badge}` : ""}, ${h.role}, ${state}`}
+                  aria-pressed={isSelected}
+                  onClick={() => props.onSelect(isSelected ? null : h.id)}
+                  // The selected state is an inset ring, not an outline, so the focus outline still shows on top of it.
+                  className={`relative flex min-h-11 flex-col items-center gap-1.5 rounded px-1 pt-2.5 pb-2 text-ink ${isSelected ? "bg-raised-selected shadow-[inset_0_0_0_2px_var(--color-ink)]" : "bg-raised hover:bg-raised-selected"}`}
+                >
+                  <Image
+                    src={h.icon}
+                    alt=""
+                    width={52}
+                    height={52}
+                    className={`block size-13 rounded ${use ? (use.action === "ban" ? "opacity-40 grayscale" : "opacity-45") : ""}`}
+                  />
+                  <span className="text-center text-meta leading-tight">{h.name}</span>{" "}
+                  {badge ? <span className={`absolute top-1 right-1 rounded px-1 text-meta leading-[18px] font-bold ${badgeTone}`}>{badge}</span> : null}
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <p className="text-muted">{`No heroes match "${query}".`}</p>
+        )}
+        {selected ? (
+          <HeroDetail
+            hero={selected}
+            use={usage.get(selected.id)}
+            current={current}
+            teamOf={teamOf}
+            dlns={props.heroStatsDlns[String(selected.id)]}
+            ranked={props.heroStatsRanked ? (props.heroStatsRanked[String(selected.id)] ?? null) : undefined}
+            onDraft={props.onDraft}
+          />
+        ) : null}
+      </div>
       <p className="sr-only" aria-live="polite">
         {props.announcement}
       </p>

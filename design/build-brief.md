@@ -177,10 +177,11 @@ in `web/lib/schemas.ts`; `web/data/sample/model-export.json` is a filled-in exam
 
 ```json
 POST {MODEL_URL}/predict
-{ "team1Id": "brass-lanterns", "team2Id": "velvet-syndicate", "bestOf": 3, "mapNumber": 1,
+{ "matchId": "rec123", "team1Id": "brass-lanterns", "team2Id": "velvet-syndicate", "bestOf": 3, "mapNumber": 1,
   "draft": { "format": "3-ban", "steps": [ { "step": 1, "team": 1, "action": "ban", "heroId": 13 },
                                          { "step": 2, "team": 2, "action": "ban" } ] } }
-  (the request carries every step of the draft order, 16 or 18; done steps have a heroId)
+  (the request carries every step of the draft order, 16 or 18; done steps have a heroId;
+   matchId names the DLNS match and is left out for a what-if between two teams)
 
 200 OK
 { "modelVersion": "elo-heroes-v3", "pTeam1Map": 0.61, "rangeTeam1Map": [0.54, 0.68],
@@ -411,14 +412,14 @@ Charts are plain SVG drawn from data (no chart library needed), each with `role=
 
 | State | When | What the page shows |
 |---|---|---|
-| First visit | No match chosen | The next upcoming DLNS match; with none, a prompt to choose two teams |
-| Same team twice | Both selects equal | The second select refuses it, with a short message |
+| First visit | No match chosen | The next upcoming DLNS match; with none, the two highest-rated teams, and the card says what it can show for them |
+| Same team twice | Both selects equal | The team chosen in one select is disabled in the other (as built) |
 | Before the draft | No steps done | Team-only prediction; the draft block invites step 1 |
 | Draft in progress | Some steps done | As designed |
 | Draft complete | All steps done | Final map chance; suggestions hidden |
 | Low data | A team has fewer than 5 DLNS maps | A "Low data" badge with the reason and a wider range |
 | Too little data | Fewer than 3 maps | "Not enough data to call" instead of a number |
-| Model offline | `/api/predict` returns 503 | Teams and stats still show; the card explains and offers a retry |
+| Model offline | `/api/predict` returns 503 | Teams and stats still show; the card explains and offers a retry. As built, the reason decides the message: service down (retry), a draft the export does not cover (undo or reset), or two teams the export has never seen (needs the live model) |
 | Loading | Waiting for a prediction | The previous numbers stay at reduced opacity; no skeleton flash |
 | Format change | Bo1, Bo3, Bo5 | The series chance recalculates at once |
 
@@ -432,7 +433,9 @@ Charts are plain SVG drawn from data (no chart library needed), each with `role=
 * Charts have a text summary and a table twin; the draft order is a list with labels per step.
 * `aria-live="polite"` on the win chance when the draft changes.
 * Respect `prefers-reduced-motion` if any motion is added later.
-* Playwright runs axe on every page; zero violations is part of done.
+* Playwright runs axe on every page, at desktop width and at 390px; zero violations is part of done.
+* Focus never falls back to the page when a control disappears (after a pick, after retry, undo or
+  reset), and a sticky panel never hides the focused element (WCAG 2.4.11).
 
 ## 12. Performance and security
 
@@ -445,6 +448,9 @@ Charts are plain SVG drawn from data (no chart library needed), each with `role=
   domain and `assets-bucket.deadlock-api.com`, and connections only to our own domain (the
   browser talks to our route handlers, never to `MODEL_URL` directly).
 * `MODEL_URL` is a server-side environment variable; no keys in client code.
+* `/api/predict` refuses bodies over 16 KB and drafts over 18 steps before doing any work, and the
+  image optimiser only accepts hero and rank images from the Deadlock API bucket, without a query
+  string (as built).
 
 ## 13. Legal and naming
 

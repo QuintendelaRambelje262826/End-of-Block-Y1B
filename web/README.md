@@ -100,13 +100,25 @@ Playwright uses your installed Chrome, as in JIJ. To use another Chromium, set
   up. Brass Lanterns' average rank is computed from the roster: Phantom 5, not the design's
   Phantom 4.
 * **Team 2 badge.** The hatch runs round a solid middle so the code stays readable.
+* **Layout after the finish review.** The page container is 1280px of content plus padding, as in
+  the design. On phones the navigation scrolls sideways and the controls share one row, so the win
+  chance is on the first screen. The rosters and the track record run full width under the two
+  columns.
+* **What the card says without a win chance** depends on why: the service is down, the export lacks
+  this draft, or the export has never seen these two teams. With no open match the page starts from
+  the two highest-rated teams.
 
 ## Checks run on 16 December 2026
 
-60 unit tests, 14 end-to-end tests (prediction, format, swap, draft simulator, search and role
-filter, model offline, 390px phone) and axe with zero WCAG 2.2 A and AA violations on all six pages.
-Type check, lint and production build pass. Impeccable's detector: no findings in the source; the
-rendered page keeps three deliberate ones (Inter, the team 2 hatch, the sticky hero detail panel).
+98 unit tests and 23 end-to-end tests: prediction, format, swap, draft simulator, search and role
+filter, model offline, the API routes, the 390px phone, and axe with zero WCAG 2.2 A and AA
+violations on all six pages at desktop width and at 390px. Type check, lint and production build
+pass.
+
+Reviews: an adversarial code review (four reviewers, each finding checked by a skeptical verifier)
+and Impeccable's finish review. Their fixes are in the commits of 16 December. Impeccable's
+detector finds nothing in the source; the rendered page keeps three deliberate findings (Inter, the
+team 2 hatch, the sticky hero detail panel).
 
 ---
 

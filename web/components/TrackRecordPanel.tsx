@@ -148,7 +148,8 @@ export function TrackRecordPanel({ record, headingId = "track-h" }: { record: Tr
             {pct(baseline)}: {record.brier.baseline.toFixed(3)}, coin flip: {record.brier.coinFlip.toFixed(3)}.
           </p>
         </div>
-        <div className="flex min-w-0 flex-col gap-3.5">
+        {/* Wide screens: the chart spans both rows on the right; its table sits under the accuracy block. */}
+        <div className="flex min-w-0 flex-col gap-3.5 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <h3 className="mt-1 text-body font-semibold lg:mt-0">When it says 70%, does that happen 70% of the time?</h3>
           <CalibrationChart record={record} />
           <p className="flex items-center gap-2 text-meta text-muted">
@@ -157,6 +158,8 @@ export function TrackRecordPanel({ record, headingId = "track-h" }: { record: Tr
             </svg>
             Dashed line: perfect calibration. Dots: what happened, sized by maps, with likely ranges.
           </p>
+        </div>
+        <div className="flex min-w-0 flex-col gap-3.5">
           <div className="overflow-x-auto">
             <table className="data-table min-w-[300px]">
               <caption className="sr-only">Calibration on the test maps</caption>

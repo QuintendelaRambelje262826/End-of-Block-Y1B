@@ -5,6 +5,21 @@ import type { MatchLite } from "@/lib/teams";
 
 const FORMATS: readonly BestOf[] = [1, 3, 5];
 
+function SwapButton({ onSwap, className }: { onSwap: () => void; className: string }) {
+  return (
+    <button
+      type="button"
+      aria-label="Swap teams"
+      onClick={onSwap}
+      className={`size-11 items-center justify-center rounded bg-raised text-ink hover:bg-raised-selected ${className}`}
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M4 8h15l-4-4M20 16H5l4 4" />
+      </svg>
+    </button>
+  );
+}
+
 function TeamSelect(props: { id: string; label: string; value: string; other: string; teams: Team[]; onChange: (id: string) => void }) {
   return (
     <div className="flex min-w-0 flex-col gap-1">
@@ -70,22 +85,16 @@ export function MatchSection(props: {
       </div>
       <form
         aria-label="Choose the match"
-        className="grid w-full grid-cols-[minmax(0,1fr)_44px_minmax(0,1fr)] items-end gap-x-2 gap-y-3 lg:flex lg:w-auto lg:flex-wrap lg:gap-3"
+        // Phones: the two selects share a row, wide enough for team names, and the swap ends the format row.
+        // From 1024px everything sits inline beside the title, with the swap between the selects. Each layout has
+        // its own swap button (the other is display: none), so the tab order follows what is on screen.
+        className="grid w-full grid-cols-2 items-end gap-x-2 gap-y-3 lg:flex lg:w-auto lg:flex-wrap lg:gap-3"
         onSubmit={(e) => e.preventDefault()}
       >
         <TeamSelect id="team-1" label="Team 1" value={team1.id} other={team2.id} teams={props.teams} onChange={(id) => props.onTeam(1, id)} />
-        <button
-          type="button"
-          aria-label="Swap teams"
-          onClick={props.onSwap}
-          className="inline-flex size-11 items-center justify-center rounded bg-raised text-ink hover:bg-raised-selected"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M4 8h15l-4-4M20 16H5l4 4" />
-          </svg>
-        </button>
+        <SwapButton onSwap={props.onSwap} className="hidden lg:inline-flex" />
         <TeamSelect id="team-2" label="Team 2" value={team2.id} other={team1.id} teams={props.teams} onChange={(id) => props.onTeam(2, id)} />
-        <fieldset className="col-span-3 m-0 flex flex-col gap-1 border-0 p-0">
+        <fieldset className="m-0 flex flex-col gap-1 border-0 p-0">
           <legend className="mb-1 p-0 text-meta text-muted">Format</legend>
           <div className="flex gap-0.5">
             {FORMATS.map((n, i) => {
@@ -105,6 +114,7 @@ export function MatchSection(props: {
             })}
           </div>
         </fieldset>
+        <SwapButton onSwap={props.onSwap} className="inline-flex justify-self-end lg:hidden" />
       </form>
     </section>
   );
