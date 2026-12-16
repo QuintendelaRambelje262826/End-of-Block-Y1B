@@ -111,83 +111,90 @@ export function TrackRecordPanel({ record, headingId = "track-h" }: { record: Tr
       : `Likely ranges ${pct(accRange[0])} to ${pct(accRange[1])} and ${pct(baseRange[0])} to ${pct(baseRange[1])} do not overlap: always picking team 1 is better than the model.`;
 
   return (
-    <section aria-labelledby={headingId} className="section-x-sm flex flex-col gap-3.5 rounded bg-surface py-6">
+    <section id="track-record" aria-labelledby={headingId} className="section-x-sm flex scroll-mt-4 flex-col gap-3.5 rounded bg-surface py-6">
       <h2 id={headingId} className="text-title font-semibold">
         How sure is the model?
       </h2>
-      <p>
-        Tested on {record.testMaps} maps it had not seen ({record.testPeriod}), it picked the winner {pct(accuracy)} of the time. Always picking team 1:{" "}
-        {pct(baseline)}.
-      </p>
-      <div
-        role="img"
-        aria-label={`Accuracy: model ${toPercent(accuracy)} percent, likely range ${toPercent(accRange[0])} to ${toPercent(accRange[1])}. Always team 1: ${toPercent(baseline)} percent, range ${toPercent(baseRange[0])} to ${toPercent(baseRange[1])}.`}
-        className="flex flex-col gap-2.5"
-      >
-        <AccuracyRow label="Model" value={accuracy} range={accRange} domain={domain} strong />
-        <AccuracyRow label="Always team 1" value={baseline} range={baseRange} domain={domain} strong={false} />
-        <div className="grid grid-cols-[96px_minmax(0,1fr)_40px] gap-2.5 text-meta text-muted">
-          <span />
-          <span className="flex justify-between">
-            <span>{pct(domain[0])}</span>
-            <span>{pct((domain[0] + domain[1]) / 2)}</span>
-            <span>{pct(domain[1])}</span>
-          </span>
-          <span />
+      {/* Two columns on wide screens: accuracy against the baseline, then calibration. */}
+      <div className="grid items-start gap-x-12 gap-y-3.5 lg:grid-cols-2">
+        <div className="flex min-w-0 flex-col gap-3.5">
+          <p>
+            Tested on {record.testMaps} maps it had not seen ({record.testPeriod}), it picked the winner {pct(accuracy)} of the time. Always picking team 1:{" "}
+            {pct(baseline)}.
+          </p>
+          <div
+            role="img"
+            aria-label={`Accuracy: model ${toPercent(accuracy)} percent, likely range ${toPercent(accRange[0])} to ${toPercent(accRange[1])}. Always team 1: ${toPercent(baseline)} percent, range ${toPercent(baseRange[0])} to ${toPercent(baseRange[1])}.`}
+            className="flex flex-col gap-2.5"
+          >
+            <AccuracyRow label="Model" value={accuracy} range={accRange} domain={domain} strong />
+            <AccuracyRow label="Always team 1" value={baseline} range={baseRange} domain={domain} strong={false} />
+            <div className="grid grid-cols-[96px_minmax(0,1fr)_40px] gap-2.5 text-meta text-muted">
+              <span />
+              <span className="flex justify-between">
+                <span>{pct(domain[0])}</span>
+                <span>{pct((domain[0] + domain[1]) / 2)}</span>
+                <span>{pct(domain[1])}</span>
+              </span>
+              <span />
+            </div>
+          </div>
+          <p className="text-muted">{verdict}</p>
+          <p className="tabular-nums">
+            Brier score (the average squared gap between the chance given and the result; lower is better): model {record.brier.model.toFixed(3)}, always{" "}
+            {pct(baseline)}: {record.brier.baseline.toFixed(3)}, coin flip: {record.brier.coinFlip.toFixed(3)}.
+          </p>
+        </div>
+        <div className="flex min-w-0 flex-col gap-3.5">
+          <h3 className="mt-1 text-body font-semibold lg:mt-0">When it says 70%, does that happen 70% of the time?</h3>
+          <CalibrationChart record={record} />
+          <p className="flex items-center gap-2 text-meta text-muted">
+            <svg width="28" height="4" aria-hidden="true" className="flex-none">
+              <line x1="0" x2="28" y1="2" y2="2" stroke="#9aa4b2" strokeWidth="1.5" strokeDasharray="6 4" />
+            </svg>
+            Dashed line: perfect calibration. Dots: what happened, sized by maps, with likely ranges.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="data-table min-w-[300px]">
+              <caption className="sr-only">Calibration on the test maps</caption>
+              <thead>
+                <tr>
+                  <th scope="col" className="w-1/4 text-left">
+                    We said
+                  </th>
+                  <th scope="col" className="w-[17%] text-right">
+                    Maps
+                  </th>
+                  <th scope="col" className="w-[28%] text-right">
+                    Favourite won
+                  </th>
+                  <th scope="col" className="w-[30%] text-right">
+                    Likely range
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {record.calibration.map((b) => {
+                  const r = wilson(b.favouriteWon, b.maps);
+                  return (
+                    <tr key={b.from}>
+                      <th scope="row" className="text-left font-medium">
+                        {binLabel(b.from, b.to)}
+                      </th>
+                      <td className="text-right">{b.maps}</td>
+                      <td className="text-right">{b.maps > 0 ? pct(b.favouriteWon / b.maps) : "none"}</td>
+                      <td className="text-right">
+                        {toPercent(r[0])}-{toPercent(r[1])}%
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-meta text-muted">Ten maps at 70% means 5 to 9 wins is normal.</p>
         </div>
       </div>
-      <p className="text-muted">{verdict}</p>
-      <p className="tabular-nums">
-        Brier score (the average squared gap between the chance given and the result; lower is better): model {record.brier.model.toFixed(3)}, always{" "}
-        {pct(baseline)}: {record.brier.baseline.toFixed(3)}, coin flip: {record.brier.coinFlip.toFixed(3)}.
-      </p>
-      <h3 className="mt-1 text-body font-semibold">When it says 70%, does that happen 70% of the time?</h3>
-      <CalibrationChart record={record} />
-      <p className="flex items-center gap-2 text-meta text-muted">
-        <svg width="28" height="4" aria-hidden="true" className="flex-none">
-          <line x1="0" x2="28" y1="2" y2="2" stroke="#9aa4b2" strokeWidth="1.5" strokeDasharray="6 4" />
-        </svg>
-        Dashed line: perfect calibration. Dots: what happened, sized by maps, with likely ranges.
-      </p>
-      <div className="overflow-x-auto">
-        <table className="data-table min-w-[300px]">
-          <caption className="sr-only">Calibration on the test maps</caption>
-          <thead>
-            <tr>
-              <th scope="col" className="w-1/4 text-left">
-                We said
-              </th>
-              <th scope="col" className="w-[17%] text-right">
-                Maps
-              </th>
-              <th scope="col" className="w-[28%] text-right">
-                Favourite won
-              </th>
-              <th scope="col" className="w-[30%] text-right">
-                Likely range
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {record.calibration.map((b) => {
-              const r = wilson(b.favouriteWon, b.maps);
-              return (
-                <tr key={b.from}>
-                  <th scope="row" className="text-left font-medium">
-                    {binLabel(b.from, b.to)}
-                  </th>
-                  <td className="text-right">{b.maps}</td>
-                  <td className="text-right">{b.maps > 0 ? pct(b.favouriteWon / b.maps) : "none"}</td>
-                  <td className="text-right">
-                    {toPercent(r[0])}-{toPercent(r[1])}%
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-      <p className="text-meta text-muted">Ten maps at 70% means 5 to 9 wins is normal.</p>
     </section>
   );
 }

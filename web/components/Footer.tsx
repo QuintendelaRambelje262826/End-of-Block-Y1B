@@ -1,8 +1,8 @@
 /** Disclaimer and sources on every page (build brief, section 13). */
 export function Footer() {
   return (
-    <footer className="bg-surface">
-      <div className="page-x mx-auto flex max-w-[1280px] flex-col gap-1.5 py-6 text-meta text-muted">
+    <footer className="page-x bg-surface">
+      <div className="mx-auto flex max-w-[1280px] flex-col gap-1.5 py-6 text-meta text-muted">
         <p className="text-ink">Fan project for the DLNS hackathon. Not affiliated with Valve or SLMN.GG.</p>
         <p>
           Deadlock is a trademark of Valve Corporation. Hero art and rank badges by Valve, via the Deadlock API (

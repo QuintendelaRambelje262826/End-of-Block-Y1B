@@ -17,13 +17,13 @@ import { ComfortHeroes, Rosters, TeamComparison } from "./TeamPanels";
 import type { Pair, PredictData, PredictError, Status } from "./types";
 import { WinChanceCard } from "./WinChanceCard";
 
-/** "On maps like this one, where the favourite had 60 to 70%, underdogs won 12 of 38 test maps." */
-function upsetLine(record: TrackRecord, pTeam1Map: number): string | null {
+/** For "On maps like this one, where the favourite had 60 to 70%, underdogs won 12 of 38 test maps." */
+function upsetFacts(record: TrackRecord, pTeam1Map: number): { band: string; underdogWins: number; maps: number } | null {
   const fav = Math.max(pTeam1Map, 1 - pTeam1Map);
   const bin = record.calibration.find((b) => fav >= b.from && (fav < b.to || b.to >= 1));
   if (!bin || bin.maps === 0) return null;
   const band = bin.to >= 1 ? `${Math.round(bin.from * 100)}% or more` : `${Math.round(bin.from * 100)} to ${Math.round(bin.to * 100)}%`;
-  return `On maps like this one, where the favourite had ${band}, underdogs won ${bin.maps - bin.favouriteWon} of ${bin.maps} test maps.`;
+  return { band, underdogWins: bin.maps - bin.favouriteWon, maps: bin.maps };
 }
 
 function firstSuggestion(prediction: Prediction | null, steps: DraftStep[]): number | null {
@@ -214,7 +214,7 @@ export function PredictView({ data, trackRecordSlot }: { data: PredictData; trac
         mapNumber={mapNumber}
         status={status}
         error={error}
-        upsetLine={view ? upsetLine(data.trackRecord, view.pTeam1Map) : null}
+        upset={view ? upsetFacts(data.trackRecord, view.pTeam1Map) : null}
         onRetry={() => void requestPrediction(pair, steps)}
         onUndo={undo}
         onReset={reset}
@@ -269,14 +269,17 @@ export function PredictView({ data, trackRecordSlot }: { data: PredictData; trac
             heroStatsRanked={data.heroStatsRanked}
             announcement={announcement}
           />
-          {trackRecordSlot}
         </div>
         <div className="flex min-w-0 flex-[2_1_400px] flex-col gap-6">
           <TeamComparison team1={team1} team2={team2} stats1={stats1} stats2={stats2} players={data.players} ranks={data.ranks} h2h={h2h} />
           <ComfortHeroes teams={[team1, team2]} stats={[stats1, stats2]} heroesById={heroesById} />
-          <Rosters teams={[team1, team2]} players={data.players} ranks={data.ranks} />
         </div>
       </div>
+
+      {/* Full width below the two columns, so the columns end close together on wide screens. */}
+      <Rosters teams={[team1, team2]} players={data.players} ranks={data.ranks} />
+
+      {trackRecordSlot}
     </>
   );
 }

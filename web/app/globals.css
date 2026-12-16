@@ -87,6 +87,13 @@
   input::placeholder {
     color: var(--color-faint);
   }
+  /* Phones zoom into form controls smaller than 16px when they get focus, so touch screens get 16px there. */
+  @media (pointer: coarse) {
+    input,
+    select {
+      font-size: 16px;
+    }
+  }
   /* No one-word last lines in body copy; balanced lines in headings. */
   p,
   li {

@@ -30,8 +30,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <TopBar dataLabel={dataLabel} />
-        <main id="main" tabIndex={-1} className="page-x mx-auto flex max-w-[1280px] flex-col gap-6 pt-6 pb-12 focus:outline-none">
-          {children}
+        <main id="main" tabIndex={-1} className="page-x pt-6 pb-12 focus:outline-none">
+          {/* 1280px of content plus the side padding, as in the design. */}
+          <div className="mx-auto flex max-w-[1280px] flex-col gap-6">{children}</div>
         </main>
         <Footer />
       </body>

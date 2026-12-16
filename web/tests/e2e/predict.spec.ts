@@ -28,7 +28,7 @@ test("changing the format recalculates the series chance at once", async ({ page
   await expect(seriesBar(page)).toHaveAccessibleName(/Brass Lanterns 61 percent/);
   await page.getByRole("button", { name: "Bo5" }).click();
   await expect(seriesBar(page)).toHaveAccessibleName(/Brass Lanterns 66 percent/);
-  await expect(page.getByText("chance to win the series, best of 5")).toBeVisible();
+  await expect(page.getByText("chance to win the series, best of 5").filter({ visible: true })).toBeVisible();
 });
 
 test("swapping the teams mirrors every number", async ({ page }) => {

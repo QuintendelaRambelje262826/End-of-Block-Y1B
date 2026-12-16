@@ -26,7 +26,7 @@ function ReplayStrip({ cells, team1, team2 }: { cells: number; team1: Team; team
       {groups.map((group, g) => (
         <span key={g} className="flex gap-[3px]">
           {group.map((isTeam1, i) => (
-            <span key={i} className={`size-4 rounded ${isTeam1 ? "bg-team-1" : "hatch bg-team-2"}`} />
+            <span key={i} className={`size-3 rounded sm:size-4 ${isTeam1 ? "bg-team-1" : "hatch bg-team-2"}`} />
           ))}
         </span>
       ))}
@@ -89,7 +89,7 @@ export function WinChanceCard(props: {
   mapNumber: number;
   status: Status;
   error: PredictError | null;
-  upsetLine: string | null;
+  upset: { band: string; underdogWins: number; maps: number } | null;
   onRetry: () => void;
   onUndo: () => void;
   onReset: () => void;
@@ -139,13 +139,14 @@ export function WinChanceCard(props: {
               <span className="sr-only">{team1.name} </span>
               {s1}%
             </span>
-            <span className="text-center text-muted">chance to win the series, best of {props.bestOf}</span>
+            <span className="hidden text-center text-muted sm:block">chance to win the series, best of {props.bestOf}</span>
             <span className="text-series font-bold leading-none tabular-nums">
               <span className="sr-only">{team2.name} </span>
               {s2}%
             </span>
           </div>
           <SplitBar left={s1} height="h-6" label={`Series win chance: ${team1.name} ${s1} percent, ${team2.name} ${s2} percent`} />
+          <p className="-mt-3 text-center text-meta text-muted sm:hidden">chance to win the series, best of {props.bestOf}</p>
           <p className="text-title font-semibold">{seriesHeadline(seriesFav.team.name, seriesFav.pct)}</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span className="text-meta text-muted">If this series were played 20 times</span>
@@ -157,7 +158,15 @@ export function WinChanceCard(props: {
           {s1 !== 50 ? (
             <p>
               {underdogLine(seriesDog.team.name, seriesDog.pct)}
-              {props.upsetLine ? ` ${props.upsetLine}` : ""}
+              {props.upset ? (
+                <>
+                  {` On maps like this one, where the favourite had ${props.upset.band}, underdogs won `}
+                  <a href="#track-record">
+                    {props.upset.underdogWins} of {props.upset.maps} test maps
+                  </a>
+                  .
+                </>
+              ) : null}
             </p>
           ) : null}
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-4">
@@ -176,12 +185,8 @@ export function WinChanceCard(props: {
               <SplitBar left={m1} height="h-2.5">
                 {range ? (
                   <div
-                    className="absolute -top-1 -bottom-1"
-                    style={{
-                      left: `${range[0] * 100}%`,
-                      width: `${(range[1] - range[0]) * 100}%`,
-                      background: "linear-gradient(90deg, rgb(230 237 243 / 0), rgb(230 237 243 / 0.45) 30%, rgb(230 237 243 / 0.45) 70%, rgb(230 237 243 / 0))",
-                    }}
+                    className="absolute -top-2 bottom-0 border-x-2 border-t-2 border-ink"
+                    style={{ left: `${range[0] * 100}%`, width: `${(range[1] - range[0]) * 100}%` }}
                   />
                 ) : null}
               </SplitBar>
@@ -234,16 +239,16 @@ export function WinChanceCard(props: {
       <h2 id="pred-h" className="text-title font-semibold">
         Who wins the series
       </h2>
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
+      <div className="grid grid-cols-2 items-center gap-4">
+        <div className="flex min-w-0 items-center gap-3">
           <TeamBadge code={team1.code} side={1} />
           <div className="flex flex-col leading-tight">
             <span className="text-meta text-muted">Team 1</span>
             <span className="text-title font-semibold">{team1.name}</span>
           </div>
         </div>
-        <div className="flex items-center gap-3 text-right">
-          <div className="flex flex-col leading-tight">
+        <div className="flex min-w-0 items-center justify-end gap-3 text-right">
+          <div className="flex min-w-0 flex-col leading-tight">
             <span className="text-meta text-muted">Team 2</span>
             <span className="text-title font-semibold">{team2.name}</span>
           </div>

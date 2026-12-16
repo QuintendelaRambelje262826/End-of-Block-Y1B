@@ -7,7 +7,7 @@ const FORMATS: readonly BestOf[] = [1, 3, 5];
 
 function TeamSelect(props: { id: string; label: string; value: string; other: string; teams: Team[]; onChange: (id: string) => void }) {
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex min-w-0 flex-col gap-1">
       <label htmlFor={props.id} className="text-meta text-muted">
         {props.label}
       </label>
@@ -15,11 +15,12 @@ function TeamSelect(props: { id: string; label: string; value: string; other: st
         id={props.id}
         value={props.value}
         onChange={(e) => props.onChange(e.target.value)}
-        className="min-h-11 rounded border border-field-border bg-ground px-3 text-ink"
+        className="min-h-11 w-full min-w-0 rounded border border-field-border bg-ground px-3 text-ink lg:w-52"
       >
+        {/* The team chosen in the other select is disabled here: the same team can't play itself. */}
         {props.teams.map((t) => (
           <option key={t.id} value={t.id} disabled={t.id === props.other}>
-            {t.id === props.other ? `${t.name} (already chosen)` : t.name}
+            {t.name}
           </option>
         ))}
       </select>
@@ -67,7 +68,11 @@ export function MatchSection(props: {
           <p className="text-muted">Not a scheduled DLNS match: a what-if between two teams, starting from an empty draft.</p>
         )}
       </div>
-      <form aria-label="Choose the match" className="flex flex-wrap items-end gap-3" onSubmit={(e) => e.preventDefault()}>
+      <form
+        aria-label="Choose the match"
+        className="grid w-full grid-cols-[minmax(0,1fr)_44px_minmax(0,1fr)] items-end gap-x-2 gap-y-3 lg:flex lg:w-auto lg:flex-wrap lg:gap-3"
+        onSubmit={(e) => e.preventDefault()}
+      >
         <TeamSelect id="team-1" label="Team 1" value={team1.id} other={team2.id} teams={props.teams} onChange={(id) => props.onTeam(1, id)} />
         <button
           type="button"
@@ -80,7 +85,7 @@ export function MatchSection(props: {
           </svg>
         </button>
         <TeamSelect id="team-2" label="Team 2" value={team2.id} other={team1.id} teams={props.teams} onChange={(id) => props.onTeam(2, id)} />
-        <fieldset className="m-0 flex flex-col gap-1 border-0 p-0">
+        <fieldset className="col-span-3 m-0 flex flex-col gap-1 border-0 p-0">
           <legend className="mb-1 p-0 text-meta text-muted">Format</legend>
           <div className="flex gap-0.5">
             {FORMATS.map((n, i) => {

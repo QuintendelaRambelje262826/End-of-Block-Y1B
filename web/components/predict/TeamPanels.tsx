@@ -212,7 +212,7 @@ export function Rosters(props: { teams: [Team, Team]; players: Player[]; ranks: 
       <h2 id="roster-h" className="text-title font-semibold">
         Rosters
       </h2>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(150px,100%),1fr))] gap-4">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-x-12 gap-y-4">
         {props.teams.map((team, i) => {
           const roster = props.players.filter((p) => p.teamId === team.id);
           return (
@@ -221,7 +221,7 @@ export function Rosters(props: { teams: [Team, Team]; players: Player[]; ranks: 
                 <TeamSwatch side={i === 0 ? 1 : 2} />
                 {team.name}
               </h3>
-              <ul className="flex flex-col gap-1.5">
+              <ul className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-x-4 gap-y-1.5">
                 {roster.map((p) => {
                   const badge = p.rank ? props.ranks.find((r) => r.tier === p.rank!.tier)?.badge : null;
                   return (

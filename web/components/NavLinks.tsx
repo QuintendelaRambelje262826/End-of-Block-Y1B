@@ -15,7 +15,7 @@ const LINKS = [
 export function NavLinks() {
   const pathname = usePathname();
   return (
-    <nav aria-label="Main" className="flex flex-wrap gap-1">
+    <nav aria-label="Main" className="thin-scroll flex w-full gap-1 overflow-x-auto lg:w-auto">
       {LINKS.map(({ href, label }) => {
         const current = href === "/" ? pathname === "/" : pathname.startsWith(href);
         return (
@@ -25,8 +25,8 @@ export function NavLinks() {
             aria-current={current ? "page" : undefined}
             className={
               current
-                ? "inline-flex min-h-11 items-center px-3 font-semibold text-ink no-underline shadow-[inset_0_-2px_0_var(--color-ink)]"
-                : "inline-flex min-h-11 items-center px-3 text-muted no-underline hover:text-ink"
+                ? "inline-flex min-h-11 flex-none items-center px-3 font-semibold whitespace-nowrap text-ink no-underline shadow-[inset_0_-2px_0_var(--color-ink)]"
+                : "inline-flex min-h-11 flex-none items-center px-3 whitespace-nowrap text-muted no-underline hover:text-ink"
             }
           >
             {label}
