@@ -44,6 +44,15 @@ Status: a working scraper (not in this repo yet) has collected 485 maps from
 | `main` | Integrated version of the project |
 | `person-b-quinten-application` | Person B: the web application |
 
+## Where things are
+
+| Path | What |
+|---|---|
+| [PRODUCT.md](PRODUCT.md) | Product brief: users, purpose, constraints |
+| [design/](design/README.md) | Person B's design: the chosen design, the four options, the research with sources |
+| [design/build-brief.md](design/build-brief.md) | The spec for building the website in Next.js, including the data contract with Person A and Person C |
+| [.claude/skills/](.claude/skills/SOURCES.md) | The design skills for Claude Code (the same as in JIJ Werkplezier) |
+
 ---
 
 README drafted with the assistance of Claude Opus 5.5 (Anthropic, 2026).

@@ -1,0 +1,363 @@
+{
+ "heroes": [
+  {
+   "id": 1,
+   "name": "Infernus",
+   "role": "mystic",
+   "slug": "infernus",
+   "icon": "/_blob/a0334122a9299676030a415f2ef537e9",
+   "card": "/_blob/ba78828d0c322cc812b6a1586da7cd3c"
+  },
+  {
+   "id": 2,
+   "name": "Seven",
+   "role": "mystic",
+   "slug": "seven",
+   "icon": "/_blob/5129f6307f7f7ff283ab8f434dedfb03",
+   "card": "/_blob/e2535f766766346de724079b0a5d96a6"
+  },
+  {
+   "id": 3,
+   "name": "Vindicta",
+   "role": "marksman",
+   "slug": "vindicta",
+   "icon": "/_blob/07b7c267385be84808df8afa4e3bb80a",
+   "card": null
+  },
+  {
+   "id": 4,
+   "name": "Lady Geist",
+   "role": "mystic",
+   "slug": "lady-geist",
+   "icon": "/_blob/594602f8174995f8d977688b8427c763",
+   "card": "/_blob/48fb20b103257525f3c7d0e6c4f4dddb"
+  },
+  {
+   "id": 6,
+   "name": "Abrams",
+   "role": "brawler",
+   "slug": "abrams",
+   "icon": "/_blob/901697c50366ee0cfd9540507d6f2fbb",
+   "card": "/_blob/5916a0fa5ac0a4e2454c791c09941a64"
+  },
+  {
+   "id": 7,
+   "name": "Wraith",
+   "role": "marksman",
+   "slug": "wraith",
+   "icon": "/_blob/4709e3015d0a93dab0ceea38e5807137",
+   "card": null
+  },
+  {
+   "id": 8,
+   "name": "McGinnis",
+   "role": "mystic",
+   "slug": "mcginnis",
+   "icon": "/_blob/adba9d475b503a8421e5243eb7a671d8",
+   "card": "/_blob/34447fb7b0714980c484fe8f5444b654"
+  },
+  {
+   "id": 10,
+   "name": "Paradox",
+   "role": "marksman",
+   "slug": "paradox",
+   "icon": "/_blob/cbcaa74d12e0594f85bae41bd37a928d",
+   "card": "/_blob/8e8fa6ba42ce58489ffef5f2f50c2558"
+  },
+  {
+   "id": 11,
+   "name": "Dynamo",
+   "role": "healer",
+   "slug": "dynamo",
+   "icon": "/_blob/6ed15401970b4f7278c275604cc8db18",
+   "card": "/_blob/357eeab22659952448f49f8bf9625cd3"
+  },
+  {
+   "id": 12,
+   "name": "Kelvin",
+   "role": "healer",
+   "slug": "kelvin",
+   "icon": "/_blob/1583022ed320df6461008b12214cbfed",
+   "card": "/_blob/3ec2eb59ed0e6bc18a88b2fa2cb64458"
+  },
+  {
+   "id": 13,
+   "name": "Haze",
+   "role": "assassin",
+   "slug": "haze",
+   "icon": "/_blob/e1dea75c6c92d25fc838f38611ddaabe",
+   "card": "/_blob/e9be4c4353fa97d696471b21e2272c10"
+  },
+  {
+   "id": 14,
+   "name": "Holliday",
+   "role": "marksman",
+   "slug": "holliday",
+   "icon": "/_blob/edb9d0ed6c41486aedce03c0e5386714",
+   "card": null
+  },
+  {
+   "id": 15,
+   "name": "Bebop",
+   "role": "brawler",
+   "slug": "bebop",
+   "icon": "/_blob/1c3b60fb2a5e35478e4770a2afa1cf78",
+   "card": "/_blob/8ec385eb50f7a96114d4a5720f1353f6"
+  },
+  {
+   "id": 16,
+   "name": "Calico",
+   "role": "assassin",
+   "slug": "calico",
+   "icon": "/_blob/4aa0f6e2c59da3335140b3b9a019aa9b",
+   "card": null
+  },
+  {
+   "id": 17,
+   "name": "Grey Talon",
+   "role": "mystic",
+   "slug": "grey-talon",
+   "icon": "/_blob/02963b355ca0b222941d19b961b5ec40",
+   "card": null
+  },
+  {
+   "id": 18,
+   "name": "Mo & Krill",
+   "role": "brawler",
+   "slug": "mo-krill",
+   "icon": "/_blob/1f893ac5cc8fb1ab658c46217ecb758f",
+   "card": null
+  },
+  {
+   "id": 19,
+   "name": "Shiv",
+   "role": "brawler",
+   "slug": "shiv",
+   "icon": "/_blob/9339e68c979d92df520fe27b32e052f3",
+   "card": null
+  },
+  {
+   "id": 20,
+   "name": "Ivy",
+   "role": "healer",
+   "slug": "ivy",
+   "icon": "/_blob/828842a99d9116ddbaace0f07bfff96e",
+   "card": "/_blob/5cb0403a495e9b8b7a290abdca788c05"
+  },
+  {
+   "id": 25,
+   "name": "Warden",
+   "role": "brawler",
+   "slug": "warden",
+   "icon": "/_blob/9dab6c4bee29f59c008436515aba439f",
+   "card": "/_blob/c2b50dfb2095e4fc2d53d6928be34f8e"
+  },
+  {
+   "id": 27,
+   "name": "Yamato",
+   "role": "assassin",
+   "slug": "yamato",
+   "icon": "/_blob/9e383df7f87168e96c70e571450fa5ec",
+   "card": "/_blob/e94e8306d672c9d5772da0a458a879c1"
+  },
+  {
+   "id": 31,
+   "name": "Lash",
+   "role": "assassin",
+   "slug": "lash",
+   "icon": "/_blob/62f246d1dfc952203ed64a49039dd58b",
+   "card": null
+  },
+  {
+   "id": 35,
+   "name": "Viscous",
+   "role": "brawler",
+   "slug": "viscous",
+   "icon": "/_blob/3393d27e20e81b4f367b6f8c6760482b",
+   "card": null
+  },
+  {
+   "id": 50,
+   "name": "Pocket",
+   "role": "assassin",
+   "slug": "pocket",
+   "icon": "/_blob/7973330dcef27677f970c133e2fe0853",
+   "card": null
+  },
+  {
+   "id": 52,
+   "name": "Mirage",
+   "role": "assassin",
+   "slug": "mirage",
+   "icon": "/_blob/cacc967e37c53a828d3a69e7a492fe8d",
+   "card": null
+  },
+  {
+   "id": 58,
+   "name": "Vyper",
+   "role": "assassin",
+   "slug": "vyper",
+   "icon": "/_blob/16ed1e3dd69f5784aab559ab40426121",
+   "card": null
+  },
+  {
+   "id": 60,
+   "name": "Sinclair",
+   "role": "mystic",
+   "slug": "sinclair",
+   "icon": "/_blob/2e592df8f44381d0dfbdb6639662cb59",
+   "card": null
+  },
+  {
+   "id": 63,
+   "name": "Mina",
+   "role": "mystic",
+   "slug": "mina",
+   "icon": "/_blob/e8444f2db9a66546cb859af7cb8dfbcb",
+   "card": null
+  },
+  {
+   "id": 64,
+   "name": "Drifter",
+   "role": "assassin",
+   "slug": "drifter",
+   "icon": "/_blob/2d23995c0a4cbdb2aeb118c7b2d49468",
+   "card": null
+  },
+  {
+   "id": 65,
+   "name": "Venator",
+   "role": "marksman",
+   "slug": "venator",
+   "icon": "/_blob/a58cd068936d2f6ea257cf112b34307e",
+   "card": "/_blob/a717e646176e72349f16118f19503b93"
+  },
+  {
+   "id": 66,
+   "name": "Victor",
+   "role": "brawler",
+   "slug": "victor",
+   "icon": "/_blob/b3d448e0238e2b8480de7bca4012eb48",
+   "card": null
+  },
+  {
+   "id": 67,
+   "name": "Paige",
+   "role": "healer",
+   "slug": "paige",
+   "icon": "/_blob/4e417cf3675b0911cb6b424c13d7b2f7",
+   "card": null
+  },
+  {
+   "id": 69,
+   "name": "The Doorman",
+   "role": "mystic",
+   "slug": "the-doorman",
+   "icon": "/_blob/640b96498cd40fcc466fcf5e85812b5a",
+   "card": null
+  },
+  {
+   "id": 72,
+   "name": "Billy",
+   "role": "brawler",
+   "slug": "billy",
+   "icon": "/_blob/523a50499ac900a9b6b2d566ecbce273",
+   "card": null
+  },
+  {
+   "id": 76,
+   "name": "Graves",
+   "role": "mystic",
+   "slug": "graves",
+   "icon": "/_blob/0cd28fd272c7b18ccdc62504fc03264c",
+   "card": null
+  },
+  {
+   "id": 77,
+   "name": "Apollo",
+   "role": "assassin",
+   "slug": "apollo",
+   "icon": "/_blob/fdd7fbb6ebbbcea2ab7e14c5d6af8df3",
+   "card": "/_blob/56a8027ad0457bae0f9cba80aa23aaad"
+  },
+  {
+   "id": 78,
+   "name": "Deadman Danny",
+   "role": "marksman",
+   "slug": "deadman-danny",
+   "icon": "/_blob/68d2d2715f0a1b2880ac496c104e38d1",
+   "card": null
+  },
+  {
+   "id": 79,
+   "name": "Rem",
+   "role": "healer",
+   "slug": "rem",
+   "icon": "/_blob/304bbc4ff83f5c44f55cbacd22ada4b6",
+   "card": null
+  },
+  {
+   "id": 80,
+   "name": "Silver",
+   "role": "brawler",
+   "slug": "silver",
+   "icon": "/_blob/e0548824c0c33e8ec7cc31a9b28b1343",
+   "card": null
+  },
+  {
+   "id": 81,
+   "name": "Celeste",
+   "role": "mystic",
+   "slug": "celeste",
+   "icon": "/_blob/61a415d8b35b561f864f7a67ae771441",
+   "card": "/_blob/14676e7c40e95b4f29d088557f5721c9"
+  },
+  {
+   "id": 84,
+   "name": "Rat King",
+   "role": "brawler",
+   "slug": "rat-king",
+   "icon": "/_blob/f50ba0db1cd1a243a0526b97493beff3",
+   "card": null
+  },
+  {
+   "id": 85,
+   "name": "Solomon",
+   "role": "mystic",
+   "slug": "solomon",
+   "icon": "/_blob/f29b5946b8e35ac89300eb90829766d7",
+   "card": null
+  },
+  {
+   "id": 86,
+   "name": "Violet",
+   "role": "mystic",
+   "slug": "violet",
+   "icon": "/_blob/8b9a82c090b28b41dc4bb6055f61a624",
+   "card": null
+  },
+  {
+   "id": 87,
+   "name": "Nurse Harrow",
+   "role": "healer",
+   "slug": "nurse-harrow",
+   "icon": "/_blob/972c4229e12cbab27a53c67455735d61",
+   "card": null
+  },
+  {
+   "id": 88,
+   "name": "Baba",
+   "role": "mystic",
+   "slug": "baba",
+   "icon": "/_blob/68ca4ee8b096543557220af59a9defec",
+   "card": null
+  }
+ ],
+ "rank_badges": {
+  "rank7": "/_blob/fbef0a65c86d4b5ff636f55baf4ae277",
+  "rank8": "/_blob/a37ee0b1c4e48b87762407ffd666d736",
+  "rank9": "/_blob/3f81533c674ab36e6564005f64e35471",
+  "rank10": "/_blob/7a18dc955b4fe0702114ded8605f0285",
+  "rank11": "/_blob/0055ad10e07581961bcf9b2595750e4b"
+ }
+}
