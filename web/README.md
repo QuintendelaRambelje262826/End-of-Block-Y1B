@@ -70,6 +70,20 @@ Playwright uses your installed Chrome, as in JIJ. To use another Chromium, set
   fetched on the server and cached for a day. The browser never contacts the API: portraits come
   through `next/image` from this site. Hero art is never committed (Valve's terms).
 
+## Deploy on Vercel
+
+1. In Vercel, add a new project from this GitHub repository.
+2. Set **Root Directory** to `web` (the app is not at the repository root). Vercel finds Next.js by
+   itself.
+3. Under Environment Variables, add `ENABLE_EXPERIMENTAL_COREPACK` = `1`, for Production and
+   Preview. Vercel then installs the pnpm version pinned in `web/package.json` (12.14.0); without it,
+   Vercel picks a pnpm version from the lockfile, which may not read this project's pnpm settings
+   ([Vercel: Configuring a Build, Corepack](https://vercel.com/docs/builds/configure-a-build)).
+   Add `MODEL_URL` too, once Person C's model service runs; without it the site uses the model
+   export.
+4. Deploy. Every push to the chosen branch deploys again; `pnpm import-data` output
+   (`data/dlns.json`) is committed, so a deploy always matches the data in the repository.
+
 ## Decisions made while building (worth checking)
 
 * **Series chance.** The map being drafted uses its own chance; maps not drafted yet use the chance
