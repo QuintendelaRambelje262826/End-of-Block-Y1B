@@ -31,6 +31,7 @@ Open http://localhost:3000. Other scripts:
 | `lint` | ESLint 9 with `eslint-config-next` |
 | `test` | Vitest unit tests (`tests/unit`) |
 | `test:e2e` | Playwright end-to-end and axe tests (`tests/e2e`) against the production build: run `build` first |
+| `import-data` | Turns Person A's export into `data/dlns.json` ([data/README.md](data/README.md)) |
 
 Playwright uses your installed Chrome, as in JIJ. To use another Chromium, set
 `PLAYWRIGHT_CHROMIUM_PATH` to its executable.
@@ -49,14 +50,17 @@ Playwright uses your installed Chrome, as in JIJ. To use another Chromium, set
 | `lib/schemas.ts` | zod schemas for Person A's dataset and Person C's answers |
 | `lib/model.ts`, `lib/fallback.ts` | The only door to the model, with the JSON fallback |
 | `lib/deadlock-api.ts` | Heroes, ranks and ranked win rates, cached for a day, with fallbacks |
+| `lib/derive.ts`, `lib/importer.ts`, `scripts/import-data.ts` | Milestone 2: stats from the match history, and the import of Person A's export |
 | `data/sample/` | Sample dataset and model export with the design's numbers |
 | `data/*.fallback.json` | Hero and rank names with image URLs, used when the Deadlock API is down |
 
 ## How the data gets in
 
 * **Person A's dataset.** `lib/data.ts` imports `data/sample/dlns.json` and validates it with
-  `DatasetSchema`. Milestone 2 adds `scripts/import-data.ts`, which writes `data/dlns.json` in the
-  same shape; then the import in `lib/data.ts` switches to it. Bad data fails the build.
+  `DatasetSchema`. `pnpm import-data` turns Person A's export into `data/dlns.json` in the same shape,
+  with the team and hero stats derived from the matches and, with `--ranks`, the players' ranks;
+  then the import in `lib/data.ts` switches to it. The export format and the questions for Person A
+  are in [data/README.md](data/README.md). Bad data fails the import and the build.
 * **Person C's model.** With `MODEL_URL` set (see `.env.example`), `/api/predict` forwards the
   request to `MODEL_URL/predict` with a 3 second timeout and validates the answer. Without it, or
   when the service fails, the site uses the model export (`data/sample/model-export.json` for now):
