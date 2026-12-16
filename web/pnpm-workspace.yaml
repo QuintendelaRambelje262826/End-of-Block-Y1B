@@ -1,0 +1,7 @@
+# Same settings as JIJ Werkplezier: a flat node_modules without symlinks is more reliable on
+# Windows and inside a OneDrive folder. sharp ships prebuilt binaries, so no build scripts run.
+nodeLinker: hoisted
+
+allowBuilds:
+  sharp: false
+  unrs-resolver: false

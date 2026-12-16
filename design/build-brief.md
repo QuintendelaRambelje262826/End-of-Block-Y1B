@@ -72,6 +72,9 @@ web/
   tests/                  Vitest and Playwright
 ```
 
+Milestone 1 is built: see [web/README.md](../web/README.md). Until `import-data.ts` exists, the
+site reads the sample files in `web/data/sample/`.
+
 ## 4. How the pieces connect
 
 ```
@@ -126,39 +129,58 @@ type Match = {
   team1Id: string; team2Id: string;
   score?: [number, number];
   maps: MapResult[];
-  slmnUrl: string;
+  slmnUrl?: string;           // the SLMN.GG match page (missing in the sample data)
 };
-type Player = { name: string; teamId: string; steamId?: string };
+type Player = {
+  name: string; teamId: string; steamId?: string;
+  rank?: { tier: number; subrank: number };  // filled from the Deadlock API by import-data.ts
+};
+// data/dlns.json also holds teamStats per team (rating, record, last five, comfort heroes) and
+// heroStats per hero (DLNS maps picked and won): see DatasetSchema in web/lib/schemas.ts.
 
 // From Person C's model service (POST /predict)
 type Prediction = {
   modelVersion: string;
   pTeam1Map: number;                    // 0..1, the map being drafted
   rangeTeam1Map?: [number, number];     // optional likely range
-  pTeam1Series: number;                 // for bestOf, maps independent
-  beforeDraft: { pTeam1Map: number; pTeam1Series: number };
-  reasons: { label: string; points: number }[];  // points added to 50%
+  pTeam1Series?: number;                // optional: the site derives the series chance (section 9)
+  beforeDraft: { pTeam1Map: number; pTeam1Series?: number };
+  reasons: { label: string; points: number }[];  // points for team 1, added to 50%
   dataCounts: { team1Maps: number; team2Maps: number; meetings: number };
-  draftCurve?: { step: number; pTeam1Map: number }[];  // win chance after each step
-  suggestions?: { forTeam: 1 | 2; items: { heroId: number; pTeamMap: number; delta: number }[] };
+  draftCurve?: { step: number; pTeam1Map: number }[];  // after each step; step 0 is before the draft
+  suggestions?: {
+    forTeam: 1 | 2;
+    when: "now" | "next";               // now: the team on the clock; next: that team's next step
+    items: { heroId: number; pTeamMap?: number; delta: number }[];
+  }[];
 };
 
-// From Person C (GET /track-record), on the shared time-based test split
+// From Person C (GET /track-record), on the shared time-based test split. Counts, not
+// percentages: the site computes accuracy and the 95% Wilson ranges itself.
 type TrackRecord = {
+  modelVersion: string;
   testMaps: number; testPeriod: string;
-  accuracy: number; accuracyRange: [number, number];
-  baseline: { accuracy: number; range: [number, number] };   // always team 1
+  modelCorrect: number;                 // test maps the favourite won
+  baselineCorrect: number;              // test maps team 1 won
   brier: { model: number; baseline: number; coinFlip: 0.25 };
-  calibration: { bin: string; maps: number; observed: number; range: [number, number] }[];
-};
+  calibration: { from: number; to: number; meanPredicted?: number; maps: number; favouriteWon: number }[];
+};  // the bins cover every test map: maps add up to testMaps, wins to modelCorrect
 ```
+
+**Fallback export.** Without a live service, Person C exports `data/model-export.json`: the track
+record, and per map the recorded draft's heroes in step order, team 1's map chance before the
+draft and after every step, the likely range for the last step, the reasons before the draft, the
+data counts, and suggestions keyed by the number of done steps. The schema is `ModelExportSchema`
+in `web/lib/schemas.ts`; `web/data/sample/model-export.json` is a filled-in example.
 
 **Example request and answer** (the sample numbers from the design):
 
 ```json
 POST {MODEL_URL}/predict
 { "team1Id": "brass-lanterns", "team2Id": "velvet-syndicate", "bestOf": 3, "mapNumber": 1,
-  "draft": { "format": "3-ban", "steps": [ { "step": 1, "team": 1, "action": "ban", "heroId": 13 } ] } }
+  "draft": { "format": "3-ban", "steps": [ { "step": 1, "team": 1, "action": "ban", "heroId": 13 },
+                                         { "step": 2, "team": 2, "action": "ban" } ] } }
+  (the request carries every step of the draft order, 16 or 18; done steps have a heroId)
 
 200 OK
 { "modelVersion": "elo-heroes-v3", "pTeam1Map": 0.61, "rangeTeam1Map": [0.54, 0.68],
@@ -166,7 +188,7 @@ POST {MODEL_URL}/predict
   "reasons": [ { "label": "DLNS rating gap", "points": 6 }, { "label": "Draft so far", "points": 3 },
                { "label": "Recent form", "points": 2 } ],
   "dataCounts": { "team1Maps": 46, "team2Maps": 44, "meetings": 4 },
-  "suggestions": { "forTeam": 2, "items": [ { "heroId": 27, "pTeamMap": 0.43, "delta": 4 } ] } }
+  "suggestions": [ { "forTeam": 2, "when": "now", "items": [ { "heroId": 27, "pTeamMap": 0.43, "delta": 4 } ] } ] }
 ```
 
 **Site route handlers** (in `app/api/`):
@@ -174,9 +196,9 @@ POST {MODEL_URL}/predict
 | Route | Returns | Notes |
 |---|---|---|
 | `GET /api/heroes` | heroes with id, name, role, portrait URLs | From the Deadlock API, cached for a day |
-| `GET /api/teams`, `/api/teams/[id]` | teams, records, form, comfort heroes, roster with ranks | Computed from `data/dlns.json` |
-| `GET /api/matches`, `/api/matches/[id]` | matches with drafts and head to head | `?status=upcoming` for the default match |
-| `POST /api/predict` | `Prediction` | Proxies `MODEL_URL/predict`, 3 second timeout, `503 {"error":"model_unavailable"}` on failure |
+| `GET /api/teams`, `/api/teams/[id]` | teams, records, form, comfort heroes, roster with ranks | Computed from `data/dlns.json`. Not built yet: the pages read the data on the server |
+| `GET /api/matches`, `/api/matches/[id]` | matches with drafts and head to head | `?status=upcoming` for the default match. Not built yet, as above |
+| `POST /api/predict` | `Prediction` | Proxies `MODEL_URL/predict`, 3 second timeout, falls back to the export. `400` for a malformed request; `503 {"error":"model_unavailable","detail":...}` on failure, with `detail` `"unavailable"` (service down) or `"not_covered"` (no win chance for this draft in the export) |
 | `GET /api/track-record` | `TrackRecord` | Cached; recomputed when the model changes |
 
 **Mapping hints for Person A** from the SLMN.GG records seen during research:
@@ -233,10 +255,12 @@ viewer to choose two teams.
 * Two team rows, each with 6 pick slots (portrait, name, step) and its bans underneath
   (greyscale portrait with a strike and "Ban, step N").
 * The "On the clock" panel between them: step number and which team acts. **The countdown
-  ring only appears when a live draft feed exists** (see open decision 4). Without one, show
-  the step prompt only.
-* **Draft simulator, the core interaction:** clicking a hero in the hero pool fills the
-  current step, the model re-predicts, and the whole page updates. Undo and reset buttons.
+  ring only appears when a live draft feed exists** (see open decision 4). Without one, it
+  shows the step, the team and action, a link to the hero pool, and the simulator's Undo and Reset.
+* **Draft simulator, the core interaction:** selecting a hero in the hero pool shows its detail
+  with a button such as "Pick Yamato for Velvet Syndicate, step 13"; that fills the current step,
+  the model re-predicts, and the whole page updates. Undo and reset buttons. On phones the detail
+  sticks to the bottom of the screen while the hero pool is in view.
   This is what makes the site usable for any teams and heroes, live or not.
 * Draft order comes from the data: 16 or 18 steps, never hard-coded.
 
@@ -363,8 +387,14 @@ Charts are plain SVG drawn from data (no chart library needed), each with `role=
 * **Series from map chance**, assuming independent maps: first to n = (best of + 1) / 2,
   P = sum over k from 0 to n-1 of C(n-1+k, k) p^n (1-p)^k. Bo3: p^2 (3 - 2p). At p = 0.61 a Bo3
   is 0.66 and a Bo5 0.70. Say on the About page that maps are treated as independent.
+  **While a map is drafted** (as built): that map uses its own chance p1, which includes the
+  draft; maps not drafted yet use the chance before the draft p0. A Bo3 at 0 to 0 is then
+  p1 (1 - (1 - p0)^2) + (1 - p1) p0^2: with the design's 61% and 58% that is 64%, not the 66% of
+  using 61% for every map. The series score counts in the real format; another format is a
+  what-if from 0 to 0.
 * **Frequency words:** describe the favourite's chance with the nearest simple fraction
-  (1 in 2, 3 in 5, 2 in 3, 3 in 4, 4 in 5, 9 in 10), and always state the underdog's chance too.
+  (1 in 2, 3 in 5, 2 in 3, 3 in 4, 4 in 5, 9 in 10, and 19 in 20 above 92%; a tie goes to the
+  fraction nearer even), and always state the underdog's chance too.
 * **Confidence words**, always beside the number: 50 to 55% coin flip, 56 to 65% slight
   edge, 66 to 80% favoured, above 80% strong favourite.
 * **20-cell strip:** round(p x 20) cells for team 1.
@@ -453,7 +483,7 @@ Then run Impeccable's finish steps: `impeccable detect` on the changed files, th
 
 | Dates | Person B builds | Needs from |
 |---|---|---|
-| 16 to 18 Dec | `web/` scaffold, tokens, all components with the sample data from the design | Nobody |
+| 16 to 18 Dec | `web/` scaffold, tokens, all components with the sample data from the design (**done 16 Dec**, see [web/README.md](../web/README.md)) | Nobody |
 | 19 to 22 Dec | `import-data.ts` and the real teams, matches, drafts and rosters; Deadlock API heroes and ranks | Person A: the clean dataset and its data dictionary |
 | 23 to 27 Dec | `/api/predict` and `/api/track-record` against the model service or the JSON fallback; the draft simulator | Person C: the model contract in section 5 |
 | 28 to 30 Dec | States, phone and accessibility polish, tests, Impeccable review, Track record and About pages | Everyone: a test round on real phones |

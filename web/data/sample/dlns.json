@@ -1,0 +1,139 @@
+{
+  "sample": true,
+  "dataUpTo": "Shift #66",
+  "generatedAt": "2026-12-16T09:00:00Z",
+  "teams": [
+    { "id": "brass-lanterns", "name": "Brass Lanterns", "code": "BRL", "division": "EU" },
+    { "id": "velvet-syndicate", "name": "Velvet Syndicate", "code": "VLV", "division": "EU" }
+  ],
+  "players": [
+    { "name": "Lamplight", "teamId": "brass-lanterns", "rank": { "tier": 11, "subrank": 2 } },
+    { "name": "Kestrel", "teamId": "brass-lanterns", "rank": { "tier": 10, "subrank": 3 } },
+    { "name": "Morrow", "teamId": "brass-lanterns", "rank": { "tier": 9, "subrank": 5 } },
+    { "name": "Brassbound", "teamId": "brass-lanterns", "rank": { "tier": 9, "subrank": 2 } },
+    { "name": "Fennick", "teamId": "brass-lanterns", "rank": { "tier": 9, "subrank": 1 } },
+    { "name": "Oddjob", "teamId": "brass-lanterns", "rank": { "tier": 8, "subrank": 6 } },
+    { "name": "Velour", "teamId": "velvet-syndicate", "rank": { "tier": 10, "subrank": 1 } },
+    { "name": "Nightjar", "teamId": "velvet-syndicate", "rank": { "tier": 9, "subrank": 3 } },
+    { "name": "Sable", "teamId": "velvet-syndicate", "rank": { "tier": 8, "subrank": 6 } },
+    { "name": "Quill", "teamId": "velvet-syndicate", "rank": { "tier": 8, "subrank": 4 } },
+    { "name": "Thistle", "teamId": "velvet-syndicate", "rank": { "tier": 8, "subrank": 2 } },
+    { "name": "Marlowe", "teamId": "velvet-syndicate", "rank": { "tier": 7, "subrank": 6 } }
+  ],
+  "matches": [
+    {
+      "id": "sample-shift-67-semifinal",
+      "start": "2026-12-18T20:00:00Z",
+      "division": "EU",
+      "shift": "Shift #67",
+      "round": "playoffs semifinal",
+      "bestOf": 3,
+      "team1Id": "brass-lanterns",
+      "team2Id": "velvet-syndicate",
+      "score": [0, 0],
+      "maps": [
+        {
+          "mapNumber": 1,
+          "format": "3-ban",
+          "steps": [
+            { "step": 1, "team": 1, "action": "ban", "heroId": 13 },
+            { "step": 2, "team": 2, "action": "ban", "heroId": 2 },
+            { "step": 3, "team": 1, "action": "ban", "heroId": 77 },
+            { "step": 4, "team": 2, "action": "ban", "heroId": 10 },
+            { "step": 5, "team": 1, "action": "pick", "heroId": 1 },
+            { "step": 6, "team": 2, "action": "pick", "heroId": 81 },
+            { "step": 7, "team": 2, "action": "pick", "heroId": 25 },
+            { "step": 8, "team": 1, "action": "pick", "heroId": 11 },
+            { "step": 9, "team": 1, "action": "pick", "heroId": 65 },
+            { "step": 10, "team": 2, "action": "pick", "heroId": 20 },
+            { "step": 11, "team": 2, "action": "ban", "heroId": 31 },
+            { "step": 12, "team": 1, "action": "ban", "heroId": 58 },
+            { "step": 13, "team": 2, "action": "pick" },
+            { "step": 14, "team": 1, "action": "pick" },
+            { "step": 15, "team": 1, "action": "pick" },
+            { "step": 16, "team": 2, "action": "pick" },
+            { "step": 17, "team": 2, "action": "pick" },
+            { "step": 18, "team": 1, "action": "pick" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sample-shift-63",
+      "start": "2026-11-20T20:00:00Z",
+      "division": "EU",
+      "shift": "Shift #63",
+      "round": "group stage",
+      "bestOf": 3,
+      "team1Id": "brass-lanterns",
+      "team2Id": "velvet-syndicate",
+      "score": [2, 1],
+      "maps": []
+    },
+    {
+      "id": "sample-shift-59",
+      "start": "2026-10-23T19:00:00Z",
+      "division": "EU",
+      "shift": "Shift #59",
+      "round": "group stage",
+      "bestOf": 3,
+      "team1Id": "velvet-syndicate",
+      "team2Id": "brass-lanterns",
+      "score": [1, 2],
+      "maps": []
+    },
+    {
+      "id": "sample-shift-54",
+      "start": "2026-09-18T19:00:00Z",
+      "division": "EU",
+      "shift": "Shift #54",
+      "round": "playoffs quarterfinal",
+      "bestOf": 3,
+      "team1Id": "brass-lanterns",
+      "team2Id": "velvet-syndicate",
+      "score": [1, 2],
+      "maps": []
+    },
+    {
+      "id": "sample-shift-48",
+      "start": "2026-08-07T19:00:00Z",
+      "division": "EU",
+      "shift": "Shift #48",
+      "round": "group stage",
+      "bestOf": 3,
+      "team1Id": "velvet-syndicate",
+      "team2Id": "brass-lanterns",
+      "score": [0, 2],
+      "maps": []
+    }
+  ],
+  "teamStats": {
+    "brass-lanterns": {
+      "rating": 1612,
+      "ratingRank": 3,
+      "matches": { "won": 14, "lost": 6 },
+      "maps": { "won": 31, "lost": 15 },
+      "form": ["W", "W", "L", "W", "W"],
+      "comfortHeroes": [
+        { "heroId": 1, "maps": 11, "won": 7 },
+        { "heroId": 11, "maps": 9, "won": 6 },
+        { "heroId": 8, "maps": 8, "won": 4 }
+      ]
+    },
+    "velvet-syndicate": {
+      "rating": 1548,
+      "ratingRank": 7,
+      "matches": { "won": 11, "lost": 8 },
+      "maps": { "won": 25, "lost": 19 },
+      "form": ["L", "W", "W", "L", "W"],
+      "comfortHeroes": [
+        { "heroId": 25, "maps": 10, "won": 6 },
+        { "heroId": 20, "maps": 9, "won": 5 },
+        { "heroId": 4, "maps": 7, "won": 4 }
+      ]
+    }
+  },
+  "heroStats": {
+    "27": { "maps": 38, "won": 21 }
+  }
+}

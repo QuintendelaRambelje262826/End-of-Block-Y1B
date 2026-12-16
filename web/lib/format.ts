@@ -1,0 +1,60 @@
+/**
+ * Dates, counts and rank names in British English. Pure, unit tested.
+ */
+import type { Rank } from "./schemas";
+import type { RankInfo } from "./deadlock-api";
+
+/** DLNS plays on Central European Time; the server renders that until the browser knows the viewer's zone. */
+export const DLNS_TIME_ZONE = "Europe/Amsterdam";
+
+function parts(iso: string, timeZone: string, options: Intl.DateTimeFormatOptions) {
+  const values: Record<string, string> = {};
+  for (const p of new Intl.DateTimeFormat("en-GB", { ...options, timeZone }).formatToParts(new Date(iso))) values[p.type] = p.value;
+  return values;
+}
+
+/** "20 Nov 2026" */
+export function formatDay(iso: string, timeZone = DLNS_TIME_ZONE): string {
+  const v = parts(iso, timeZone, { day: "numeric", month: "short", year: "numeric" });
+  return `${v.day} ${v.month} ${v.year}`;
+}
+
+/** "Thu 18 Dec 2026, 21:00 CET" */
+export function formatMatchTime(iso: string, timeZone = DLNS_TIME_ZONE): string {
+  const v = parts(iso, timeZone, {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+    timeZoneName: "short",
+  });
+  return `${v.weekday} ${v.day} ${v.month} ${v.year}, ${v.hour}:${v.minute} ${v.timeZoneName}`;
+}
+
+/** "24,889" */
+export function formatCount(n: number): string {
+  return new Intl.NumberFormat("en-GB").format(n);
+}
+
+/** "Phantom 4"; tier 0 (Obscurus) has no subranks. */
+export function rankName(rank: Rank, ranks: readonly RankInfo[]): string {
+  const name = ranks.find((r) => r.tier === rank.tier)?.name ?? `Tier ${rank.tier}`;
+  return rank.tier === 0 ? name : `${name} ${rank.subrank}`;
+}
+
+/** "31-15" */
+export function wonLost(record: { won: number; lost: number }): string {
+  return `${record.won}-${record.lost}`;
+}
+
+export function capitalise(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+/** "Brass Lanterns'", "Velvet Syndicate's" */
+export function possessive(name: string): string {
+  return name.endsWith("s") ? `${name}'` : `${name}'s`;
+}

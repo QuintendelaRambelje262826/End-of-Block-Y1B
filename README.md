@@ -51,6 +51,7 @@ Status: a working scraper (not in this repo yet) has collected 485 maps from
 | [PRODUCT.md](PRODUCT.md) | Product brief: users, purpose, constraints |
 | [design/](design/README.md) | Person B's design: the chosen design, the four options, the research with sources |
 | [design/build-brief.md](design/build-brief.md) | The spec for building the website in Next.js, including the data contract with Person A and Person C |
+| [web/](web/README.md) | The website (Next.js), runs on sample data until Person A's dataset and Person C's model plug in. How to run it is in its README |
 | [.claude/skills/](.claude/skills/SOURCES.md) | The design skills for Claude Code (the same as in JIJ Werkplezier) |
 
 ---

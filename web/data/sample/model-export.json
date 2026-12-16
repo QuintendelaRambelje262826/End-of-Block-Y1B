@@ -1,0 +1,55 @@
+{
+  "modelVersion": "sample",
+  "trackRecord": {
+    "modelVersion": "sample",
+    "testMaps": 112,
+    "testPeriod": "Sep to Dec 2026",
+    "modelCorrect": 75,
+    "baselineCorrect": 72,
+    "brier": { "model": 0.214, "baseline": 0.23, "coinFlip": 0.25 },
+    "calibration": [
+      { "from": 0.5, "to": 0.6, "meanPredicted": 0.55, "maps": 41, "favouriteWon": 23 },
+      { "from": 0.6, "to": 0.7, "meanPredicted": 0.64, "maps": 38, "favouriteWon": 26 },
+      { "from": 0.7, "to": 0.8, "meanPredicted": 0.74, "maps": 23, "favouriteWon": 17 },
+      { "from": 0.8, "to": 1, "meanPredicted": 0.84, "maps": 10, "favouriteWon": 9 }
+    ]
+  },
+  "maps": [
+    {
+      "matchId": "sample-shift-67-semifinal",
+      "team1Id": "brass-lanterns",
+      "team2Id": "velvet-syndicate",
+      "mapNumber": 1,
+      "heroIds": [13, 2, 77, 10, 1, 81, 25, 11, 65, 20, 31, 58],
+      "curve": [0.581, 0.583, 0.592, 0.59, 0.601, 0.612, 0.582, 0.571, 0.589, 0.608, 0.598, 0.6, 0.611],
+      "rangeTeam1Map": [0.54, 0.68],
+      "baseReasons": [
+        { "label": "DLNS rating gap", "points": 6 },
+        { "label": "Recent form", "points": 2 }
+      ],
+      "dataCounts": { "team1Maps": 46, "team2Maps": 44, "meetings": 4 },
+      "suggestions": {
+        "12": [
+          {
+            "forTeam": 2,
+            "when": "now",
+            "items": [
+              { "heroId": 27, "pTeamMap": 0.43, "delta": 4 },
+              { "heroId": 15, "pTeamMap": 0.42, "delta": 3 },
+              { "heroId": 4, "pTeamMap": 0.41, "delta": 2 }
+            ]
+          },
+          {
+            "forTeam": 1,
+            "when": "next",
+            "items": [
+              { "heroId": 8, "delta": 2 },
+              { "heroId": 6, "delta": 2 },
+              { "heroId": 12, "delta": 1 }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

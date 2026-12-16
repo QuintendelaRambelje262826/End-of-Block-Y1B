@@ -1,0 +1,313 @@
+{
+ "source": "Deadlock API /v1/assets/heroes?only_active=true, fetched 15 Dec 2026. Image URLs only: no hero art is stored in this repo.",
+ "heroes": [
+  {
+   "id": 6,
+   "name": "Abrams",
+   "role": "brawler",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/bull_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/bull_card.webp"
+  },
+  {
+   "id": 77,
+   "name": "Apollo",
+   "role": "assassin",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/fencer_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/fencer_card.webp"
+  },
+  {
+   "id": 88,
+   "name": "Baba",
+   "role": "mystic",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/baba_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/baba_card.webp"
+  },
+  {
+   "id": 15,
+   "name": "Bebop",
+   "role": "brawler",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/bebop_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/bebop_card.webp"
+  },
+  {
+   "id": 72,
+   "name": "Billy",
+   "role": "brawler",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/punkgoat_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/punkgoat_card.webp"
+  },
+  {
+   "id": 16,
+   "name": "Calico",
+   "role": "assassin",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/nano_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/nano_card.webp"
+  },
+  {
+   "id": 81,
+   "name": "Celeste",
+   "role": "mystic",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/unicorn_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/unicorn_card.webp"
+  },
+  {
+   "id": 78,
+   "name": "Deadman Danny",
+   "role": "marksman",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/deadpack_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/deadpack_card.webp"
+  },
+  {
+   "id": 64,
+   "name": "Drifter",
+   "role": "assassin",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/drifter_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/drifter_card.webp"
+  },
+  {
+   "id": 11,
+   "name": "Dynamo",
+   "role": "healer",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/sumo_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/sumo_card.webp"
+  },
+  {
+   "id": 76,
+   "name": "Graves",
+   "role": "mystic",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/necro_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/necro_card.webp"
+  },
+  {
+   "id": 17,
+   "name": "Grey Talon",
+   "role": "mystic",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/archer_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/archer_card.webp"
+  },
+  {
+   "id": 13,
+   "name": "Haze",
+   "role": "assassin",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/haze_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/haze_card.webp"
+  },
+  {
+   "id": 14,
+   "name": "Holliday",
+   "role": "marksman",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/astro_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/astro_card.webp"
+  },
+  {
+   "id": 1,
+   "name": "Infernus",
+   "role": "mystic",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/inferno_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/inferno_card.webp"
+  },
+  {
+   "id": 20,
+   "name": "Ivy",
+   "role": "healer",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/tengu_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/tengu_card.webp"
+  },
+  {
+   "id": 12,
+   "name": "Kelvin",
+   "role": "healer",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/kelvin_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/kelvin_card.webp"
+  },
+  {
+   "id": 4,
+   "name": "Lady Geist",
+   "role": "mystic",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/spectre_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/spectre_card.webp"
+  },
+  {
+   "id": 31,
+   "name": "Lash",
+   "role": "assassin",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/lash_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/lash_card.webp"
+  },
+  {
+   "id": 8,
+   "name": "McGinnis",
+   "role": "mystic",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/engineer_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/engineer_card.webp"
+  },
+  {
+   "id": 63,
+   "name": "Mina",
+   "role": "mystic",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/vampirebat_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/vampirebat_card.webp"
+  },
+  {
+   "id": 52,
+   "name": "Mirage",
+   "role": "assassin",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/mirage_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/mirage_card.webp"
+  },
+  {
+   "id": 18,
+   "name": "Mo & Krill",
+   "role": "brawler",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/digger_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/digger_card.webp"
+  },
+  {
+   "id": 87,
+   "name": "Nurse Harrow",
+   "role": "healer",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/nurse_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/nurse_card.webp"
+  },
+  {
+   "id": 67,
+   "name": "Paige",
+   "role": "healer",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/bookworm_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/bookworm_card.webp"
+  },
+  {
+   "id": 10,
+   "name": "Paradox",
+   "role": "marksman",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/chrono_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/chrono_card.webp"
+  },
+  {
+   "id": 50,
+   "name": "Pocket",
+   "role": "assassin",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/synth_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/synth_card.webp"
+  },
+  {
+   "id": 84,
+   "name": "Rat King",
+   "role": "brawler",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/ratking_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/ratking_card.webp"
+  },
+  {
+   "id": 79,
+   "name": "Rem",
+   "role": "healer",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/familiar_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/familiar_card.webp"
+  },
+  {
+   "id": 2,
+   "name": "Seven",
+   "role": "mystic",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/gigawatt_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/gigawatt_card.webp"
+  },
+  {
+   "id": 19,
+   "name": "Shiv",
+   "role": "brawler",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/shiv_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/shiv_card.webp"
+  },
+  {
+   "id": 80,
+   "name": "Silver",
+   "role": "brawler",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/werewolf_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/werewolf_card.webp"
+  },
+  {
+   "id": 60,
+   "name": "Sinclair",
+   "role": "mystic",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/magician_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/magician_card.webp"
+  },
+  {
+   "id": 85,
+   "name": "Solomon",
+   "role": "mystic",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/chessmaster_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/chessmaster_card.webp"
+  },
+  {
+   "id": 69,
+   "name": "The Doorman",
+   "role": "mystic",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/doorman_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/doorman_card.webp"
+  },
+  {
+   "id": 65,
+   "name": "Venator",
+   "role": "marksman",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/priest_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/priest_card.webp"
+  },
+  {
+   "id": 66,
+   "name": "Victor",
+   "role": "brawler",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/frank_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/frank_card.webp"
+  },
+  {
+   "id": 3,
+   "name": "Vindicta",
+   "role": "marksman",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/hornet_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/hornet_card.webp"
+  },
+  {
+   "id": 86,
+   "name": "Violet",
+   "role": "mystic",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/artist_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/artist_card.webp"
+  },
+  {
+   "id": 35,
+   "name": "Viscous",
+   "role": "brawler",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/viscous_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/viscous_card.webp"
+  },
+  {
+   "id": 58,
+   "name": "Vyper",
+   "role": "assassin",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/kali_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/kali_card.webp"
+  },
+  {
+   "id": 25,
+   "name": "Warden",
+   "role": "brawler",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
+  },
+  {
+   "id": 7,
+   "name": "Wraith",
+   "role": "marksman",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/wraith_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/wraith_card.webp"
+  },
+  {
+   "id": 27,
+   "name": "Yamato",
+   "role": "assassin",
+   "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/yamato_sm.webp",
+   "card": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/yamato_card.webp"
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+# DLNS Predictor: the website
+
+The Next.js app of Person B's part. It builds the chosen design
+([../design/chosen/](../design/chosen/)) to the spec in
+[../design/build-brief.md](../design/build-brief.md).
+
+**Status (16 December 2026): milestone 1 of the build brief is done.** Every section of the
+Predict page works, with the design's sample data (fictional teams), plus the Track record, About,
+Teams, Heroes and Matches pages. Real DLNS data (milestone 2) and the live model (milestone 3)
+plug into the places described below.
+
+## Run it
+
+Needs Node 22.12 or newer. The project uses pnpm 12.14.0, the same as JIJ Werkplezier; `npx` fetches
+it if you don't have it.
+
+```bash
+npx pnpm@12.14.0 install
+```
+
+```bash
+npx pnpm@12.14.0 dev
+```
+
+Open http://localhost:3000. Other scripts:
+
+| Script | Does |
+|---|---|
+| `build`, `start` | Production build, then serve it |
+| `typecheck` | `next typegen` and `tsc --noEmit` |
+| `lint` | ESLint 9 with `eslint-config-next` |
+| `test` | Vitest unit tests (`tests/unit`) |
+| `test:e2e` | Playwright end-to-end and axe tests (`tests/e2e`) against the production build: run `build` first |
+
+Playwright uses your installed Chrome, as in JIJ. To use another Chromium, set
+`PLAYWRIGHT_CHROMIUM_PATH` to its executable.
+
+## Where things are
+
+| Path | What |
+|---|---|
+| `app/page.tsx` | Predict page (server): loads the data and the first prediction |
+| `components/predict/PredictView.tsx` | The page's state: teams, format, draft simulator, prediction requests |
+| `components/predict/*` | One file per section of the design (brief, section 8) |
+| `components/TrackRecordPanel.tsx` | "How sure is the model?", also on `/track-record` |
+| `app/api/predict`, `app/api/heroes`, `app/api/track-record` | Route handlers (brief, section 5) |
+| `lib/probability.ts` | Series chance, whole percentages, confidence and frequency words (brief, section 9) |
+| `lib/draft.ts` | Draft orders from `pick_ban_order`, and the simulator's moves |
+| `lib/schemas.ts` | zod schemas for Person A's dataset and Person C's answers |
+| `lib/model.ts`, `lib/fallback.ts` | The only door to the model, with the JSON fallback |
+| `lib/deadlock-api.ts` | Heroes, ranks and ranked win rates, cached for a day, with fallbacks |
+| `data/sample/` | Sample dataset and model export with the design's numbers |
+| `data/*.fallback.json` | Hero and rank names with image URLs, used when the Deadlock API is down |
+
+## How the data gets in
+
+* **Person A's dataset.** `lib/data.ts` imports `data/sample/dlns.json` and validates it with
+  `DatasetSchema`. Milestone 2 adds `scripts/import-data.ts`, which writes `data/dlns.json` in the
+  same shape; then the import in `lib/data.ts` switches to it. Bad data fails the build.
+* **Person C's model.** With `MODEL_URL` set (see `.env.example`), `/api/predict` forwards the
+  request to `MODEL_URL/predict` with a 3 second timeout and validates the answer. Without it, or
+  when the service fails, the site uses the model export (`data/sample/model-export.json` for now):
+  win chances for the recorded draft, step by step. A draft that differs from the recorded one then
+  gets an honest "No win chance for this draft" with undo and reset.
+* **Deadlock API.** Heroes, rank badges and ranked win rates (Phantom and up, last 30 days) are
+  fetched on the server and cached for a day. The browser never contacts the API: portraits come
+  through `next/image` from this site. Hero art is never committed (Valve's terms).
+
+## Decisions made while building (worth checking)
+
+* **Series chance.** The map being drafted uses its own chance; maps not drafted yet use the chance
+  before the draft. The design applied the drafted map's 61% to every map (66% for the series); the
+  site shows 64%, because one map's draft says nothing about the next map's. `seriesWinChance` (the
+  brief's formula) is still there and tested.
+* **Swap keeps the model's team order.** Swapping only changes which side a team is shown on, so
+  the numbers mirror exactly. Whether "team 1" itself matters to the model is open decision 7.
+* **Contract changes.** `pTeam1Series` is optional (the site derives it), suggestions are a list per
+  team with `when: "now" | "next"`, and the track record sends counts so the site computes the
+  95% Wilson ranges itself. The brief's section 5 has the details.
+* **Sample data fixes.** 18 December 2026 is a Friday (the design said Thursday). The design's
+  calibration bins added up to 71 correct maps while its accuracy said 75 (67%); the bins now add
+  up. Brass Lanterns' average rank is computed from the roster: Phantom 5, not the design's
+  Phantom 4.
+* **Team 2 badge.** The hatch runs round a solid middle so the code stays readable.
+
+## Checks run on 16 December 2026
+
+60 unit tests, 14 end-to-end tests (prediction, format, swap, draft simulator, search and role
+filter, model offline, 390px phone) and axe with zero WCAG 2.2 A and AA violations on all six pages.
+Type check, lint and production build pass. Impeccable's detector: no findings in the source; the
+rendered page keeps three deliberate ones (Inter, the team 2 hatch, the sticky hero detail panel).
+
+---
+
+Written with the assistance of Claude Opus 5.5 (Anthropic, 2026).
