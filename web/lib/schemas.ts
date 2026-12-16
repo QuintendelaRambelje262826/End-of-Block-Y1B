@@ -68,7 +68,8 @@ export const MapResultSchema = z
 export const MatchSchema = z
   .object({
     id: z.string().min(1),
-    start: z.iso.datetime({ offset: true }),
+    /** Stored in UTC, so string order is time order whatever zone the export used. */
+    start: z.iso.datetime({ offset: true }).transform((s) => new Date(s).toISOString()),
     division: z.string().min(1),
     shift: z.string().min(1),
     round: z.string().min(1),
@@ -85,6 +86,9 @@ export const MatchSchema = z
     const need = (m.bestOf + 1) / 2;
     if (m.score && (m.score[0] > need || m.score[1] > need)) {
       ctx.addIssue({ code: "custom", path: ["score"], message: `A best of ${m.bestOf} ends at ${need} maps` });
+    }
+    if (m.score && m.score[0] >= need && m.score[1] >= need) {
+      ctx.addIssue({ code: "custom", path: ["score"], message: `Only one team can reach ${need} maps in a best of ${m.bestOf}` });
     }
   });
 
@@ -284,6 +288,8 @@ export type Role = z.infer<typeof RoleSchema>;
 /** The body of POST /api/predict, the same shape the model service receives. */
 export const PredictRequestSchema = z
   .object({
+    /** The DLNS match being predicted; missing for a what-if between two teams. */
+    matchId: z.string().min(1).optional(),
     team1Id: z.string().min(1),
     team2Id: z.string().min(1),
     bestOf,

@@ -68,10 +68,12 @@ export function SwingChart({ curve, steps, team1, team2, heroesById, mapNumber }
   }
 
   const toCome = done < total ? stepRange(done + 1, total) : "";
+  const first = points[0];
   const label =
-    points.length > 0
-      ? `${possessive(team1.name)} chance to win map ${mapNumber} after each draft step: ${pct(points[0].pTeam1Map)}% before the draft` +
-        (last && last.step > 0 ? `, ${pct(last.pTeam1Map)}% after step ${last.step}.` : ".") +
+    first && last
+      ? `${possessive(team1.name)} chance to win map ${mapNumber} after each draft step: ` +
+        (first.step === 0 ? `${pct(first.pTeam1Map)}% before the draft` : `${pct(first.pTeam1Map)}% after step ${first.step}`) +
+        (last.step !== first.step ? `, ${pct(last.pTeam1Map)}% after step ${last.step}.` : ".") +
         swingWords +
         (toCome ? ` ${toCome} ${done + 1 === total ? "is" : "are"} still to come.` : "")
       : `No win chances for this draft yet.`;

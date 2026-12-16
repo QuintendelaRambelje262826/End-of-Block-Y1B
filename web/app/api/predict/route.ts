@@ -3,8 +3,9 @@ import { PredictRequestSchema } from "@/lib/schemas";
 
 /**
  * POST /api/predict: the browser's only way to the model (build brief, section 5). The body is checked here,
- * the model's answer in lib/model.ts. On failure: 503 {"error":"model_unavailable"}, with `detail` saying
- * whether the service failed ("unavailable") or the JSON fallback has no win chance for this draft ("not_covered").
+ * the model's answer in lib/model.ts. On failure: 503 {"error":"model_unavailable"}, with `detail` saying whether
+ * the service failed ("unavailable"), or the JSON fallback has no win chance for this draft ("not_covered") or no
+ * map for these two teams at all ("no_pair").
  */
 export async function POST(request: Request) {
   let body: unknown;

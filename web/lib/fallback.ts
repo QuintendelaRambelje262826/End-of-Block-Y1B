@@ -5,16 +5,23 @@
 import type { ModelExport, Prediction, PredictRequest } from "./schemas";
 import { mirrorPrediction } from "./prediction";
 
-export function predictionFromExport(exp: ModelExport, req: PredictRequest): Prediction | undefined {
+/** Why the export has no answer: no map for these teams at all, or a draft that differs from the recorded one. */
+export type ExportMiss = "no_pair" | "draft_differs";
+
+export function lookupExport(exp: ModelExport, req: PredictRequest): { prediction: Prediction } | { miss: ExportMiss } {
+  let pairSeen = false;
   for (const map of exp.maps) {
+    // With a match id, only that match's maps count; teams often meet more than once.
+    if (req.matchId && map.matchId !== req.matchId) continue;
     if (map.mapNumber !== req.mapNumber) continue;
     const same = map.team1Id === req.team1Id && map.team2Id === req.team2Id;
     const flipped = map.team1Id === req.team2Id && map.team2Id === req.team1Id;
     if (!same && !flipped) continue;
+    pairSeen = true;
 
     const done = req.draft.steps.flatMap((s) => (s.heroId === undefined ? [] : [s.heroId]));
     const k = done.length;
-    if (k > map.heroIds.length || done.some((heroId, i) => heroId !== map.heroIds[i])) return undefined;
+    if (k > map.heroIds.length || done.some((heroId, i) => heroId !== map.heroIds[i])) continue;
 
     const p = map.curve[k];
     const before = map.curve[0];
@@ -33,7 +40,12 @@ export function predictionFromExport(exp: ModelExport, req: PredictRequest): Pre
       suggestions: map.suggestions?.[String(k)],
     };
     // The export describes the match as recorded. Seen the other way round, every number mirrors.
-    return flipped ? mirrorPrediction(prediction) : prediction;
+    return { prediction: flipped ? mirrorPrediction(prediction) : prediction };
   }
-  return undefined;
+  return { miss: pairSeen ? "draft_differs" : "no_pair" };
+}
+
+export function predictionFromExport(exp: ModelExport, req: PredictRequest): Prediction | undefined {
+  const result = lookupExport(exp, req);
+  return "prediction" in result ? result.prediction : undefined;
 }

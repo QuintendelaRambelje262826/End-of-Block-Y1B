@@ -1,6 +1,7 @@
 /**
  * Team helpers that work on plain data, so both the server and the browser can use them. Pure, unit tested.
  */
+import { DEFAULT_ORDERS, parsePickBanOrder } from "./draft";
 import type { MapResult, Match, Player, Rank } from "./schemas";
 
 /** The compact match the Predict page receives: no drafts for finished matches. */
@@ -12,6 +13,23 @@ export type MatchLite = Pick<Match, "id" | "start" | "division" | "shift" | "rou
 export function isFinished(m: Pick<Match, "bestOf" | "score">): boolean {
   const need = (m.bestOf + 1) / 2;
   return Boolean(m.score && (m.score[0] >= need || m.score[1] >= need));
+}
+
+/**
+ * The map being played or drafted in an unfinished match: the first map without a winner, or, between maps, the
+ * next map with an empty draft in the format of the last one. A map without draft data starts from an empty
+ * draft. Undefined for a finished match.
+ */
+export function currentMapOf(m: Pick<Match, "bestOf" | "score" | "maps">): MatchLite["currentMap"] {
+  if (isFinished(m)) return undefined;
+  const maps = [...m.maps].sort((a, b) => a.mapNumber - b.mapNumber);
+  const open = maps.find((map) => map.winner === undefined);
+  if (open) {
+    return { mapNumber: open.mapNumber, format: open.format, steps: open.steps.length > 0 ? open.steps : parsePickBanOrder(DEFAULT_ORDERS[open.format]) };
+  }
+  const format = maps[maps.length - 1]?.format ?? "3-ban";
+  const played = Math.max(maps.length, m.score ? m.score[0] + m.score[1] : 0);
+  return { mapNumber: played + 1, format, steps: parsePickBanOrder(DEFAULT_ORDERS[format]) };
 }
 
 /** The next match to show: the earliest one that is not finished. */

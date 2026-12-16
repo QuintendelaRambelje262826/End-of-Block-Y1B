@@ -5,6 +5,7 @@ import { dataset, matchesLite } from "@/lib/data";
 import { getHeroes, getRankedHeroStats, getRanks } from "@/lib/deadlock-api";
 import { DEFAULT_ORDERS, formatOf, parsePickBanOrder } from "@/lib/draft";
 import { predict, trackRecord } from "@/lib/model";
+import { listTeams } from "@/lib/queries";
 import { upcomingMatch } from "@/lib/teams";
 
 // Heroes, ranks and ranked win rates are cached for a day; the page is rebuilt at most once an hour.
@@ -13,8 +14,9 @@ export const revalidate = 3600;
 export default async function PredictPage() {
   const matches = matchesLite();
   const next = upcomingMatch(matches);
-  const fallbackPair = [...dataset.teams].sort((a, b) => a.name.localeCompare(b.name));
-  const pair = next ? { a: next.team1Id, b: next.team2Id, flipped: false } : { a: fallbackPair[0].id, b: fallbackPair[1].id, flipped: false };
+  // With no open match, start from the two highest-rated teams; the card then explains what it can show.
+  const topTwo = listTeams(dataset);
+  const pair = next ? { a: next.team1Id, b: next.team2Id, flipped: false } : { a: topTwo[0].id, b: topTwo[1].id, flipped: false };
   const steps = next?.currentMap?.steps ?? parsePickBanOrder(DEFAULT_ORDERS["3-ban"]);
   const bestOf = next?.bestOf ?? 3;
 
@@ -24,7 +26,7 @@ export default async function PredictPage() {
     getRankedHeroStats(),
     trackRecord(),
     predict(
-      { team1Id: pair.a, team2Id: pair.b, bestOf, mapNumber: next?.currentMap?.mapNumber ?? 1, draft: { format: formatOf(steps), steps } },
+      { matchId: next?.id, team1Id: pair.a, team2Id: pair.b, bestOf, mapNumber: next?.currentMap?.mapNumber ?? 1, draft: { format: formatOf(steps), steps } },
       { revalidate: 300 },
     ),
   ]);

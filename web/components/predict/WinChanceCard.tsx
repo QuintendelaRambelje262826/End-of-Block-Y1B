@@ -2,13 +2,10 @@ import { Fragment, type ReactNode } from "react";
 import { TeamBadge } from "@/components/marks";
 import type { BestOf } from "@/lib/probability";
 import { mapConfidenceLine, percentPair, replayCells, seriesHeadline, toPercent, underdogLine } from "@/lib/probability";
-import { reasonsForLeader } from "@/lib/prediction";
+import { LOW_DATA_MAPS, TOO_LITTLE_MAPS, reasonsForLeader } from "@/lib/prediction";
 import type { Prediction, Team } from "@/lib/schemas";
 import type { PredictError, Status } from "./types";
 
-/** A team needs this many DLNS maps before its numbers count as solid, and 3 before there is any number at all. */
-const LOW_DATA = 5;
-const TOO_LITTLE = 3;
 
 function signed(n: number) {
   const r = Math.round(n);
@@ -50,6 +47,10 @@ function OfflinePanel(props: { error: PredictError | null; onRetry: () => void; 
       title: "No win chance for this draft",
       body: "Win chances are only available for the draft as recorded, step by step. Undo or reset the draft to see them again. Scoring any draft needs the live model, which is not connected yet.",
     },
+    no_pair: {
+      title: "No win chance for these two teams yet",
+      body: "Without the live model, win chances only exist for DLNS matches as they happened. A what-if between any two teams needs the live model, which is not connected yet.",
+    },
     unavailable: { title: "The model is not answering", body: "The team stats below still apply. Try again in a minute." },
     network: { title: "Connection lost", body: "Check your connection and try again." },
   }[props.error ?? "unavailable"];
@@ -58,7 +59,7 @@ function OfflinePanel(props: { error: PredictError | null; onRetry: () => void; 
       <p className="text-title font-semibold">{text.title}</p>
       <p>{text.body}</p>
       <div className="flex flex-wrap gap-2">
-        {props.error !== "not_covered" ? (
+        {props.error === "unavailable" || props.error === "network" ? (
           <button type="button" onClick={props.onRetry} className="min-h-11 rounded bg-ink px-4 font-semibold text-ground">
             Try again
           </button>
@@ -104,7 +105,7 @@ export function WinChanceCard(props: {
   } else {
     const counts = view.dataCounts;
     const fewest = counts.team1Maps <= counts.team2Maps ? { team: team1, maps: counts.team1Maps } : { team: team2, maps: counts.team2Maps };
-    if (fewest.maps < TOO_LITTLE) {
+    if (fewest.maps < TOO_LITTLE_MAPS) {
       body = (
         <p className="rounded bg-raised p-4 text-title font-semibold">
           Not enough data to call: {fewest.team.name} have played {fewest.maps} DLNS {fewest.maps === 1 ? "map" : "maps"}.
@@ -126,7 +127,7 @@ export function WinChanceCard(props: {
 
       body = (
         <div className={`flex flex-col gap-5 ${props.status === "loading" ? "opacity-60" : ""}`}>
-          {fewest.maps < LOW_DATA ? (
+          {fewest.maps < LOW_DATA_MAPS ? (
             <p className="flex flex-wrap items-center gap-2">
               <span className="rounded bg-line px-2 py-0.5 text-meta font-semibold">Low data</span>
               <span className="text-muted">

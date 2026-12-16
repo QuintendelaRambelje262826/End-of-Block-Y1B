@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
 import { DEFAULT_ORDERS, applyHero, currentStep, doneCount, formatOf, isComplete, parsePickBanOrder, swapSides, undoLast, type DraftStep } from "@/lib/draft";
-import { mirrorPrediction } from "@/lib/prediction";
+import { mirrorPrediction, sharedSteps, tooLittleData } from "@/lib/prediction";
 import { percentPair, seriesChanceWithCurrentMap, type BestOf } from "@/lib/probability";
 import type { Prediction, PredictRequest, TrackRecord } from "@/lib/schemas";
 import { possessive } from "@/lib/format";
@@ -51,6 +51,10 @@ export function PredictView({ data, trackRecordSlot }: { data: PredictData; trac
   const [baseSteps, setBaseSteps] = useState<DraftStep[]>(data.initial.steps);
   const [bestOf, setBestOf] = useState<BestOf>(data.initial.bestOf);
   const [prediction, setPrediction] = useState<Prediction | null>(data.initial.prediction);
+  // The teams and draft the current prediction answers, so the chart never shows an answer to another question.
+  const [predictedFor, setPredictedFor] = useState<{ pair: Pair; steps: DraftStep[] } | null>(
+    data.initial.prediction ? { pair: data.initial.pair, steps: data.initial.steps } : null,
+  );
   const [status, setStatus] = useState<Status>(data.initial.prediction ? "ready" : "error");
   const [error, setError] = useState<PredictError | null>(data.initial.error);
   const [selectedHeroId, setSelectedHeroId] = useState<number | null>(() => firstSuggestion(data.initial.prediction, data.initial.steps));
@@ -71,6 +75,7 @@ export function PredictView({ data, trackRecordSlot }: { data: PredictData; trac
       setStatus("loading");
       const found = findOpenMatch(data.matches, nextPair.a, nextPair.b);
       const body: PredictRequest = {
+        matchId: found?.match.id,
         team1Id: nextPair.a,
         team2Id: nextPair.b,
         bestOf: found?.match.bestOf ?? 3,
@@ -88,12 +93,13 @@ export function PredictView({ data, trackRecordSlot }: { data: PredictData; trac
         if (res.ok) {
           // The route handler has already validated the model's answer.
           setPrediction((await res.json()) as Prediction);
+          setPredictedFor({ pair: nextPair, steps: nextSteps });
           setStatus("ready");
           setError(null);
         } else {
           const payload = (await res.json().catch(() => null)) as { detail?: string } | null;
           setStatus("error");
-          setError(payload?.detail === "not_covered" ? "not_covered" : "unavailable");
+          setError(payload?.detail === "not_covered" || payload?.detail === "no_pair" ? payload.detail : "unavailable");
         }
       } catch {
         if (controller.signal.aborted || id !== requestId.current) return;
@@ -118,16 +124,23 @@ export function PredictView({ data, trackRecordSlot }: { data: PredictData; trac
   const beforeSeriesP = view
     ? seriesChanceWithCurrentMap({ pCurrentMap: view.beforeDraft.pTeam1Map, pLaterMaps: view.beforeDraft.pTeam1Map, bestOf, score: formatScore })
     : null;
-  const curve = view?.draftCurve ?? (view ? [{ step: doneCount(steps), pTeam1Map: view.pTeam1Map }] : []);
+  const tooLittle = view ? tooLittleData(view) : false;
+  // The chart only shows what the last answer said about these two teams, up to the steps both drafts share.
+  const samePair = predictedFor !== null && predictedFor.pair.a === pair.a && predictedFor.pair.b === pair.b;
+  const shared = samePair && predictedFor ? sharedSteps(predictedFor.steps, steps) : -1;
+  const answeredCurve = view?.draftCurve ?? (view && predictedFor ? [{ step: doneCount(predictedFor.steps), pTeam1Map: view.pTeam1Map }] : []);
+  const curve = tooLittle || !samePair ? [] : answeredCurve.filter((c) => c.step <= shared);
   const draftState = doneCount(steps) === 0 ? "draft not started" : isComplete(steps) ? "draft complete" : "draft in progress";
   const done = doneCount(viewSteps);
   const bans = viewSteps.filter((s) => s.action === "ban").length / 2;
   const h2h = headToHead(data.matches, team1.id, team2.id);
   const [m1, m2] = view ? percentPair(view.pTeam1Map) : [50, 50];
   const liveSummary =
-    view && seriesP !== null && status === "ready"
-      ? `${team1.name} ${percentPair(seriesP)[0]}%, ${team2.name} ${percentPair(seriesP)[1]}% to win the series. Map ${mapNumber}: ${m1}% to ${m2}%.`
-      : "";
+    !view || seriesP === null || status !== "ready"
+      ? ""
+      : tooLittle
+        ? "Not enough data to call this match."
+        : `${team1.name} ${percentPair(seriesP)[0]}%, ${team2.name} ${percentPair(seriesP)[1]}% to win the series. Map ${mapNumber}: ${m1}% to ${m2}%.`;
 
   function draftHero(heroId: number) {
     const current = currentStep(steps);
@@ -240,6 +253,9 @@ export function PredictView({ data, trackRecordSlot }: { data: PredictData; trac
             <h3 className="text-body font-semibold">How the draft moved the win chance</h3>
             <p className="text-muted">{`${possessive(team1.name)} chance to win map ${mapNumber} after each step.`}</p>
           </div>
+          {curve.length === 0 ? (
+            <p className="text-muted">{tooLittle ? "Not enough DLNS data to chart the win chance." : "No win chances to chart for this draft yet."}</p>
+          ) : null}
           <p className="text-meta text-muted wide:hidden">Swipe sideways to see all {viewSteps.length} steps.</p>
           <div className="thin-scroll overflow-x-auto" role="region" aria-label="Draft swing chart" tabIndex={0}>
             <div className="min-w-[1000px]">
@@ -250,7 +266,7 @@ export function PredictView({ data, trackRecordSlot }: { data: PredictData; trac
           <DraftTable curve={curve} steps={viewSteps} team1={team1} team2={team2} heroesById={heroesById} mapNumber={mapNumber} />
         </div>
 
-        {view?.suggestions && status !== "error" ? (
+        {view?.suggestions && status === "ready" && !tooLittle ? (
           <Suggestions suggestions={view.suggestions} steps={viewSteps} team1={team1} team2={team2} heroesById={heroesById} mapNumber={mapNumber} teamPercent={[m1, m2]} />
         ) : null}
       </section>

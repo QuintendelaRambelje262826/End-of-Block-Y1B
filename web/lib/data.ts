@@ -6,8 +6,7 @@
 import sampleDataset from "@/data/sample/dlns.json";
 import sampleExport from "@/data/sample/model-export.json";
 import { DatasetSchema, ModelExportSchema, type Dataset, type ModelExport } from "./schemas";
-import type { MatchLite } from "./teams";
-import { isFinished } from "./teams";
+import { currentMapOf, type MatchLite } from "./teams";
 
 export const dataset: Dataset = DatasetSchema.parse(sampleDataset);
 export const modelExport: ModelExport = ModelExportSchema.parse(sampleExport);
@@ -27,12 +26,8 @@ export function matchesLite(): MatchLite[] {
       score: m.score,
       slmnUrl: m.slmnUrl,
     };
-    if (!isFinished(m)) {
-      const current = m.maps.find((map) => map.winner === undefined) ?? m.maps[m.maps.length - 1];
-      if (current && current.steps.length > 0) {
-        lite.currentMap = { mapNumber: current.mapNumber, format: current.format, steps: current.steps };
-      }
-    }
+    const current = currentMapOf(m);
+    if (current) lite.currentMap = current;
     return lite;
   });
 }

@@ -32,5 +32,5 @@ test("POST /api/predict validates the body and says why it has no answer", async
 
   const unknownPair = await request.post("/api/predict", { data: { ...body, team2Id: "someone-else" } });
   expect(unknownPair.status()).toBe(503);
-  expect(await unknownPair.json()).toEqual({ error: "model_unavailable", detail: "not_covered" });
+  expect(await unknownPair.json()).toEqual({ error: "model_unavailable", detail: "no_pair" });
 });

@@ -27,4 +27,4 @@ export type PredictData = {
 
 export type Pair = { a: string; b: string; flipped: boolean };
 export type Status = "ready" | "loading" | "error";
-export type PredictError = "unavailable" | "not_covered" | "network";
+export type PredictError = "unavailable" | "not_covered" | "no_pair" | "network";

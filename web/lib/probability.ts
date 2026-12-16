@@ -64,15 +64,27 @@ export function seriesChanceWithCurrentMap(args: {
   return p * winRaceChance(pLaterMaps, need1 - 1, need2) + (1 - p) * winRaceChance(pLaterMaps, need1, need2 - 1);
 }
 
-/** A whole percentage for display: never decimals, never 0 or 100 (brief, section 9). */
+/**
+ * A whole percentage for display: never decimals, never 0 or 100 (brief, section 9). Goes through whole
+ * millionths first, so a half rounds up every time instead of whichever way floating-point error falls.
+ */
 export function toPercent(p: number): number {
-  return Math.min(99, Math.max(1, Math.round(clamp01(p) * 100)));
+  return Math.min(99, Math.max(1, Math.round(Math.round(clamp01(p) * 1e6) / 1e4)));
 }
 
-/** Both teams' whole percentages, always adding up to 100. */
+function snap(x: number): number {
+  return Math.round(x * 1e9) / 1e9;
+}
+
+/**
+ * Both teams' whole percentages, always adding up to 100. Rounded once, on the favourite's side, so a match and
+ * its mirror (teams swapped) show exactly the same numbers; the snap removes floating-point noise from 1 - p.
+ */
 export function percentPair(pTeam1: number): [number, number] {
-  const team1 = toPercent(pTeam1);
-  return [team1, 100 - team1];
+  const p = snap(clamp01(pTeam1));
+  const q = snap(1 - p);
+  const favourite = toPercent(Math.max(p, q));
+  return p >= q ? [favourite, 100 - favourite] : [100 - favourite, favourite];
 }
 
 export type Confidence = "coin flip" | "slight edge" | "favoured" | "strong favourite";

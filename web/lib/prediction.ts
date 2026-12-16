@@ -5,6 +5,22 @@ import type { Prediction } from "./schemas";
 import { otherSide } from "./draft";
 import { percentPair } from "./probability";
 
+/** A team needs this many DLNS maps before its numbers count as solid (build brief, section 10). */
+export const LOW_DATA_MAPS = 5;
+/** Below this many DLNS maps for either team, the site shows "Not enough data to call" instead of a number. */
+export const TOO_LITTLE_MAPS = 3;
+
+export function tooLittleData(p: Pick<Prediction, "dataCounts">): boolean {
+  return Math.min(p.dataCounts.team1Maps, p.dataCounts.team2Maps) < TOO_LITTLE_MAPS;
+}
+
+/** How many leading steps two drafts both have done, with the same heroes. */
+export function sharedSteps(a: readonly { heroId?: number }[], b: readonly { heroId?: number }[]): number {
+  let n = 0;
+  while (n < a.length && n < b.length && a[n].heroId !== undefined && a[n].heroId === b[n].heroId) n += 1;
+  return n;
+}
+
 /** The same prediction with team 1 and team 2 swapped. Used to show a match the other way round. */
 export function mirrorPrediction(p: Prediction): Prediction {
   return {

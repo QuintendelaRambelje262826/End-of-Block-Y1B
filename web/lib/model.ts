@@ -3,13 +3,16 @@
  * never talks to MODEL_URL directly (build brief, section 12).
  */
 import { modelExport } from "./data";
-import { predictionFromExport } from "./fallback";
+import { lookupExport } from "./fallback";
 import { PredictionSchema, TrackRecordSchema, type Prediction, type PredictRequest, type TrackRecord } from "./schemas";
 
 export type PredictOutcome =
   | { ok: true; prediction: Prediction; source: "model" | "export" }
-  /** "unavailable": the model service failed or gave a broken answer. "not_covered": no service, and the export has no win chance for this draft. */
-  | { ok: false; reason: "unavailable" | "not_covered" };
+  /**
+   * "unavailable": the model service failed or gave a broken answer. Without a service: "not_covered" when the
+   * export has these teams but not this draft, "no_pair" when it has no map for these teams at all.
+   */
+  | { ok: false; reason: "unavailable" | "not_covered" | "no_pair" };
 
 const TIMEOUT_MS = 3000;
 
@@ -44,11 +47,12 @@ export async function predict(req: PredictRequest, options: { revalidate?: numbe
       console.error("Model service unreachable", error instanceof Error ? error.message : error);
     }
     // The service failed: the export may still cover a recorded draft.
-    const fromExport = predictionFromExport(modelExport, req);
-    return fromExport ? { ok: true, prediction: fromExport, source: "export" } : { ok: false, reason: "unavailable" };
+    const fromExport = lookupExport(modelExport, req);
+    return "prediction" in fromExport ? { ok: true, prediction: fromExport.prediction, source: "export" } : { ok: false, reason: "unavailable" };
   }
-  const fromExport = predictionFromExport(modelExport, req);
-  return fromExport ? { ok: true, prediction: fromExport, source: "export" } : { ok: false, reason: "not_covered" };
+  const fromExport = lookupExport(modelExport, req);
+  if ("prediction" in fromExport) return { ok: true, prediction: fromExport.prediction, source: "export" };
+  return { ok: false, reason: fromExport.miss === "no_pair" ? "no_pair" : "not_covered" };
 }
 
 /** The model's test results: from the service when there is one, otherwise from the export. */
