@@ -32,3 +32,14 @@ test.describe("at 390px, where tables and the chart scroll sideways", () => {
     });
   }
 });
+
+test.describe("at 320px, the WCAG reflow width", () => {
+  test.use({ viewport: { width: 320, height: 640 } });
+  for (const path of PAGES) {
+    test(`no axe violations on ${path} at 320px`, async ({ page }) => {
+      await page.goto(path);
+      const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+      expect(results.violations.map((v) => `${v.id}: ${v.nodes.length} (${v.nodes.slice(0, 2).map((n) => n.target.join(" ")).join(" | ")})`)).toEqual([]);
+    });
+  }
+});

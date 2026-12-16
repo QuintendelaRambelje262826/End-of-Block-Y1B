@@ -160,7 +160,8 @@ export function TrackRecordPanel({ record, headingId = "track-h" }: { record: Tr
           </p>
         </div>
         <div className="flex min-w-0 flex-col gap-3.5">
-          <div className="overflow-x-auto">
+          {/* Scrolls sideways on the narrowest screens (320px), so it takes keyboard focus (WCAG 2.1.1). */}
+          <div className="thin-scroll overflow-x-auto" role="region" aria-label="Calibration table" tabIndex={0}>
             <table className="data-table min-w-[300px]">
               <caption className="sr-only">Calibration on the test maps</caption>
               <thead>

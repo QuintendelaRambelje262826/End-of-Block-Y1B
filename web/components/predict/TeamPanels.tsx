@@ -47,7 +47,8 @@ export function TeamComparison(props: { team1: Team; team2: Team; stats1?: TeamS
       <h2 id="cmp-h" className="text-title font-semibold">
         Team comparison
       </h2>
-      <div className="overflow-x-auto">
+      {/* Scrolls sideways on the narrowest screens (320px), so it takes keyboard focus (WCAG 2.1.1). */}
+      <div className="thin-scroll overflow-x-auto" role="region" aria-label="Team comparison table" tabIndex={0}>
         <table className="data-table min-w-[300px]">
           <caption className="sr-only">
             {team1.name} and {team2.name} compared, DLNS only

@@ -110,13 +110,14 @@ Playwright uses your installed Chrome, as in JIJ. To use another Chromium, set
 
 ## Checks run on 16 December 2026
 
-98 unit tests and 23 end-to-end tests: prediction, format, swap, draft simulator, search and role
+98 unit tests and 29 end-to-end tests: prediction, format, swap, draft simulator, search and role
 filter, model offline, the API routes, the 390px phone, and axe with zero WCAG 2.2 A and AA
-violations on all six pages at desktop width and at 390px. Type check, lint and production build
-pass.
+violations on all six pages at desktop width, at 390px and at 320px (the WCAG reflow width). Type
+check, lint and production build pass.
 
-Reviews: an adversarial code review (four reviewers, each finding checked by a skeptical verifier)
-and Impeccable's finish review. Their fixes are in the commits of 16 December. Impeccable's
+Reviews: an adversarial code review (four reviewers, each finding checked by a skeptical verifier:
+29 findings, all confirmed and fixed) and Impeccable's finish review (six material fixes, then three
+verdict passes ending in "ship" for the scored fixes). Impeccable's
 detector finds nothing in the source; the rendered page keeps three deliberate findings (Inter, the
 team 2 hatch, the sticky hero detail panel).
 

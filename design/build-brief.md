@@ -433,7 +433,7 @@ Charts are plain SVG drawn from data (no chart library needed), each with `role=
 * Charts have a text summary and a table twin; the draft order is a list with labels per step.
 * `aria-live="polite"` on the win chance when the draft changes.
 * Respect `prefers-reduced-motion` if any motion is added later.
-* Playwright runs axe on every page, at desktop width and at 390px; zero violations is part of done.
+* Playwright runs axe on every page, at desktop width, at 390px and at 320px; zero violations is part of done.
 * Focus never falls back to the page when a control disappears (after a pick, after retry, undo or
   reset), and a sticky panel never hides the focused element (WCAG 2.4.11).
 
