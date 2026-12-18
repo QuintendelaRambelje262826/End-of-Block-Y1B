@@ -2,7 +2,19 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 /** axe on every page: zero WCAG 2.2 A and AA violations is part of done (build brief, section 11). */
-const PAGES = ["/", "/track-record", "/about", "/teams", "/heroes", "/matches"];
+const PAGES = [
+  "/",
+  "/track-record",
+  "/about",
+  "/teams",
+  "/heroes",
+  "/matches",
+  "/teams/brass-lanterns",
+  "/teams/coastline-radio",
+  "/matches/sample-shift-67-semifinal",
+  "/matches/sample-shift-63",
+  "/predict/sample-shift-67-semifinal",
+];
 
 for (const path of PAGES) {
   test(`no axe violations on ${path}`, async ({ page }) => {

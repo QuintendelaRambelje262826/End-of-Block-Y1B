@@ -1,55 +1,12 @@
-import { PredictView } from "@/components/predict/PredictView";
-import type { PredictData } from "@/components/predict/types";
-import { TrackRecordPanel } from "@/components/TrackRecordPanel";
-import { dataset, matchesLite } from "@/lib/data";
-import { getHeroes, getRankedHeroStats, getRanks } from "@/lib/deadlock-api";
-import { DEFAULT_ORDERS, formatOf, parsePickBanOrder } from "@/lib/draft";
-import { predict, trackRecord } from "@/lib/model";
-import { listTeams } from "@/lib/queries";
+import { PredictPage } from "@/components/predict/PredictPage";
+import { matchesLite } from "@/lib/data";
 import { upcomingMatch } from "@/lib/teams";
 
 // Heroes, ranks and ranked win rates are cached for a day; the page is rebuilt at most once an hour.
 export const revalidate = 3600;
 
-export default async function PredictPage() {
+/** The Predict page for the next DLNS match. */
+export default function HomePage() {
   const matches = matchesLite();
-  const next = upcomingMatch(matches);
-  // With no open match, start from the two highest-rated teams; the card then explains what it can show.
-  const topTwo = listTeams(dataset);
-  const pair = next ? { a: next.team1Id, b: next.team2Id, flipped: false } : { a: topTwo[0].id, b: topTwo[1].id, flipped: false };
-  const steps = next?.currentMap?.steps ?? parsePickBanOrder(DEFAULT_ORDERS["3-ban"]);
-  const bestOf = next?.bestOf ?? 3;
-
-  const [heroes, ranks, heroStatsRanked, record, outcome] = await Promise.all([
-    getHeroes(),
-    getRanks(),
-    getRankedHeroStats(),
-    trackRecord(),
-    predict(
-      { matchId: next?.id, team1Id: pair.a, team2Id: pair.b, bestOf, mapNumber: next?.currentMap?.mapNumber ?? 1, draft: { format: formatOf(steps), steps } },
-      { revalidate: 300 },
-    ),
-  ]);
-
-  const data: PredictData = {
-    teams: [...dataset.teams].sort((a, b) => a.name.localeCompare(b.name)),
-    // The draft fingerprints are for the team pages; leave them out of what the browser downloads.
-    teamStats: Object.fromEntries(Object.entries(dataset.teamStats).map(([id, { draft, ...stats }]) => [id, stats])),
-    players: dataset.players,
-    matches,
-    heroes,
-    ranks,
-    heroStatsDlns: dataset.heroStats,
-    heroStatsRanked,
-    trackRecord: record,
-    initial: {
-      pair,
-      steps,
-      bestOf,
-      prediction: outcome.ok ? outcome.prediction : null,
-      error: outcome.ok ? null : outcome.reason,
-    },
-  };
-
-  return <PredictView data={data} trackRecordSlot={<TrackRecordPanel record={record} />} />;
+  return <PredictPage match={upcomingMatch(matches)} matches={matches} />;
 }

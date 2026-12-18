@@ -17,7 +17,8 @@ export function NavLinks() {
   return (
     <nav aria-label="Main" className="thin-scroll flex w-full gap-1 overflow-x-auto lg:w-auto">
       {LINKS.map(({ href, label }) => {
-        const current = href === "/" ? pathname === "/" : pathname.startsWith(href);
+        // The Predict page also lives at /predict/[match id], one per open match.
+        const current = href === "/" ? pathname === "/" || pathname.startsWith("/predict/") : pathname.startsWith(href);
         return (
           <Link
             key={href}

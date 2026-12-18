@@ -1,52 +1,117 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { HeroIcon, TeamCode } from "@/components/marks";
 import { PageIntro } from "@/components/PageIntro";
+import { FormChips } from "@/components/predict/TeamPanels";
 import { dataset } from "@/lib/data";
+import { getHeroes } from "@/lib/deadlock-api";
 import { wonLost } from "@/lib/format";
+import { divisionTables } from "@/lib/queries";
 
 export const metadata: Metadata = { title: "Teams" };
+export const revalidate = 3600;
 
-export default function TeamsPage() {
-  const rows = dataset.teams
-    .map((team) => ({ team, stats: dataset.teamStats[team.id] }))
-    .sort((a, b) => (b.stats?.rating ?? 0) - (a.stats?.rating ?? 0));
+/** A rate needs at least this many maps before it is shown as a percentage (build brief, section 9). */
+const MIN_MAPS = 5;
+
+export default async function TeamsPage() {
+  const heroes = await getHeroes();
+  const heroesById = new Map(heroes.map((h) => [h.id, h]));
+  const tables = divisionTables(dataset);
   return (
     <>
       <PageIntro title="Teams">
-        <p>DLNS teams by rating, DLNS maps only. Compare any two of them on the Predict page.</p>
+        <p>DLNS teams by division, highest DLNS rating first. Each team opens its own page: how it drafts, its season and its players.</p>
+        <p className="text-meta text-muted">
+          DLNS rating: an Elo-style score from DLNS maps only. 1500 is average. EU and NA teams never meet, so ratings only compare teams within a division.
+        </p>
       </PageIntro>
-      <section aria-labelledby="teams-h" className="section-x-sm flex flex-col gap-3 rounded bg-surface py-6">
-        <h2 id="teams-h" className="text-title font-semibold">
-          All teams
-        </h2>
-        {/* Scrolls sideways on phones, so it takes keyboard focus (WCAG 2.1.1). */}
-        <div className="thin-scroll overflow-x-auto" role="region" aria-label="Teams table" tabIndex={0}>
-          <table className="data-table min-w-[520px]">
-            <thead>
-              <tr>
-                <th scope="col" className="text-left">Team</th>
-                <th scope="col" className="text-left">Division</th>
-                <th scope="col" className="text-right">DLNS rating</th>
-                <th scope="col" className="text-right">Matches won-lost</th>
-                <th scope="col" className="text-right">Maps won-lost</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map(({ team, stats }) => (
-                <tr key={team.id}>
-                  <th scope="row" className="text-left font-semibold">
-                    {team.name} <span className="font-normal text-muted">{team.code}</span>
+      {tables.map(({ division, teams }) => (
+        <section key={division} aria-labelledby={`division-${division}`} className="section-x-sm flex flex-col gap-3 rounded bg-surface py-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+            <h2 id={`division-${division}`} className="text-title font-semibold">
+              {division} division
+            </h2>
+            <p className="text-muted">{teams.length} teams</p>
+          </div>
+          {/* Scrolls sideways on phones, so it takes keyboard focus (WCAG 2.1.1). */}
+          <div className="thin-scroll overflow-x-auto" role="region" aria-label={`${division} division table`} tabIndex={0}>
+            <table className="data-table min-w-[760px] table-fixed">
+              <thead>
+                <tr>
+                  <th scope="col" className="w-[6%] text-left">
+                    Rank
                   </th>
-                  <td>{team.division}</td>
-                  <td className="text-right">{stats ? `${stats.rating} (#${stats.ratingRank})` : "No data"}</td>
-                  <td className="text-right">{stats ? wonLost(stats.matches) : ""}</td>
-                  <td className="text-right">{stats ? wonLost(stats.maps) : ""}</td>
+                  <th scope="col" className="w-[25%] text-left">
+                    Team
+                  </th>
+                  <th scope="col" className="w-[11%] text-right">
+                    DLNS rating
+                  </th>
+                  <th scope="col" className="w-[13%] text-right">
+                    Matches won-lost
+                  </th>
+                  <th scope="col" className="w-[14%] text-right">
+                    Maps won
+                  </th>
+                  <th scope="col" className="w-[16%] text-left">
+                    Last 5, newest right
+                  </th>
+                  <th scope="col" className="w-[15%] text-left">
+                    Most picked
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="text-meta text-muted">DLNS rating: an Elo-style score from DLNS maps only. 1500 is average.</p>
-      </section>
+              </thead>
+              <tbody>
+                {teams.map((team) => {
+                  const stats = team.stats;
+                  const maps = stats ? stats.maps.won + stats.maps.lost : 0;
+                  const top = (stats?.draft?.picks ?? stats?.comfortHeroes ?? []).slice(0, 3).flatMap((p) => {
+                    const hero = heroesById.get(p.heroId);
+                    return hero ? [hero] : [];
+                  });
+                  return (
+                    <tr key={team.id}>
+                      <td className="text-left tabular-nums text-muted">{team.divisionRank}</td>
+                      <th scope="row" className="text-left">
+                        <Link href={`/teams/${team.id}`} className="inline-flex min-h-11 items-center gap-2.5 font-semibold no-underline">
+                          <TeamCode code={team.code} size={32} />
+                          <span className="underline">{team.name}</span>
+                        </Link>
+                      </th>
+                      <td className="text-right font-semibold">{stats ? stats.rating : <span className="font-normal text-muted">No data</span>}</td>
+                      <td className="text-right">{stats ? wonLost(stats.matches) : ""}</td>
+                      <td className="text-right">
+                        {stats && maps >= MIN_MAPS ? (
+                          <>
+                            {Math.round((stats.maps.won / maps) * 100)}% <span className="text-muted">({wonLost(stats.maps)})</span>
+                          </>
+                        ) : stats ? (
+                          wonLost(stats.maps)
+                        ) : (
+                          ""
+                        )}
+                      </td>
+                      <td className="text-left">{stats ? <FormChips form={stats.form} /> : null}</td>
+                      <td className="text-left">
+                        {top.length > 0 ? (
+                          <span className="flex gap-1.5">
+                            {top.map((hero) => (
+                              <HeroIcon key={hero.id} hero={hero} size={28} alt={hero.name} />
+                            ))}
+                          </span>
+                        ) : (
+                          <span className="text-muted">No drafts yet</span>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))}
     </>
   );
 }

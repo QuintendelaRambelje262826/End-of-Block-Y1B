@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { HeroIcon, TeamSwatch } from "@/components/marks";
 import type { Hero, RankInfo } from "@/lib/deadlock-api";
 import { formatDay, rankName, wonLost } from "@/lib/format";
@@ -8,7 +9,8 @@ import { averageRank, formLabel, type HeadToHead } from "@/lib/teams";
 /** A rate needs at least this many maps before it is shown as a percentage (build brief, section 9). */
 const MIN_MAPS = 5;
 
-function FormChips({ form }: { form: readonly ("W" | "L")[] }) {
+/** The last five results as W and L chips, newest right, with the words for screen readers. */
+export function FormChips({ form }: { form: readonly ("W" | "L")[] }) {
   if (form.length === 0) return <span className="text-muted">No matches yet</span>;
   return (
     <span role="img" aria-label={formLabel(form)} className="inline-flex gap-[3px]">
@@ -150,9 +152,9 @@ export function TeamComparison(props: { team1: Team; team2: Team; stats1?: TeamS
         <ul className="flex flex-col gap-1.5 text-meta">
           {props.h2h.meetings.map((m) => (
             <li key={m.id} className="flex justify-between gap-3">
-              <span className="text-muted">
+              <Link href={`/matches/${m.id}`} className="text-muted">
                 {formatDay(m.start)}, {m.shift}
-              </span>
+              </Link>
               <span>
                 {(m.winnerId === team1.id ? team1 : team2).name} won {m.winnerMaps}-{m.loserMaps}
               </span>
@@ -207,6 +209,27 @@ export function ComfortHeroes(props: { teams: [Team, Team]; stats: [TeamStats | 
   );
 }
 
+/** One team's players with their rank badge and the rank written out. */
+export function RosterList({ players, ranks }: { players: Player[]; ranks: RankInfo[] }) {
+  if (players.length === 0) return <p className="text-muted">No players in the data yet.</p>;
+  return (
+    <ul className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-x-4 gap-y-1.5">
+      {players.map((p) => {
+        const badge = p.rank ? ranks.find((r) => r.tier === p.rank!.tier)?.badge : null;
+        return (
+          <li key={p.name} className="flex items-center gap-2">
+            {badge ? <Image src={badge} alt="" width={30} height={24} className="h-6 w-[30px] object-contain" /> : <span className="h-6 w-[30px]" />}
+            <span className="flex flex-col leading-tight">
+              <span className="font-semibold">{p.name}</span>
+              <span className="text-meta text-muted">{p.rank ? rankName(p.rank, ranks) : "Rank unknown"}</span>
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 /** Players with their rank badge and the rank written out (build brief, 6.10). */
 export function Rosters(props: { teams: [Team, Team]; players: Player[]; ranks: RankInfo[] }) {
   return (
@@ -223,24 +246,7 @@ export function Rosters(props: { teams: [Team, Team]; players: Player[]; ranks: 
                 <TeamSwatch side={i === 0 ? 1 : 2} />
                 {team.name}
               </h3>
-              <ul className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-x-4 gap-y-1.5">
-                {roster.map((p) => {
-                  const badge = p.rank ? props.ranks.find((r) => r.tier === p.rank!.tier)?.badge : null;
-                  return (
-                    <li key={p.name} className="flex items-center gap-2">
-                      {badge ? (
-                        <Image src={badge} alt="" width={30} height={24} className="h-6 w-[30px] object-contain" />
-                      ) : (
-                        <span className="h-6 w-[30px]" />
-                      )}
-                      <span className="flex flex-col leading-tight">
-                        <span className="font-semibold">{p.name}</span>
-                        <span className="text-meta text-muted">{p.rank ? rankName(p.rank, props.ranks) : "Rank unknown"}</span>
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
+              <RosterList players={roster} ranks={props.ranks} />
             </div>
           );
         })}

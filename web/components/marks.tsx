@@ -31,6 +31,21 @@ export function TeamBadge({ code, side, size = 44 }: { code: string; side: Side;
   );
 }
 
+/**
+ * The code badge of a team shown on its own, outside a match: in ink, because blue and orange belong to team 1
+ * and team 2 of a match. Decorative, like TeamBadge: the name is always next to it.
+ */
+export function TeamCode({ code, size = 44 }: { code: string; size?: 32 | 44 }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`inline-flex flex-none items-center justify-center rounded bg-line px-1 text-meta font-bold text-ink ${size === 44 ? "h-11 min-w-11" : "h-8 min-w-8"}`}
+    >
+      {code}
+    </span>
+  );
+}
+
 /** A small square in the team's colour, for headings and legends. */
 export function TeamSwatch({ side, size = 10 }: { side: Side; size?: 10 | 12 }) {
   return <span aria-hidden="true" className={`${teamFill(side)} inline-block flex-none rounded ${size === 10 ? "size-2.5" : "size-3"}`} />;

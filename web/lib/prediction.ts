@@ -3,7 +3,7 @@
  */
 import type { Prediction } from "./schemas";
 import { otherSide } from "./draft";
-import { percentPair } from "./probability";
+import { percentPair, seriesChanceWithCurrentMap, type BestOf } from "./probability";
 
 /** A team needs this many DLNS maps before its numbers count as solid (build brief, section 10). */
 export const LOW_DATA_MAPS = 5;
@@ -60,4 +60,12 @@ export function reasonsForLeader(p: Prediction, leader: 1 | 2): { label: string;
     .map((r) => ({ label: r.label, points: leader === 1 ? r.points : -r.points }))
     .filter((r) => Math.round(r.points) !== 0)
     .sort((a, b) => Math.abs(b.points) - Math.abs(a.points));
+}
+
+/**
+ * Team 1's series chance from a prediction: the map being drafted at its own chance, later maps at the chance
+ * before any draft (as on the Predict page).
+ */
+export function seriesChanceOf(p: Pick<Prediction, "pTeam1Map" | "beforeDraft">, bestOf: BestOf, score: readonly [number, number]): number {
+  return seriesChanceWithCurrentMap({ pCurrentMap: p.pTeam1Map, pLaterMaps: p.beforeDraft.pTeam1Map, bestOf, score });
 }

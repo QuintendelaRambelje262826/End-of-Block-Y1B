@@ -11,8 +11,9 @@ export type ExportMiss = "no_pair" | "draft_differs";
 export function lookupExport(exp: ModelExport, req: PredictRequest): { prediction: Prediction } | { miss: ExportMiss } {
   let pairSeen = false;
   for (const map of exp.maps) {
-    // With a match id, only that match's maps count; teams often meet more than once.
-    if (req.matchId && map.matchId !== req.matchId) continue;
+    // With a match id, only that match's maps count; teams often meet more than once. Without one (a what-if),
+    // finished test-set maps don't count: their chances describe the teams as they were then.
+    if (req.matchId ? map.matchId !== req.matchId : map.inTestSet) continue;
     if (map.mapNumber !== req.mapNumber) continue;
     const same = map.team1Id === req.team1Id && map.team2Id === req.team2Id;
     const flipped = map.team1Id === req.team2Id && map.team2Id === req.team1Id;

@@ -31,7 +31,8 @@ function ReplayStrip({ cells, team1, team2 }: { cells: number; team1: Team; team
   );
 }
 
-function SplitBar({ left, height, label, children }: { left: number; height: "h-6" | "h-2.5"; label?: string; children?: ReactNode }) {
+/** Team 1's share in blue, team 2's hatched orange; with a label it is an image for screen readers. */
+export function SplitBar({ left, height, label, children }: { left: number; height: "h-6" | "h-2.5"; label?: string; children?: ReactNode }) {
   return (
     <div role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true} className={`relative flex gap-0.5 ${height}`}>
       <div className="rounded-l bg-team-1" style={{ flex: `${left} 0 0` }} />

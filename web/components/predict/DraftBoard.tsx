@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { HeroCard, HeroIcon, TeamBadge, TeamSwatch, teamBar, type Side } from "@/components/marks";
 import type { Hero } from "@/lib/deadlock-api";
 import { currentStep, type DraftStep } from "@/lib/draft";
@@ -46,7 +47,12 @@ function BanSlot({ step, index, hero, isCurrent }: { step: DraftStep; index: num
   );
 }
 
-function TeamDraft({ side, team, steps, current, heroesById }: { side: Side; team: Team; steps: DraftStep[]; current?: DraftStep; heroesById: Map<number, Hero> }) {
+/**
+ * One team's half of a draft: its picks as hero cards, its bans as struck icons. Read-only, so match pages show
+ * recorded drafts with it; `note` replaces the step counts in the header, for example with the map's result.
+ */
+export function TeamDraft(props: { side: Side; team: Team; steps: DraftStep[]; current?: DraftStep; heroesById: Map<number, Hero>; note?: ReactNode }) {
+  const { side, team, steps, current, heroesById } = props;
   const picks = steps.filter((s) => s.team === side && s.action === "pick");
   const bans = steps.filter((s) => s.team === side && s.action === "ban");
   const done = (list: DraftStep[]) => list.filter((s) => s.heroId !== undefined).length;
@@ -56,7 +62,7 @@ function TeamDraft({ side, team, steps, current, heroesById }: { side: Side; tea
         <TeamBadge code={team.code} side={side} size={32} />
         <h3 className="text-body font-semibold">{team.name}</h3>
         <span className="ml-auto text-meta text-muted">
-          Picks {done(picks)} of {picks.length}, bans {done(bans)} of {bans.length}
+          {props.note ?? `Picks ${done(picks)} of ${picks.length}, bans ${done(bans)} of ${bans.length}`}
         </span>
       </div>
       <ol aria-label={`${team.name} picks`} className="grid grid-cols-3 gap-x-2 gap-y-3 sm:grid-cols-6">
