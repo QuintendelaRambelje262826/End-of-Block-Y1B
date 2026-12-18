@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import type { Hero } from "@/lib/deadlock-api";
-import { formatCount } from "@/lib/format";
+import { formatCount, noHeroesText, ratePercent } from "@/lib/format";
 import { toPercent } from "@/lib/probability";
 import type { Role } from "@/lib/schemas";
 
@@ -21,8 +21,8 @@ export type HeroRow = {
   ranked: { wins: number; matches: number } | null;
 };
 
-type SortKey = "name" | "role" | "picks" | "winRate" | "bans" | "ranked";
-type Sort = { key: SortKey; descending: boolean };
+export type SortKey = "name" | "role" | "picks" | "winRate" | "bans" | "ranked";
+export type Sort = { key: SortKey; descending: boolean };
 
 const normalise = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -45,9 +45,11 @@ function sortValue(row: HeroRow, key: SortKey): number | string {
   }
 }
 
-function compare(a: HeroRow, b: HeroRow, sort: Sort): number {
+export function compareHeroRows(a: HeroRow, b: HeroRow, sort: Sort): number {
   const x = sortValue(a, sort.key);
   const y = sortValue(b, sort.key);
+  // Rows without a rate (-1) go last whichever way the column runs; they are not the lowest rates.
+  if (typeof x === "number" && typeof y === "number" && x < 0 !== y < 0) return x < 0 ? 1 : -1;
   const order = typeof x === "string" && typeof y === "string" ? x.localeCompare(y) : (x as number) - (y as number);
   // Ties fall back to the hero's name, A to Z, whichever way the column runs.
   return (sort.descending ? -order : order) || a.hero.name.localeCompare(b.hero.name);
@@ -80,14 +82,15 @@ export function HeroTable({ rows, draftedMaps, rankedAvailable }: { rows: HeroRo
   const [role, setRole] = useState<Role | "all">("all");
   const [sort, setSort] = useState<Sort>({ key: "picks", descending: true });
   const q = normalise(query);
-  const shown = rows.filter((r) => (role === "all" || r.hero.role === role) && normalise(r.hero.name).includes(q)).sort((a, b) => compare(a, b, sort));
+  const shown = rows.filter((r) => (role === "all" || r.hero.role === role) && normalise(r.hero.name).includes(q)).sort((a, b) => compareHeroRows(a, b, sort));
 
   function onSort(key: SortKey) {
     // A new column starts with its most telling order: names A to Z, numbers highest first.
     setSort((s) => (s.key === key ? { key, descending: !s.descending } : { key, descending: key !== "name" && key !== "role" }));
   }
 
-  const pct = (part: number, whole: number) => (whole >= MIN_MAPS ? `${Math.round((part / whole) * 100)}%` : null);
+  const pct = (part: number, whole: number) => ratePercent(part, whole, MIN_MAPS);
+  const empty = noHeroesText(query, role);
 
   return (
     <div className="flex flex-col gap-4">
@@ -204,7 +207,7 @@ export function HeroTable({ rows, draftedMaps, rankedAvailable }: { rows: HeroRo
           </table>
         </div>
       ) : (
-        <p className="text-muted">{`No heroes match "${query}".`}</p>
+        <p className="text-muted">{empty}</p>
       )}
     </div>
   );

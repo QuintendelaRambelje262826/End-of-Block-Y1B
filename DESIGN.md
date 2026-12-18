@@ -118,6 +118,41 @@ components:
     rounded: "{rounded.base}"
     padding: "3px"
     size: "44px"
+  team-code:
+    backgroundColor: "{colors.line}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.base}"
+    padding: "0 4px"
+    height: "44px"
+  form-chip-won:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.ground}"
+    typography: "{typography.label}"
+    rounded: "{rounded.base}"
+    size: "22px"
+  form-chip-lost:
+    backgroundColor: "{colors.line}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.base}"
+    size: "22px"
+  season-stop:
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.base}"
+    padding: "10px 4px 8px"
+    width: "60px"
+  season-stop-hover:
+    backgroundColor: "{colors.raised}"
+  sort-header:
+    textColor: "{colors.muted}"
+    typography: "{typography.label}"
+    rounded: "{rounded.base}"
+    padding: "0 8px"
+    height: "44px"
+  sort-header-active:
+    textColor: "{colors.ink}"
   nav-link:
     textColor: "{colors.muted}"
     padding: "0 12px"
@@ -163,8 +198,8 @@ A near-neutral cool-grey dark palette carrying two saturated team colours and no
 - **Raised** (raised): tiles inside a section, toggles, hero tiles, the on-the-clock panel.
 - **Raised Selected** (raised-selected): hover and selected state of raised elements.
 - **Inset** (inset): empty draft slots; the one step below surface.
-- **Line** (line): table rules, tag and data-label fills, secondary button fill, empty bar tracks.
-- **Field Border** (field-border): the 1px stroke on inputs and selects, secondary button hover, scrollbar thumb.
+- **Line** (line): table rules, tag and data-label fills, secondary button fill, empty bar tracks, the team code badge, the lost form chip.
+- **Field Border** (field-border): the 1px stroke on inputs and selects, secondary button hover, scrollbar thumb, the 2px line joining the season line's stops.
 - **Ink** (ink): primary text, primary button fill, pressed toggle fill, focus ring, current-step outline, the range bracket on the map bar.
 - **Muted** (muted): secondary text, labels, inactive nav links (6.9:1 on surface).
 - **Faint** (faint): placeholders and empty-slot labels only (5.7:1 on surface).
@@ -175,6 +210,8 @@ A near-neutral cool-grey dark palette carrying two saturated team colours and no
 **The Hatch Rule.** Every team 2 fill carries the 45-degree hatch (2px on-team stroke at 50%, 6px repeat). It is the colour-independent team 2 mark, not decoration. Where text sits on a team 2 fill, the hatch frames a solid centre so the text stays readable.
 
 **The Never By Colour Alone Rule.** A team colour is always paired with the team's name or code and its fixed side.
+
+**The Team On Its Own Rule.** A team shown on its own, outside a match (its team page, the teams table), is drawn in ink: its code sits on a line-filled badge (TeamCode), never on blue or orange. Team colours appear only once a team is team 1 or team 2 of a match (TeamBadge, TeamSwatch, split bars). This follows from the Two Teams Rule.
 
 ## Typography
 
@@ -198,11 +235,17 @@ A near-neutral cool-grey dark palette carrying two saturated team colours and no
 
 **The Calm Wrap Rule.** Body copy and list items use pretty wrapping (no one-word last lines); headings use balanced wrapping.
 
+**The Honest Rate Rule.** A DLNS rate is shown as a whole percentage only from 5 maps; below that the count stands alone ("3 maps, won 2"). A rate that is not zero never reads "0%": one map in 223 is "<1%". Every rate sits beside the count it comes from (ratePercent).
+
+**The Shared Rank Rule.** A team's rank is its rating's place within its own division, never across divisions. Equal ratings share a rank (1, 2, 2, 4), and a team without a decided map has no rank: the rank is left out, not shown as last.
+
 ## Layout
 
 Content sits in a centred column of max 1280px with fluid page padding (page-inline). The page is a vertical stack of surface sections with a 24px gap; each section has 24px (sometimes 20px for the compact match header) vertical padding and fluid inline padding (section-inline, or section-inline-sm for denser sections). Inside sections, spacing steps are 8, 12, 16 and 20px; tiles use 16px padding.
 
 Tile groups use auto-fit grids with a 260px minimum, so three tiles become one column on phones without breakpoints. The hero pool is an auto-fill grid of 84px minimum tiles. The draft board stacks below 1100px (board breakpoint) and runs team 1 | on-the-clock panel (176px) | team 2 above it. The top bar puts the navigation on its own sideways-scrolling row below 1024px. Data tables tighten cell padding from 8px to 4px below 480px.
+
+Below 640px (sm) the match header becomes a scoreboard: one row per team, badge and name on the left and its maps won at 28px on the right, team 1 above team 2; from 640px it runs team 1 | the score | team 2. At the same breakpoint the compact win chance moves its caption from between the two numbers to below the bar, and the team page's most picked row runs six hero cards instead of three. The season line wraps like text rather than scrolling, so every match stays in view.
 
 The layout must hold at a 390px phone width. Touch screens (coarse pointer) get 16px text in inputs and selects so focusing a field never zooms the page.
 
@@ -258,6 +301,29 @@ Plain, solid, confident; the action is always ink.
 ### Team Badge
 The team's code on its colour, 44px (or 32px) square, label size at 700 in on-team. Team 2's badge is a hatched 4px square with 3px padding around a solid 2px-radius centre holding the code. Decorative to assistive tech, because the team name is always beside it.
 
+### Team Code
+The badge of a team shown on its own, outside a match (see The Team On Its Own Rule): the code in ink, label size at 700, on a line fill, 4px radius, 44px (or 32px) tall with a matching minimum width and 4px inline padding. Used in the team page header and the teams table. Decorative, like the Team Badge. Inside a match, the Team Badge with team colours always takes over.
+
+### Form Chips and Season Line
+Form chips are 22px squares (18px below 480px), label size at 700: a win is ink with ground text, a loss is line with ink text, so results never lean on a team colour. "Last 5, newest right" groups them with a 3px gap and one spoken label.
+- **Season line:** the team page's matches as one ordered line, oldest first, one stop per finished match. Each stop is a 60px column: the W or L form chip, the opponent's code (600), the score in maps, and the Shift number in muted, all label size with tabular figures.
+- **The line:** a 2px field-border rule runs through the chips' centres, starting at the first chip and ending at the last; it is decorative.
+- **Links:** each stop is one link to its match page, raised on hover, with a full sentence for screen readers ("Shift 3, Round 2: won 2-1 against Velvet Syndicate"); the visible parts are hidden from assistive tech.
+
+### Draft Fingerprint
+The team page's picks and bans, in the draft board's own forms.
+- **Most picked:** six hero cards at 280:380 with a 4px radius, the hero name (600) and "11 maps, won 7 (64%)" in muted label size beneath, three to a row on phones, six from 640px.
+- **Bans:** rows of 40px struck, greyed hero icons (the banned mark), the hero name (600) and "banned in 9 of 30 maps (30%)" right-aligned in muted label size, separated by line rules. Two lists side by side: what they ban, and what opponents ban against them.
+
+### Sortable Table Header
+Each sortable column header is a button filling the th: 44px tall, 8px inline padding, label size, muted at 500 and ink on hover. The active column is ink at 600, carries aria-sort, and shows an authored 12px SVG triangle (up ascending, down descending); inactive columns keep the triangle's space but hide it. A new column starts names A to Z and numbers highest first. Rows without a rate sort last whichever way the column runs, because they are not the lowest rates; ties fall back to the hero name.
+
+### Compact Win Chance
+The win chance of an open match on the team and match pages, in a few lines: the two team names in muted label size, each with its Team Swatch on its fixed side, over the series chances at 28px; the 10px split bar; the plain-language headline sentence in 600; the map being drafted in one muted line; and a link to the full prediction on the Predict page. "Chance to win the series, best of 3" sits between the numbers from 640px and below the bar on phones. When either team has fewer than 5 DLNS maps, a Low data tag and one muted sentence lead the block. With no chance to give, it says why in one line and keeps the link.
+
+### Model Verdict
+A raised tile in each finished map's section on the match page: the model's chance for each team at 28px, the 10px split bar, and one or two sentences comparing the chance with what happened (mapVerdict). A favourite's chance of 55% or less is called a coin flip, the same word as the Predict page. Shown only for test-set maps, which the model never saw while learning; other maps get one muted line saying why there is no chance. A muted note links to the track record.
+
 ### Draft Slots
 Pick slots are hero portrait cards (280 by 380 ratio) with a 4px team-colour bar beneath; ban slots are 40px icon squares. Empty slots are inset with a faint label; the slot on the clock is ground with a 2px ink inner outline and the step label in ink.
 
@@ -274,6 +340,9 @@ Two flex halves with a 2px gap, team 1 solid on the left, team 2 hatched on the 
 - **Do** make every control at least 44px tall and keep the 2px ink focus ring with 2px offset.
 - **Do** give inputs and selects 16px text on coarse-pointer screens.
 - **Do** label sample or thin data with a line-filled tag in plain words.
+- **Do** draw a team shown outside a match in ink (TeamCode); keep team colours for team 1 and team 2 of a match.
+- **Do** show a DLNS rate as a percentage only from 5 maps, always beside its count, and write "<1%" for a non-zero rate that rounds to 0.
+- **Do** rank teams within their division only, with equal ratings sharing a rank and unranked teams left without one.
 
 ### Don't:
 - **Don't** use blue or orange for anything that is not team 1 or team 2.
@@ -281,3 +350,5 @@ Two flex halves with a 2px gap, team 1 solid on the left, team 2 hatched on the 
 - **Don't** add motion beyond hover and focus state changes.
 - **Don't** put shadows on resting surfaces; an ambient shadow is only for an element floating over scrolling content.
 - **Don't** add a sixth text size, a second typeface, or a second radius.
+- **Don't** colour a win or a loss with a team colour; form chips are ink for a win and line for a loss.
+- **Don't** show the model's chance for a map it learned from; the verdict appears only on test-set maps.

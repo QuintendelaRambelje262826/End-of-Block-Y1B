@@ -15,11 +15,15 @@ export function lite(m: Match): MatchLite {
   return { id: m.id, start: m.start, division: m.division, shift: m.shift, round: m.round, bestOf: m.bestOf, team1Id: m.team1Id, team2Id: m.team2Id, score: m.score, slmnUrl: m.slmnUrl };
 }
 
-/** All teams, highest DLNS rating first; teams without stats last, by name. */
+/** True when a team has at least one decided DLNS map: only then do its rating and rank mean anything. */
+export function hasMaps(stats: TeamStats | null | undefined): stats is TeamStats {
+  return Boolean(stats && stats.maps.won + stats.maps.lost > 0);
+}
+
+/** All teams, highest DLNS rating first; teams without a decided map last, by name. */
 export function listTeams(data: Dataset): TeamSummary[] {
-  return data.teams
-    .map((t) => ({ ...t, stats: data.teamStats[t.id] ?? null }))
-    .sort((a, b) => (b.stats?.rating ?? -Infinity) - (a.stats?.rating ?? -Infinity) || a.name.localeCompare(b.name));
+  const rating = (s: TeamStats | null) => (hasMaps(s) ? s.rating : -Infinity);
+  return data.teams.map((t) => ({ ...t, stats: data.teamStats[t.id] ?? null })).sort((a, b) => rating(b.stats) - rating(a.stats) || a.name.localeCompare(b.name));
 }
 
 /** One team with its roster and its last ten finished matches, newest first. Undefined for an unknown id. */
@@ -46,36 +50,41 @@ export function listMatches(data: Dataset, status?: MatchStatus): MatchLite[] {
   return sorted.map(lite);
 }
 
-/** One match with its drafts and the two teams' head to head. Undefined for an unknown id. */
+/**
+ * One match with its drafts and the two teams' head to head before it: only meetings that started earlier, so a
+ * past match never lists later meetings, or itself. Undefined for an unknown id.
+ */
 export function getMatch(data: Dataset, id: string): MatchDetail | undefined {
   const match = data.matches.find((m) => m.id === id);
   if (!match) return undefined;
-  return { match, headToHead: headToHead(data.matches.map(lite), match.team1Id, match.team2Id) };
+  const before = data.matches.filter((m) => m.start < match.start).map(lite);
+  return { match, headToHead: headToHead(before, match.team1Id, match.team2Id) };
 }
 
-export type DivisionTable = { division: string; teams: (TeamSummary & { divisionRank: number })[] };
+/** `divisionRank` is null for a team without a decided map; `ranked` counts the teams that have one. */
+export type DivisionTable = { division: string; ranked: number; teams: (TeamSummary & { divisionRank: number | null })[] };
 
 /**
- * Teams by division, highest rating first, ranked within their division. Divisions never play each other, so a
- * rating only compares teams of the same division.
+ * Teams by division, highest rating first, with the rank within their division (equal ratings share a rank, as
+ * in lib/derive.ts). Divisions never play each other, so a rating only compares teams of the same division.
  */
 export function divisionTables(data: Dataset): DivisionTable[] {
   const divisions = [...new Set(data.teams.map((t) => t.division))];
-  return divisions.map((division) => ({
-    division,
-    teams: listTeams(data)
+  return divisions.map((division) => {
+    const teams = listTeams(data)
       .filter((t) => t.division === division)
-      .map((t, i) => ({ ...t, divisionRank: i + 1 })),
-  }));
+      .map((t) => ({ ...t, divisionRank: hasMaps(t.stats) ? t.stats.ratingRank : null }));
+    return { division, ranked: teams.filter((t) => t.divisionRank !== null).length, teams };
+  });
 }
 
 /** One finished match of a team, seen from that team. */
 export type SeasonStop = { id: string; start: string; shift: string; round: string; opponentId: string; won: boolean; mapsFor: number; mapsAgainst: number };
 
-/** A team's finished matches, oldest first: its season as one line. */
+/** A team's finished matches since the season start, oldest first: its season as one line. */
 export function teamSeason(data: Dataset, id: string): SeasonStop[] {
   return data.matches
-    .filter((m) => (m.team1Id === id || m.team2Id === id) && isFinished(m) && m.score)
+    .filter((m) => (m.team1Id === id || m.team2Id === id) && isFinished(m) && m.score && (!data.seasonStart || m.start >= data.seasonStart))
     .sort((a, b) => a.start.localeCompare(b.start))
     .map((m) => {
       const isTeam1 = m.team1Id === id;
@@ -93,8 +102,8 @@ export function nextMatchOf(data: Dataset, id: string): MatchLite | undefined {
   return current ? { ...lite(next), currentMap: current } : lite(next);
 }
 
-/** The model's chance for team 1 of a finished map, before and after the draft. */
-export type MapChance = { before: number; after: number };
+/** The model's chance for team 1 of a finished map, before the draft and after the `covered` steps it saw. */
+export type MapChance = { before: number; after: number; covered: number };
 
 /**
  * The model's chance for one map of a match, only when that map is in the test set: a map the model was not
@@ -108,5 +117,6 @@ export function testSetChance(exp: ModelExport, match: Pick<Match, "id" | "team1
   if (!flipped && !(entry.team1Id === match.team1Id && entry.team2Id === match.team2Id)) return undefined;
   const before = entry.curve[0];
   const after = entry.curve[entry.curve.length - 1];
-  return flipped ? { before: 1 - before, after: 1 - after } : { before, after };
+  const covered = entry.heroIds.length;
+  return flipped ? { before: 1 - before, after: 1 - after, covered } : { before, after, covered };
 }

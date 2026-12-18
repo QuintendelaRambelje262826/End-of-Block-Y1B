@@ -6,7 +6,7 @@ import { mirrorPrediction, sharedSteps, tooLittleData } from "@/lib/prediction";
 import { percentPair, seriesChanceWithCurrentMap, type BestOf } from "@/lib/probability";
 import type { Prediction, PredictRequest, TrackRecord } from "@/lib/schemas";
 import { possessive } from "@/lib/format";
-import { findOpenMatch, headToHead } from "@/lib/teams";
+import { findOpenMatch, headToHead, resolveOpenMatch } from "@/lib/teams";
 import { DraftBoard } from "./DraftBoard";
 import { DraftTable } from "./DraftTable";
 import { HeroPool } from "./HeroPool";
@@ -59,10 +59,12 @@ export function PredictView({ data, trackRecordSlot }: { data: PredictData; trac
   const [error, setError] = useState<PredictError | null>(data.initial.error);
   const [selectedHeroId, setSelectedHeroId] = useState<number | null>(() => firstSuggestion(data.initial.prediction, data.initial.steps));
   const [announcement, setAnnouncement] = useState("");
+  // The match the page was opened for; dropped once the viewer picks other teams.
+  const [pinnedId, setPinnedId] = useState<string | undefined>(data.initial.matchId);
   const requestId = useRef(0);
   const inFlight = useRef<AbortController | null>(null);
 
-  const open = findOpenMatch(data.matches, pair.a, pair.b);
+  const open = resolveOpenMatch(data.matches, pair, pinnedId);
   const match = open?.match;
   const mapNumber = match?.currentMap?.mapNumber ?? 1;
 
@@ -73,7 +75,7 @@ export function PredictView({ data, trackRecordSlot }: { data: PredictData; trac
       const controller = new AbortController();
       inFlight.current = controller;
       setStatus("loading");
-      const found = findOpenMatch(data.matches, nextPair.a, nextPair.b);
+      const found = resolveOpenMatch(data.matches, nextPair, pinnedId);
       const body: PredictRequest = {
         matchId: found?.match.id,
         team1Id: nextPair.a,
@@ -107,7 +109,7 @@ export function PredictView({ data, trackRecordSlot }: { data: PredictData; trac
         setError("network");
       }
     },
-    [data.matches],
+    [data.matches, pinnedId],
   );
 
   // What the page shows: the model's view, mirrored when the teams are swapped.
@@ -116,7 +118,9 @@ export function PredictView({ data, trackRecordSlot }: { data: PredictData; trac
   const team2 = teamsById.get(flipped ? pair.a : pair.b)!;
   const view = prediction ? (flipped ? mirrorPrediction(prediction) : prediction) : null;
   const viewSteps = flipped ? swapSides(steps) : steps;
-  const score = match?.score ?? ([0, 0] as const);
+  // The score in the order of pair.a and pair.b, whichever way round the match lists the teams.
+  const listed = match?.score ?? ([0, 0] as const);
+  const score = open?.flipped ? ([listed[1], listed[0]] as const) : listed;
   const viewScore = (flipped ? [score[1], score[0]] : [score[0], score[1]]) as [number, number];
   // The real score only counts in the real format; another format is a what-if that starts at 0 to 0.
   const formatScore = match && match.bestOf === bestOf ? viewScore : ([0, 0] as const);
@@ -187,6 +191,7 @@ export function PredictView({ data, trackRecordSlot }: { data: PredictData; trac
       return;
     }
     const found = findOpenMatch(data.matches, d1, d2);
+    setPinnedId(undefined);
     const nextPair: Pair = found ? { a: found.match.team1Id, b: found.match.team2Id, flipped: found.flipped } : { a: d1, b: d2, flipped: false };
     const nextSteps = found?.match.currentMap?.steps ?? parsePickBanOrder(DEFAULT_ORDERS["3-ban"]);
     setPair(nextPair);

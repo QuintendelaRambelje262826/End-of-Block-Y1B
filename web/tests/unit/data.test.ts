@@ -18,6 +18,7 @@ function request(stepsDone: number, flipped = false): PredictRequest {
     return flipped ? { ...withHero, team: (withHero.team === 1 ? 2 : 1) as 1 | 2 } : withHero;
   });
   return {
+    matchId: upcoming.id,
     team1Id: flipped ? upcoming.team2Id : upcoming.team1Id,
     team2Id: flipped ? upcoming.team1Id : upcoming.team2Id,
     bestOf: 3,

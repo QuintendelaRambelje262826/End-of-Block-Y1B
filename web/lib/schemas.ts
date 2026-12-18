@@ -90,6 +90,9 @@ export const MatchSchema = z
     if (m.score && m.score[0] >= need && m.score[1] >= need) {
       ctx.addIssue({ code: "custom", path: ["score"], message: `Only one team can reach ${need} maps in a best of ${m.bestOf}` });
     }
+    const numbers = m.maps.map((map) => map.mapNumber);
+    if (new Set(numbers).size !== numbers.length) ctx.addIssue({ code: "custom", path: ["maps"], message: "Two maps share a map number" });
+    if (numbers.some((n) => n > m.bestOf)) ctx.addIssue({ code: "custom", path: ["maps"], message: `A best of ${m.bestOf} has no map ${Math.max(...numbers)}` });
   });
 
 export const RankSchema = z.object({ tier: z.number().int().min(0).max(11), subrank: z.number().int().min(1).max(6) });
@@ -134,6 +137,8 @@ export const DatasetSchema = z
     /** The Shift of the latest finished match, for example "Shift #68"; missing when none is finished yet. */
     dataUpTo: z.string().min(1).optional(),
     generatedAt: z.iso.datetime({ offset: true }),
+    /** The season start the stats were derived from (`import-data --since`); missing when every match counts. */
+    seasonStart: z.iso.datetime({ offset: true }).optional(),
     teams: z.array(TeamSchema).min(2),
     players: z.array(PlayerSchema),
     matches: z.array(MatchSchema),
@@ -256,6 +261,7 @@ export const TrackRecordSchema = z
 export const ModelExportSchema = z.object({
   modelVersion: z.string().min(1),
   trackRecord: TrackRecordSchema,
+  /** One entry per map of a match: a second entry for the same map would never be read. */
   maps: z.array(
     z
       .object({
@@ -282,7 +288,14 @@ export const ModelExportSchema = z.object({
           ctx.addIssue({ code: "custom", path: ["curve"], message: "The curve needs one value before the draft and one per recorded step" });
         }
       }),
-  ),
+  ).superRefine((maps, ctx) => {
+    const seen = new Set<string>();
+    maps.forEach((m, i) => {
+      const key = `${m.matchId}#${m.mapNumber}`;
+      if (seen.has(key)) ctx.addIssue({ code: "custom", path: [i], message: `Map ${m.mapNumber} of ${m.matchId} appears twice` });
+      seen.add(key);
+    });
+  }),
 });
 
 export type Team = z.infer<typeof TeamSchema>;

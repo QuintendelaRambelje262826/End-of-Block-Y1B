@@ -42,6 +42,7 @@ export async function PredictPage({ match, matches }: { match: MatchLite | undef
     heroStatsRanked,
     trackRecord: record,
     initial: {
+      matchId: match?.id,
       pair,
       steps,
       bestOf,

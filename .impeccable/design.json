@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T00:00:00Z",
+  "generatedAt": "2026-12-18T00:00:00Z",
   "title": "Design System: DLNS Predictor",
   "extensions": {
     "colorMeta": {
@@ -264,6 +264,11 @@
         "purpose": "Below: data table cells pad 4px, form chips 18px."
       },
       {
+        "name": "sm",
+        "value": "640px",
+        "purpose": "Below: the match header is a scoreboard of one row per team; the compact win chance's caption sits below the bar; most picked runs three cards a row. From here: team 1 | score | team 2, caption between the numbers, six cards."
+      },
+      {
         "name": "lg",
         "value": "1024px",
         "purpose": "Below: navigation on its own sideways-scrolling row."
@@ -352,6 +357,38 @@
       "description": "Series split: team 1 solid left, team 2 hatched right, 2px gap, outer ends rounded.",
       "html": "<div class=\"ds-split\" role=\"img\" aria-label=\"Series win chance: Team 1 64 percent, Team 2 36 percent\"><div class=\"ds-split-1\" style=\"flex: 64 0 0\"></div><div class=\"ds-split-2\" style=\"flex: 36 0 0\"></div></div>",
       "css": ".ds-split { display: flex; gap: 2px; height: 24px; } .ds-split-1 { border-radius: 4px 0 0 4px; background: var(--color-team-1, #338ced); } .ds-split-2 { border-radius: 0 4px 4px 0; background-color: var(--color-team-2, #e76624); background-image: repeating-linear-gradient(45deg, rgb(11 13 16 / 0.5) 0 2px, transparent 2px 6px); }"
+    },
+    {
+      "name": "Team Code",
+      "kind": "custom",
+      "refersTo": "team-code",
+      "description": "The code of a team shown on its own, outside a match: ink on line, never a team colour.",
+      "html": "<span class=\"ds-team-code\">BRL</span>",
+      "css": ".ds-team-code { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: 44px; min-width: 44px; padding: 0 4px; border-radius: 4px; background: var(--color-line, #2a313c); color: var(--color-ink, #e6edf3); font: 700 13px/1 Inter, system-ui, sans-serif; }"
+    },
+    {
+      "name": "Season Line",
+      "kind": "custom",
+      "refersTo": "season-stop",
+      "description": "One stop per finished match: W or L form chip, opponent code, score, Shift number, joined by a 2px field-border line; wraps on narrow screens.",
+      "html": "<ol class=\"ds-season\" aria-label=\"Season, one stop per match, oldest first\"><li><a class=\"ds-stop\" href=\"#\"><span class=\"ds-sr\">Shift 1, Round 1: won 2-0 against Velvet Syndicate</span><span class=\"ds-chip ds-chip-w\" aria-hidden=\"true\">W</span><span class=\"ds-stop-code\" aria-hidden=\"true\">VLV</span><span aria-hidden=\"true\">2-0</span><span class=\"ds-stop-shift\" aria-hidden=\"true\">#1</span></a></li><li><a class=\"ds-stop\" href=\"#\"><span class=\"ds-sr\">Shift 2, Round 2: lost 1-2 against Iron Wake</span><span class=\"ds-chip ds-chip-l\" aria-hidden=\"true\">L</span><span class=\"ds-stop-code\" aria-hidden=\"true\">IRW</span><span aria-hidden=\"true\">1-2</span><span class=\"ds-stop-shift\" aria-hidden=\"true\">#2</span></a></li><li><a class=\"ds-stop\" href=\"#\"><span class=\"ds-sr\">Shift 3, Round 3: won 2-1 against Night Owls</span><span class=\"ds-chip ds-chip-w\" aria-hidden=\"true\">W</span><span class=\"ds-stop-code\" aria-hidden=\"true\">NOW</span><span aria-hidden=\"true\">2-1</span><span class=\"ds-stop-shift\" aria-hidden=\"true\">#3</span></a></li></ol>",
+      "css": ".ds-season { display: flex; flex-wrap: wrap; row-gap: 8px; margin: 0; padding: 0; list-style: none; font: 400 13px/1.5 Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; } .ds-season li { position: relative; flex: none; width: 60px; } .ds-season li::before { content: \"\"; position: absolute; top: 21px; left: 0; right: 0; height: 2px; background: var(--color-field-border, #3a4250); } .ds-season li:first-child::before { left: 50%; } .ds-season li:last-child::before { right: 50%; } .ds-stop { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px 8px; border-radius: 4px; color: var(--color-ink, #e6edf3); text-decoration: none; } .ds-stop:hover { background: var(--color-raised, #1c222b); } .ds-stop:focus-visible { outline: 2px solid var(--color-ink, #e6edf3); outline-offset: 2px; } .ds-chip { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 4px; font-weight: 700; } .ds-chip-w { background: var(--color-ink, #e6edf3); color: var(--color-ground, #0e1116); } .ds-chip-l { background: var(--color-line, #2a313c); color: var(--color-ink, #e6edf3); } .ds-stop-code { font-weight: 600; } .ds-stop-shift { color: var(--color-muted, #9aa4b2); } .ds-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } @media (max-width: 480px) { .ds-chip { width: 18px; height: 18px; } }"
+    },
+    {
+      "name": "Sortable Table Header",
+      "kind": "custom",
+      "refersTo": "sort-header",
+      "description": "A 44px button inside th; the active column is ink, carries aria-sort and shows an authored SVG triangle.",
+      "html": "<table class=\"ds-table\"><thead><tr><th scope=\"col\"><button class=\"ds-sort\" type=\"button\">Hero<svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" aria-hidden=\"true\" style=\"opacity:0\"><path d=\"M6 10 2 4h8Z\" fill=\"currentColor\"/></svg></button></th><th scope=\"col\" aria-sort=\"descending\" class=\"ds-r\"><button class=\"ds-sort ds-sort-active\" type=\"button\">DLNS picked<svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 10 2 4h8Z\" fill=\"currentColor\"/></svg></button></th></tr></thead><tbody><tr><th scope=\"row\">Haze</th><td class=\"ds-r\">31 maps<span class=\"ds-muted\">, 46%</span></td></tr></tbody></table>",
+      "css": ".ds-table { width: 100%; border-collapse: separate; border-spacing: 0; font: 400 15px/1.5 Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; color: var(--color-ink, #e6edf3); } .ds-table th, .ds-table td { padding: 10px 8px; border-bottom: 1px solid var(--color-line, #2a313c); text-align: left; } .ds-table .ds-r { text-align: right; } .ds-table thead th { padding: 0; font-size: 13px; font-weight: 500; color: var(--color-muted, #9aa4b2); } .ds-sort { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 8px; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; cursor: pointer; } .ds-r .ds-sort { flex-direction: row-reverse; } .ds-sort:hover { color: var(--color-ink, #e6edf3); } .ds-sort-active { color: var(--color-ink, #e6edf3); font-weight: 600; } .ds-sort:focus-visible { outline: 2px solid var(--color-ink, #e6edf3); outline-offset: 2px; } .ds-muted { color: var(--color-muted, #9aa4b2); }"
+    },
+    {
+      "name": "Compact Win Chance",
+      "kind": "custom",
+      "refersTo": "team-badge-1",
+      "description": "The series chance on team and match pages: names with swatches, 28px percentages, the 10px split bar, the headline and the link to the Predict page.",
+      "html": "<div class=\"ds-chance\"><div class=\"ds-chance-row\"><span class=\"ds-chance-side\"><span class=\"ds-chance-name\"><span class=\"ds-sw ds-sw-1\" aria-hidden=\"true\"></span>Brass Lanterns</span><span class=\"ds-chance-num\">64%</span></span><span class=\"ds-chance-side ds-chance-end\"><span class=\"ds-chance-name\">Velvet Syndicate<span class=\"ds-sw ds-sw-2\" aria-hidden=\"true\"></span></span><span class=\"ds-chance-num\">36%</span></span></div><div class=\"ds-chance-bar\" role=\"img\" aria-label=\"Series win chance: Brass Lanterns 64 percent, Velvet Syndicate 36 percent\"><div class=\"ds-cb-1\" style=\"flex: 64 0 0\"></div><div class=\"ds-cb-2\" style=\"flex: 36 0 0\"></div></div><p class=\"ds-chance-cap\">Chance to win the series, best of 3.</p><p class=\"ds-chance-head\">Brass Lanterns are favoured to win this series.</p><p><a href=\"#\">Open the draft and the full prediction on the Predict page</a></p></div>",
+      "css": ".ds-chance { display: flex; flex-direction: column; gap: 12px; color: var(--color-ink, #e6edf3); font: 400 15px/1.5 Inter, system-ui, sans-serif; } .ds-chance p { margin: 0; } .ds-chance a { color: inherit; text-decoration: underline; text-underline-offset: 3px; } .ds-chance-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; } .ds-chance-side { display: flex; flex-direction: column; line-height: 1.25; } .ds-chance-end { align-items: flex-end; } .ds-chance-name { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--color-muted, #9aa4b2); } .ds-chance-num { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-sw { display: inline-block; width: 10px; height: 10px; border-radius: 4px; } .ds-sw-1 { background: var(--color-team-1, #338ced); } .ds-sw-2 { background-color: var(--color-team-2, #e76624); background-image: repeating-linear-gradient(45deg, rgb(11 13 16 / 0.5) 0 2px, transparent 2px 6px); } .ds-chance-bar { display: flex; gap: 2px; height: 10px; } .ds-cb-1 { border-radius: 4px 0 0 4px; background: var(--color-team-1, #338ced); } .ds-cb-2 { border-radius: 0 4px 4px 0; background-color: var(--color-team-2, #e76624); background-image: repeating-linear-gradient(45deg, rgb(11 13 16 / 0.5) 0 2px, transparent 2px 6px); } .ds-chance-cap { font-size: 13px; color: var(--color-muted, #9aa4b2); } .ds-chance-head { font-weight: 600; }"
     }
   ],
   "narrative": {
@@ -382,6 +419,11 @@
         "section": "colors"
       },
       {
+        "name": "The Team On Its Own Rule",
+        "body": "A team shown on its own, outside a match (its team page, the teams table), is drawn in ink: its code sits on a line-filled badge (TeamCode), never on blue or orange. Team colours appear only once a team is team 1 or team 2 of a match (TeamBadge, TeamSwatch, split bars). This follows from the Two Teams Rule.",
+        "section": "colors"
+      },
+      {
         "name": "The Five Sizes Rule",
         "body": "13, 15, 18, 28 and the 40 to 56px series clamp. No other text size.",
         "section": "typography"
@@ -394,6 +436,16 @@
       {
         "name": "The Calm Wrap Rule",
         "body": "Body copy and list items use pretty wrapping (no one-word last lines); headings use balanced wrapping.",
+        "section": "typography"
+      },
+      {
+        "name": "The Honest Rate Rule",
+        "body": "A DLNS rate is shown as a whole percentage only from 5 maps; below that the count stands alone (\"3 maps, won 2\"). A rate that is not zero never reads \"0%\": one map in 223 is \"<1%\". Every rate sits beside the count it comes from (ratePercent).",
+        "section": "typography"
+      },
+      {
+        "name": "The Shared Rank Rule",
+        "body": "A team's rank is its rating's place within its own division, never across divisions. Equal ratings share a rank (1, 2, 2, 4), and a team without a decided map has no rank: the rank is left out, not shown as last.",
         "section": "typography"
       },
       {
@@ -414,14 +466,19 @@
       "Do use the one 4px radius; 2px only for the solid centre of the team 2 badge.",
       "Do make every control at least 44px tall and keep the 2px ink focus ring with 2px offset.",
       "Do give inputs and selects 16px text on coarse-pointer screens.",
-      "Do label sample or thin data with a line-filled tag in plain words."
+      "Do label sample or thin data with a line-filled tag in plain words.",
+      "Do draw a team shown outside a match in ink (TeamCode); keep team colours for team 1 and team 2 of a match.",
+      "Do show a DLNS rate as a percentage only from 5 maps, always beside its count, and write \"<1%\" for a non-zero rate that rounds to 0.",
+      "Do rank teams within their division only, with equal ratings sharing a rank and unranked teams left without one."
     ],
     "donts": [
       "Don't use blue or orange for anything that is not team 1 or team 2.",
       "Don't draw team 2 as a solid fill where colour is the only cue.",
       "Don't add motion beyond hover and focus state changes.",
       "Don't put shadows on resting surfaces; an ambient shadow is only for an element floating over scrolling content.",
-      "Don't add a sixth text size, a second typeface, or a second radius."
+      "Don't add a sixth text size, a second typeface, or a second radius.",
+      "Don't colour a win or a loss with a team colour; form chips are ink for a win and line for a loss.",
+      "Don't show the model's chance for a map it learned from; the verdict appears only on test-set maps."
     ]
   }
 }

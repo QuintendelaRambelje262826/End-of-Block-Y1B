@@ -1,7 +1,7 @@
 /**
  * Dates, counts and rank names in British English. Pure, unit tested.
  */
-import type { Rank } from "./schemas";
+import type { Rank, Role } from "./schemas";
 import type { RankInfo } from "./deadlock-api";
 
 /** DLNS plays on Central European Time; the server renders that until the browser knows the viewer's zone. */
@@ -57,6 +57,29 @@ export function capitalise(text: string): string {
 /** "Brass Lanterns'", "Velvet Syndicate's" */
 export function possessive(name: string): string {
   return name.endsWith("s") ? `${name}'` : `${name}'s`;
+}
+
+/**
+ * A rate as a whole percentage, "46%", or null below `minimum` maps (build brief, section 9). A rate that is not
+ * zero never shows as "0%": one map in 223 is "<1%".
+ */
+export function ratePercent(part: number, whole: number, minimum = 5): string | null {
+  if (whole < minimum || whole === 0) return null;
+  const pct = (part / whole) * 100;
+  if (part > 0 && Math.round(pct) === 0) return "<1%";
+  if (part < whole && Math.round(pct) === 100) return ">99%";
+  return `${Math.round(pct)}%`;
+}
+
+const PLURAL_ROLE: Record<Role, string> = { brawler: "brawlers", marksman: "marksmen", mystic: "mystics", healer: "healers", assassin: "assassins" };
+
+/**
+ * What a hero list says when search and role filter leave nothing: it names the role when one is chosen, so it
+ * never blames the search for what the filter hides.
+ */
+export function noHeroesText(query: string, role: Role | "all"): string {
+  const who = role === "all" ? "heroes" : PLURAL_ROLE[role];
+  return query.trim() ? `No ${who} match "${query}".` : `No ${who} in the hero list.`;
 }
 
 /** "1st", "2nd", "3rd", "11th", "22nd" */

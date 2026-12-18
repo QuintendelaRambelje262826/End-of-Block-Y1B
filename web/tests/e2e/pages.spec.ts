@@ -40,6 +40,10 @@ test("a finished match shows every map's draft, the winner and the model's test-
   for (const n of [1, 2, 3]) await expect(page.getByRole("heading", { level: 2, name: `Map ${n}` })).toBeVisible();
   await expect(page.getByRole("heading", { name: "The model's chance" })).toHaveCount(3);
   await expect(page.getByRole("list", { name: "Brass Lanterns picks" })).toHaveCount(3);
+  // The head to head counts only earlier meetings, and the stats say they are today's.
+  await expect(page.getByRole("heading", { name: "Head to head before this match" })).toBeVisible();
+  await expect(page.getByText("Brass Lanterns led 2-1 in matches, 5-3 in maps.")).toBeVisible();
+  await expect(page.getByText("Both teams as they are now, not at the time of this match.")).toBeVisible();
 });
 
 test("a match outside the test set shows no model chance, and says why", async ({ page }) => {
@@ -90,5 +94,10 @@ test("the hero table sorts, searches and filters", async ({ page }) => {
   expect(new Set(roles)).toEqual(new Set(["Healer"]));
 
   await page.getByLabel("Search heroes").fill("zzz");
-  await expect(page.getByText('No heroes match "zzz".')).toBeVisible();
+  await expect(page.getByText('No healers match "zzz".')).toBeVisible();
+  // Haze is an assassin: with Healer chosen the message names the role, not just the search.
+  await page.getByLabel("Search heroes").fill("haze");
+  await expect(page.getByText('No healers match "haze".')).toBeVisible();
+  await page.getByRole("group", { name: "Filter by role" }).getByRole("button", { name: "All" }).click();
+  await expect(table.getByRole("rowheader", { name: "Haze" })).toBeVisible();
 });

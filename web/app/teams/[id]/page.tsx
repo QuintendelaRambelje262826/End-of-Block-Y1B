@@ -9,9 +9,9 @@ import { FormChips, RosterList } from "@/components/predict/TeamPanels";
 import { dataset } from "@/lib/data";
 import { getHeroes, getRanks, type Hero } from "@/lib/deadlock-api";
 import { DEFAULT_ORDERS, formatOf, parsePickBanOrder } from "@/lib/draft";
-import { ordinal, plural, rankName, wonLost } from "@/lib/format";
+import { ordinal, plural, rankName, ratePercent, wonLost } from "@/lib/format";
 import { predict } from "@/lib/model";
-import { divisionTables, getTeam, nextMatchOf, teamSeason, type SeasonStop } from "@/lib/queries";
+import { divisionTables, getTeam, hasMaps, nextMatchOf, teamSeason, type SeasonStop } from "@/lib/queries";
 import type { Team } from "@/lib/schemas";
 
 export const revalidate = 3600;
@@ -29,7 +29,10 @@ export async function generateMetadata({ params }: PageProps<"/teams/[id]">): Pr
   return { title: dataset.teams.find((t) => t.id === id)?.name ?? "Team" };
 }
 
-const percent = (part: number, whole: number) => (whole >= MIN_MAPS ? ` (${Math.round((part / whole) * 100)}%)` : "");
+const percent = (part: number, whole: number) => {
+  const rate = ratePercent(part, whole, MIN_MAPS);
+  return rate ? ` (${rate})` : "";
+};
 
 /** "Banned in 10 of 48 maps": one row of the ban lists, a struck icon like the draft board's bans. */
 function BanList({ items, maps, heroesById, label }: { items: { heroId: number; maps: number }[]; maps: number; heroesById: Map<number, Hero>; label: string }) {
@@ -118,12 +121,16 @@ export default async function TeamPage({ params }: PageProps<"/teams/[id]">) {
   ]);
   const heroesById = new Map(heroes.map((h) => [h.id, h]));
   const teamsById = new Map(dataset.teams.map((t) => [t.id, t]));
-  const stats = team.stats;
-  const draft = stats?.draft;
+  // A team without a decided map has no rating or record worth showing yet.
+  const stats = hasMaps(team.stats) ? team.stats : null;
+  const draft = team.stats?.draft;
   const division = divisionTables(dataset).find((d) => d.division === team.division);
   const divisionRank = division?.teams.find((t) => t.id === id)?.divisionRank;
   const season = teamSeason(dataset, id);
   const mapsPlayed = stats ? stats.maps.won + stats.maps.lost : 0;
+  // Without a decided map this season: say so for the season when older matches exist (import-data --since).
+  const playedBefore = dataset.matches.some((m) => m.team1Id === id || m.team2Id === id);
+  const emptyText = playedBefore ? "No decided DLNS maps this season yet." : "No DLNS matches in the data yet.";
   const picks = (draft?.picks ?? []).flatMap((p) => {
     const hero = heroesById.get(p.heroId);
     return hero ? [{ ...p, hero }] : [];
@@ -150,7 +157,7 @@ export default async function TeamPage({ params }: PageProps<"/teams/[id]">) {
                 <span className="text-title font-semibold tabular-nums">{stats.rating}</span>
                 {divisionRank && division ? (
                   <span className="text-muted">
-                    {ordinal(divisionRank)} of {division.teams.length} in {team.division}
+                    {ordinal(divisionRank)} of {division.ranked} in {team.division}
                   </span>
                 ) : null}
               </dd>
@@ -163,7 +170,7 @@ export default async function TeamPage({ params }: PageProps<"/teams/[id]">) {
               <dt className="text-meta text-muted">Maps won</dt>
               <dd className="flex flex-wrap items-baseline gap-x-2">
                 <span className="text-title font-semibold tabular-nums">
-                  {mapsPlayed >= MIN_MAPS ? `${Math.round((stats.maps.won / mapsPlayed) * 100)}%` : wonLost(stats.maps)}
+                  {ratePercent(stats.maps.won, mapsPlayed, MIN_MAPS) ?? wonLost(stats.maps)}
                 </span>
                 {mapsPlayed >= MIN_MAPS ? <span className="text-muted tabular-nums">{wonLost(stats.maps)}</span> : null}
               </dd>
@@ -176,7 +183,7 @@ export default async function TeamPage({ params }: PageProps<"/teams/[id]">) {
             </div>
           </dl>
         ) : (
-          <p className="text-muted">No DLNS matches in the data yet.</p>
+          <p className="text-muted">{emptyText}</p>
         )}
         {next && nextOpponent ? (
           <p>
@@ -236,7 +243,7 @@ export default async function TeamPage({ params }: PageProps<"/teams/[id]">) {
           <p className="text-muted">{season.length > 0 ? `${plural(season.length, "match", "matches")}, oldest first. Each one opens its match page.` : ""}</p>
         </div>
         {season.length > 0 ? <SeasonLine stops={season} teamsById={teamsById} /> : <p className="text-muted">No finished matches yet.</p>}
-        <p className="text-meta text-muted">DLNS rating: an Elo-style score from DLNS maps only. 1500 is average. EU and NA teams never meet, so ratings only compare teams within a division.</p>
+        <p className="text-meta text-muted">DLNS rating: an Elo-style score from DLNS maps only. 1500 is average. Teams from different divisions never meet, so ratings only compare teams within a division.</p>
       </section>
 
       {next && nextTeam1 && nextTeam2 && outcome ? (

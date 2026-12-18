@@ -73,6 +73,7 @@ export function buildDataset(data: ExportData, options: BuildOptions): Dataset {
     sample: options.sample ?? false,
     ...(latest ? { dataUpTo: latest.shift } : {}),
     generatedAt: options.generatedAt,
+    ...(options.since ? { seasonStart: options.since } : {}),
     teams: data.teams,
     players,
     matches: data.matches,

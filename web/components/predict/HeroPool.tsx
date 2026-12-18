@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { Hero, RankedHeroStats } from "@/lib/deadlock-api";
 import { currentStep, type DraftStep } from "@/lib/draft";
-import { formatCount } from "@/lib/format";
+import { formatCount, noHeroesText } from "@/lib/format";
 import { toPercent } from "@/lib/probability";
 import type { Role, Team } from "@/lib/schemas";
 
@@ -129,7 +129,7 @@ export function HeroPool(props: {
             })}
           </div>
         ) : (
-          <p className="text-muted">{`No heroes match "${query}".`}</p>
+          <p className="text-muted">{noHeroesText(query, role)}</p>
         )}
         {selected ? (
           <HeroDetail

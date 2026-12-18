@@ -48,6 +48,13 @@ describe("getMatch", () => {
     expect(detail.match.maps[0].steps).toHaveLength(18);
     expect(detail.headToHead.matches).toEqual([3, 1]);
   });
+  it("only counts meetings before the match, never the match itself", () => {
+    expect(getMatch(dataset, "sample-shift-48")!.headToHead).toEqual({ matches: [0, 0], maps: [0, 0], meetings: [] });
+    // Before Shift #63: Brass Lanterns won #48 and #59, Velvet Syndicate won #54.
+    const h = getMatch(dataset, "sample-shift-63")!.headToHead;
+    expect(h.matches).toEqual([2, 1]);
+    expect(h.meetings.map((m) => m.shift)).toEqual(["Shift #59", "Shift #54", "Shift #48"]);
+  });
   it("is undefined for an unknown match", () => {
     expect(getMatch(dataset, "nope")).toBeUndefined();
   });

@@ -3,7 +3,7 @@ import { TeamSwatch } from "@/components/marks";
 import { OFFLINE_TEXT, SplitBar } from "@/components/predict/WinChanceCard";
 import { doneCount } from "@/lib/draft";
 import type { PredictOutcome } from "@/lib/model";
-import { seriesChanceOf, tooLittleData } from "@/lib/prediction";
+import { LOW_DATA_MAPS, seriesChanceOf, tooLittleData } from "@/lib/prediction";
 import { mapConfidenceLine, percentPair, seriesHeadline } from "@/lib/probability";
 import type { Team } from "@/lib/schemas";
 import type { MatchLite } from "@/lib/teams";
@@ -35,6 +35,8 @@ export function ChanceSummary({ match, team1, team2, outcome }: { match: MatchLi
       </div>
     );
   }
+  const counts = p.dataCounts;
+  const fewest = counts.team1Maps <= counts.team2Maps ? { team: team1, maps: counts.team1Maps } : { team: team2, maps: counts.team2Maps };
   const score = match.score ?? ([0, 0] as const);
   const [s1, s2] = percentPair(seriesChanceOf(p, match.bestOf, score));
   const [m1, m2] = percentPair(p.pTeam1Map);
@@ -45,6 +47,15 @@ export function ChanceSummary({ match, team1, team2, outcome }: { match: MatchLi
   const draftState = !map ? "" : done === 0 ? "before the draft" : done === map.steps.length ? "after the draft" : `after ${done} of ${map.steps.length} draft steps`;
   return (
     <div className="flex flex-col gap-3">
+      {fewest.maps < LOW_DATA_MAPS ? (
+        // The same caveat as the Predict page's card (build brief, section 10).
+        <p className="flex flex-wrap items-center gap-2">
+          <span className="rounded bg-line px-2 py-0.5 text-meta font-semibold">Low data</span>
+          <span className="text-muted">
+            {fewest.team.name} have only {fewest.maps} DLNS {fewest.maps === 1 ? "map" : "maps"}, so treat this as a rough guess.
+          </span>
+        </p>
+      ) : null}
       <div className="flex items-end justify-between gap-4">
         <span className="flex flex-col leading-tight">
           <span className="inline-flex items-center gap-1.5 text-meta text-muted">

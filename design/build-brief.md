@@ -35,7 +35,7 @@ phone or second tab during the draft. **Also:** hackathon judges and BUas assess
 | Priority | Pages |
 |---|---|
 | Must, before the deadline | **Predict** (`/`, fully designed), **Track record** (`/track-record`, reuses the panel), **About** (`/about`: method, sources, disclaimer) |
-| Next, if time allows | Teams, team detail, Heroes, Matches: built from the same components and tokens |
+| Built on 18 December 2026 | Teams, a page per team, Matches, a page per match, a Predict page per open match (`/predict/[id]`), Heroes: from the same components and tokens; surface briefs in `.impeccable/surfaces/` |
 | Not now | Accounts, a spoiler-free mode, community votes, live in-game stats, anything that looks like betting |
 
 ## 3. Stack: the same as JIJ Werkplezier
@@ -170,7 +170,9 @@ type TrackRecord = {
 **Fallback export.** Without a live service, Person C exports `data/model-export.json`: the track
 record, and per map the recorded draft's heroes in step order, team 1's map chance before the
 draft and after every step, the likely range for the last step, the reasons before the draft, the
-data counts, and suggestions keyed by the number of done steps. The schema is `ModelExportSchema`
+data counts, and suggestions keyed by the number of done steps. A finished map the model was not
+trained on carries `"inTestSet": true`: only those maps show the model's chance next to the result on
+the match pages. A what-if between two teams (no `matchId`) only uses maps of open matches. The schema is `ModelExportSchema`
 in `web/lib/schemas.ts`; `web/data/sample/model-export.json` is a filled-in example.
 
 **Example request and answer** (the sample numbers from the design):
@@ -198,7 +200,7 @@ POST {MODEL_URL}/predict
 |---|---|---|
 | `GET /api/heroes` | heroes with id, name, role, portrait URLs | From the Deadlock API, cached for a day |
 | `GET /api/teams`, `/api/teams/[id]` | teams, records, form, comfort heroes, roster with ranks | Computed from `data/dlns.json` (`lib/queries.ts`); `404 {"error":"not_found"}` for an unknown id |
-| `GET /api/matches`, `/api/matches/[id]` | matches with drafts and head to head | `?status=upcoming` or `?status=finished` (`400` otherwise); the list leaves drafts out, the detail has them |
+| `GET /api/matches`, `/api/matches/[id]` | matches with drafts, and the head to head before the match | `?status=upcoming` or `?status=finished` (`400` otherwise); the list leaves drafts out, the detail has them |
 | `POST /api/predict` | `Prediction` | Proxies `MODEL_URL/predict`, 3 second timeout, falls back to the export. `400` for a malformed request; `503 {"error":"model_unavailable","detail":...}` on failure, with `detail` `"unavailable"` (service down) or `"not_covered"` (no win chance for this draft in the export) |
 | `GET /api/track-record` | `TrackRecord` | Cached; recomputed when the model changes |
 

@@ -2,9 +2,13 @@
  * The site's only door to Person C's model. Route handlers and server components call `predict`; the browser
  * never talks to MODEL_URL directly (build brief, section 12).
  */
-import { modelExport } from "./data";
+import { dataset, modelExport } from "./data";
 import { lookupExport } from "./fallback";
 import { PredictionSchema, TrackRecordSchema, type Prediction, type PredictRequest, type TrackRecord } from "./schemas";
+import { isFinished } from "./teams";
+
+/** Matches not finished yet: the only ones a what-if may take a chance from (lib/fallback.ts). */
+const openMatchIds = new Set(dataset.matches.filter((m) => !isFinished(m)).map((m) => m.id));
 
 export type PredictOutcome =
   | { ok: true; prediction: Prediction; source: "model" | "export" }
@@ -47,10 +51,10 @@ export async function predict(req: PredictRequest, options: { revalidate?: numbe
       console.error("Model service unreachable", error instanceof Error ? error.message : error);
     }
     // The service failed: the export may still cover a recorded draft.
-    const fromExport = lookupExport(modelExport, req);
+    const fromExport = lookupExport(modelExport, req, openMatchIds);
     return "prediction" in fromExport ? { ok: true, prediction: fromExport.prediction, source: "export" } : { ok: false, reason: "unavailable" };
   }
-  const fromExport = lookupExport(modelExport, req);
+  const fromExport = lookupExport(modelExport, req, openMatchIds);
   if ("prediction" in fromExport) return { ok: true, prediction: fromExport.prediction, source: "export" };
   return { ok: false, reason: fromExport.miss === "no_pair" ? "no_pair" : "not_covered" };
 }

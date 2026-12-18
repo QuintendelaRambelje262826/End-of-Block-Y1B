@@ -12,7 +12,8 @@ import { dataset, modelExport } from "@/lib/data";
 import { getHeroes, getRanks } from "@/lib/deadlock-api";
 import { currentStep, doneCount, formatOf } from "@/lib/draft";
 import { predict } from "@/lib/model";
-import { percentPair, frequencyPhrase } from "@/lib/probability";
+import { mapVerdict } from "@/lib/prediction";
+import { percentPair } from "@/lib/probability";
 import { getMatch, lite, testSetChance, type MapChance } from "@/lib/queries";
 import type { Team } from "@/lib/schemas";
 import { currentMapOf, isFinished } from "@/lib/teams";
@@ -36,7 +37,8 @@ export async function generateMetadata({ params }: PageProps<"/matches/[id]">): 
  * The model's chance next to what happened, for a finished map. Only test-set maps show a chance: on a map the
  * model learned from, its chance would flatter it.
  */
-function ModelVerdict({ chance, winner, team1, team2 }: { chance: MapChance | undefined; winner: Side; team1: Team; team2: Team }) {
+function ModelVerdict(props: { chance: MapChance | undefined; winner: Side; team1: Team; team2: Team; draftSteps: number }) {
+  const { chance, winner, team1, team2 } = props;
   if (!chance) {
     return (
       <p className="text-muted">
@@ -44,23 +46,7 @@ function ModelVerdict({ chance, winner, team1, team2 }: { chance: MapChance | un
       </p>
     );
   }
-  const [b1, b2] = percentPair(chance.before);
   const [a1, a2] = percentPair(chance.after);
-  const winnerTeam = winner === 1 ? team1 : team2;
-  const favouriteSide: Side | null = a1 === a2 ? null : a1 > a2 ? 1 : 2;
-  const favourite = favouriteSide === 1 ? team1 : team2;
-  const winnerPct = winner === 1 ? a1 : a2;
-  const favouritePct = favouriteSide === 1 ? a1 : a2;
-  const before = favouriteSide === 1 ? b1 : b2;
-  const change = favouritePct > before ? `up from ${before}%` : favouritePct < before ? `down from ${before}%` : "the same as";
-  const drafted =
-    favouriteSide === null
-      ? "After the draft, the model had the map even."
-      : `After the draft, the model gave ${favourite.name} ${favouritePct}%, ${change} before it.`;
-  let verdict: string;
-  if (favouriteSide === null) verdict = `The model called it a coin flip; ${winnerTeam.name} won.`;
-  else if (favouriteSide === winner) verdict = `${winnerTeam.name} won, as the model expected.`;
-  else verdict = `${winnerTeam.name} won as the underdog, with ${winnerPct}%: the model expects that about ${frequencyPhrase(winnerPct / 100, { one: "map", many: "maps" })}.`;
   return (
     <div className="flex flex-col gap-2.5 rounded bg-raised p-4">
       <h3 className="text-body font-semibold">The model&apos;s chance</h3>
@@ -75,9 +61,7 @@ function ModelVerdict({ chance, winner, team1, team2 }: { chance: MapChance | un
         </span>
       </div>
       <SplitBar left={a1} height="h-2.5" />
-      <p>
-        {drafted} {verdict}
-      </p>
+      <p>{mapVerdict({ ...chance, draftSteps: props.draftSteps, winner, names: [team1.name, team2.name] })}</p>
       <p className="text-meta text-muted">
         A test-set map: the model never saw it while learning. <Link href="/track-record">How often the model is right</Link>
       </p>
@@ -112,6 +96,8 @@ export default async function MatchPage({ params }: PageProps<"/matches/[id]">) 
   const maps = [...match.maps].sort((a, b) => a.mapNumber - b.mapNumber);
   const doneSteps = current ? doneCount(current.steps) : 0;
   const draftState = !current ? "" : doneSteps === 0 ? "draft not started" : doneSteps === current.steps.length ? "draft complete" : "draft in progress";
+  // Not started: no map won and no draft step done yet.
+  const started = score[0] + score[1] > 0 || match.maps.some((m) => m.winner !== undefined || doneCount(m.steps) > 0);
 
   const side = (s: Side, team: Team, stacked = false) => (
     <div className={`flex min-w-0 items-center gap-3 ${s === 2 && !stacked ? "flex-row-reverse text-right" : ""}`}>
@@ -156,7 +142,7 @@ export default async function MatchPage({ params }: PageProps<"/matches/[id]">) 
         </div>
         <div className="hidden grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 sm:grid">
           {side(1, team1)}
-          <span className="text-series leading-none font-bold tabular-nums">
+          <span className="text-number leading-none font-bold tabular-nums">
             <span className="sr-only">Score: </span>
             {score[0]}-{score[1]}
           </span>
@@ -165,9 +151,9 @@ export default async function MatchPage({ params }: PageProps<"/matches/[id]">) 
         <p className="text-title font-semibold">
           {winner
             ? `${(winner === 1 ? team1 : team2).name} won ${Math.max(score[0], score[1])}-${Math.min(score[0], score[1])}.`
-            : current
+            : current && started
               ? `Series ${score[0]} to ${score[1]}, map ${current.mapNumber} of ${match.bestOf}, ${draftState}.`
-              : "Not played yet."}
+              : "Not started yet."}
         </p>
         <SampleNotice />
       </section>
@@ -183,6 +169,10 @@ export default async function MatchPage({ params }: PageProps<"/matches/[id]">) 
 
       {maps.map((map) => {
         const isCurrent = current?.mapNumber === map.mapNumber;
+        const done = doneCount(map.steps);
+        // The current map's state, for its header.
+        const currentState =
+          map.steps.length === 0 ? "No draft recorded yet" : done === 0 ? "Draft not started" : done === map.steps.length ? "Draft complete, map being played" : "Being drafted now";
         const bans = map.steps.filter((s) => s.action === "ban").length / 2;
         const winnerTeam = map.winner ? (map.winner === 1 ? team1 : team2) : undefined;
         const note = (s: Side) =>
@@ -194,12 +184,16 @@ export default async function MatchPage({ params }: PageProps<"/matches/[id]">) 
                 Map {map.mapNumber}
               </h2>
               <p className="text-muted">
-                {winnerTeam ? `${winnerTeam.name} won. ` : isCurrent ? "Being drafted now. " : ""}
+                {winnerTeam ? `${winnerTeam.name} won. ` : isCurrent ? `${currentState}. ` : ""}
                 {map.steps.length > 0 ? `${bans} bans per team, ${map.steps.length} steps.` : ""}
               </p>
             </div>
-            {map.winner ? <ModelVerdict chance={testSetChance(modelExport, match, map.mapNumber)} winner={map.winner} team1={team1} team2={team2} /> : null}
-            {map.steps.length > 0 ? (
+            {map.winner ? (
+              <ModelVerdict chance={testSetChance(modelExport, match, map.mapNumber)} winner={map.winner} team1={team1} team2={team2} draftSteps={map.steps.length > 0 ? map.steps.length : done} />
+            ) : null}
+            {isCurrent && done === 0 && map.steps.length > 0 ? (
+              <p className="text-muted">The draft has not started yet.</p>
+            ) : map.steps.length > 0 ? (
               <div className="grid grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-8 board:grid-cols-2">
                 <TeamDraft side={1} team={team1} steps={map.steps} current={isCurrent ? currentStep(map.steps) : undefined} heroesById={heroesById} note={note(1)} />
                 <TeamDraft side={2} team={team2} steps={map.steps} current={isCurrent ? currentStep(map.steps) : undefined} heroesById={heroesById} note={note(2)} />
@@ -219,6 +213,7 @@ export default async function MatchPage({ params }: PageProps<"/matches/[id]">) 
         players={dataset.players}
         ranks={ranks}
         h2h={headToHead}
+        beforeMatch={finished}
       />
     </>
   );

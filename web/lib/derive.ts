@@ -24,29 +24,31 @@ function inScope(m: Pick<Match, "start">, options: DeriveOptions) {
 }
 
 /**
- * Every decided map, oldest first. Map winners are used when the data has them. A match with only a series
- * score (older records) counts its maps from the score; their order inside the match is unknown, so they
- * alternate, starting with the winner.
+ * Every decided map, oldest first. Map winners are used when the data has them. Maps the score counts but the
+ * data leaves out (older records with only a series score, or a partial map list) are filled in from the score;
+ * their order inside the match is unknown, so they alternate, starting with the team that won more of them.
+ * When the map winners and the score disagree, the map winners count.
  */
 export function decidedMaps(matches: readonly Match[], options: DeriveOptions = {}): MapOutcome[] {
   const out: MapOutcome[] = [];
   for (const m of matches) {
     if (!inScope(m, options)) continue;
-    const withWinner = m.maps.filter((map) => map.winner !== undefined).sort((a, b) => a.mapNumber - b.mapNumber);
-    if (withWinner.length > 0) {
-      withWinner.forEach((map, i) => out.push({ matchId: m.id, start: m.start, order: i, team1Id: m.team1Id, team2Id: m.team2Id, winner: map.winner! }));
-    } else if (m.score) {
-      let [left1, left2] = m.score;
-      const first: 1 | 2 = left1 >= left2 ? 1 : 2;
-      let next: 1 | 2 = first;
-      for (let i = 0; left1 + left2 > 0; i++) {
-        if ((next === 1 && left1 === 0) || (next === 2 && left2 === 0)) next = next === 1 ? 2 : 1;
-        out.push({ matchId: m.id, start: m.start, order: i, team1Id: m.team1Id, team2Id: m.team2Id, winner: next });
-        if (next === 1) left1 -= 1;
-        else left2 -= 1;
-        next = next === 1 ? 2 : 1;
-      }
+    const winners: (1 | 2)[] = m.maps
+      .filter((map) => map.winner !== undefined)
+      .sort((a, b) => a.mapNumber - b.mapNumber)
+      .map((map) => map.winner!);
+    let left1 = m.score ? m.score[0] - winners.filter((w) => w === 1).length : 0;
+    let left2 = m.score ? m.score[1] - winners.filter((w) => w === 2).length : 0;
+    if (left1 < 0 || left2 < 0) left1 = left2 = 0;
+    let next: 1 | 2 = left1 >= left2 ? 1 : 2;
+    while (left1 + left2 > 0) {
+      if ((next === 1 && left1 === 0) || (next === 2 && left2 === 0)) next = next === 1 ? 2 : 1;
+      winners.push(next);
+      if (next === 1) left1 -= 1;
+      else left2 -= 1;
+      next = next === 1 ? 2 : 1;
     }
+    winners.forEach((winner, i) => out.push({ matchId: m.id, start: m.start, order: i, team1Id: m.team1Id, team2Id: m.team2Id, winner }));
   }
   return out.sort((a, b) => a.start.localeCompare(b.start) || a.matchId.localeCompare(b.matchId) || a.order - b.order);
 }
@@ -115,11 +117,25 @@ function byMaps<T extends { heroId: number; maps: number; won?: number }>(list: 
   return list.sort((x, y) => y.maps - x.maps || (y.won ?? 0) - (x.won ?? 0) || x.heroId - y.heroId);
 }
 
-/** Records, last five, DLNS rating and rank, and comfort heroes for every team. */
-export function deriveTeamStats(teams: readonly Pick<Team, "id">[], matches: readonly Match[], options: DeriveOptions = {}): Record<string, TeamStats> {
+/**
+ * Records, last five, DLNS rating and rank, and comfort heroes for every team. The rank is within the team's
+ * division, because divisions never play each other; teams without a decided map share the rank after the rest.
+ */
+export function deriveTeamStats(
+  teams: readonly (Pick<Team, "id"> & { division?: string })[],
+  matches: readonly Match[],
+  options: DeriveOptions = {},
+): Record<string, TeamStats> {
   const maps = decidedMaps(matches, options);
   const rounded = new Map([...ratings(teams, maps).entries()].map(([id, value]) => [id, Math.round(value)]));
-  const ranks = ratingRanks(rounded);
+  const played = new Set(maps.flatMap((m) => [m.team1Id, m.team2Id]));
+  const ranks = new Map<string, number>();
+  for (const division of new Set(teams.map((t) => t.division))) {
+    const members = teams.filter((t) => t.division === division);
+    const ranked = members.filter((t) => played.has(t.id));
+    for (const [id, rank] of ratingRanks(new Map(ranked.map((t) => [t.id, rounded.get(t.id) ?? RATING_START])))) ranks.set(id, rank);
+    for (const t of members) if (!played.has(t.id)) ranks.set(t.id, ranked.length + 1);
+  }
   const finished = matches.filter((m) => inScope(m, options) && m.score && isFinished(m)).sort((a, b) => a.start.localeCompare(b.start));
 
   const result: Record<string, TeamStats> = {};

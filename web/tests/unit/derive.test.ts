@@ -146,3 +146,17 @@ describe("the draft fingerprint", () => {
     ]);
   });
 });
+
+describe("a partial map list", () => {
+  it("fills the maps the data leaves out from the score", () => {
+    const partial = { ...season[0], id: "partial", bestOf: 3 as const, score: [2, 1] as [number, number], maps: [{ ...season[0].maps[0], mapNumber: 1, winner: 1 as const }] };
+    const maps = decidedMaps([partial]);
+    expect(maps.map((m) => m.winner).sort()).toEqual([1, 1, 2]);
+    const stats = deriveTeamStats(teams, [partial]);
+    expect(stats[partial.team1Id].maps).toEqual({ won: 2, lost: 1 });
+  });
+  it("trusts the map winners when the score disagrees", () => {
+    const odd = { ...season[0], id: "odd", score: [0, 2] as [number, number] };
+    expect(decidedMaps([odd]).map((m) => m.winner)).toEqual(decidedMaps([{ ...season[0], score: undefined }]).map((m) => m.winner));
+  });
+});

@@ -4,10 +4,11 @@ The Next.js app of Person B's part. It builds the chosen design
 ([../design/chosen/](../design/chosen/)) to the spec in
 [../design/build-brief.md](../design/build-brief.md).
 
-**Status (16 December 2026): milestone 1 of the build brief is done.** Every section of the
-Predict page works, with the design's sample data (fictional teams), plus the Track record, About,
-Teams, Heroes and Matches pages. Real DLNS data (milestone 2) and the live model (milestone 3)
-plug into the places described below.
+**Status (18 December 2026): milestone 1 of the build brief is done, and the other pages are
+finished.** Every section of the Predict page works, plus the Track record and About pages, the
+Teams list with a page per team, the Matches list with a page per match, a Predict page per open
+match, and the Heroes table. All of it runs on a fictional sample season until the real DLNS data
+(milestone 2) and the live model (milestone 3) plug into the places described below.
 
 ## Run it
 
@@ -32,6 +33,7 @@ Open http://localhost:3000. Other scripts:
 | `test` | Vitest unit tests (`tests/unit`) |
 | `test:e2e` | Playwright end-to-end and axe tests (`tests/e2e`) against the production build: run `build` first |
 | `import-data` | Turns Person A's export into `data/dlns.json` ([data/README.md](data/README.md)) |
+| `make-sample` | Writes the fictional sample season in `data/sample/` (seeded, so the same every run) |
 
 Playwright uses your installed Chrome, as in JIJ. To use another Chromium, set
 `PLAYWRIGHT_CHROMIUM_PATH` to its executable.
@@ -40,7 +42,8 @@ Playwright uses your installed Chrome, as in JIJ. To use another Chromium, set
 
 | Path | What |
 |---|---|
-| `app/page.tsx` | Predict page (server): loads the data and the first prediction |
+| `app/page.tsx`, `app/predict/[id]/page.tsx` | Predict page for the next match, and for any open match; both render `components/predict/PredictPage.tsx` |
+| `app/teams/`, `app/matches/`, `app/heroes/` | Teams list and team page (draft fingerprint), Matches list and match page, Heroes table (`components/HeroTable.tsx`) |
 | `components/predict/PredictView.tsx` | The page's state: teams, format, draft simulator, prediction requests |
 | `components/predict/*` | One file per section of the design (brief, section 8) |
 | `components/TrackRecordPanel.tsx` | "How sure is the model?", also on `/track-record` |
@@ -51,7 +54,7 @@ Playwright uses your installed Chrome, as in JIJ. To use another Chromium, set
 | `lib/model.ts`, `lib/fallback.ts` | The only door to the model, with the JSON fallback |
 | `lib/deadlock-api.ts` | Heroes, ranks and ranked win rates, cached for a day, with fallbacks |
 | `lib/derive.ts`, `lib/importer.ts`, `scripts/import-data.ts` | Milestone 2: stats from the match history, and the import of Person A's export |
-| `data/sample/` | Sample dataset and model export with the design's numbers |
+| `data/sample/`, `scripts/make-sample.ts` | Fictional sample season and model export, written through the real import code |
 | `data/*.fallback.json` | Hero and rank names with image URLs, used when the Deadlock API is down |
 
 ## How the data gets in
@@ -95,10 +98,14 @@ Playwright uses your installed Chrome, as in JIJ. To use another Chromium, set
 * **Contract changes.** `pTeam1Series` is optional (the site derives it), suggestions are a list per
   team with `when: "now" | "next"`, and the track record sends counts so the site computes the
   95% Wilson ranges itself. The brief's section 5 has the details.
-* **Sample data fixes.** 18 December 2026 is a Friday (the design said Thursday). The design's
-  calibration bins added up to 71 correct maps while its accuracy said 75 (67%); the bins now add
-  up. Brass Lanterns' average rank is computed from the roster: Phantom 5, not the design's
-  Phantom 4.
+* **Sample data fixes.** 18 December 2026 is a Friday (the design said Thursday). Brass Lanterns'
+  average rank is computed from the roster: Phantom 5, not the design's Phantom 4.
+* **A generated sample season (18 December).** The team and match pages needed more than two teams,
+  so `scripts/make-sample.ts` writes a seeded, fictional season of 12 teams through the real import
+  code. The semifinal, its draft, its 61% map and 64% series chances and the four earlier meetings
+  stay as designed; the team numbers around them are now derived (Brass Lanterns rated 1655, not the
+  design's 1612), and the track record is computed from 177 test-set maps: right on 67%, against 64%
+  for "team 1 always wins".
 * **Team 2 badge.** The hatch runs round a solid middle so the code stays readable.
 * **Layout after the finish review.** The page container is 1280px of content plus padding, as in
   the design. On phones the navigation scrolls sideways and the controls share one row, so the win

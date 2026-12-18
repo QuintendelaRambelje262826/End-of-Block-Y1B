@@ -4,7 +4,7 @@ import { LocalTime } from "@/components/LocalTime";
 import { TeamSwatch } from "@/components/marks";
 import { PageIntro } from "@/components/PageIntro";
 import { dataset } from "@/lib/data";
-import { formatDay } from "@/lib/format";
+import { formatDay, plural } from "@/lib/format";
 import { listMatches } from "@/lib/queries";
 import type { Team } from "@/lib/schemas";
 import type { MatchLite } from "@/lib/teams";
@@ -94,7 +94,7 @@ export default function MatchesPage() {
           <h2 id="results-h" className="text-title font-semibold">
             Results
           </h2>
-          <p className="text-muted">{finished.length} matches, newest first. The winner is in bold.</p>
+          {finished.length > 0 ? <p className="text-muted">{plural(finished.length, "match", "matches")}, newest first. The winner is in bold.</p> : null}
         </div>
         {shifts.map((group) => (
           <div key={group.shift} className="flex flex-col gap-1">

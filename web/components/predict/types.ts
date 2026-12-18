@@ -16,6 +16,8 @@ export type PredictData = {
   heroStatsRanked: RankedHeroStats | null;
   trackRecord: TrackRecord;
   initial: {
+    /** The match the page was opened for (/predict/[id], or the next match on /); it stays chosen until the teams change. */
+    matchId?: string;
     /** a and b are team 1 and team 2 as the model sees them; `flipped` shows them the other way round. */
     pair: Pair;
     steps: DraftStep[];

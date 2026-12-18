@@ -8,12 +8,16 @@ import { mirrorPrediction } from "./prediction";
 /** Why the export has no answer: no map for these teams at all, or a draft that differs from the recorded one. */
 export type ExportMiss = "no_pair" | "draft_differs";
 
-export function lookupExport(exp: ModelExport, req: PredictRequest): { prediction: Prediction } | { miss: ExportMiss } {
+/**
+ * The export's answer for a request. A request with a match id only looks at that match. A what-if (no match id)
+ * only looks at open matches (`openMatchIds`): a finished map's chances describe the teams as they were then, and
+ * may come from maps the model learned from.
+ */
+export function lookupExport(exp: ModelExport, req: PredictRequest, openMatchIds: ReadonlySet<string> = new Set()): { prediction: Prediction } | { miss: ExportMiss } {
   let pairSeen = false;
   for (const map of exp.maps) {
-    // With a match id, only that match's maps count; teams often meet more than once. Without one (a what-if),
-    // finished test-set maps don't count: their chances describe the teams as they were then.
-    if (req.matchId ? map.matchId !== req.matchId : map.inTestSet) continue;
+    // Teams often meet more than once: with a match id only that match counts, without one only open matches.
+    if (req.matchId ? map.matchId !== req.matchId : !openMatchIds.has(map.matchId)) continue;
     if (map.mapNumber !== req.mapNumber) continue;
     const same = map.team1Id === req.team1Id && map.team2Id === req.team2Id;
     const flipped = map.team1Id === req.team2Id && map.team2Id === req.team1Id;
@@ -46,7 +50,7 @@ export function lookupExport(exp: ModelExport, req: PredictRequest): { predictio
   return { miss: pairSeen ? "draft_differs" : "no_pair" };
 }
 
-export function predictionFromExport(exp: ModelExport, req: PredictRequest): Prediction | undefined {
-  const result = lookupExport(exp, req);
+export function predictionFromExport(exp: ModelExport, req: PredictRequest, openMatchIds?: ReadonlySet<string>): Prediction | undefined {
+  const result = lookupExport(exp, req, openMatchIds);
   return "prediction" in result ? result.prediction : undefined;
 }

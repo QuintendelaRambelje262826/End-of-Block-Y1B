@@ -51,6 +51,20 @@ export function findOpenMatch<T extends Pick<Match, "start" | "bestOf" | "score"
   return undefined;
 }
 
+/**
+ * The open match the Predict page shows for a pair of teams (team 1 and team 2 as the model sees them). The page's
+ * own match wins while the pair is still its two teams in its order; otherwise the earliest open match.
+ */
+export function resolveOpenMatch<T extends Pick<Match, "id" | "start" | "bestOf" | "score" | "team1Id" | "team2Id">>(
+  matches: readonly T[],
+  pair: { a: string; b: string },
+  pinnedId: string | undefined,
+): { match: T; flipped: boolean } | undefined {
+  const pinned = pinnedId ? matches.find((m) => m.id === pinnedId && !isFinished(m)) : undefined;
+  if (pinned && pinned.team1Id === pair.a && pinned.team2Id === pair.b) return { match: pinned, flipped: false };
+  return findOpenMatch(matches, pair.a, pair.b);
+}
+
 export type Meeting = { id: string; start: string; shift: string; winnerId: string; winnerMaps: number; loserMaps: number };
 
 export type HeadToHead = {

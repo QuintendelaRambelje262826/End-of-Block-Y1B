@@ -2,8 +2,8 @@
 
 | File | What | Made by |
 |---|---|---|
-| `sample/dlns.json` | Sample dataset with fictional teams, the numbers of the chosen design | By hand |
-| `sample/model-export.json` | Sample model export: win chances for the sample draft, step by step, and a track record | By hand |
+| `sample/dlns.json` | Sample season with 12 fictional teams and 115 matches, every map drafted; keeps the semifinal and the numbers of the chosen design | `pnpm make-sample` (seeded, the same every run) |
+| `sample/model-export.json` | Sample model export: the semifinal's draft step by step, a chance for 177 finished test-set maps, and the track record computed from them | `pnpm make-sample` |
 | `heroes.fallback.json`, `ranks.fallback.json` | Hero and rank names with image URLs (no images), for when the Deadlock API is down | From the Deadlock API |
 | `dlns.json` | The real dataset (not there yet) | `pnpm import-data` from Person A's export |
 
@@ -55,7 +55,7 @@ rule below and says which field is wrong; nothing is written then.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `mapNumber` | 1 to 5 | yes | Order in the series |
+| `mapNumber` | 1 to 5, at most `bestOf`, once per match | yes | Order in the series |
 | `format` | `"2-ban"` or `"3-ban"` | yes | 16 or 18 steps in `pick_ban_order` |
 | `steps` | list, below | yes | The whole draft in order; empty if unknown |
 | `winner` | 1 or 2 | no | `winner`, as team 1 or team 2 of the match. Leave out while the map is not finished |
@@ -78,6 +78,7 @@ Build them from `pick_ban_order` (for example `"ban1,ban2,pick1,..."`) together 
 * A match has two different teams, and no score above the maps needed to win.
 * A draft has exactly 16 steps (2 bans each) or 18 (3 bans each), numbered 1 upwards, 6 picks per team.
 * Done steps come first (a draft never skips a step), and a hero appears at most once per map.
+* Each map number appears once per match, and none is above the match's `bestOf`.
 
 ### What the site works out itself
 
@@ -85,6 +86,9 @@ Build them from `pick_ban_order` (for example `"ban1,ban2,pick1,..."`) together 
   average) and its rank, and each team's three most picked heroes (`lib/derive.ts`).
 * `heroStats`: maps picked and won per hero, DLNS only.
 * `dataUpTo`: the Shift of the latest finished match, shown in the top bar.
+* `seasonStart`: the `--since` date, when given; the team pages' season line starts there, like the stats.
+* `draftedMaps` and each team's `draft`: picks, bans and bans against, counted over decided maps with a
+  recorded draft; the denominators for every pick and ban rate.
 
 ## Running the import
 

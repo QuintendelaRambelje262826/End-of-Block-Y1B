@@ -27,28 +27,46 @@ export function FormChips({ form }: { form: readonly ("W" | "L")[] }) {
   );
 }
 
-function headToHeadSentence(h: HeadToHead, team1: Team, team2: Team) {
+function headToHeadSentence(h: HeadToHead, team1: Team, team2: Team, beforeMatch: boolean) {
   const [a, b] = h.matches;
   const [x, y] = h.maps;
-  if (a + b === 0) return "They have not met in DLNS yet.";
-  if (a > b) return `${team1.name} lead ${a}-${b} in matches, ${x}-${y} in maps.`;
-  if (b > a) return `${team2.name} lead ${b}-${a} in matches, ${y}-${x} in maps.`;
-  return `Level at ${a}-${b} in matches, ${x}-${y} in maps.`;
+  if (a + b === 0) return beforeMatch ? "They had not met in DLNS before this match." : "They have not met in DLNS yet.";
+  const lead = beforeMatch ? "led" : "lead";
+  if (a > b) return `${team1.name} ${lead} ${a}-${b} in matches, ${x}-${y} in maps.`;
+  if (b > a) return `${team2.name} ${lead} ${b}-${a} in matches, ${y}-${x} in maps.`;
+  return `${beforeMatch ? "They were level" : "Level"} at ${a}-${b} in matches, ${x}-${y} in maps.`;
 }
 
-/** One plain table: team 1 value, the stat, team 2 value (build brief, 6.8), then the head to head. */
-export function TeamComparison(props: { team1: Team; team2: Team; stats1?: TeamStats; stats2?: TeamStats; players: Player[]; ranks: RankInfo[]; h2h: HeadToHead }) {
+/**
+ * One plain table: team 1 value, the stat, team 2 value (build brief, 6.8), then the head to head. On the page of
+ * a finished match, `beforeMatch` says that the stats are today's and the head to head counts earlier meetings.
+ */
+export function TeamComparison(props: {
+  team1: Team;
+  team2: Team;
+  stats1?: TeamStats;
+  stats2?: TeamStats;
+  players: Player[];
+  ranks: RankInfo[];
+  h2h: HeadToHead;
+  beforeMatch?: boolean;
+}) {
   const { team1, team2, stats1, stats2 } = props;
   const avg1 = averageRank(props.players.filter((p) => p.teamId === team1.id));
   const avg2 = averageRank(props.players.filter((p) => p.teamId === team2.id));
   const mapsPct = (s?: TeamStats) => (s && s.maps.won + s.maps.lost >= MIN_MAPS ? `${Math.round((s.maps.won / (s.maps.won + s.maps.lost)) * 100)}%` : "");
   const statRow = "text-center text-meta font-medium text-muted";
+  // A rating and its rank only mean something once a team has a decided map.
+  const rated = (s: TeamStats) => s.maps.won + s.maps.lost > 0;
   const none = <span className="text-muted">No data</span>;
   return (
     <section aria-labelledby="cmp-h" className="section-x-sm flex flex-col gap-3 rounded bg-surface py-6">
-      <h2 id="cmp-h" className="text-title font-semibold">
-        Team comparison
-      </h2>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h2 id="cmp-h" className="text-title font-semibold">
+          Team comparison
+        </h2>
+        {props.beforeMatch ? <p className="text-muted">Both teams as they are now, not at the time of this match.</p> : null}
+      </div>
       {/* Scrolls sideways on the narrowest screens (320px), so it takes keyboard focus (WCAG 2.1.1). */}
       <div className="thin-scroll overflow-x-auto" role="region" aria-label="Team comparison table" tabIndex={0}>
         <table className="data-table min-w-[300px]">
@@ -77,7 +95,7 @@ export function TeamComparison(props: { team1: Team; team2: Team; stats1?: TeamS
           <tbody>
             <tr>
               <td className="text-left font-semibold">
-                {stats1 ? (
+                {stats1 && rated(stats1) ? (
                   <>
                     {stats1.rating} <span className="font-normal text-muted">#{stats1.ratingRank}</span>
                   </>
@@ -86,10 +104,10 @@ export function TeamComparison(props: { team1: Team; team2: Team; stats1?: TeamS
                 )}
               </td>
               <th scope="row" className={statRow}>
-                DLNS rating
+                DLNS rating, rank in division
               </th>
               <td className="text-right font-semibold">
-                {stats2 ? (
+                {stats2 && rated(stats2) ? (
                   <>
                     <span className="font-normal text-muted">#{stats2.ratingRank}</span> {stats2.rating}
                   </>
@@ -146,8 +164,8 @@ export function TeamComparison(props: { team1: Team; team2: Team; stats1?: TeamS
         </table>
       </div>
       <p className="text-meta text-muted">DLNS rating: an Elo-style score from DLNS maps only. 1500 is average.</p>
-      <h3 className="mt-2 text-body font-semibold">Head to head</h3>
-      <p>{headToHeadSentence(props.h2h, team1, team2)}</p>
+      <h3 className="mt-2 text-body font-semibold">{props.beforeMatch ? "Head to head before this match" : "Head to head"}</h3>
+      <p>{headToHeadSentence(props.h2h, team1, team2, props.beforeMatch ?? false)}</p>
       {props.h2h.meetings.length > 0 ? (
         <ul className="flex flex-col gap-1.5 text-meta">
           {props.h2h.meetings.map((m) => (

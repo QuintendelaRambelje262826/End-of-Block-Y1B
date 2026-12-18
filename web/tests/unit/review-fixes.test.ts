@@ -28,15 +28,15 @@ describe("the export lookup", () => {
   const steps = parsePickBanOrder(DEFAULT_ORDERS["3-ban"]).map((s, i) => (i < 12 ? { ...s, heroId: recorded.heroIds[i] } : s));
   const req: PredictRequest = { team1Id: "brass-lanterns", team2Id: "velvet-syndicate", bestOf: 3, mapNumber: 1, draft: { format: "3-ban", steps } };
   // An earlier meeting of the same teams on map 1, listed first, with a different draft.
-  const earlier = { ...recorded, matchId: "sample-shift-63", heroIds: [99, 98, 97], curve: [0.5, 0.5, 0.5, 0.5] };
+  const earlier = { ...recorded, matchId: "earlier-meeting", heroIds: [99, 98, 97], curve: [0.5, 0.5, 0.5, 0.5] };
   const exp = ModelExportSchema.parse({ ...sampleExport, maps: [earlier, ...sampleExport.maps] });
 
   it("skips an earlier meeting with another draft instead of giving up", () => {
-    const result = lookupExport(exp, req);
+    const result = lookupExport(exp, req, new Set(["sample-shift-67-semifinal", "earlier-meeting"]));
     expect("prediction" in result && result.prediction.pTeam1Map).toBeCloseTo(0.611, 10);
   });
   it("uses only the requested match when the request names one", () => {
-    const result = lookupExport(exp, { ...req, matchId: "sample-shift-63" });
+    const result = lookupExport(exp, { ...req, matchId: "earlier-meeting" });
     expect(result).toEqual({ miss: "draft_differs" });
   });
   it("tells a pair it has never seen from a draft it has not recorded", () => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import sampleDataset from "@/data/sample/dlns.json";
 import sampleExport from "@/data/sample/model-export.json";
-import { DatasetSchema, ModelExportSchema, PredictionSchema, PredictRequestSchema, TrackRecordSchema } from "@/lib/schemas";
+import { DatasetSchema, MatchSchema, ModelExportSchema, PredictionSchema, PredictRequestSchema, TrackRecordSchema } from "@/lib/schemas";
 
 const clone = <T,>(x: T): T => structuredClone(x);
 
@@ -79,5 +79,16 @@ describe("PredictRequestSchema", () => {
   it("rejects the same team twice", () => {
     const req = { team1Id: "a", team2Id: "a", bestOf: 3, mapNumber: 1, draft: { format: "3-ban", steps: [] } };
     expect(PredictRequestSchema.safeParse(req).success).toBe(false);
+  });
+});
+
+describe("map numbers", () => {
+  it("refuses two maps with the same number, or a map the format does not have", () => {
+    const finished = sampleDataset.matches.find((m) => m.id === "sample-shift-63")!;
+    const twice = { ...finished, maps: [finished.maps[0], { ...finished.maps[1], mapNumber: 1 }, finished.maps[2]] };
+    expect(MatchSchema.safeParse(twice).success).toBe(false);
+    const fourth = { ...finished, maps: [...finished.maps.slice(0, 2), { ...finished.maps[2], mapNumber: 4 }] };
+    expect(MatchSchema.safeParse(fourth).success).toBe(false);
+    expect(MatchSchema.safeParse(finished).success).toBe(true);
   });
 });

@@ -72,7 +72,7 @@ test("hero search and role filter", async ({ page }) => {
   for (const name of names) expect(name).toContain(", healer, ");
 
   await page.getByLabel("Search heroes").fill("zzz");
-  await expect(pool(page).getByText('No heroes match "zzz".')).toBeVisible();
+  await expect(pool(page).getByText('No healers match "zzz".')).toBeVisible();
 });
 
 test("model offline: the card explains and the stats stay", async ({ page }) => {

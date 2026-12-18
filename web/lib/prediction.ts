@@ -3,7 +3,7 @@
  */
 import type { Prediction } from "./schemas";
 import { otherSide } from "./draft";
-import { percentPair, seriesChanceWithCurrentMap, type BestOf } from "./probability";
+import { confidenceWord, frequencyPhrase, percentPair, seriesChanceWithCurrentMap, type BestOf } from "./probability";
 
 /** A team needs this many DLNS maps before its numbers count as solid (build brief, section 10). */
 export const LOW_DATA_MAPS = 5;
@@ -68,4 +68,33 @@ export function reasonsForLeader(p: Prediction, leader: 1 | 2): { label: string;
  */
 export function seriesChanceOf(p: Pick<Prediction, "pTeam1Map" | "beforeDraft">, bestOf: BestOf, score: readonly [number, number]): number {
   return seriesChanceWithCurrentMap({ pCurrentMap: p.pTeam1Map, pLaterMaps: p.beforeDraft.pTeam1Map, bestOf, score });
+}
+
+/**
+ * What the model said about a finished map, next to what happened, in two sentences. `covered` is how many draft
+ * steps the model's last chance had seen, `draftSteps` how many the map's recorded draft has: "after the draft"
+ * is only written when the chance saw all of it. Chances of 55% or less are a coin flip, as on the Predict page.
+ */
+export function mapVerdict(args: { before: number; after: number; covered: number; draftSteps: number; winner: 1 | 2; names: readonly [string, string] }): string {
+  const [b1, b2] = percentPair(args.before);
+  const [a1, a2] = percentPair(args.after);
+  const favouriteSide = a1 === a2 ? null : a1 > a2 ? 1 : 2;
+  const favourite = args.names[(favouriteSide ?? 1) - 1];
+  const favouritePct = favouriteSide === 2 ? a2 : a1;
+  const winner = args.names[args.winner - 1];
+  const winnerPct = args.winner === 1 ? a1 : a2;
+  const when = args.covered === 0 ? "Before the draft" : args.covered >= args.draftSteps ? "After the draft" : `After ${args.covered} of ${args.draftSteps} draft steps`;
+  let first: string;
+  if (favouriteSide === null) first = `${when}, the model had the map even.`;
+  else if (args.covered === 0) first = `${when}, the model gave ${favourite} ${favouritePct}%.`;
+  else {
+    const before = favouriteSide === 1 ? b1 : b2;
+    const change = favouritePct > before ? `up from ${before}%` : favouritePct < before ? `down from ${before}%` : "the same as";
+    first = `${when}, the model gave ${favourite} ${favouritePct}%, ${change} before the draft.`;
+  }
+  let second: string;
+  if (favouriteSide === null || confidenceWord(favouritePct) === "coin flip") second = `That is a coin flip; ${winner} won.`;
+  else if (favouriteSide === args.winner) second = `${winner} won, as the model expected.`;
+  else second = `${winner} won as the underdog, with ${winnerPct}%: the model expects that about ${frequencyPhrase(winnerPct / 100, { one: "map", many: "maps" })}.`;
+  return `${first} ${second}`;
 }

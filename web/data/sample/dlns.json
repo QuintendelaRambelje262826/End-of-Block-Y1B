@@ -7585,7 +7585,7 @@
     },
     "copper-moths": {
       "rating": 1505,
-      "ratingRank": 5,
+      "ratingRank": 4,
       "matches": { "won": 11, "lost": 8 },
       "maps": { "won": 26, "lost": 19 },
       "form": ["W", "W", "W", "L", "L"],
@@ -7709,7 +7709,7 @@
     },
     "static-orchard": {
       "rating": 1466,
-      "ratingRank": 8,
+      "ratingRank": 5,
       "matches": { "won": 8, "lost": 11 },
       "maps": { "won": 21, "lost": 25 },
       "form": ["L", "L", "L", "L", "W"],
@@ -7832,7 +7832,7 @@
     },
     "hollow-pines": {
       "rating": 1458,
-      "ratingRank": 10,
+      "ratingRank": 6,
       "matches": { "won": 7, "lost": 12 },
       "maps": { "won": 20, "lost": 29 },
       "form": ["L", "W", "W", "W", "L"],
@@ -7968,7 +7968,7 @@
     },
     "signal-choir": {
       "rating": 1365,
-      "ratingRank": 11,
+      "ratingRank": 7,
       "matches": { "won": 4, "lost": 15 },
       "maps": { "won": 12, "lost": 32 },
       "form": ["L", "L", "L", "L", "L"],
@@ -8097,7 +8097,7 @@
     },
     "iron-gondola": {
       "rating": 1347,
-      "ratingRank": 12,
+      "ratingRank": 8,
       "matches": { "won": 4, "lost": 15 },
       "maps": { "won": 12, "lost": 32 },
       "form": ["L", "L", "L", "L", "L"],
@@ -8229,7 +8229,7 @@
     },
     "coastline-radio": {
       "rating": 1504,
-      "ratingRank": 6,
+      "ratingRank": 2,
       "matches": { "won": 10, "lost": 9 },
       "maps": { "won": 10, "lost": 9 },
       "form": ["L", "L", "W", "W", "W"],
@@ -8318,7 +8318,7 @@
     },
     "neon-prairie": {
       "rating": 1564,
-      "ratingRank": 4,
+      "ratingRank": 1,
       "matches": { "won": 14, "lost": 5 },
       "maps": { "won": 14, "lost": 5 },
       "form": ["L", "W", "L", "W", "L"],
@@ -8406,7 +8406,7 @@
     },
     "desert-relay": {
       "rating": 1467,
-      "ratingRank": 7,
+      "ratingRank": 3,
       "matches": { "won": 7, "lost": 12 },
       "maps": { "won": 7, "lost": 12 },
       "form": ["W", "L", "W", "L", "L"],
@@ -8499,7 +8499,7 @@
     },
     "harbor-ghosts": {
       "rating": 1464,
-      "ratingRank": 9,
+      "ratingRank": 4,
       "matches": { "won": 7, "lost": 12 },
       "maps": { "won": 7, "lost": 12 },
       "form": ["W", "W", "L", "L", "W"],

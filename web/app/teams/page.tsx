@@ -5,8 +5,8 @@ import { PageIntro } from "@/components/PageIntro";
 import { FormChips } from "@/components/predict/TeamPanels";
 import { dataset } from "@/lib/data";
 import { getHeroes } from "@/lib/deadlock-api";
-import { wonLost } from "@/lib/format";
-import { divisionTables } from "@/lib/queries";
+import { plural, wonLost } from "@/lib/format";
+import { divisionTables, hasMaps } from "@/lib/queries";
 
 export const metadata: Metadata = { title: "Teams" };
 export const revalidate = 3600;
@@ -23,7 +23,7 @@ export default async function TeamsPage() {
       <PageIntro title="Teams">
         <p>DLNS teams by division, highest DLNS rating first. Each team opens its own page: how it drafts, its season and its players.</p>
         <p className="text-meta text-muted">
-          DLNS rating: an Elo-style score from DLNS maps only. 1500 is average. EU and NA teams never meet, so ratings only compare teams within a division.
+          DLNS rating: an Elo-style score from DLNS maps only. 1500 is average. Teams from different divisions never meet, so ratings only compare teams within a division.
         </p>
       </PageIntro>
       {tables.map(({ division, teams }) => (
@@ -32,7 +32,7 @@ export default async function TeamsPage() {
             <h2 id={`division-${division}`} className="text-title font-semibold">
               {division} division
             </h2>
-            <p className="text-muted">{teams.length} teams</p>
+            <p className="text-muted">{plural(teams.length, "team")}</p>
           </div>
           {/* Scrolls sideways on phones, so it takes keyboard focus (WCAG 2.1.1). */}
           <div className="thin-scroll overflow-x-auto" role="region" aria-label={`${division} division table`} tabIndex={0}>
@@ -64,22 +64,26 @@ export default async function TeamsPage() {
               </thead>
               <tbody>
                 {teams.map((team) => {
-                  const stats = team.stats;
+                  // A team without a decided map has no rating or record worth showing yet.
+                  const stats = hasMaps(team.stats) ? team.stats : null;
                   const maps = stats ? stats.maps.won + stats.maps.lost : 0;
-                  const top = (stats?.draft?.picks ?? stats?.comfortHeroes ?? []).slice(0, 3).flatMap((p) => {
-                    const hero = heroesById.get(p.heroId);
-                    return hero ? [hero] : [];
-                  });
+                  // Heroes the hero list lacks are left out before taking three, so three still show.
+                  const top = (stats?.draft?.picks ?? stats?.comfortHeroes ?? [])
+                    .flatMap((p) => {
+                      const hero = heroesById.get(p.heroId);
+                      return hero ? [hero] : [];
+                    })
+                    .slice(0, 3);
                   return (
                     <tr key={team.id}>
-                      <td className="text-left tabular-nums text-muted">{team.divisionRank}</td>
+                      <td className="text-left tabular-nums text-muted">{team.divisionRank ?? <span className="sr-only">Not ranked yet</span>}</td>
                       <th scope="row" className="text-left">
                         <Link href={`/teams/${team.id}`} className="inline-flex min-h-11 items-center gap-2.5 font-semibold no-underline">
                           <TeamCode code={team.code} size={32} />
                           <span className="underline">{team.name}</span>
                         </Link>
                       </th>
-                      <td className="text-right font-semibold">{stats ? stats.rating : <span className="font-normal text-muted">No data</span>}</td>
+                      <td className="text-right font-semibold">{stats ? stats.rating : <span className="font-normal text-muted">{dataset.seasonStart ? "No maps this season" : "No matches yet"}</span>}</td>
                       <td className="text-right">{stats ? wonLost(stats.matches) : ""}</td>
                       <td className="text-right">
                         {stats && maps >= MIN_MAPS ? (
