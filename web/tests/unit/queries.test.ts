@@ -4,8 +4,11 @@ import { getMatch, getTeam, isMatchStatus, listMatches, listTeams } from "@/lib/
 
 describe("listTeams", () => {
   it("puts the highest rating first", () => {
-    expect(listTeams(dataset).map((t) => t.code)).toEqual(["BRL", "VLV"]);
-    expect(listTeams(dataset)[0].stats?.rating).toBe(1612);
+    const teams = listTeams(dataset);
+    expect(teams).toHaveLength(12);
+    expect(teams[0].code).toBe("BRL");
+    const ratings = teams.map((t) => t.stats!.rating);
+    expect(ratings).toEqual([...ratings].sort((a, b) => b - a));
   });
 });
 
@@ -14,7 +17,9 @@ describe("getTeam", () => {
     const team = getTeam(dataset, "velvet-syndicate")!;
     expect(team.roster).toHaveLength(6);
     expect(team.averageRank).toEqual({ tier: 8, subrank: 6 });
-    expect(team.recentMatches.map((m) => m.shift)).toEqual(["Shift #63", "Shift #59", "Shift #54", "Shift #48"]);
+    // Its last ten finished matches: one per Shift, from #66 back to #57.
+    expect(team.recentMatches.map((m) => m.shift)).toEqual(Array.from({ length: 10 }, (_, i) => `Shift #${66 - i}`));
+    expect(team.recentMatches.every((m) => m.score && Math.max(...m.score) === 2)).toBe(true);
     expect("maps" in team.recentMatches[0]).toBe(false);
   });
   it("is undefined for an unknown team", () => {
@@ -25,7 +30,9 @@ describe("getTeam", () => {
 describe("listMatches", () => {
   it("filters by status", () => {
     expect(listMatches(dataset, "upcoming").map((m) => m.id)).toEqual(["sample-shift-67-semifinal"]);
-    expect(listMatches(dataset, "finished")).toHaveLength(4);
+    const finished = listMatches(dataset, "finished");
+    expect(finished).toHaveLength(dataset.matches.length - 1);
+    expect(finished[0].shift).toBe("Shift #66");
     expect(listMatches(dataset)[0].id).toBe("sample-shift-67-semifinal");
   });
   it("only knows two statuses", () => {

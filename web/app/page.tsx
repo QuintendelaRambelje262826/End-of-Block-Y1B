@@ -33,7 +33,8 @@ export default async function PredictPage() {
 
   const data: PredictData = {
     teams: [...dataset.teams].sort((a, b) => a.name.localeCompare(b.name)),
-    teamStats: dataset.teamStats,
+    // The draft fingerprints are for the team pages; leave them out of what the browser downloads.
+    teamStats: Object.fromEntries(Object.entries(dataset.teamStats).map(([id, { draft, ...stats }]) => [id, stats])),
     players: dataset.players,
     matches,
     heroes,

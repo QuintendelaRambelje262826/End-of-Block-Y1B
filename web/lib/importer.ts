@@ -4,7 +4,7 @@
  * reading, fetching and writing.
  */
 import { z } from "zod";
-import { deriveHeroStats, deriveTeamStats } from "./derive";
+import { deriveHeroStats, deriveTeamStats, draftedMapCount } from "./derive";
 import { DatasetSchema, MatchSchema, PlayerSchema, TeamSchema, type Dataset, type Rank } from "./schemas";
 import { isFinished } from "./teams";
 
@@ -58,6 +58,8 @@ export type BuildOptions = {
   since?: string;
   /** Ranks from the Deadlock API; they replace any rank in the export. */
   ranks?: RankLookup;
+  /** Marks the result as sample data with fictional teams (scripts/make-sample.ts). */
+  sample?: boolean;
 };
 
 /** The dataset for data/dlns.json. Throws with zod's issues when the result breaks the schema. */
@@ -68,7 +70,7 @@ export function buildDataset(data: ExportData, options: BuildOptions): Dataset {
   });
   const latest = data.matches.filter((m) => isFinished(m)).sort((a, b) => b.start.localeCompare(a.start))[0];
   return DatasetSchema.parse({
-    sample: false,
+    sample: options.sample ?? false,
     ...(latest ? { dataUpTo: latest.shift } : {}),
     generatedAt: options.generatedAt,
     teams: data.teams,
@@ -76,5 +78,6 @@ export function buildDataset(data: ExportData, options: BuildOptions): Dataset {
     matches: data.matches,
     teamStats: deriveTeamStats(data.teams, data.matches, { since: options.since }),
     heroStats: deriveHeroStats(data.matches, { since: options.since }),
+    draftedMaps: draftedMapCount(data.matches, { since: options.since }),
   });
 }

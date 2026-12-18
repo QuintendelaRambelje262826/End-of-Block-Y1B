@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { RATING_START, decidedMaps, deriveHeroStats, deriveTeamStats, ratingRanks, ratings } from "@/lib/derive";
+import { RATING_START, decidedMaps, deriveHeroStats, deriveTeamStats, draftedMapCount, ratingRanks, ratings } from "@/lib/derive";
 import { DEFAULT_ORDERS, parsePickBanOrder } from "@/lib/draft";
 import { MatchSchema, type Match } from "@/lib/schemas";
 
@@ -109,10 +109,40 @@ describe("deriveTeamStats", () => {
 });
 
 describe("deriveHeroStats", () => {
-  it("counts maps picked and won per hero", () => {
+  it("counts maps picked, won and banned per hero", () => {
     const heroes = deriveHeroStats(season);
     // Hero 1 is always team 1's first pick: m1 (2 maps, both won), m2 (3 maps, 1 won), m3 (3 maps, 1 won).
-    expect(heroes["1"]).toEqual({ maps: 8, won: 4 });
-    expect(heroes["21"]).toBeUndefined();
+    expect(heroes["1"]).toEqual({ maps: 8, won: 4, bans: 0 });
+    // Hero 21 is team 1's first ban in every drafted map; m4 has no draft.
+    expect(heroes["21"]).toEqual({ maps: 0, won: 0, bans: 8 });
+    expect(draftedMapCount(season)).toBe(8);
+  });
+});
+
+describe("the draft fingerprint", () => {
+  const draft = deriveTeamStats(teams, season).a.draft!;
+
+  it("counts only decided maps with a draft", () => {
+    // a drafted in m1 (2 maps, as team 1) and m3 (3 maps, as team 2); m4 has no draft.
+    expect(draft.maps).toBe(5);
+  });
+  it("lists the team's own picks, most played first", () => {
+    expect(draft.picks[0]).toEqual({ heroId: 11, maps: 3, won: 2 });
+    expect(draft.picks).toHaveLength(12);
+  });
+  it("separates the team's bans from the bans against it", () => {
+    // As team 1 in m1, a banned 21 and 24; as team 2 in m3, it banned 22 and 23.
+    expect(draft.bans).toEqual([
+      { heroId: 22, maps: 3 },
+      { heroId: 23, maps: 3 },
+      { heroId: 21, maps: 2 },
+      { heroId: 24, maps: 2 },
+    ]);
+    expect(draft.bannedAgainst).toEqual([
+      { heroId: 21, maps: 3 },
+      { heroId: 24, maps: 3 },
+      { heroId: 22, maps: 2 },
+      { heroId: 23, maps: 2 },
+    ]);
   });
 });

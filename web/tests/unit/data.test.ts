@@ -77,7 +77,11 @@ describe("predictions from the export", () => {
   it("mirrors when the teams are given the other way round", () => {
     const p = predictionFromExport(modelExport, request(12, true))!;
     expect(p.pTeam1Map).toBeCloseTo(0.389, 10);
-    expect(p.dataCounts).toEqual({ team1Maps: 44, team2Maps: 46, meetings: 4 });
+    const counts = modelExport.maps[0].dataCounts;
+    expect(p.dataCounts).toEqual({ team1Maps: counts.team2Maps, team2Maps: counts.team1Maps, meetings: 4 });
+    // The sample's two teams have played as many maps each, so check the swap on uneven counts too.
+    const uneven = { ...p, dataCounts: { team1Maps: 46, team2Maps: 44, meetings: 4 } };
+    expect(mirrorPrediction(uneven).dataCounts).toEqual({ team1Maps: 44, team2Maps: 46, meetings: 4 });
     expect(p.suggestions?.find((s) => s.when === "now")?.forTeam).toBe(1);
     expect(mirrorPrediction(p).pTeam1Map).toBeCloseTo(0.611, 10);
   });
@@ -92,13 +96,14 @@ describe("predictions from the export", () => {
 });
 
 describe("track record numbers", () => {
-  it("gives the design's ranges: model 58 to 75%, baseline 55 to 73%", () => {
+  it("gives the sample's ranges: model 60 to 74%, baseline 57 to 71%, overlapping", () => {
     const t = modelExport.trackRecord;
+    expect([t.modelCorrect, t.baselineCorrect, t.testMaps]).toEqual([119, 113, 177]);
     const model = wilson(t.modelCorrect, t.testMaps).map((x) => Math.round(x * 100));
     const base = wilson(t.baselineCorrect, t.testMaps).map((x) => Math.round(x * 100));
-    expect(model).toEqual([58, 75]);
-    expect(base).toEqual([55, 73]);
-    expect(rangesOverlap(wilson(75, 112), wilson(72, 112))).toBe(true);
+    expect(model).toEqual([60, 74]);
+    expect(base).toEqual([57, 71]);
+    expect(rangesOverlap(wilson(t.modelCorrect, t.testMaps), wilson(t.baselineCorrect, t.testMaps))).toBe(true);
   });
   it("handles an empty sample", () => {
     expect(wilson(0, 0)).toEqual([0, 1]);

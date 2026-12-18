@@ -5,7 +5,9 @@ import { expect, test } from "@playwright/test";
 test("GET /api/teams and /api/teams/[id]", async ({ request }) => {
   const teams = await request.get("/api/teams");
   expect(teams.ok()).toBe(true);
-  expect((await teams.json()).map((t: { code: string }) => t.code)).toEqual(["BRL", "VLV"]);
+  const codes = (await teams.json()).map((t: { code: string }) => t.code);
+  expect(codes).toHaveLength(12);
+  expect(codes[0]).toBe("BRL");
 
   const team = await request.get("/api/teams/brass-lanterns");
   expect((await team.json()).roster).toHaveLength(6);

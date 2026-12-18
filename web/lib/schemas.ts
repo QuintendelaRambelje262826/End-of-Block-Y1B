@@ -105,6 +105,9 @@ export const PlayerSchema = z.object({
 
 const record = z.object({ won: count, lost: count });
 
+const heroMaps = z.object({ heroId: z.number().int().positive(), maps: count });
+const heroMapsWon = z.object({ heroId: z.number().int().positive(), maps: count, won: count });
+
 export const TeamStatsSchema = z.object({
   /** Elo-style DLNS rating, 1500 is average. */
   rating: z.number(),
@@ -114,7 +117,14 @@ export const TeamStatsSchema = z.object({
   /** Last five matches, oldest first. */
   form: z.array(z.enum(["W", "L"])).max(5),
   /** Most picked heroes this season, DLNS only. */
-  comfortHeroes: z.array(z.object({ heroId: z.number().int().positive(), maps: count, won: count })),
+  comfortHeroes: z.array(heroMapsWon),
+  /**
+   * How the team drafts, over its decided maps with a recorded draft (`maps`, the denominator for every
+   * rate): heroes it picked with maps won, heroes it banned, and heroes opponents banned against it.
+   */
+  draft: z
+    .object({ maps: count, picks: z.array(heroMapsWon), bans: z.array(heroMaps), bannedAgainst: z.array(heroMaps) })
+    .optional(),
 });
 
 export const DatasetSchema = z
@@ -128,8 +138,10 @@ export const DatasetSchema = z
     players: z.array(PlayerSchema),
     matches: z.array(MatchSchema),
     teamStats: z.record(z.string(), TeamStatsSchema),
-    /** DLNS picks per hero id: maps picked and maps won. */
-    heroStats: z.record(z.string(), z.object({ maps: count, won: count })),
+    /** DLNS picks per hero id: maps picked and maps won, and maps banned. */
+    heroStats: z.record(z.string(), z.object({ maps: count, won: count, bans: count.optional() })),
+    /** Decided maps with a recorded draft: the denominator for pick and ban rates. */
+    draftedMaps: count.optional(),
   })
   .superRefine((d, ctx) => {
     const ids = new Set(d.teams.map((t) => t.id));
@@ -262,6 +274,8 @@ export const ModelExportSchema = z.object({
         dataCounts: DataCountsSchema,
         /** Keyed by the number of done steps. */
         suggestions: z.record(z.string(), z.array(SuggestionSchema)).optional(),
+        /** A finished map the model was not trained on: only these show the model's chance next to the result. */
+        inTestSet: z.boolean().optional(),
       })
       .superRefine((m, ctx) => {
         if (m.curve.length !== m.heroIds.length + 1) {

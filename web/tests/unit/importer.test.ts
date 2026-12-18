@@ -38,13 +38,18 @@ describe("buildDataset", () => {
   });
 
   it("says how fresh the data is: the latest finished match", () => {
-    expect(dataset.dataUpTo).toBe("Shift #63");
+    expect(dataset.dataUpTo).toBe("Shift #66");
   });
 
-  it("derives the stats from the matches", () => {
-    expect(dataset.teamStats["brass-lanterns"].matches).toEqual({ won: 3, lost: 1 });
-    expect(dataset.teamStats["brass-lanterns"].maps).toEqual({ won: 7, lost: 4 });
-    expect(dataset.teamStats["velvet-syndicate"].form).toEqual(["L", "W", "L", "L"]);
+  it("derives the stats from the matches, the same as the stored sample", () => {
+    // scripts/make-sample.ts writes the sample through buildDataset, so the stored stats must match a rebuild.
+    expect(dataset.teamStats).toEqual(sampleDataset.teamStats);
+    expect(dataset.heroStats).toEqual(sampleDataset.heroStats);
+    expect(dataset.draftedMaps).toBe(sampleDataset.draftedMaps);
+    const stats = Object.values(dataset.teamStats);
+    const finished = dataset.matches.filter((m) => m.score && Math.max(...m.score) === (m.bestOf + 1) / 2);
+    expect(stats.reduce((sum, s) => sum + s.matches.won, 0)).toBe(finished.length);
+    expect(stats.reduce((sum, s) => sum + s.maps.won, 0)).toBe(stats.reduce((sum, s) => sum + s.maps.lost, 0));
   });
 
   it("adds ranks from the Deadlock API to players with a Steam64 id", () => {
