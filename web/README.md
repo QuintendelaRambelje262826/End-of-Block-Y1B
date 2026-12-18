@@ -115,18 +115,20 @@ Playwright uses your installed Chrome, as in JIJ. To use another Chromium, set
   this draft, or the export has never seen these two teams. With no open match the page starts from
   the two highest-rated teams.
 
-## Checks run on 16 December 2026
+## Checks run on 18 December 2026
 
-98 unit tests and 29 end-to-end tests: prediction, format, swap, draft simulator, search and role
-filter, model offline, the API routes, the 390px phone, and axe with zero WCAG 2.2 A and AA
-violations on all six pages at desktop width, at 390px and at 320px (the WCAG reflow width). Type
-check, lint and production build pass.
+129 unit tests and 53 end-to-end tests: prediction, format, swap, draft simulator, search and role
+filter, model offline, the API routes, the 390px phone, the team, match and hero pages, and axe with
+zero WCAG 2.2 A and AA violations on eleven pages (every page, two team pages, two match pages and a
+per-match Predict page) at desktop width, at 390px and at 320px (the WCAG reflow width). Type check,
+lint and production build pass.
 
-Reviews: an adversarial code review (four reviewers, each finding checked by a skeptical verifier:
-29 findings, all confirmed and fixed) and Impeccable's finish review (six material fixes, then three
-verdict passes ending in "ship" for the scored fixes). Impeccable's
-detector finds nothing in the source; the rendered page keeps three deliberate findings (Inter, the
-team 2 hatch, the sticky hero detail panel).
+Reviews of the first build (16 December): an adversarial code review (29 findings, all confirmed
+and fixed) and Impeccable's finish review, ending in "ship". Reviews of the new pages (18 December):
+Impeccable's finish review (one material fix, then "ship"), a correctness review (10 findings), and
+two review workflows that checked every fix and searched again with adversarial verification (11
+more findings, all fixed with regression tests). Impeccable's detector finds nothing in the changed
+files.
 
 ---
 
