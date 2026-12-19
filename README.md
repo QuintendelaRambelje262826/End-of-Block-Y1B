@@ -8,6 +8,46 @@ tournament. The hackathon task we picked: **predict which team wins a match**.
 * Success: a submitted hackathon entry that beats the baseline, or gives better
   win probabilities than it.
 
+## Setup
+
+We use [uv](https://docs.astral.sh/uv/) for Python and packages. The exact
+versions everyone uses are in `uv.lock`, so the notebooks give the same
+results on every laptop.
+
+1. Install uv (once per computer).
+
+   Windows (PowerShell):
+
+   ```powershell
+   powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+   ```
+
+   macOS / Linux:
+
+   ```bash
+   curl -LsSf https://astral.sh/uv/install.sh | sh
+   ```
+
+2. In the repository folder, create the environment. This makes a `.venv`
+   folder with Python 3.13 and all packages (uv downloads Python itself if you
+   don't have it):
+
+   ```
+   uv sync
+   ```
+
+3. Open `iterations/dlns_win_predictor.ipynb` in VS Code, click **Select
+   Kernel** (top right), choose **Python Environments**, then **.venv**, and
+   run all cells. Prefer Jupyter in the browser? Run
+   `uv run --with jupyter jupyter lab` instead.
+
+To add a package, run `uv add <package>` and commit `pyproject.toml` and
+`uv.lock`. Everyone else then runs `uv sync` again. Don't commit `.venv`; it is
+in `.gitignore`.
+
+How to rebuild the dataset, and what every column means: see
+[README_data.md](README_data.md).
+
 ## Baseline to beat
 
 Always predicting "team 1 wins" is right **64%** of the time on the data we
