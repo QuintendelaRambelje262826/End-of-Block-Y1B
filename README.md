@@ -50,18 +50,29 @@ How to rebuild the dataset, and what every column means: see
 
 ## Baseline to beat
 
-Always predicting "team 1 wins" is right **64%** of the time on the data we
-scraped so far.
+The **Elo rating on its own**: right **65.1%** of the time, log loss **0.627**,
+on the 166 newest Night Shift maps (September to December 2026).
+
+Always predicting "team 1 wins" is no longer a useful baseline. In the
+dataset in this repo team 1 and team 2 are shuffled, so it is right only
+about 52% of the time. (The old 64% came from the SLMN data, where team 1
+is usually the higher seed.)
+
+Current best: logistic regression, **69.9%** right, log loss **0.605**
+(`iterations/dlns_win_predictor.ipynb`).
 
 ## Data sources
 
 | Source | What we use it for | Link |
 |---|---|---|
+| Liquipedia | Match history of all pro Deadlock tournaments (including every Night Shift): teams, sides, hero picks and bans, winners. Licensed CC BY-SA 3.0, so we credit Liquipedia. | https://liquipedia.net/deadlock |
+| Deadlock API | Per-player stats of each map (K/D/A, souls, damage) and the hero list | https://deadlock-api.com/ (API docs: https://api.deadlock-api.com/docs) |
 | DLNS on SLMN.GG | Match history: teams, hero picks and bans, winners. The DLNS organizers gave permission to scrape. | https://dlns.slmn.gg/ |
-| Deadlock API | Hero stats, player ranks and other in game data | https://deadlock-api.com/ (API docs: https://api.deadlock-api.com/docs) |
 
-Status: a working scraper (not in this repo yet) has collected 485 maps from
-317 matches, August 2025 to December 2026.
+Status: the dataset in this repo (`data/`) comes from Liquipedia and the
+Deadlock API: 4610 maps, 636 of them Night Shift, June 2024 to December 2026.
+How to rebuild it and what every column means: [README_data.md](README_data.md).
+The SLMN.GG scraper (485 maps from 317 matches) is not in this repo yet.
 
 ## Task split
 
@@ -73,8 +84,10 @@ Status: a working scraper (not in this repo yet) has collected 485 maps from
 
 ## Shared evaluation setup
 
-* Train on older matches, test on newer ones (time based split).
-* Compare every model to the 64% "team 1 wins" baseline.
+* Train on older matches, test on newer ones (time based split): train on
+  maps before 1 September 2026, test on Night Shift maps from then on.
+* Compare every model to the Elo baseline (65.1% right, log loss 0.627).
+  Log loss matters most, because we show win percentages.
 * Log every iteration: what we tried, the result, what we learned.
 
 ## Branches
