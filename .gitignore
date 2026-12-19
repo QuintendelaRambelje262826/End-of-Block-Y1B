@@ -1,0 +1,7 @@
+# Python environment (recreate with: uv sync)
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Personal scraper contact info
+.env
