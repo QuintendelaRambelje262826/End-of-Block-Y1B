@@ -1,0 +1,453 @@
+tournament,name,series,organizer,tier,tier_type,type,country,start_date,end_date,patch,prize_pool_usd,format,is_dlns
+1win Bombshell/1,1win Bombshell Vol.1,1win Bombshell,1win Esports,3,,Online,Europe,2024-12-02,2024-12-08,,10000.0,,False
+1win Bombshell/2,1win Bombshell Vol.2,1win Bombshell,1win Esports,3,,Online,Europe,2024-12-10,2024-12-15,,10000.0,,False
+1win Bombshell/3,1win Bombshell Vol.3,1win Bombshell,1win Esports,3,,Online,Europe,2025-02-11,2025-02-16,,10000.0,,False
+1win Bombshell/4,1win Bombshell Vol.4,1win Bombshell,1win Esports,3,,Online,Europe,2025-03-11,2025-03-16,,10000.0,,False
+1win Bombshell/5,1win Bombshell Vol.5,1win Bombshell,1win Esports,3,,Online,Europe,2025-04-22,2025-04-27,,10000.0,,False
+1win Bombshell/5/Closed Qualifier,1win Bombshell Vol.5: Closed Qualifier,1win Bombshell,1win Esports,3,Qualifier,Online,Europe,2025-04-20,2025-04-21,,,,False
+1win Bombshell/6,1win Bombshell Vol.6,1win Bombshell,1win Esports,3,,Online,Europe,2025-06-17,2025-06-22,,10000.0,,False
+1win Bombshell/6/Closed Qualifier,1win Bombshell Vol.6: Closed Qualifier,1win Bombshell,1win Esports,3,Qualifier,Online,Europe,2025-06-15,2025-06-16,,,,False
+1win tourney deadlock/03,1win tourney deadlock 03,1win tourney,1win,2,,Online,Europe,2026-10-27,2026-11-01,2026-10-13,11000.0,,False
+1win tourney deadlock/04,1win tourney deadlock 04,1win tourney,1win,2,,Online,Europe,2026-11-10,2026-11-15,2026-11-05,11000.0,,False
+1win tourney deadlock/05,1win tourney deadlock 05,1win tourney,1win,2,,Online,Europe,2026-11-24,2026-11-29,2026-11-05,11000.0,,False
+1win tourney deadlock/06,1win tourney deadlock 06,1win tourney,1win,2,,Online,Europe,2026-12-08,2026-12-13,2026-11-27,11000.0,,False
+1win tourney deadlock/07,1win tourney deadlock 07,1win tourney,1win,2,,Online,Europe,2026-12-22,2026-12-27,2026-11-26,11000.0,,False
+1win tourney deadlock/08,1win tourney deadlock 08,1win tourney,1win,2,,Online,Europe,2027-01-12,2027-01-17,2026-11-26,11000.0,,False
+1win tourney deadlock/09,1win tourney deadlock 09,1win tourney,1win,2,,Online,Europe,2027-01-26,2027-01-31,2026-11-05,11000.0,,False
+1win tourney deadlock/10,1win tourney deadlock 10,1win tourney,1win,2,,Online,Europe,2027-02-09,2027-02-14,2026-11-05,11000.0,,False
+1win tourney deadlock/11,1win tourney deadlock 11,1win tourney,1win,2,,Online,Europe,2027-02-23,2027-02-28,2026-11-05,,,False
+1win tourney deadlock/12,1win tourney deadlock 12,1win tourney,1win,2,,Online,Europe,2027-03-16,2027-03-21,2026-11-05,,,False
+1win tourney deadlock/13,1win tourney deadlock 13,1win tourney,1win,2,,Online,Europe,2027-03-30,2027-04-04,2026-11-05,,,False
+1win tourney deadlock/14,1win tourney deadlock 14,1win tourney,1win,2,,Online,Europe,2027-04-13,2027-04-18,2026-11-05,,,False
+1win tourney deadlock/15,1win tourney deadlock 15,1win tourney,1win,2,,Online,Europe,2027-04-27,2027-05-02,2026-11-05,,,False
+1win tourney deadlock/16,1win tourney deadlock 16,1win tourney,1win,2,,Online,Europe,2027-05-11,2027-05-16,2026-11-05,,,False
+1win tourney deadlock/17,1win tourney deadlock 17,1win tourney,1win,2,,Online,Europe,2027-05-25,2027-05-30,2026-11-05,,,False
+1win tourney deadlock/18,1win tourney deadlock 18,1win tourney,1win,2,,Online,Europe,2027-06-08,2027-06-13,2026-11-05,,,False
+1win tourney deadlock/19,1win tourney deadlock 19,1win tourney,1win,2,,Online,Europe,2027-06-22,2027-06-27,,,,False
+1win tourney deadlock/20,1win tourney deadlock 20,1win tourney,1win,2,,Online,Europe,2027-07-05,2027-07-11,,,,False
+1win tourney deadlock/21,1win tourney deadlock 21,1win tourney,1win,2,,Online,Europe,2027-07-20,2027-07-25,,,,False
+1win tourney deadlock/22,1win tourney deadlock 22,1win tourney,1win,2,,Online,Europe,2027-08-10,2027-08-15,,,,False
+1win tourney deadlock/23,1win tourney deadlock 23,1win tourney,1win,2,,Online,Europe,2027-08-24,2027-08-29,,,,False
+1win tourney deadlock/24,1win tourney deadlock 24,1win tourney,1win,2,,Online,Europe,2027-09-07,2027-09-12,,,,False
+1win tourney deadlock/25,1win tourney deadlock 25,1win tourney,1win,2,,Online,Europe,2027-09-21,2027-09-26,,,,False
+1win tourney deadlock/26,1win tourney deadlock 26,1win tourney,1win,2,,Online,Europe,2027-10-05,2027-10-10,,,,False
+1win tourney deadlock/27,1win tourney deadlock 27,1win tourney,1win,2,,Online,Europe,2027-10-19,2027-10-24,,,,False
+1win tourney deadlock/28,1win tourney deadlock 28,1win tourney,1win,2,,Online,Europe,2027-11-02,2027-11-07,,,,False
+1win tourney deadlock/29,1win tourney deadlock 29,1win tourney,1win,2,,Online,Europe,2027-11-16,2027-11-21,,,,False
+1win tourney deadlock/30,1win tourney deadlock 30,1win tourney,1win,2,,Online,Europe,2027-11-30,2027-12-05,,,,False
+1win tourney deadlock/31,1win tourney deadlock 31,1win tourney,1win,2,,Online,Europe,2027-12-21,2027-12-26,,,,False
+ADP/Super League,ADP Super League,,Asia Deadlock Pros,4,Qualifier,Online,Asia,2025-02-20,2025-02-20,,,,False
+APAC Pro League/Season 1,APAC Pro League - Season 1,,Deadlock APAC,5,,Online,APAC,2025-03-29,2025-03-30,,,,False
+APAC Pro League/Season 2,APAC Pro League - Season 2,,Deadlock APAC,5,,Online,APAC,2025-05-03,2025-05-04,,,,False
+APAC Pro League/Season 3,APAC Pro League - Season 3,,Deadlock APAC,5,,Online,APAC,2025-05-31,2025-06-01,,,,False
+APAC Pro League/Season 4,APAC Pro League - Season 4,,Deadlock APAC,5,,Online,APAC,2025-07-26,2025-07-27,,,,False
+APAC Pro League/Season 5,APAC Pro League - Season 5,,Deadlock APAC,4,,Online,APAC,2025-11-01,2025-11-02,,,"Swiss Group Stage, Double Elimination Playoffs",False
+APAC Pro League/Season 6,APAC Pro League - Season 6,,Deadlock APAC,5,,Online,APAC,2026-02-07,2026-02-08,,,"Swiss Group Stage, Double Elimination Playoffs",False
+APAC Pro League/Season 7/Division 1,APAC Pro League Season 7 - Division 1,,Deadlock APAC,5,,Online,APAC,2026-04-11,2026-04-12,,,,False
+APAC Pro League/Season 8/Division 1,APAC Pro League Season 8 - Division 1,,Deadlock APAC,5,,Online,APAC,2026-07-04,2026-07-04,,,,False
+APAC Pro League/Season 9,APAC Pro League Season 9,,Deadlock APAC,4,,Online,APAC,2026-10-17,2026-10-18,2026-10-16,,Double-elimination,False
+AURORA SHOWMATCH DEADLOCK,Aurora Showmatch Deadlock,,,4,Showmatch,Online,CIS,2024-10-04,2024-10-04,,,,False
+Arab Deadlock Championship,Arab Deadlock Championship,,eSports Middle East,4,,Online,MENA,2026-11-26,2026-12-10,2026-11-26,650.0,,False
+Aurora Deadlock Masters,Aurora Deadlock Masters,,Aurora Gaming,2,Showmatch,Online,World,2024-09-06,2024-09-08,,10000.0,Single Bracket Elimination,False
+BUBCUP/1,BUBCUP #1,BUBCUP,BUBCUP,4,Monthly,Online,World,2026-09-25,2026-09-27,2026-09-16,300.0,Single-elimination,False
+BUBCUP/2026/November,BUBCUP Invitational - November 2026,BUBCUP,BUBCUP,4,Monthly,Online,Americas,2026-11-28,2026-11-28,2026-11-26,300.0,Single-elimination,False
+BUBCUP/2026/October,BUBCUP Invitational - October 2026,BUBCUP,BUBCUP,4,Monthly,Online,World,2026-10-30,2026-10-30,2026-10-20,300.0,Single-elimination,False
+BetBoom DEADLOCK CUP,BetBoom DEADLOCK CUP,,GLuck Esports,3,Showmatch,Online,CIS,2024-09-03,2024-09-03,,,,False
+BetBoom DEADLOCK CUP 2,BetBoom DEADLOCK CUP #2,,GLuck Esports,3,Showmatch,Online,CIS,2024-09-21,2024-09-22,,,,False
+BetBoom DEADLOCK CUP 3,BetBoom DEADLOCK CUP #3,,GLuck Esports,3,Showmatch,Online,CIS,2024-11-14,2024-11-15,,,,False
+Binamo,BINAMO 2x2,,ETX,5,misc,Online,CIS,2024-12-23,2024-12-25,,,Duo,False
+CIRCUIT Team League/1/South America,CIRCUIT Team League #1 South America,Circuit Team League SA,,5,,online,South America,2025-04-15,2025-06-01,,200.0,,False
+CIRCUIT Team League/2/South America,CIRCUIT Team League #2 South America,Circuit Team League SA,,5,,online,South America,2025-08-07,2025-09-29,,200.0,,False
+Captains Clash,Captains Clash,,ENTERLAN,4,,Online,South Africa,2026-02-13,2026-02-15,,,Swiss group stage<br>Single-elimination playoffs,False
+Cardigans Gaming/Exploration Cup,Cardigans Gaming - Exploration Cup,,Cardigans Gaming,4,,Online,CIS,2024-09-21,2024-09-22,,240.0,Double-elimination,False
+Chinese MO & KRILL CUP,Chinese MO & KRILL CUP,,Chinese Tourney,3,,Online,Asia,2026-03-21,2026-03-29,,,Group stage<br>Single-elimination playoffs,False
+Community Gaming/Open Tournament 1,Community Gaming - Open Tournament #1,,Community Gaming,5,,Online,World,2024-10-26,2024-10-26,,0.0,,False
+Crescent/PROTOCOL X,Crescent: PROTOCOL X,,Crescent,4,,Online,APAC,2025-12-19,2025-12-21,2025-11-21,1500.0,,False
+Crest League/1,Crest League Deadlock #1,,Vanguard Gaming,4,,Online,North America,2026-09-05,2026-09-05,,700.0,Single-Elimination,False
+DLAP X General Cup/1,Deadlock APAC X General Cup 1,,Deadlock APAC,5,,Online,APAC,2026-05-09,2026-05-09,,,,False
+DLAP X General Cup/2,Deadlock APAC X General Cup 2,,Deadlock APAC,5,,Online,APAC,2026-05-23,2026-05-23,,,,False
+DLAP X General Cup/3,Deadlock APAC X General Cup 3,,Deadlock APAC,5,,Online,APAC,2026-06-06,2026-06-06,,,,False
+DLAP X General Cup/4,Deadlock APAC X General Cup 4,DLAP X General Cup,Deadlock APAC,5,,Online,APAC,2026-06-20,2026-06-20,,,,False
+DLAP X General Cup/5,Deadlock APAC X General Cup 5,DLAP X General Cup,Deadlock APAC,5,,Online,APAC,2026-07-26,2026-07-26,,,,False
+DLN CUP 2,DLN CUP Vol.2,,DeadNewsJP,5,,Online,Japan,2024-11-30,2024-11-30,,,,False
+Dans Nemesis Draft/North America/1,Dan's Nemesis Draft Showmatch,,Dan,4,Showmatch,Online,US,2024-11-04,2024-11-04,,300.0,,False
+Dead Air/Cursed Apple Clash,Cursed Apple Clash,,Dead Air,4,showmatch,Online,Global,2024-10-09,2024-10-10,,,,False
+DeadChaps/2,DeadChaps Tournament #2,,DeadChaps,4,,Online,Europe,2026-04-03,2026-04-05,,,Double-Elimination,False
+DeadChaps/Gauntlet,DeadChaps Gauntlet,,DeadChaps,2,,Online,Europe,2026-07-31,2026-08-02,2026-07-30,,Double-Elimination,False
+DeadChaps/Gauntlet/Qualifier,DeadChaps Gauntlet - Qualifier,,DeadChaps,2,Qualifier,Online,Europe,2026-07-30,2026-07-30,2026-07-09,,Swiss Stage,False
+Deadlock 2's/2v2 Tournament,DL2's 2v2 Tournament,,Deadlock 2's,3,Misc,Online,North America,2026-10-10,2026-10-10,,1000.0,,False
+Deadlock AR/Bear Pit,Bear Pit,Bear Pit,Deadlock AR,4,,Online,Middle East,2026-11-14,2026-11-14,,,Single elimination,False
+Deadlock AR/Bear Pit/Open Qualifier,Bear Pit - Open Qualifier,Bear Pit,Deadlock AR,4,Qualifier,Online,Middle East,2026-11-08,2026-11-12,,,Single elimination,False
+Deadlock Collegiate Series/Holiday Bash,Deadlock Collegiate Series - Holiday Bash,,College Deadlock,5,Show Match,Online,North America,2024-12-07,2024-12-09,,,,False
+Deadlock Collegiate Series/Pre-Season/1,Deadlock Collegiate Series - Pre-Season #1,,College Deadlock,5,Show Match,Online,North America,2024-11-02,2024-11-02,,,,False
+Deadlock Collegiate Series/Pre-Season/2,Deadlock Collegiate Series - Pre-Season #2,,College Deadlock,5,Show Match,Online,North America,2024-11-26,2024-11-26,,,,False
+Deadlock Collegiate Series/Pre-Season/3,Deadlock Collegiate Series - Pre-Season #3,,College Deadlock,5,Show Match,Online,North America,2024-11-30,2024-11-30,,,,False
+Deadlock Collegiate Series/Pre-Season/4,Deadlock Collegiate Series - Pre-Season #4,,College Deadlock,5,Show Match,Online,North America,2025-01-18,2025-01-18,,,,False
+Deadlock Collegiate Series/Season 0,Deadlock Collegiate Series - Season 0,,College Deadlock,3,,Online,North America,2025-02-05,2025-04-15,,5000.0,,False
+Deadlock Collegiate Series/Season 1,Deadlock Collegiate Series - Season 1,,College Deadlock,4,,Online,North America,2025-10-05,2025-11-23,,,,False
+Deadlock Collegiate Series/Season 2,Deadlock Collegiate Series - Season 2,,College Deadlock,5,,Online,North America,2026-03-04,2026-05-08,,120.0,,False
+Deadlock Core/1,Deadlock Core Tournament #1,Deadlock Core,Deadlock Core,4,,Online,World,2024-06-03,2024-06-03,,120.0,Single Bracket Elimination,False
+Deadlock Core/2,Deadlock Core Tournament #2,Deadlock Core,Deadlock Core,4,,Online,North America,2024-09-14,2024-09-15,,600.0,Single Bracket Elimination,False
+Deadlock Core/3,Deadlock Core Tournament #3,Deadlock Core,Deadlock Core,4,,Online,Europe,2024-10-19,2024-10-20,,510.0,Double-elimination,False
+Deadlock Core/4,Deadlock Core Tournament #4,Deadlock Core,Deadlock Core,4,,Online,North America,2024-11-08,2024-11-09,,200.0,Double-elimination,False
+Deadlock Core/6,Deadlock Core Tournament #6,Deadlock Core,Deadlock Core,4,,Online,North America,2025-07-27,2025-07-28,,375.0,Single-elimination,False
+Deadlock Core/7,Deadlock Core Tournament #7,Deadlock Core,Deadlock Core,5,,Online,Europe,2025-09-27,2025-09-28,,200.0,Double-elimination,False
+Deadlock Deathmatch/Season 1/Challengers,Deadlock Deathmatch Season 1 - Challengers,,Dead Air,5,Qualifier,Online,Europe,2025-08-08,2025-08-08,,300.0,,False
+Deadlock Fight Night/1/Europe,Deadlock Fight Night #1 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2024-10-09,2024-10-09,,1000.0,,False
+Deadlock Fight Night/1/North America,Deadlock Fight Night #1 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2024-10-09,2024-10-09,,1000.0,,False
+Deadlock Fight Night/1/Pacific,Deadlock Fight Night #1 - Pacific,Deadlock Fight Night,,4,,Online,Asia,2025-02-24,2025-02-24,,1000.0,,False
+Deadlock Fight Night/10/Europe,Deadlock Fight Night #10 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2025-01-22,2025-01-22,,1000.0,,False
+Deadlock Fight Night/10/North America,Deadlock Fight Night #10 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2025-01-22,2025-01-22,,1000.0,,False
+Deadlock Fight Night/11/Europe,Deadlock Fight Night #11 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2025-01-29,2025-01-29,,1000.0,,False
+Deadlock Fight Night/11/North America,Deadlock Fight Night #11 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2025-01-29,2025-01-29,,1000.0,,False
+Deadlock Fight Night/12/Europe,Deadlock Fight Night #12 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2025-02-05,2025-02-05,,1000.0,,False
+Deadlock Fight Night/12/North America,Deadlock Fight Night #12 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2025-02-05,2025-02-05,,1000.0,,False
+Deadlock Fight Night/13/Europe,Deadlock Fight Night #13 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2025-02-12,2025-02-12,,1000.0,,False
+Deadlock Fight Night/13/North America,Deadlock Fight Night #13 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2025-02-12,2025-02-12,,1000.0,,False
+Deadlock Fight Night/14/Europe,Deadlock Fight Night #14 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2025-02-19,2025-02-19,,1000.0,,False
+Deadlock Fight Night/14/North America,Deadlock Fight Night #14 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2025-02-19,2025-02-19,,1000.0,,False
+Deadlock Fight Night/15/Europe,Deadlock Fight Night #15 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2025-02-26,2025-02-26,,1000.0,,False
+Deadlock Fight Night/15/North America,Deadlock Fight Night #15 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2025-02-26,2025-02-26,,1000.0,,False
+Deadlock Fight Night/16/Europe,Deadlock Fight Night #16 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2025-03-05,2025-03-05,,1000.0,,False
+Deadlock Fight Night/16/North America,Deadlock Fight Night #16 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2025-03-05,2025-03-05,,1000.0,,False
+Deadlock Fight Night/17/Europe,Deadlock Fight Night #17 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2025-03-12,2025-03-12,,1000.0,,False
+Deadlock Fight Night/17/North America,Deadlock Fight Night #17 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2025-03-12,2025-03-12,,1000.0,,False
+Deadlock Fight Night/18/Europe,Deadlock Fight Night #18 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2025-03-19,2025-03-19,,1000.0,,False
+Deadlock Fight Night/18/North America,Deadlock Fight Night #18 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2025-03-19,2025-03-19,,1000.0,,False
+Deadlock Fight Night/19/Europe,Deadlock Fight Night #19 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2025-03-26,2025-03-26,,1000.0,,False
+Deadlock Fight Night/19/North America,Deadlock Fight Night #19 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2025-03-26,2025-03-26,,1000.0,,False
+Deadlock Fight Night/2/Europe,Deadlock Fight Night #2 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2024-10-16,2024-10-16,,1000.0,,False
+Deadlock Fight Night/2/North America,Deadlock Fight Night #2 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2024-10-16,2024-10-16,,1000.0,,False
+Deadlock Fight Night/20/Europe,Deadlock Fight Night #20 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2025-04-02,2025-04-02,,2000.0,,False
+Deadlock Fight Night/20/North America,Deadlock Fight Night #20 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2025-04-02,2025-04-02,,2000.0,,False
+Deadlock Fight Night/21/Europe,Deadlock Fight Night #21 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2025-04-09,2025-04-09,,1000.0,,False
+Deadlock Fight Night/21/North America,Deadlock Fight Night #21 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2025-04-09,2025-04-09,,1000.0,,False
+Deadlock Fight Night/22/Europe,Deadlock Fight Night #22 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2025-04-16,2025-04-16,,1000.0,,False
+Deadlock Fight Night/22/North America,Deadlock Fight Night #22 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2025-04-16,2025-04-16,,1000.0,,False
+Deadlock Fight Night/23/Europe,Deadlock Fight Night #23 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2025-04-23,2025-04-23,,1000.0,,False
+Deadlock Fight Night/23/North America,Deadlock Fight Night #23 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2025-04-23,2025-04-23,,1000.0,,False
+Deadlock Fight Night/24/Europe,Deadlock Fight Night #24 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2025-05-07,2025-05-07,,1000.0,,False
+Deadlock Fight Night/24/North America,Deadlock Fight Night #24 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2025-05-07,2025-05-07,,1000.0,,False
+Deadlock Fight Night/25/Europe,Deadlock Fight Night #25 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2025-05-14,2025-05-14,,1000.0,,False
+Deadlock Fight Night/25/North America,Deadlock Fight Night #25 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2025-05-14,2025-05-14,,1000.0,,False
+Deadlock Fight Night/26/Europe,Deadlock Fight Night #26 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2025-05-21,2025-05-21,,1000.0,,False
+Deadlock Fight Night/26/North America,Deadlock Fight Night #26 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2025-05-21,2025-05-21,,1000.0,,False
+Deadlock Fight Night/27/Europe,Deadlock Fight Night #27 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2025-05-28,2025-05-28,,1000.0,,False
+Deadlock Fight Night/27/North America,Deadlock Fight Night #27 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2025-05-28,2025-05-28,,1000.0,,False
+Deadlock Fight Night/28/Europe,Deadlock Fight Night #28 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2025-06-04,2025-06-04,,1000.0,,False
+Deadlock Fight Night/28/North America,Deadlock Fight Night #28 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2025-06-04,2025-06-04,,1000.0,,False
+Deadlock Fight Night/29/Europe,Deadlock Fight Night #29 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2025-06-11,2025-06-11,,1000.0,,False
+Deadlock Fight Night/29/North America,Deadlock Fight Night #29 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2025-06-11,2025-06-11,,1000.0,,False
+Deadlock Fight Night/3/Europe,Deadlock Fight Night #3 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2024-10-23,2024-10-23,,1000.0,,False
+Deadlock Fight Night/3/North America,Deadlock Fight Night #3 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2024-10-23,2024-10-23,,1000.0,,False
+Deadlock Fight Night/30/Europe,Deadlock Fight Night #30 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2025-06-18,2025-06-18,,1000.0,,False
+Deadlock Fight Night/30/North America,Deadlock Fight Night #30 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2025-06-18,2025-06-18,,1000.0,,False
+Deadlock Fight Night/4/Europe,Deadlock Fight Night #4 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2024-10-30,2024-10-30,,1000.0,,False
+Deadlock Fight Night/4/North America,Deadlock Fight Night #4 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2024-10-30,2024-10-30,,1000.0,,False
+Deadlock Fight Night/5/Europe,Deadlock Fight Night #5 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2024-11-06,2024-11-06,,1000.0,,False
+Deadlock Fight Night/5/North America,Deadlock Fight Night #5 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2024-11-06,2024-11-06,,1000.0,,False
+Deadlock Fight Night/6/Europe,Deadlock Fight Night #6 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2024-11-13,2024-11-13,,1000.0,,False
+Deadlock Fight Night/6/North America,Deadlock Fight Night #6 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2024-11-13,2024-11-13,,1000.0,,False
+Deadlock Fight Night/7/Europe,Deadlock Fight Night #7 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2024-11-20,2024-11-20,,1000.0,,False
+Deadlock Fight Night/7/North America,Deadlock Fight Night #7 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2024-11-20,2024-11-20,,1000.0,,False
+Deadlock Fight Night/8/Europe,Deadlock Fight Night #8 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2025-01-08,2025-01-08,,1000.0,,False
+Deadlock Fight Night/8/North America,Deadlock Fight Night #8 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2025-01-08,2025-01-08,,1000.0,,False
+Deadlock Fight Night/9/Europe,Deadlock Fight Night #9 - Europe,Deadlock Fight Night,,4,Weekly,Online,Europe,2025-01-15,2025-01-15,,1000.0,,False
+Deadlock Fight Night/9/North America,Deadlock Fight Night #9 - North America,Deadlock Fight Night,,4,Weekly,Online,North America,2025-01-15,2025-01-15,,1000.0,,False
+Deadlock Japan Alpha Tournament 1,Deadlock Japan Alpha Tournament #1,,REJECT,4,,Online,Japan,2024-11-16,2024-11-16,,,Single-elimination,False
+Deadlock Masters/1/SA,Deadlock Masters 1 - South America,,,4,Weekly,Online,South America,2026-05-14,2026-05-15,,200.0,,False
+Deadlock Masters/2/SA,Deadlock Masters 2 - South America,,,4,Weekly,Online,South America,2026-05-21,2026-05-22,,200.0,,False
+Deadlock Masters/3/SA,Deadlock Masters 3 - South America,,,4,Weekly,Online,South America,2026-05-28,2026-05-29,,200.0,,False
+Deadlock Masters/4/SA,Deadlock Masters 4 - South America,,,4,Weekly,Online,South America,2026-06-04,2026-06-05,,200.0,Single-elimination,False
+Deadlock Night Shift/1/APAC,Deadlock Night Shift #1 - Asia-Pacific,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Asia-Pacific,2026-11-06,2026-11-06,2026-11-05,790.7,,True
+Deadlock Night Shift/1/EU,Deadlock Night Shift #1 - Europe,Deadlock Night Shift,Deadlock Night Shift,4,Weekly,Online,Europe,2025-08-13,2025-08-13,,903.0,,True
+Deadlock Night Shift/1/NA,Deadlock Night Shift #1 - North America,Deadlock Night Shift,Deadlock Night Shift,4,Weekly,Online,North America,2025-08-13,2025-08-13,,903.0,,True
+Deadlock Night Shift/10/EU,Deadlock Night Shift #10 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2025-10-15,2025-10-15,,1000.0,,True
+Deadlock Night Shift/10/NA,Deadlock Night Shift #10 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2025-10-16,2025-10-16,,1000.0,,True
+Deadlock Night Shift/11/EU,Deadlock Night Shift #11 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2025-10-22,2025-10-22,,1000.0,,True
+Deadlock Night Shift/11/NA,Deadlock Night Shift #11 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2025-10-22,2025-10-22,,1000.0,,True
+Deadlock Night Shift/12/EU,Deadlock Night Shift #12 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2025-10-29,2025-10-29,,1000.0,,True
+Deadlock Night Shift/12/NA,Deadlock Night Shift #12 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2025-10-29,2025-10-29,,1000.0,,True
+Deadlock Night Shift/13/EU,Deadlock Night Shift #13 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2025-11-05,2025-11-05,2025-10-24,1000.0,,True
+Deadlock Night Shift/13/NA,Deadlock Night Shift #13 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2025-11-05,2025-11-05,2025-10-24,1000.0,,True
+Deadlock Night Shift/14/EU,Deadlock Night Shift #14 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,EU,2025-11-12,2025-11-12,2025-10-24,789.92,,True
+Deadlock Night Shift/14/NA,Deadlock Night Shift #14 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2025-11-12,2025-11-12,2025-10-24,789.92,,True
+Deadlock Night Shift/15/EU,Deadlock Night Shift #15 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,EU,2025-11-19,2025-11-19,2025-10-24,1250.0,,True
+Deadlock Night Shift/15/NA,Deadlock Night Shift #15 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2025-11-19,2025-11-19,2025-10-24,1250.0,,True
+Deadlock Night Shift/16/EU,Deadlock Night Shift #16 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,EU,2025-11-26,2025-11-26,2025-11-21,750.0,,True
+Deadlock Night Shift/16/NA,Deadlock Night Shift #16 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2025-11-26,2025-11-26,2025-11-21,,,True
+Deadlock Night Shift/17/EU,Deadlock Night Shift #17 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,EU,2025-12-03,2025-12-03,2025-11-21,615.0,,True
+Deadlock Night Shift/17/NA,Deadlock Night Shift #17 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2025-12-03,2025-12-03,2025-11-21,,,True
+Deadlock Night Shift/18/EU,Deadlock Night Shift #18 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,EU,2025-12-10,2025-12-10,2025-11-21,676.0,,True
+Deadlock Night Shift/18/NA,Deadlock Night Shift #18 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2025-12-10,2025-12-10,2025-11-21,676.0,,True
+Deadlock Night Shift/19/EU,Deadlock Night Shift #19 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,EU,2025-12-17,2025-12-17,2025-11-21,600.0,,True
+Deadlock Night Shift/19/NA,Deadlock Night Shift #19 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2025-12-17,2025-12-17,2025-11-21,600.0,,True
+Deadlock Night Shift/2/APAC,Deadlock Night Shift #2 - Asia-Pacific,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Asia-Pacific,2026-11-13,2026-11-13,2026-11-05,550.0,Single-Elimination,True
+Deadlock Night Shift/2/EU,Deadlock Night Shift #2 - Europe,Deadlock Night Shift,Deadlock Night Shift,4,Weekly,Online,Europe,2025-08-20,2025-08-20,,700.0,,True
+Deadlock Night Shift/2/NA,Deadlock Night Shift #2 - North America,Deadlock Night Shift,Deadlock Night Shift,4,Weekly,Online,North America,2025-08-20,2025-08-20,,700.0,,True
+Deadlock Night Shift/20/EU,Deadlock Night Shift #20 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,EU,2026-01-07,2026-01-07,2025-12-31,625.0,,True
+Deadlock Night Shift/20/NA,Deadlock Night Shift #20 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-01-07,2026-01-07,2025-12-31,625.0,,True
+Deadlock Night Shift/21/EU,Deadlock Night Shift #21 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,EU,2026-01-14,2026-01-14,2025-12-31,542.0,,True
+Deadlock Night Shift/21/NA,Deadlock Night Shift #21 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-01-14,2026-01-14,2026-01-14,542.0,,True
+Deadlock Night Shift/22/EU,Deadlock Night Shift #22 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,EU,2026-01-21,2026-01-21,2026-01-20,444.0,,True
+Deadlock Night Shift/22/NA,Deadlock Night Shift #22 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-01-21,2026-01-21,2026-01-20,444.0,,True
+Deadlock Night Shift/23/EU,Deadlock Night Shift #23 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,EU,2026-01-28,2026-01-28,2026-01-26,740.0,,True
+Deadlock Night Shift/23/NA,Deadlock Night Shift #23 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-01-28,2026-01-28,2026-01-20,740.0,,True
+Deadlock Night Shift/24/EU,Deadlock Night Shift #24 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,EU,2026-02-04,2026-02-04,2026-01-30,1283.63,,True
+Deadlock Night Shift/24/NA,Deadlock Night Shift #24 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-02-04,2026-02-04,2026-01-30,1283.63,,True
+Deadlock Night Shift/25/EU,Deadlock Night Shift #25 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,EU,2026-02-11,2026-02-11,2026-01-30,961.61,,True
+Deadlock Night Shift/25/NA,Deadlock Night Shift #25 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-02-11,2026-02-11,2026-01-30,961.61,,True
+Deadlock Night Shift/26/EU,Deadlock Night Shift #26 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,EU,2026-02-18,2026-02-18,2026-01-30,738.41,,True
+Deadlock Night Shift/26/NA,Deadlock Night Shift #26 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-02-18,2026-02-18,2026-01-30,738.41,,True
+Deadlock Night Shift/27/EU,Deadlock Night Shift #27 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,EU,2026-02-25,2026-02-25,2026-01-30,628.415,,True
+Deadlock Night Shift/27/NA,Deadlock Night Shift #27 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-02-25,2026-02-25,2026-01-30,628.415,,True
+Deadlock Night Shift/28/EU,Deadlock Night Shift #28 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,EU,2026-03-04,2026-03-04,2026-01-30,610.135,,True
+Deadlock Night Shift/28/NA,Deadlock Night Shift #28 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-03-04,2026-03-04,2026-01-30,610.135,,True
+Deadlock Night Shift/29/EU,Deadlock Night Shift #29 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,EU,2026-03-11,2026-03-11,2026-03-06,660.0,,True
+Deadlock Night Shift/29/NA,Deadlock Night Shift #29 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-03-11,2026-03-11,2026-03-06,660.0,,True
+Deadlock Night Shift/3/APAC,Deadlock Night Shift #3 - Asia-Pacific,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Asia-Pacific,2026-11-20,2026-11-20,2026-11-05,500.0,Single-Elimination,True
+Deadlock Night Shift/3/EU,Deadlock Night Shift #3 - Europe,Deadlock Night Shift,Deadlock Night Shift,4,Weekly,Online,Europe,2025-08-27,2025-08-27,,1000.0,,True
+Deadlock Night Shift/3/NA,Deadlock Night Shift #3 - North America,Deadlock Night Shift,Deadlock Night Shift,4,Weekly,Online,North America,2025-08-27,2025-08-27,,1000.0,,True
+Deadlock Night Shift/30/EU,Deadlock Night Shift #30 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-03-18,2026-03-18,2026-03-06,482.5,,True
+Deadlock Night Shift/30/NA,Deadlock Night Shift #30 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-03-18,2026-03-18,2026-03-06,582.5,,True
+Deadlock Night Shift/31/EU,Deadlock Night Shift #31 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-03-25,2026-03-25,2026-03-21,917.5,,True
+Deadlock Night Shift/31/NA,Deadlock Night Shift #31 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-03-25,2026-03-25,2026-03-25,917.5,,True
+Deadlock Night Shift/32/EU,Deadlock Night Shift #32 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-04-01,2026-04-01,2026-03-30,450.0,,True
+Deadlock Night Shift/32/NA,Deadlock Night Shift #32 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-04-01,2026-04-01,2026-03-30,300.0,,True
+Deadlock Night Shift/33/EU,Deadlock Night Shift #33 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-04-08,2026-04-08,2026-03-30,1250.0,,True
+Deadlock Night Shift/33/NA,Deadlock Night Shift #33 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-04-08,2026-04-08,2026-03-30,1250.0,,True
+Deadlock Night Shift/34/EU,Deadlock Night Shift #34 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-04-15,2026-04-15,2026-04-10,1292.5,,True
+Deadlock Night Shift/34/NA,Deadlock Night Shift #34 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-04-15,2026-04-15,2026-04-10,1292.5,,True
+Deadlock Night Shift/35/EU,Deadlock Night Shift #35 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-04-22,2026-04-22,2026-04-10,1292.5,,True
+Deadlock Night Shift/35/NA,Deadlock Night Shift #35 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-04-20,2026-04-22,2026-04-10,1292.5,,True
+Deadlock Night Shift/36/EU,Deadlock Night Shift #36 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-04-29,2026-04-29,2026-04-10,1292.5,,True
+Deadlock Night Shift/36/NA,Deadlock Night Shift #36 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-04-25,2026-04-29,2026-04-10,1292.5,,True
+Deadlock Night Shift/37/EU,Deadlock Night Shift #37 - Europe,Deadlock Night Shift,Deadlock Night Shift,2,Weekly,Online,Europe,2026-05-06,2026-05-06,2026-04-30,2670.0,,True
+Deadlock Night Shift/37/NA,Deadlock Night Shift #37 - North America,Deadlock Night Shift,Deadlock Night Shift,2,Weekly,Online,North America,2026-05-03,2026-05-06,2026-04-30,2670.0,,True
+Deadlock Night Shift/38/EU,Deadlock Night Shift #38 - Europe,Deadlock Night Shift,Deadlock Night Shift,2,Weekly,Online,Europe,2026-05-13,2026-05-13,2026-04-30,1325.0,,True
+Deadlock Night Shift/38/NA,Deadlock Night Shift #38 - North America,Deadlock Night Shift,Deadlock Night Shift,2,Weekly,Online,North America,2026-05-12,2026-05-14,2026-04-30,1325.0,,True
+Deadlock Night Shift/39/EU,Deadlock Night Shift #39 - Europe,Deadlock Night Shift,Deadlock Night Shift,2,Weekly,Online,Europe,2026-05-20,2026-05-20,2026-04-30,1250.0,,True
+Deadlock Night Shift/39/NA,Deadlock Night Shift #39 - North America,Deadlock Night Shift,Deadlock Night Shift,2,Weekly,Online,North America,2026-05-19,2026-05-21,2026-04-30,1250.0,,True
+Deadlock Night Shift/4/APAC,Deadlock Night Shift #4 - Asia-Pacific,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Asia-Pacific,2026-11-27,2026-11-27,2026-11-26,500.0,Single-Elimination,True
+Deadlock Night Shift/4/EU,Deadlock Night Shift #4 - Europe,Deadlock Night Shift,Deadlock Night Shift,4,Weekly,Online,Europe,2025-09-03,2025-09-03,,1000.0,,True
+Deadlock Night Shift/4/NA,Deadlock Night Shift #4 - North America,Deadlock Night Shift,Deadlock Night Shift,4,Weekly,Online,North America,2025-09-03,2025-09-03,,1000.0,,True
+Deadlock Night Shift/40/EU,Deadlock Night Shift #40 - Europe,Deadlock Night Shift,Deadlock Night Shift,2,Weekly,Online,Europe,2026-05-27,2026-05-27,2026-05-25,625.0,,True
+Deadlock Night Shift/40/NA,Deadlock Night Shift #40 - North America,Deadlock Night Shift,Deadlock Night Shift,2,Weekly,Online,North America,2026-05-28,2026-05-28,2026-05-25,625.0,,True
+Deadlock Night Shift/41/EU,Deadlock Night Shift #41 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-06-03,2026-06-03,2026-05-31,1250.0,,True
+Deadlock Night Shift/41/NA,Deadlock Night Shift #41 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-06-03,2026-06-03,2026-05-31,1250.0,,True
+Deadlock Night Shift/42/EU,Deadlock Night Shift #42 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-06-10,2026-06-10,2026-06-04,1275.0,,True
+Deadlock Night Shift/42/NA,Deadlock Night Shift #42 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-06-10,2026-06-11,2026-06-04,1275.0,,True
+Deadlock Night Shift/43/EU,Deadlock Night Shift #43 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-06-17,2026-06-17,2026-06-11,1275.0,,True
+Deadlock Night Shift/43/NA,Deadlock Night Shift #43 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-06-16,2026-06-17,2026-06-11,1275.0,,True
+Deadlock Night Shift/44/EU,Deadlock Night Shift #44 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-06-24,2026-06-24,2026-06-11,1250.0,,True
+Deadlock Night Shift/44/NA,Deadlock Night Shift #44 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-06-24,2026-06-24,2026-06-11,1250.0,,True
+Deadlock Night Shift/45/EU,Deadlock Night Shift #45 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-07-01,2026-07-02,2026-06-30,1005.0,,True
+Deadlock Night Shift/45/NA,Deadlock Night Shift #45 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-07-02,2026-07-02,2026-07-01,1005.0,,True
+Deadlock Night Shift/46/EU,Deadlock Night Shift #46 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-07-08,2026-07-08,2026-07-01,1077.5,,True
+Deadlock Night Shift/46/NA,Deadlock Night Shift #46 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-07-07,2026-07-08,2026-07-01,1077.5,,True
+Deadlock Night Shift/47/EU,Deadlock Night Shift #47 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-07-14,2026-07-15,2026-07-09,1020.0,,True
+Deadlock Night Shift/47/NA,Deadlock Night Shift #47 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-07-15,2026-07-15,2026-07-09,1020.0,,True
+Deadlock Night Shift/48/EU,Deadlock Night Shift #48 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-07-22,2026-07-22,2026-07-09,1252.5,,True
+Deadlock Night Shift/48/NA,Deadlock Night Shift #48 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-07-22,2026-07-22,2026-07-09,1252.5,,True
+Deadlock Night Shift/49/EU,Deadlock Night Shift #49 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-07-29,2026-07-29,2026-07-28,1040.0,,True
+Deadlock Night Shift/49/NA,Deadlock Night Shift #49 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-07-29,2026-07-29,2026-07-28,1040.0,,True
+Deadlock Night Shift/5/APAC,Deadlock Night Shift #5 - Asia-Pacific,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Asia-Pacific,2026-12-04,2026-12-04,2026-11-26,555.0,Single-Elimination,True
+Deadlock Night Shift/5/EU,Deadlock Night Shift #5 - Europe,Deadlock Night Shift,Deadlock Night Shift,4,Weekly,Online,Europe,2025-09-10,2025-09-10,,1000.0,,True
+Deadlock Night Shift/5/NA,Deadlock Night Shift #5 - North America,Deadlock Night Shift,Deadlock Night Shift,4,Weekly,Online,North America,2025-09-10,2025-09-10,,1000.0,,True
+Deadlock Night Shift/50/EU,Deadlock Night Shift #50 - Europe,Deadlock Night Shift,Deadlock Night Shift,2,Weekly,Online,Europe,2026-08-05,2026-08-05,2026-07-30,3383.83,,True
+Deadlock Night Shift/50/NA,Deadlock Night Shift #50 - North America,Deadlock Night Shift,Deadlock Night Shift,2,Weekly,Online,North America,2026-08-05,2026-08-05,2026-07-30,3383.83,,True
+Deadlock Night Shift/51/EU,Deadlock Night Shift #51 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-08-12,2026-08-12,2026-07-30,2026.9,,True
+Deadlock Night Shift/51/NA,Deadlock Night Shift #51 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-08-12,2026-08-12,2026-08-12,2026.9,,True
+Deadlock Night Shift/52/EU,Deadlock Night Shift #52 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-08-19,2026-08-19,2026-08-12,2081.21,,True
+Deadlock Night Shift/52/NA,Deadlock Night Shift #52 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-08-19,2026-08-19,2026-08-12,2081.21,,True
+Deadlock Night Shift/53/EU,Deadlock Night Shift #53 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-08-26,2026-08-26,2026-08-22,2070.0,,True
+Deadlock Night Shift/53/NA,Deadlock Night Shift #53 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-08-26,2026-08-26,2026-08-22,2070.0,,True
+Deadlock Night Shift/54/EU,Deadlock Night Shift #54 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-09-02,2026-09-02,2026-08-22,2000.0,,True
+Deadlock Night Shift/54/NA,Deadlock Night Shift #54 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-09-02,2026-09-02,2026-08-22,2000.0,,True
+Deadlock Night Shift/55/EU,Deadlock Night Shift #55 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-09-09,2026-09-09,2026-08-22,1000.0,,True
+Deadlock Night Shift/55/NA,Deadlock Night Shift #55 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-09-09,2026-09-09,2026-08-22,1000.0,,True
+Deadlock Night Shift/56/EU,Deadlock Night Shift #56 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-09-16,2026-09-16,2026-09-16,1037.5,,True
+Deadlock Night Shift/56/NA,Deadlock Night Shift #56 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-09-16,2026-09-16,2026-09-16,1037.5,,True
+Deadlock Night Shift/57/EU,Deadlock Night Shift #57 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-09-23,2026-09-23,2026-09-16,1027.5,,True
+Deadlock Night Shift/57/NA,Deadlock Night Shift #57 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-09-23,2026-09-23,2026-09-16,1027.5,,True
+Deadlock Night Shift/58/EU,Deadlock Night Shift #58 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-09-30,2026-09-30,2026-09-29,1050.0,,True
+Deadlock Night Shift/58/NA,Deadlock Night Shift #58 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-09-30,2026-09-30,2026-09-16,1050.0,,True
+Deadlock Night Shift/59/EU,Deadlock Night Shift #59 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-10-07,2026-10-07,2026-10-06,1000.0,,True
+Deadlock Night Shift/59/NA,Deadlock Night Shift #59 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-10-07,2026-10-07,2026-09-29,1000.0,,True
+Deadlock Night Shift/6/APAC,Deadlock Night Shift #6 - Asia-Pacific,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Asia-Pacific,2026-12-11,2026-12-11,2026-12-10,600.0,Single-Elimination,True
+Deadlock Night Shift/6/EU,Deadlock Night Shift #6 - Europe,Deadlock Night Shift,Deadlock Night Shift,4,Weekly,Online,Europe,2025-09-17,2025-09-17,,1000.0,,True
+Deadlock Night Shift/6/NA,Deadlock Night Shift #6 - North America,Deadlock Night Shift,Deadlock Night Shift,4,Weekly,Online,North America,2025-09-17,2025-09-17,,1000.0,,True
+Deadlock Night Shift/60/EU,Deadlock Night Shift #60 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-10-14,2026-10-14,2026-10-13,1000.0,,True
+Deadlock Night Shift/60/NA,Deadlock Night Shift #60 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-10-14,2026-10-14,2026-10-13,1000.0,,True
+Deadlock Night Shift/61/EU,Deadlock Night Shift #61 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-10-21,2026-10-21,2026-10-20,1000.0,,True
+Deadlock Night Shift/61/NA,Deadlock Night Shift #61 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-10-21,2026-10-21,2026-10-20,1000.0,,True
+Deadlock Night Shift/62/EU,Deadlock Night Shift #62 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-10-28,2026-10-28,2026-10-20,1000.0,,True
+Deadlock Night Shift/62/NA,Deadlock Night Shift #62 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-10-28,2026-10-28,2026-10-20,1000.0,,True
+Deadlock Night Shift/63/EU,Deadlock Night Shift #63 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-11-04,2026-11-04,2026-10-30,1000.0,,True
+Deadlock Night Shift/63/NA,Deadlock Night Shift #63 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-11-04,2026-11-04,2026-10-30,1000.0,,True
+Deadlock Night Shift/64/EU,Deadlock Night Shift #64 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-11-11,2026-11-11,2026-11-05,1000.0,Single-elimination,True
+Deadlock Night Shift/64/NA,Deadlock Night Shift #64 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-11-11,2026-11-11,2026-11-05,1000.0,,True
+Deadlock Night Shift/65/EU,Deadlock Night Shift #65 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-11-18,2026-11-18,2026-11-05,1060.0,Single-elimination,True
+Deadlock Night Shift/65/NA,Deadlock Night Shift #65 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-11-18,2026-11-18,2026-11-05,1060.0,,True
+Deadlock Night Shift/66/EU,Deadlock Night Shift #66 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-11-25,2026-11-25,2026-11-05,1022.0,Single-elimination,True
+Deadlock Night Shift/66/NA,Deadlock Night Shift #66 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-11-25,2026-11-25,2026-11-05,1022.0,Single-elimination,True
+Deadlock Night Shift/67/EU,Deadlock Night Shift #67 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-12-02,2026-12-02,2026-11-26,1084.0,Single-elimination,True
+Deadlock Night Shift/67/NA,Deadlock Night Shift #67 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-12-02,2026-12-02,2026-11-26,1084.0,Single-elimination,True
+Deadlock Night Shift/68/EU,Deadlock Night Shift #68 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-12-09,2026-12-09,2026-11-26,1025.0,Single-elimination,True
+Deadlock Night Shift/68/NA,Deadlock Night Shift #68 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-12-09,2026-12-09,2026-11-26,1025.0,Single-elimination,True
+Deadlock Night Shift/69/EU,Deadlock Night Shift #69 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2026-12-16,2026-12-16,2026-12-10,1164.0,Single-elimination,True
+Deadlock Night Shift/69/NA,Deadlock Night Shift #69 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2026-12-16,2026-12-16,2026-12-10,1164.0,Single-elimination,True
+Deadlock Night Shift/7/APAC,Deadlock Night Shift #7 - Asia-Pacific,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Asia-Pacific,2026-12-18,2026-12-18,2026-12-10,500.0,Single-Elimination,True
+Deadlock Night Shift/7/EU,Deadlock Night Shift #7 - Europe,Deadlock Night Shift,Deadlock Night Shift,4,Weekly,Online,Europe,2025-09-24,2025-09-24,,1000.0,,True
+Deadlock Night Shift/7/NA,Deadlock Night Shift #7 - North America,Deadlock Night Shift,Deadlock Night Shift,4,Weekly,Online,North America,2025-09-24,2025-09-24,,1000.0,,True
+Deadlock Night Shift/70/EU,Deadlock Night Shift #70 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2027-01-06,2027-01-06,2026-12-10,1000.0,Single-elimination,True
+Deadlock Night Shift/70/NA,Deadlock Night Shift #70 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2027-01-06,2027-01-06,2026-12-10,1000.0,Single-elimination,True
+Deadlock Night Shift/71/EU,Deadlock Night Shift #71 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2027-01-13,2027-01-13,2026-12-10,1000.0,Single-elimination,True
+Deadlock Night Shift/71/NA,Deadlock Night Shift #71 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2027-01-13,2027-01-13,2026-12-10,1000.0,Single-elimination,True
+Deadlock Night Shift/8/APAC,Deadlock Night Shift #8 - Asia-Pacific,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Asia-Pacific,2026-01-08,2026-01-08,2026-12-10,500.0,Single-Elimination,True
+Deadlock Night Shift/8/EU,Deadlock Night Shift #8 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2025-10-01,2025-10-01,,1000.0,,True
+Deadlock Night Shift/8/NA,Deadlock Night Shift #8 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2025-10-01,2025-10-01,,1000.0,,True
+Deadlock Night Shift/9/APAC,Deadlock Night Shift #9 - Asia-Pacific,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Asia-Pacific,2027-01-15,2027-01-15,2026-12-10,500.0,Single-Elimination,True
+Deadlock Night Shift/9/EU,Deadlock Night Shift #9 - Europe,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,Europe,2025-10-08,2025-10-08,,1000.0,,True
+Deadlock Night Shift/9/NA,Deadlock Night Shift #9 - North America,Deadlock Night Shift,Deadlock Night Shift,3,Weekly,Online,North America,2025-10-08,2025-10-08,,1000.0,,True
+Deadlock Night Shift/Open,Night Shift Open,,Deadlock Night Shift,2,,Online,North America,2026-05-30,2026-05-31,,12000.0,,True
+Deadlock Night Shift/Trolli Open/EU,The Night Shift x Trolli Open - Europe,,Deadlock Night Shift,2,,Online,Europe,2025-10-24,2025-10-26,,10000.0,,True
+Deadlock Night Shift/Trolli Open/NA,The Night Shift x Trolli Open - North America,,Deadlock Night Shift,2,,Online,North America,2025-10-17,2025-10-19,,10000.0,,True
+Deadlock PH/Cursed Apple Brawl/1,Deadlock PH Cursed Apple Brawl 1,,emmeidi,5,,Online,Philippines,2024-10-19,2024-10-19,,,Single-elimination,False
+Deadlock Premier Copa America/1,Deadlock Premier Copa America,Deadlock Premier,,4,,Online,Americas,2026-11-14,2026-11-15,,400.0,Double-Elimination,False
+Deadlock Premier Copa Austral/1,Deadlock Premier Copa Austral,Deadlock Premier,,4,,Online,South America,2026-06-27,2026-06-28,,370.0,Single-Elimination,False
+Deadlock Premier Showdown/1/South America,Deadlock Premier Showdown Season 1 - South America,Premier Showdown,,5,,Online,south america,2026-02-26,2026-03-01,,200.0,,False
+Deadlock Premier Showdown/2,Deadlock Premier Showdown #2,Deadlock Premier,,4,,Online,Americas,2026-08-01,2026-08-02,2026-07-30,500.0,,False
+Deadlock Premier Showdown/2/North America,Deadlock Premier Showdown #2 North America,Deadlock Premier,,4,qualifier,Online,North America,2026-07-25,2026-07-25,,,,False
+Deadlock Premier Showdown/2/South America,Deadlock Premier Showdown #2 South America,Deadlock Premier,,4,qualifier,Online,South America,2026-07-26,2026-07-26,,,,False
+Deadlock UA/Overcharged,DEADLOCK OVERCHARGED,,Deadlock UA,4,,Online,Europe,2026-04-24,2026-04-26,,420.0,,False
+Deadlock UA/Overcharged Pro,DEADLOCK OVERCHARGED Pro,,Deadlock UA,4,,Online,Europe,2026-05-02,2026-05-03,,,,False
+Deadlock UA/Summer Cup,Deadlock UA Summer Cup,,Deadlock UA,5,,Online,Ukraine,2025-07-06,2025-07-06,,,,False
+Deadlock UA/TRICK or TREAT,TRICK or TREAT,,Deadlock UA,4,,Online,Europe,2025-11-01,2025-11-02,,,,False
+Deadlock Vietnam/The First Custom,Deadlock Vietnam - The First Custom,,Deadlock Vietnam,5,,Online,Vietnam,2024-10-05,2024-10-06,,,,False
+Deadlocker/Captain's Crucible,Deadlocker Captain's Crucible,,[https://deadlocker.gg deadlocker.gg],4,,Online,North America,2026-08-15,2026-08-16,,1000.0,Single-Elimination,False
+Deadlocker/Roster Royale,Deadlocker Roster Royale,,Deadlocker,3,,Online,United States,2026-10-17,2026-10-18,,1000.0,Single-elimination,False
+Deadlocker/Soul Series/1,Deadlocker Soul Series #1,,[https://deadlocker.gg deadlocker.gg],4,,Online,North America,2026-06-27,2026-06-29,,3000.0,Single-Elimination,False
+Death Slam Invitational/Europe/1,Death Slam Invitational Europe #1,Death Slam Invitational,Death Slam Events,2,,Online,Europe,2026-04-11,2026-04-19,,4000.0,Double-Elimination,False
+Death Slam Invitational/North America/1,Death Slam Invitational North America #1,Death Slam Invitational,Death Slam Events,4,,Online,North America,2025-08-16,2025-08-17,,3000.0,Double-Elimination,False
+Death Slam Invitational/North America/2,Death Slam Invitational North America #2,Death Slam Invitational,Death Slam Events,2,,Online,North America,2025-12-13,2025-12-14,,5000.0,Double-Elimination,False
+Death Slam Invitational/North America/3,Death Slam Invitational North America #3,Death Slam Invitational,Death Slam Events,2,,Online,North America,2026-05-23,2026-05-24,,10000.0,Double-Elimination,False
+Death Slam LAN,Death Slam LAN,,Death Slam Events,4,,Offline,Canada,2025-08-03,2025-08-03,,,Single-Elimination,False
+Death Slam Street Brawl/Europe,Death Slam Street Brawl Europe,Death Slam Street Brawl,Death Slam Events,3,misc,Online,Europe,2026-02-14,2026-02-14,,1000.0,,False
+Death Slam Street Brawl/North America,Death Slam Street Brawl North America,Death Slam Street Brawl,Death Slam Events,3,misc,Online,North America,2026-02-14,2026-02-14,,1000.0,,False
+Death Slam/Asia Pacific,Death Slam: Asia Pacific,,Death Slam Events,4,,Online,APAC,2025-09-13,2025-09-14,,,,False
+Deathys Death Slam/2/North America/Lower Division,Deathy's Death Slam 2 - North America - Emissary/Archon,,Deathy,5,,Online,North America,2025-07-05,2025-07-12,,950.0,,False
+Deathys Death Slam/2/North America/Upper Division,Deathy's Death Slam 2 - North America - Oracle/Phantom,,Deathy,5,,Online,North America,2025-07-05,2025-07-12,,950.0,,False
+Deathys Death Slam/3/North America/Arcanist Ritualist,Deathys Death Slam NA #3 - Arcanist/Ritualist,,Death Slam Events,4,,Online,North America,2025-10-04,2025-10-11,,2700.0,,False
+Deathys Death Slam/3/North America/Emissary Archon,Deathys Death Slam NA #3 - Emissary/Archon,,Death Slam Events,4,,Online,North America,2025-10-04,2025-10-11,,2700.0,,False
+Deathys Death Slam/3/North America/Initiate Seeker Alchemist,Deathys Death Slam NA #3 - Initiate/Seeker/Alchemist,,Death Slam Events,4,,Online,North America,2025-10-04,2025-10-11,,2700.0,,False
+Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant,Deathys Death Slam NA #3 - Oracle/Phantom/Mid Ascendant,,Death Slam Events,4,,Online,North America,2025-10-04,2025-10-11,,2700.0,,False
+Downtown Showdown/North America/1,Downtown Showdown NA #1,Downtown Showdown Series,The Downtown,3,,Online,North America,2024-08-25,2024-08-25,,1500.0,Single Bracket Elimination,False
+Downtown Showdown/North America/2,Downtown Showdown NA #2,,The Downtown,3,,Online,North America,2024-09-28,2024-09-29,,3500.0,Swiss <br> Double-elimination,False
+EGB Deadlock Cup/10,EGB Deadlock Cup #10,EGB Cup,EGB,4,,Online,Europe,2026-12-12,2026-12-12,2026-12-10,300.0,Double-elimination,False
+EGB Deadlock Cup/11,EGB Deadlock Cup #11,EGB Cup,EGB,4,,Online,Europe,2026-12-19,2026-12-19,2026-12-10,300.0,Double-elimination,False
+EGB Deadlock Cup/12,EGB Deadlock Cup #12,EGB Cup,EGB,4,,Online,Europe,2026-12-26,2026-12-26,2026-12-10,300.0,Double-elimination,False
+EGB Deadlock Cup/2,EGB Deadlock Cup #2,EGB Cup,EGB,4,,Online,Europe,2026-10-17,2026-10-17,,200.0,Double-elimination,False
+EGB Deadlock Cup/3,EGB Deadlock Cup #3,EGB Cup,EGB,4,,Online,Europe,2026-10-24,2026-10-24,2026-10-20,200.0,Single-elimination,False
+EGB Deadlock Cup/4,EGB Deadlock Cup #4,EGB Cup,EGB,4,,Online,Europe,2026-10-31,2026-10-31,2026-10-30,300.0,Single-elimination,False
+EGB Deadlock Cup/5,EGB Deadlock Cup #5,EGB Cup,EGB,4,,Online,Europe,2026-11-07,2026-11-07,2026-11-05,300.0,Double-elimination,False
+EGB Deadlock Cup/6,EGB Deadlock Cup #6,EGB Cup,EGB,4,,Online,Europe,2026-11-14,2026-11-14,2026-11-05,300.0,Double-elimination,False
+EGB Deadlock Cup/7,EGB Deadlock Cup #7,EGB Cup,EGB,4,,Online,Europe,2026-11-21,2026-11-21,2026-11-05,300.0,Double-elimination,False
+EGB Deadlock Cup/8,EGB Deadlock Cup #8,EGB Cup,EGB,4,,Online,Europe,2026-11-28,2026-11-28,2026-11-27,300.0,Double-elimination,False
+EGB Deadlock Cup/9,EGB Deadlock Cup #9,EGB Cup,EGB,4,,Online,Europe,2026-12-05,2026-12-05,2026-11-27,300.0,Double-elimination,False
+EMD ONE/Cup/1,EMD.ONE Cup #1,EMD.ONE Cup,Electronic Mushroom,3,,Online,Europe,2026-12-14,2026-12-20,2026-12-10,5000.0,,False
+ETXPLAY 6x6/1,ETXPLAY 6x6,ETXPLAY 6x6,ETX,5,,Online,CIS,2024-12-09,2024-12-14,,,,False
+ETXPLAY 6x6/2,ETXPLAY 6x6: WINTER CUP,ETXPLAY 6x6,ETX,5,,Online,CIS,2024-12-17,2024-12-22,,,,False
+Esports Wales/Welsh Open,Welsh Open - Deadlock,,[https://hub.esportswales.org/ Esports Wales],5,,Online,Europe,2026-09-05,2026-09-06,,,,False
+Evolution Cup/1,Evolution Cup #01,Evolution Cup,Nocturne Swim,5,,Online,Asia,2026-10-04,2026-10-05,,,Single-elimination,False
+Evolution Cup/2,Evolution Cup #02,Evolution Cup,Nocturne Swim,5,,Online,Asia,2026-10-18,2026-10-18,,,Single-elimination,False
+Evolution Cup/3,Evolution Cup #03,Evolution Cup,Nocturne Swim,5,,Online,Asia,2026-11-01,2026-11-01,,,Single-elimination,False
+Evolution Cup/4,Evolution Cup #04,Evolution Cup,Nocturne Swim,5,,Online,Asia,2026-11-15,2026-11-15,,,Single-elimination,False
+Evolution Cup/5,Evolution Cup #05,Evolution Cup,Nocturne Swim,5,,Online,Asia,2026-11-29,2026-11-29,,,Single-elimination,False
+Evolution Cup/6,Evolution Cup #06,Evolution Cup,Nocturne Swim,5,,Online,Asia,2026-12-13,2026-12-13,,,Single-elimination,False
+FISSURE/Underworld,FISSURE Underworld,,FISSURE,3,,Online,Europe,2024-10-11,2024-10-13,,15000.0,,False
+FISSURE/Underworld/Qualifer 1,FISSURE Underworld - Qualifier #1,,FISSURE,3,Qualifier,Online,Europe,2024-10-05,2024-10-06,,,,False
+FISSURE/Underworld/Qualifer 2,FISSURE Underworld - Qualifier #2,,FISSURE,3,Qualifier,Online,Europe,2024-10-09,2024-10-09,,,,False
+First Strike/1,First Strike,First Strike,Colossal Tournaments,5,,Online,North America,2024-10-11,2024-10-11,,100.0,Single-elimination,False
+First Strike/2,First Strike 2: Strike Again,First Strike,Colossal Tournaments,5,,Online,North America,2024-10-22,2024-10-25,,100.0,Single-elimination,False
+First Strike/3,First Strike 3: Strike Out,First Strike,Colossal Tournaments,5,,Online,North America,2024-11-20,2024-11-22,,100.0,Single-elimination,False
+First Strike/4,First Strike 4: Death Strike!,First Strike,Colossal Tournaments,5,,Online,North America,2024-12-20,2024-12-21,,100.0,Single-elimination,False
+First Strike/5,First Strike 5:  StrikeMania,First Strike,Colossal Tournaments,5,,Online,North America,2025-01-17,2025-01-18,,100.0,Single-elimination,False
+First Strike/6,First Strike 6: License To Strike,First Strike,Colossal Tournaments,5,,Online,North America,2025-02-20,2025-02-21,,100.0,Single-elimination,False
+First Strike/7,First Strike 7: No Strikes Barred!,First Strike,Colossal Tournaments,5,,Online,North America,2025-03-20,2025-03-21,,100.0,Single-elimination,False
+First Strike/8,First Strike 8: Infinite Strike!,First Strike,Colossal Tournaments,5,,Online,North America,2025-04-17,2025-04-18,,100.0,Single-elimination,False
+Flicked eSports/Tournament 1,Flicked eSports Tournament #1,,Flicked eSports,5,,Online,North America,2024-10-27,2024-10-27,,300.0,,False
+Flicked eSports/Tournament 2,Flicked eSports Tournament #2,,Flicked eSports,5,,Online,North America,2024-11-24,2024-11-24,,300.0,,False
+Fonbet Media Eleague/1,Fonbet Media Eleague,,Fonbet,4,Showmatch,Online,Russia,2024-12-23,2024-12-24,,,Double Elimination,False
+Fragadelphia/18,Fragadelphia 18,,Fragadelphia,3,,Offline,United States,2024-12-07,2024-12-08,,5000.0,,False
+FreakFest Division 1,FreakFest Division 1,,Deadlock Freak Fest,4,,Online,North America,2026-04-18,2026-04-19,,600.0,Single-Elimination,False
+FreakFest x frogguap Tournament,FreakFest x frogguap Tournament,,Deadlock Freak Fest,3,,Online,North America,2026-03-07,2026-03-08,,1100.0,Single-Elimination,False
+FreakFest/$1000 Tournament,FreakFest $1000 Tournament,,Deadlock Freak Fest,3,,Online,North America,2026-09-19,2026-09-20,2026-09-16,1000.0,Single-Elimination,False
+FreakFest/Winter Invitational,FreakFest Winter Invitational,,Deadlock Freak Fest,3,,Online,North America,2026-12-12,2026-12-12,,761.0,Single-Elimination,False
+FunhaverGG/Deadlock Open,FunhaverGG Deadlock Open,,FunhaverGG,3,,Online,North America,2026-12-14,2026-12-15,,1000.0,Single-Elimination,False
+Gamers Club/Stars,Gamers Club Stars,,Gamers Club,4,Showmatch,Online,Brazil,2024-11-11,2024-11-11,,,,False
+Gdolphn/IQON Cup,gdolphn IQON Cup,,gdolpn,4,,Online,World,2024-10-05,2024-10-05,,1000.0,,False
+Grit and Glory/1/Golden Spark,The Grit & Glory Season 1 - Golden Spark Division,,Adico,4,,Online,World,2024-10-17,2024-11-24,,577.0,Round Robin <br> Single-elimination,False
+Grit and Glory/1/Silver Dynamos,The Grit & Glory Season 1 - Silver Dynamos Division,,Adico,5,,Online,World,2024-10-17,2024-11-24,,0.0,Round Robin <br> Single-elimination,False
+Guildlock Invitational/2026,Guildlock Invitational 2026,,Guildlock,2,,Offline,United States,2026-08-08,2026-08-09,2026-07-30,10000.0,Double-elimination,False
+Guildlock Invitational/2026/Open Qualifier,Guildlock Invitational 2026 Open Qualifier,,Guildhouse,3,qualifier,Online,North America,2026-07-11,2026-07-12,2026-07-09,,,False
+JAMRAVE/1,JAMRAVE #01,JAMRAVE,jamside,3,Monthly,Online,Europe,2026-11-21,2026-11-21,2026-11-05,,Single-elimination,False
+JAMRAVE/2,JAMRAVE #02,JAMRAVE,jamside,3,Monthly,Online,Europe,2026-12-05,2026-12-05,2026-11-27,,Single-elimination,False
+LOCKEDIN SHOWMATCH,LOCKEDIN SHOWMATCH,,Deadlock South Africa,5,Show Match,Online,South Africa,2024-11-23,2024-11-23,,,,False
+Leon Masters Deadlock,Leon Masters: Deadlock,,GAM3RS_X,3,,Online,Europe,2024-12-17,2024-12-21,,10000.0,,False
+Leon Masters Deadlock/Qualifer,Leon Masters: Deadlock Qualifier,,GAM3RS_X,3,Qualifier,Online,Europe,2024-12-07,2024-12-08,,,,False
+MaelStorm Masters,MaelStorm Masters,MaelStorm Masters,PROJECT 8,4,,Online,Europe,2024-11-16,2024-11-17,,620.0,,False
+MaelStorm Masters/2,MaelStorm Masters 2,MaelStorm Masters,PROJECT 8,4,,Online,Europe,2025-01-25,2025-01-28,,600.0,,False
+MaelStorm Masters/2/Qualifer 1,MaelStorm Masters 2 - Qualifier #1,MaelStorm Masters,PROJECT 8,4,Qualifier,Online,Europe,2025-01-11,2025-01-11,,,,False
+MaelStorm Masters/2/Qualifer 2,MaelStorm Masters 2 - Qualifier #2,MaelStorm Masters,PROJECT 8,4,Qualifier,Online,Europe,2025-01-12,2025-01-12,,,,False
+MaelStorm Masters/2/Qualifer 3,MaelStorm Masters 2 - Qualifier #3,MaelStorm Masters,PROJECT 8,4,Qualifier,Online,Europe,2025-01-16,2025-01-16,,,,False
+MaelStorm Masters/2/Qualifer 4,MaelStorm Masters 2 - Qualifier #4,MaelStorm Masters,PROJECT 8,4,Qualifier,Online,Europe,2025-01-17,2025-01-17,,,,False
+MaelStorm Masters/2/Qualifer 5,MaelStorm Masters 2 - Qualifier #5,MaelStorm Masters,PROJECT 8,4,Qualifier,Online,Europe,2025-01-18,2025-01-18,,,,False
+MaelStorm Masters/2/Qualifer 6,MaelStorm Masters 2 - Qualifier #6,MaelStorm Masters,PROJECT 8,4,Qualifier,Online,Europe,2025-01-19,2025-01-19,,,,False
+MaelStorm Masters/3,MaelStorm Masters 3,MaelStorm Masters,PROJECT 8,4,,Online,Europe,2025-11-29,2025-11-30,2025-11-21,600.0,,False
+MaelStorm Masters/Qualifer 1,MaelStorm Masters - Qualifier #1,,PROJECT 8,4,Qualifier,Online,Europe,2024-11-02,2024-11-02,,,,False
+MaelStorm Masters/Qualifer 2,MaelStorm Masters - Qualifier #2,MaelStorm Masters,PROJECT 8,4,Qualifier,Online,Europe,2024-11-03,2024-11-03,,,,False
+MaelStorm Masters/Qualifer 3,MaelStorm Masters - Qualifier #3,MaelStorm Masters,PROJECT 8,4,Qualifier,Online,Europe,2024-11-10,2024-11-10,,,,False
+Mystics Community/Clash and Championship,Mystics Community Clash and Championship,,Mystics Community,4,,Online,Oceania,2026-11-21,2026-11-22,2026-11-05,,Single-elimination,False
+Nemesis Pro League/Season 1/R1 Minor,Nemesis Pro League Season 1 - R1 Minor,,NPL,4,,Online,Oceania,2024-11-30,2024-12-01,,,,False
+Nocturne Swim/1,Nocturne Swim #01,Nocturne Swim,Nocturne Swim,4,,Online,Asia,2026-09-18,2026-09-20,,209.0,Single-elimination,False
+Nocturne Swim/2,Nocturne Swim #02,Nocturne Swim,Nocturne Swim,4,,Online,Asia-Pacific,2026-10-11,2026-10-11,,,Single-elimination,False
+Nocturne Swim/3,Nocturne Swim #03,Nocturne Swim,Nocturne Swim,4,,Online,Asia,2026-10-25,2026-10-25,,,Single-elimination,False
+Nocturne Swim/4,Nocturne Swim #04,Nocturne Swim,Nocturne Swim,4,,Online,Asia,2026-11-08,2026-11-08,,,Single-elimination,False
+Nocturne Swim/5,Nocturne Swim #05,Nocturne Swim,Nocturne Swim,4,,Online,Asia,2026-11-22,2026-11-22,,,Single-elimination,False
+Nocturne Swim/6,Nocturne Swim #06,Nocturne Swim,Nocturne Swim,4,,Online,Asia,2026-12-06,2026-12-06,2026-11-30,,Single-elimination,False
+OLIMPBET/Deadlock Rivals,OLIMPBET Deadlock Rivals,,OLIMPBET,4,Showmatch,Online,Russia,2024-11-08,2024-11-09,,,Double Elimination,False
+PROJECT 8/1v1 BattleCup/1,PROJECT 8 - 1v1 BattleCup #1,PROJECT 8,PROJECT 8,5,Misc,Online,CIS,2024-10-12,2024-10-13,,,1v1,False
+PROJECT 8/1v1 BattleCup/2,PROJECT 8 - 1v1 BattleCup #2,PROJECT 8,PROJECT 8,5,Misc,Online,CIS,2024-10-27,2024-10-27,,,1v1,False
+PROJECT 8/1v1 STREET MASTERS/1,PROJECT 8 - STREET MASTERS 1x1 #1,PROJECT 8,PROJECT 8,5,Misc,Online,CIS,2024-12-06,2024-12-06,,,1v1,False
+PROJECT 8/1v1 STREET MASTERS/2,PROJECT 8 - STREET MASTERS #2,PROJECT 8,PROJECT 8,5,Misc,Online,CIS,2025-05-10,2025-05-11,,400.0,1v1,False
+PRSM/1,PRSM #1,,PRSM,4,,Online,North America,2026-01-10,2026-01-11,,300.0,Double-Elimination,False
+Proving Grounds/Cup 1,Proving Grounds - Cup #1,,BoomTV,4,,Online,North America,2024-09-29,2024-09-29,,480.0,,False
+Proving Grounds/Cup 2,Proving Grounds - Cup #2,,BoomTV,4,,Online,North America,2024-10-13,2024-10-13,,480.0,,False
+Proving Grounds/Cup 3,Proving Grounds - Cup #3,,BoomTV,4,,Online,North America,2024-11-16,2024-11-16,,600.0,,False
+QOR Unbreakable/1,QOR Unbreakable,,QoR Gaming,5,,Online,North America,2024-11-17,2024-11-17,,250.0,,False
+QOR Unbreakable/2,QOR Unbreakable 2,,QoR Gaming,5,,Online,North America,2025-01-12,2025-01-12,,250.0,,False
+Quantum Infinity/Quantum Clash,Quantum Infinity -  Quantum Clash,,Quantum Infinity,4,,Online,South America,2024-10-23,2024-10-25,,500.0,,False
+R1 Tourney DeadLock/01,R1 Tourney DeadLock 01,R1 Tourney,R1 Esports,2,,Online,Europe,2026-05-05,2026-05-10,2026-04-30,10000.0,,False
+R1 Tourney DeadLock/02,R1 Tourney DeadLock 02,R1 Tourney,R1 Esports,2,,Online,Europe,2026-06-23,2026-06-28,2026-06-11,10000.0,,False
+R1 Tourney DeadLock/03,R1 Tourney DeadLock 03,R1 Tourney,R1 Esports,2,,Online,Europe,2026-08-25,2026-08-30,2026-06-30,10000.0,,False
+REKT/Oceanic Deadlock Championship,REKT - Oceanic Deadlock Championship,,REKT,4,,Online,Oceania,2024-09-22,2024-09-22,,,Single Bracket Elimination,False
+RUN THE SOULS - EU OPEN,RUN THE SOULS - EU OPEN,Run The Souls,Run The Souls,5,,Online,Europe,2026-01-31,2026-01-31,,,Single-Elimination,False
+RUSSYA555 6x6/1,RUSSYA555 6x6,RUSSYA555 6x6,russya555,5,,Online,CIS,2025-01-04,2025-01-04,,,,False
+RUSSYA555 6x6/2,RUSSYA555 6x6,RUSSYA555 6x6,russya555,5,showmatch,Online,CIS,2025-04-19,2025-04-24,,330.0,,False
+RUSYA555/1v1 Brawl,RUSYA555 1v1 Brawl,,russya555,4,Misc,Online,CIS,2026-09-04,2026-09-06,,700.0,Single-elimination,False
+Raidiant/The Masquerade,The Masquerade,,Raidiant,4,,Online,North America,2026-03-07,2026-03-07,,300.0,Single-Elimination,False
+SINNERS Esports/SINNERS Sacrifice,SINNERS Sacrifice,,SINNERS Esports,4,,Online,Europe,2024-11-09,2024-11-10,,1000.0,,False
+SOOP/Tournament,SOOP Tournament,SOOP Tournament,SOOP,4,,Online,Thailand,2024-12-06,2024-12-06,,,,False
+SOOP/Tournament/Week 1,SOOP Tournament Week 1,SOOP Tournament,SOOP,5,weekly,Online,Thailand,2024-11-08,2024-11-08,,,,False
+SOOP/Tournament/Week 2,SOOP Tournament Week 2,SOOP Tournament,SOOP,5,weekly,Online,Thailand,2024-11-22,2024-11-22,,,,False
+Spacestation Gaming/Underground,Spacestation Gaming Underground,,Spacestation Gaming,4,,Online,North America,2024-12-07,2024-12-08,,5000.0,,False
+Spacestation Gaming/Underground/Qualifier,Spacestation Gaming Underground Qualifier,,Spacestation Gaming,4,Qualifier,Online,North America,2024-11-30,2024-11-30,,,,False
+Team Inferno/Cash Cup,Team Inferno Cash Cup,,Team Inferno,4,,Online,North America,2026-08-29,2026-08-30,,300.0,,False
+The Deadlock League/North America/1,The Deadlock League,,Tenax,4,,Online,North America,2024-11-02,2024-11-03,,500.0,Single elimination,False
+The Esports Club/Community Cup,The Esports Club - Community Cup,,The Esports Club,4,,Online,South Asia,2024-11-21,2024-12-01,,,,False
+The Trebel Takedown/1,The Trebel Takedown,,trebeljames,5,,Online,North America,2025-03-09,2025-03-09,,530.0,,False
+UU Acceleration Cup,UU Acceleration Cup,,NetEase UU,3,,Online,China,2024-10-02,2024-10-10,,,,False
+W Tourney Deadlock/01,W Tourney Deadlock 01,1win tourney,w.tv,2,,Online,Europe,2026-08-25,2026-08-30,2026-08-22,10000.0,,False
+W tv tourney deadlock/02,w.tv tourney deadlock 02,1win tourney,w.tv,2,,Online,Europe,2026-09-22,2026-09-27,2026-09-16,11000.0,,False
+XSE Pro League/Season 1,XSE Pro League Season 1,XSE Pro League,Xinsai Esports,5,,Online,APAC,2024-10-15,2024-10-20,,,,False
