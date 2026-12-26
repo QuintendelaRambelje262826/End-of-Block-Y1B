@@ -5,3 +5,6 @@ __pycache__/
 
 # Personal scraper contact info
 .env
+
+# Private games of pro players: teams see their scrim results as private (src/private_games.py downloads them)
+data/raw/deadlock_api/private_games/
