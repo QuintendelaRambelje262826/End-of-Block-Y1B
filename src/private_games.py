@@ -1,4 +1,4 @@
-"""Only for iteration 3: the private games of pro players, mostly scrims. The final model does NOT use them.
+"""Only for iterations 3 and 4: the private games of pro players, mostly scrims. The final model does NOT use them.
 
 Pro teams practise against each other in private lobbies, and the Deadlock API knows those games: who played, on
 which side, and who won. In iteration 3 we tried to learn from them too.
@@ -35,7 +35,7 @@ def pro_accounts() -> list[int]:
 
 
 def player_rows(game: dict) -> list[dict]:
-    """One game from the API as 12 rows: who played, on which side, with which hero, and did they win?"""
+    """One game from the API as 12 rows: who played, on which side, and did they win?"""
     return [
         {
             "match_id": game["match_id"],
@@ -43,7 +43,6 @@ def player_rows(game: dict) -> list[dict]:
             "duration_s": game["duration_s"],
             "account_id": player["account_id"],
             "team": player["team"],
-            "hero_id": player["hero_id"],
             "won": int(player["team"] == game["winning_team"]),
         }
         for player in game["players"]

@@ -10,12 +10,15 @@ from win_model import HERO_POINTS, MODEL
 client = TestClient(app)
 BEST = max(HERO_POINTS, key=HERO_POINTS.get)
 ORDER = [(1, "ban"), (2, "ban"), (1, "pick"), (2, "pick"), (2, "pick"), (1, "pick")]  # the start of a real draft
+# the longest draft of Night Shift: 3 bans and 6 picks for both teams, so 18 steps
+LONG_ORDER = [(1, "ban"), (2, "ban")] * 2 + [(1, "pick"), (2, "pick"), (2, "pick"), (1, "pick"), (1, "pick"), (2, "pick"),
+              (2, "ban"), (1, "ban"), (2, "pick"), (1, "pick"), (1, "pick"), (2, "pick"), (2, "pick"), (1, "pick")]
 
 
-def ask(heroes=(), team1="melee-creeps", team2="abrahams"):
+def ask(heroes=(), team1="melee-creeps", team2="abrahams", order=ORDER):
     """Ask the service for a chance, with these heroes already banned and picked, in the order of the draft."""
     steps = [{"step": i + 1, "team": team, "action": action, **({"heroId": heroes[i]} if i < len(heroes) else {})}
-             for i, (team, action) in enumerate(ORDER)]
+             for i, (team, action) in enumerate(order)]
     question = {"team1Id": team1, "team2Id": team2, "bestOf": 3, "mapNumber": 1, "draft": {"format": "2-ban", "steps": steps}}
     answer = client.post("/predict", json=question)
     assert answer.status_code == 200
@@ -57,6 +60,24 @@ def test_suggestions_are_free_heroes_for_teams_that_pick_next():
     now, later = sorted(ask([BEST, 2])["suggestions"], key=lambda s: s["when"] != "now")
     assert (now["forTeam"], now["when"], later["forTeam"], later["when"]) == (1, "now", 2, "next")
     assert BEST not in [item["heroId"] for item in now["items"]]
+
+
+def test_the_strongest_free_heroes_are_suggested_first():
+    now = next(s for s in ask([BEST, 2])["suggestions"] if s["when"] == "now")
+    free = [hero for hero in sorted(HERO_POINTS, key=HERO_POINTS.get, reverse=True) if hero not in (BEST, 2)]
+    assert [item["heroId"] for item in now["items"]] == free[:5]
+
+
+def test_a_finished_draft_counts_every_pick_and_no_ban():
+    """All 18 steps of the longest draft are done. The first hero is the first step, and so on."""
+    heroes = sorted(HERO_POINTS)[:18]
+    answer = ask(heroes, order=LONG_ORDER)
+    points = {1: MODEL["teams"]["melee-creeps"]["strength"], 2: MODEL["teams"]["abrahams"]["strength"]}
+    for hero, (team, action) in zip(heroes, LONG_ORDER):
+        points[team] += HERO_POINTS[hero] if action == "pick" else 0
+    assert answer["pTeam1Map"] == pytest.approx(chance(points[1], points[2]), abs=0.0001)
+    assert [point["step"] for point in answer["draftCurve"]] == list(range(19))
+    assert answer["suggestions"] == []
 
 
 def test_the_gain_of_a_suggestion_is_for_the_team_that_picks():

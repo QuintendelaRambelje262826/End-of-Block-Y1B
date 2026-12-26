@@ -1,8 +1,8 @@
 """How strong is every hero right now? In rating points, from the public games of good players.
 
 A hero that wins more in public games of Phantom rank and higher also wins a bit more in pro games. For every 1% that
-its win rate is above the average hero, a hero is worth 3 rating points. If public games and pro games were the same,
-1% would be worth 7 points. Iteration 5 shows where the 3 comes from.
+its win rate is above the average hero, a hero is worth 2.5 rating points. If public games and pro games were the
+same, 1% would be worth 7 points. Iteration 5 shows where the 2.5 comes from.
 
 The win rate is taken over the last two weeks, always from full days BEFORE the day of the map.
 
@@ -19,11 +19,11 @@ from deadlock_api import API_DIR, API_HOST
 from http_client import PoliteClient
 
 HERO_DAYS_FILE = API_DIR / "hero_days.csv"
-FIRST_DAY = "2024-11-01"  # the API has no ranks before this
+FIRST_DAY = "2024-11-01"  # the first games with a rank in the API are from 22 November 2024
 PHANTOM = 91  # rank 9, level 1. Higher ranks have too few games right after a rank reset
 WINDOW_DAYS = 14
 PRIOR_GAMES = 200  # extra average games for every hero, so a hero with few games stays close to 0 points
-POINTS_PER_PERCENT = 3
+POINTS_PER_PERCENT = 2.5
 
 
 def download() -> pd.DataFrame:

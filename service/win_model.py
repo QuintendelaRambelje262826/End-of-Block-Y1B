@@ -12,7 +12,8 @@ from pathlib import Path
 # read once, when the service starts
 MODEL = json.loads((Path(__file__).parent / "model.json").read_text(encoding="utf-8"))
 HERO_POINTS = {int(hero): points for hero, points in MODEL["heroPoints"].items()}  # json only has text as keys
-# A team we never saw. The site hides the chance when a team has fewer than 3 maps, so nobody sees this guess.
+# A team that never played Night Shift. The site hides the chance when a team has fewer than 3 maps there, so nobody
+# sees this guess.
 NEW_TEAM = {"maps": 0, "meetings": {}, "strength": 1500, "reruns": [1500]}
 MAX_SUGGESTIONS = 5
 

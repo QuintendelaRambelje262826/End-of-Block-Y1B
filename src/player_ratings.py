@@ -5,8 +5,8 @@ people are the same. So we rate the people:
 
     strength of a team    the average rating of its best three players
     chance to win         1 / (1 + 10 ** (-(strength 1 - strength 2) / 400)), the Elo formula from chess
-    after a map           every winner gains K * (1 - the chance the winners had), every loser loses the same.
-                          K is 128 in the first 20 maps of a player, and 32 after that.
+    after a map           every winner gains K * (1 - the chance the winners had) points, and every loser loses
+                          K * that same number. K is 128 in the first 20 maps of a player, and 32 after that.
                           Everyone also moves 5% of the way towards the strength of their own team.
 
 Iterations 2 and 3 used plain Elo, without the three extra rules. Iteration 4 shows what every rule adds.
@@ -25,7 +25,8 @@ from deadlock_api import API_DIR, hero_name_lookup
 from http_client import PROJECT_DIR
 
 PROCESSED = PROJECT_DIR / "data" / "processed"
-UNSURE = pd.Timedelta(days=2)  # Liquipedia's own times can be this wrong
+UNSURE = pd.Timedelta(days=2)  # 99% of the times on Liquipedia are less than this wrong
+SITE_DELAY = pd.Timedelta(days=1)  # our site works with a file that was made before the evening
 
 START_RATING = 1500
 K = 32  # how fast a rating changes
@@ -80,8 +81,9 @@ def load_pro_maps() -> pd.DataFrame:
     """Every pro map: start, end, who won, and per team the name, the players and the heroes.
 
     The Deadlock API gives the real start and the players. When a map is not in the API, `players1` and `players2`
-    are None and we only have the time on Liquipedia, which can be hours too early or too late. Such a map is
-    predicted with what we knew two days before that time, and its result counts from two days after it.
+    are None and we only have the time on Liquipedia. That is often a few hours wrong, and for 1 in 100 maps more than
+    two days. Such a map is predicted with what we knew two days before that time, and its result counts from two days
+    after it.
     """
     maps = pd.read_csv(PROCESSED / "model_dataset.csv",
                        usecols=["map_uid", "datetime_utc", "team1", "team2", "t1_heroes", "t2_heroes", "team1_win"])
@@ -109,27 +111,34 @@ def load_pro_maps() -> pd.DataFrame:
 def replay(games: pd.DataFrame, **rules: float) -> tuple[pd.DataFrame, PlayerRatings]:
     """Play all games again in the order in which they really happened. `rules` go to PlayerRatings, to try other settings.
 
-    Returns the ratings after the last game, and for every game the strength of both teams at its start:
-        strength1, strength2    with the players who really play. Known when the map starts, just like the heroes
-        site1, site2            with the players of the team's last known map. The site only gets team names, so this
-                                is what it can do
+    Returns two things: a table with the strength of both teams for every game, and the ratings after the last game.
+        strength1, strength2    at the start of the game, with the players who really play
+        site1, site2            what our site can know: one day earlier, with the last known players of both teams
     With an extra column `times` in `games`, a game can count more than once, or not at all.
     """
-    # Every game is on the timeline twice: at its start we write down the strengths, at its end we learn the result.
-    # So a game that is still being played when another one starts can't help to predict that other game.
-    LEARN, PREDICT = 0, 1  # when one game ends at the moment another one starts, learn first
-    timeline = [(game.start, PREDICT, game) for game in games.itertuples()]
-    timeline += [(game.end, LEARN, game) for game in games.itertuples()]
+    assert (games["start"] < games["end"]).all(), "a game without a length would know its own result"
+
+    # Every game is on the timeline three times. So a game that is still being played when another one starts can't
+    # help to predict that other game. When one game ends at the moment another one starts, we learn first.
+    LEARN, SITE, PREDICT = 0, 1, 2
+    timeline = []
+    for game in games.itertuples():
+        timeline.append((game.start - SITE_DELAY, SITE, game))  # write down what our site knows
+        timeline.append((game.start, PREDICT, game))  # write down the strengths
+        timeline.append((game.end, LEARN, game))  # learn the result
     timeline.sort(key=lambda event: event[:2])
 
     ratings = PlayerRatings(**rules)
-    strengths = []
+    strengths, site = {}, {}
     for _, what, game in timeline:
-        # the players who really play if the API knows them, otherwise the last known players of the team
         last1, last2 = ratings.lineup(game.team1), ratings.lineup(game.team2)
+        if what == SITE:
+            site[game.map_uid] = ratings.strength(last1), ratings.strength(last2)
+            continue
+        # the players who really play if the API knows them, otherwise the last known players of the team
         players1, players2 = game.players1 or last1, game.players2 or last2
         if what == PREDICT:
-            strengths.append([game.map_uid] + [ratings.strength(p) for p in (players1, players2, last1, last2)])
+            strengths[game.map_uid] = ratings.strength(players1), ratings.strength(players2)
             continue
 
         # the game is over: move the ratings and remember who played for these teams
@@ -138,5 +147,6 @@ def replay(games: pd.DataFrame, **rules: float) -> tuple[pd.DataFrame, PlayerRat
             ratings.learn(winners, losers)
         if isinstance(game.team1, str):  # private games have no team names
             ratings.last_lineup[game.team1], ratings.last_lineup[game.team2] = players1, players2
-    columns = ["map_uid", "strength1", "strength2", "site1", "site2"]
-    return pd.DataFrame(strengths, columns=columns).set_index("map_uid"), ratings
+    table = pd.DataFrame.from_dict(strengths, orient="index", columns=["strength1", "strength2"])
+    table = table.join(pd.DataFrame.from_dict(site, orient="index", columns=["site1", "site2"]))
+    return table.rename_axis("map_uid"), ratings

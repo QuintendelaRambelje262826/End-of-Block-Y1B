@@ -3,7 +3,8 @@
 import pandas as pd
 import pytest
 
-from player_ratings import PLAIN_ELO, PlayerRatings, chance, replay
+from evaluation import load_data
+from player_ratings import PLAIN_ELO, PlayerRatings, chance, load_pro_maps, replay
 
 # two made-up teams
 RED, BLUE = ["r1", "r2", "r3", "r4", "r5", "r6"], ["b1", "b2", "b3", "b4", "b5", "b6"]
@@ -67,15 +68,25 @@ def test_a_rating_follows_the_player_to_a_new_team():
     assert strengths.loc["map 2", "strength1"] == 1564
 
 
-def test_the_site_version_uses_the_last_known_players():
-    """Red plays its second map with four stand-ins. The site can't know that before the map, so it uses the old line-up."""
+def test_the_site_knows_the_last_players_and_not_the_real_ones():
+    """Two days later Red plays with four stand-ins. The site can't know that, so it still uses the old line-up."""
     stand_ins = ["new 1", "new 2", "new 3", "new 4"] + RED[4:]
     strengths, _ = replay(pd.DataFrame([
         game("map 1", "2026-01-01 20:00", "Red", "Blue", RED, BLUE),
-        game("map 2", "2026-01-02 20:00", "Red", "Blue", stand_ins, BLUE),
+        game("map 2", "2026-01-03 20:00", "Red", "Blue", stand_ins, BLUE),
     ]))
-    assert strengths.loc["map 2", "site1"] == 1564
     assert strengths.loc["map 2", "strength1"] == (1564 + 1564 + 1500) / 3
+    assert strengths.loc["map 2", "site1"] == 1564
+
+
+def test_the_site_does_not_know_the_results_of_the_same_evening():
+    """The site works with a file from before the evening, so map 1 doesn't help it to predict map 2."""
+    strengths, _ = replay(pd.DataFrame([
+        game("map 1", "2026-01-01 20:00", "Red", "Blue", RED, BLUE),
+        game("map 2", "2026-01-01 21:00", "Red", "Blue", RED, BLUE),
+    ]))
+    assert strengths.loc["map 2", "strength1"] == 1564
+    assert strengths.loc["map 2", "site1"] == 1500
 
 
 def test_a_result_counts_after_the_game_and_not_during_it():
@@ -93,3 +104,18 @@ def test_a_game_can_count_twice_or_not_at_all():
     never, once, twice = [replay(maps.assign(times=times))[1].strength(RED) for times in (0, 1, 2)]
     assert never == 1500 and once == 1564
     assert twice > once
+
+
+def test_a_game_without_a_length_is_refused():
+    """With the same start and end a game would be learned before it is predicted, so it would know its own result."""
+    with pytest.raises(AssertionError):
+        replay(pd.DataFrame([game("map 1", "2026-01-01 20:00", "Red", "Blue", RED, BLUE, minutes=0)]))
+
+
+def test_we_stay_two_days_away_from_a_time_that_can_be_wrong():
+    """Maps that are not in the API only have the time on Liquipedia. We predict two days earlier and learn two days later."""
+    maps = load_pro_maps().set_index("map_uid")
+    maps["listed"] = pd.to_datetime(load_data().set_index("map_uid")["datetime_utc"], utc=True)
+    unsure = maps[maps["players1"].isna()]
+    assert (unsure["start"] == unsure["listed"] - pd.Timedelta(days=2)).all()
+    assert (unsure["end"] == unsure["listed"] + pd.Timedelta(days=2)).all()

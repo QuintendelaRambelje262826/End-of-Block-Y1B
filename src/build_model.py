@@ -1,4 +1,4 @@
-"""Last step: build the final model and everything the service needs. Takes about a minute.
+"""Last step: build the final model and everything the service needs. Run it again before every Night Shift.
 
 The model in one line: the chance that team 1 wins is the Elo formula on
 
@@ -8,8 +8,9 @@ The model in one line: the chance that team 1 wins is the Elo formula on
     draft points    how strong the picked heroes are right now      (hero_stats.py)
 
 Input:  the files of the earlier steps and the hero wins of hero_stats.py
-Output: data/processed/strengths.csv    strength and draft points of both teams at the start of every pro map
-                                        (site1 and site2: with the last known players instead of the real ones)
+Output: data/processed/strengths.csv    for every pro map: the strength of both teams with the players who really play
+                                        (strength1, strength2), what our site knew one day before (site1, site2), and
+                                        the draft points (draft1, draft2)
         service/model.json              everything the service needs to answer the site
 
 Run from the project folder:  uv run python src/build_model.py
@@ -19,6 +20,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections import Counter
 
 import numpy as np
 import pandas as pd
@@ -30,6 +32,7 @@ from player_ratings import PROCESSED, PlayerRatings, chance, load_pro_maps, repl
 
 MODEL_FILE = PROJECT_DIR / "service" / "model.json"
 RERUNS = 200  # how many times the ratings are calculated again for the likely range
+MIN_MAPS = 3  # the site shows no chance when a team has played fewer Night Shift maps than this
 CALIBRATION_BINS = [0.5, 0.6, 0.7, 0.8, 1.0]  # the groups on the site: we said 50-60%, 60-70%, 70-80%, more than 80%
 
 
@@ -39,7 +42,7 @@ def team_id(name: str) -> str:
 
 
 def map_strengths(maps: pd.DataFrame, hero_points: pd.DataFrame) -> tuple[pd.DataFrame, PlayerRatings]:
-    """Strength and draft points of both teams at the start of every map, and the ratings after the last map."""
+    """The strength and the draft points of both teams for every map, and the ratings after the last map."""
     strengths, ratings = replay(maps)
     # replay returns the maps in time order, so put `maps` in the same order before we add the drafts
     maps = maps.set_index("map_uid").loc[strengths.index]
@@ -77,7 +80,8 @@ def team_table(data: pd.DataFrame, maps: pd.DataFrame, ratings: PlayerRatings) -
 
     teams = {}
     for name in names:
-        # the site shows on how many maps a chance is based, and how often two teams have met before
+        # The site also shows how many Night Shift maps a team has played, and how often two teams have met at Night
+        # Shift. The strength itself comes from all pro maps of the players, so usually from many more.
         own = night_shift[(night_shift["team1"] == name) | (night_shift["team2"] == name)]
         opponent = own["team1"].where(own["team1"] != name, own["team2"])
         teams[team_id(name)] = {
@@ -91,14 +95,35 @@ def team_table(data: pd.DataFrame, maps: pd.DataFrame, ratings: PlayerRatings) -
     return teams
 
 
+def shown_on_site(data: pd.DataFrame) -> pd.Series:
+    """For every Night Shift map: would the site show a chance? Only when both teams have played MIN_MAPS maps or more.
+
+    We count the maps of earlier events, because the site gets a new file before an event and not during it.
+    """
+    played = Counter()  # team name -> how many Night Shift maps so far
+    shown = {}
+    for _, event in data[data["is_dlns"]].groupby("tournament", sort=False):  # sort=False: keep them in time order
+        for game in event.itertuples():
+            shown[game.map_uid] = min(played[game.team1], played[game.team2]) >= MIN_MAPS
+        # first look at all maps of the event, and only then count them
+        played.update(event["team1"])
+        played.update(event["team2"])
+    return pd.Series(shown)
+
+
 def track_record(data: pd.DataFrame, strengths: pd.DataFrame, version: str) -> dict:
-    """The final test for the site (GET /track-record): with the last known players, because the site has no others."""
+    """How good would the site have been on the final test? For GET /track-record.
+
+    So with what the site knew one day before, and only the maps for which it would have shown a chance. The baseline is
+    the one on the site: the first team on the match page always wins. That is easier to beat than the team Elo.
+    """
     def model(train, test):
         s = strengths.loc[test["map_uid"]]
         return chance(s["site1"] + s["draft1"], s["site2"] + s["draft2"])
 
-    # the site talks about the favourite: the team with a chance of 50% or more. How often did it win?
     results = evaluation.final_test(data, model).set_index("map_uid")
+    results = results[shown_on_site(data)[results.index]]
+    # the site talks about the favourite: the team with a chance of 50% or more. How often did it win?
     favourite = results["p"].where(results["p"] >= 0.5, 1 - results["p"])
     favourite_won = (results["p"] >= 0.5) == (results["team1_win"] == 1)
 

@@ -2,6 +2,9 @@
 
 Run it on your own computer, from the project folder:  uv run uvicorn main:app --app-dir service
 Then open http://localhost:8000/docs to try it, and start the site with MODEL_URL=http://localhost:8000
+
+The site has to use the team ids of GET /teams. A team with another id is a new team for us, and then the site says "Not
+enough data to call". That also happens with the made-up sample teams of the site.
 """
 
 from __future__ import annotations

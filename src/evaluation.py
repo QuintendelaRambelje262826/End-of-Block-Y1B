@@ -2,10 +2,13 @@
 
 A model is one function: `predict(train, test)` returns the chance that team 1 wins for every row of `test`.
 
-    backtest(data, predict)     to CHOOSE. Every month from October 2025 to August 2026 is predicted by a model
-                                that was trained on the maps before that month: 340 Night Shift maps.
-    final_test(data, predict)   to REPORT. Train on the maps before 1 September 2026, predict the 166 Night Shift
-                                maps after it. Run it once per iteration, when all choices are made.
+    backtest(data, predict)     to CHOOSE. The 340 Night Shift maps from October 2025 to August 2026, month by month.
+                                `train` holds the maps from before that month.
+    final_test(data, predict)   to REPORT. The 166 Night Shift maps from 1 September 2026 on, `train` holds the maps
+                                from before that day. Run it once per iteration, when all choices are made.
+
+A machine learning model learns from `train`. The Elo ratings don't use it: they learn from every map that has ended,
+also during the test months. That is fair too, because a map is only predicted with maps that ended before it started.
 
 Why two? 166 maps is a small test. A model that is right 65% of the time can easily score 58% or 72% on it, so
 trying many ideas and keeping the best test score mostly keeps luck.
@@ -48,7 +51,7 @@ def _night_shift(maps: pd.DataFrame) -> pd.DataFrame:
 
 
 def backtest(data: pd.DataFrame, predict: Model, all_pro_maps: bool = False) -> pd.DataFrame:
-    """Walk forward through time: for every month, train on everything before it and predict that month.
+    """Walk forward through time: for every month, `train` is everything before it and `test` is that month.
 
     `all_pro_maps=True` scores every pro map with a draft (1098 maps) instead of only Night Shift.
     """
@@ -100,11 +103,12 @@ def compare(new: pd.DataFrame, old: pd.DataFrame, rounds: int = 5000) -> dict[st
     difference = log_loss_per_map(new) - log_loss_per_map(old)
     # one row per series: the sum of the differences and the number of maps
     series = difference.groupby(new["series_uid"]).agg(["sum", "count"]).to_numpy()
-    # every round draws a new set of series. The fixed seed 0 makes sure that everyone gets the same range
-    draws = np.random.default_rng(0).integers(0, len(series), size=(rounds, len(series)))
-    drawn = series[draws].sum(axis=1)
-    # the average difference per map in every round, and the borders of the middle 95% of those averages
-    low, high = np.percentile(drawn[:, 0] / drawn[:, 1], [2.5, 97.5])
+    rng = np.random.default_rng(0)  # the fixed seed 0 makes sure that everyone gets the same range
+    averages = []
+    for _ in range(rounds):
+        drawn = series[rng.integers(0, len(series), size=len(series))]  # some series twice, others not at all
+        averages.append(drawn[:, 0].sum() / drawn[:, 1].sum())  # the average difference per map in this round
+    low, high = np.percentile(averages, [2.5, 97.5])  # the borders of the middle 95%
     return {"difference": difference.mean(), "low": low, "high": high}
 
 
