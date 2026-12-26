@@ -9,7 +9,7 @@ from player_ratings import PlayerRatings
 def series(date, maps, team1="Red", team2="Blue", is_dlns=True):
     """The rows of one series in the dataset, only with the columns that we need here."""
     name = f"{date} {team1}-{team2}"
-    return [{"map_uid": f"{name} {i}", "series_uid": name, "datetime_utc": f"{date}T20:00", "team1": team1, "team2": team2,
+    return [{"map_uid": f"{name} {i}", "series_uid": name, "datetime_utc": f"{date}T{10 + i}:00", "team1": team1, "team2": team2,
              "is_dlns": is_dlns} for i in range(maps)]
 
 

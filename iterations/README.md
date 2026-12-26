@@ -48,8 +48,8 @@ The percentages can be trusted: over these 373 maps, what the site said and what
 1. **Logistic regression.** It looked good on the final test, but with 166 maps that can be luck. On the backtest it was worse
    than the team Elo, because the columns of brand-new heroes were blown up by the scaling. We need more than 166 maps to
    choose a model.
-2. **A rating per player.** The biggest step. Half of the experienced players have had 4 or more team names, and a rating
-   per team name starts again every time.
+2. **A rating per player.** The biggest step. More than half of the experienced players have had 4 or more team names, and
+   a rating per team name starts again every time.
 3. **Private games.** They helped for Night Shift, but made other events between the same teams worse. Our first version
    also looked into the future by accident. We found that by deleting everything after a date and checking if older
    predictions changed.

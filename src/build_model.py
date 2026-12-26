@@ -9,8 +9,8 @@ The model in one line: the chance that team 1 wins is the Elo formula on
 
 Input:  the files of the earlier steps and the hero wins of hero_stats.py
 Output: data/processed/strengths.csv    for every pro map: the strength of both teams with the players who really play
-                                        (strength1, strength2), what our site knew one day before (site1, site2), and
-                                        the draft points (draft1, draft2)
+                                        if the API knows them (strength1, strength2), what our site knew one day
+                                        before (site1, site2), and the draft points (draft1, draft2)
         service/model.json              everything the service needs to answer the site
 
 Run from the project folder:  uv run python src/build_model.py
@@ -114,6 +114,9 @@ def track_record(data: pd.DataFrame, strengths: pd.DataFrame, version: str) -> d
 
     So with a file of one day old, and only the maps for which it would have shown a chance. The baseline is the one on
     the site: the first team on the match page always wins. That is easier to beat than the team Elo.
+
+    Two small differences with a real file of one day old: the hero points are from the day of the map, and for a map
+    without a real start time the strengths are two days older (see load_pro_maps).
     """
     def model(train, test):
         s = strengths.loc[test["map_uid"]]

@@ -9,6 +9,7 @@ A model is one function: `predict(train, test)` returns the chance that team 1 w
 
 A machine learning model learns from `train`. The Elo ratings don't use it: they learn from every map that has ended,
 also during the test months. That is fair too, because a map is only predicted with maps that ended before it started.
+(The team Elo uses the dates on Liquipedia. A few are wrong, so for 5 of the 506 test maps it already knew a later result.)
 
 Why two? 166 maps is a small test. A model that is right 65% of the time can easily score 58% or 72% on it, so
 trying many ideas and keeping the best test score mostly keeps luck.

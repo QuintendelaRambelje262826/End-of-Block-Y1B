@@ -4,7 +4,8 @@ A hero that wins more in public games of Phantom rank and higher also wins a bit
 its win rate is above the average hero, a hero is worth 2.5 rating points. If public games and pro games were the
 same, 1% would be worth 7 points. Iteration 5 shows where the 2.5 comes from.
 
-The win rate is taken over the last two weeks, always from full days BEFORE the day of the map.
+The win rate is taken over the last two weeks, always from days BEFORE the day of the map. For the file of our site the
+newest day can be half a day: the games until the download.
 
 Output: data/raw/deadlock_api/hero_days.csv    (one row per hero per day: wins and games)
 

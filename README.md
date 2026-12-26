@@ -67,9 +67,10 @@ Current best: our final model, **71.7%** right, log loss **0.567**
 ## The final model
 
 Every player has a rating. It goes up after a win and down after a loss, like
-an Elo rating in chess. A team is as strong as the average of its three best
-players, and every picked hero adds or takes away a few points. The
-difference between the two teams gives the chance to win.
+an Elo rating in chess. After every map it also moves a bit towards the level
+of the team. A team is as strong as the average of its three best players, and
+every picked hero adds or takes away a few points. The difference between the
+two teams gives the chance to win.
 
 Our site only knows the names of the teams, not who is going to play. There
 the model gets 69.7% of the maps right (of the 122 maps for which the site
@@ -109,6 +110,8 @@ The SLMN.GG scraper (485 maps from 317 matches) is not in this repo yet.
 * A machine learning model is trained on the maps before the test month, and
   for the final test on the maps before 1 September. Elo ratings keep learning
   during the test, but only from maps that ended before the next one started.
+  (The team Elo uses the dates on Liquipedia. A few are wrong, so for 5 of the
+  506 test maps it already knew a later result.)
 * Compare every model to the Elo baseline (final test: 65.1% right, log loss
   0.627). Log loss matters most, because we show win percentages.
 * Log every iteration: what we tried, the result, what we learned.

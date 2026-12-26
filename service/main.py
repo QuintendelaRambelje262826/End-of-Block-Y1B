@@ -53,7 +53,7 @@ def predict_map(question: Question) -> dict:
 
 @app.get("/track-record")
 def track_record() -> dict:
-    """How good the model was on the final test."""
+    """How good the site would have been on the final test, only for the maps for which it shows a chance."""
     return MODEL["trackRecord"]
 
 

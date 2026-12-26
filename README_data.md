@@ -106,7 +106,7 @@ Per-team features (all computed from **earlier** maps only):
 | `map_players.csv` | player per map | Steam `account_id`, current `steam_name`, hero, K/D/A, net worth, damage, ... linked to the Liquipedia team |
 | `dlns_teams.csv` | Night Shift team | current Elo, Night Shift record, last known lineup |
 | `dlns_players.csv` | Steam account seen at Night Shift | maps, win rate, teams, most played heroes |
-| `strengths.csv` | pro map | our own numbers: `strength1/2` (strength of both teams at the start of the map, with the players who really played), `site1/2` (what our site knew one day before, with the last known players), `draft1/2` (points of the picked heroes) |
+| `strengths.csv` | pro map | our own numbers: `strength1/2` (strength of both teams at the start of the map, with the players who really played if the Deadlock API knows them, and otherwise the last known players), `site1/2` (what our site knew one day before, with the last known players), `draft1/2` (points of the picked heroes) |
 
 ## Known limitations
 
@@ -116,7 +116,7 @@ Per-team features (all computed from **earlier** maps only):
 - Match times are converted to UTC with a fixed offset per time zone abbreviation, which can be off by an hour around DST changes.
 - Team rebrands are merged only when Liquipedia redirects the old name to the new team page.
 - Steam names change; use `account_id` as the player key.
-- A few maps on Liquipedia have a mistake. The winner is wrong in Deadlock Night Shift 27 EU (Leviathan against Lowkey W) and 65 EU (Leviathan against Buff Enjoyers), and in 28 maps the heroes are listed under the wrong team.
+- A few maps on Liquipedia have a mistake. We know four maps with the wrong winner: Deadlock Night Shift 27 EU (Leviathan against Lowkey W), Deadlock Night Shift 65 EU (Leviathan against Buff Enjoyers), EGB Deadlock Cup 5 (co4golda against Ai Agents) and Deadlock Collegiate Series Pre-Season 4 (Texas Tech against Penn State, map 2). In 28 maps the heroes are listed under the wrong team.
 - Two teams are in the data under two names, because the redirects only work with the same capital letters: "bunny with clock" is Bird With Clock and "pulsar esports" is Aimerz Esports.
 - For 1 in 100 maps the time on Liquipedia is more than two days wrong. When the match id is known, `player_ratings.py` uses the real time from the Deadlock API.
 - Three events are not 6 against 6: BINAMO 2x2 and two Death Slam Street Brawls (42 maps).
