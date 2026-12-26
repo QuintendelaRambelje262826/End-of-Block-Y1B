@@ -38,7 +38,7 @@ than 3 Night Shift maps. These are the scores for the maps that it does show:
 | Team Elo | 0.643 (63.3%) | 0.588 (68.0%) |
 | Our model on the site | 0.603 (67.3%) | 0.580 (69.7%) |
 | 95% range of the difference in log loss | -0.067 to -0.015 | -0.062 to +0.053 |
-| Our model if the site knew who will play | 0.598 (66.9%) | 0.545 (73.8%) |
+| Our model on the site, if it knew the line-ups | 0.597 (68.9%) | 0.549 (69.7%) |
 
 On the backtest the site is clearly better than the team Elo. On the final test the difference is so small that it can be luck.
 The percentages can be trusted: over these 373 maps, what the site said and what happened are almost the same (notebook 5).
@@ -100,8 +100,8 @@ When you have made all your choices, run `final_test` once in the same way and a
 that is not better counts too, if you write down what you learned.
 
 Ideas for a next iteration:
-* **The line-ups.** This is where our site loses the most. Can we get them before the match, from the event page on
-  Liquipedia or from the Night Shift crew?
+* **The line-ups.** On the final test this is where our site loses the most. Can we get them before the match, from the event
+  page on Liquipedia or from the Night Shift crew?
 * Only 6% of the maps between Night Shift teams are played between two regions. Are the ratings of Europe and North America
   comparable?
 * Do the ratings have to move faster after a big update of the game?
