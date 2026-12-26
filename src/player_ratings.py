@@ -26,7 +26,7 @@ from http_client import PROJECT_DIR
 
 PROCESSED = PROJECT_DIR / "data" / "processed"
 UNSURE = pd.Timedelta(days=2)  # 99% of the times on Liquipedia are less than this wrong
-SITE_DELAY = pd.Timedelta(days=1)  # our site works with a file that was made before the evening
+FILE_AGE = pd.Timedelta(days=1)  # our site works with a file (service/model.json) that was made one day before
 
 START_RATING = 1500
 K = 32  # how fast a rating changes
@@ -108,12 +108,12 @@ def load_pro_maps() -> pd.DataFrame:
     return maps[["map_uid", "start", "end", "team1", "team2", "players1", "players2", "heroes1", "heroes2", "team1_win"]]
 
 
-def replay(games: pd.DataFrame, **rules: float) -> tuple[pd.DataFrame, PlayerRatings]:
+def replay(games: pd.DataFrame, file_age: pd.Timedelta = FILE_AGE, **rules: float) -> tuple[pd.DataFrame, PlayerRatings]:
     """Play all games again in the order in which they really happened. `rules` go to PlayerRatings, to try other settings.
 
     Returns two things: a table with the strength of both teams for every game, and the ratings after the last game.
         strength1, strength2    at the start of the game, with the players who really play
-        site1, site2            what our site can know: one day earlier, with the last known players of both teams
+        site1, site2            what our site can know: with a file of `file_age` old, and the last known players
     With an extra column `times` in `games`, a game can count more than once, or not at all.
     """
     assert (games["start"] < games["end"]).all(), "a game without a length would know its own result"
@@ -123,7 +123,7 @@ def replay(games: pd.DataFrame, **rules: float) -> tuple[pd.DataFrame, PlayerRat
     LEARN, SITE, PREDICT = 0, 1, 2
     timeline = []
     for game in games.itertuples():
-        timeline.append((game.start - SITE_DELAY, SITE, game))  # write down what our site knows
+        timeline.append((game.start - file_age, SITE, game))  # write down what our site knows
         timeline.append((game.start, PREDICT, game))  # write down the strengths
         timeline.append((game.end, LEARN, game))  # learn the result
     timeline.sort(key=lambda event: event[:2])

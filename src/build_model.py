@@ -20,7 +20,6 @@ from __future__ import annotations
 
 import json
 import re
-from collections import Counter
 
 import numpy as np
 import pandas as pd
@@ -28,7 +27,7 @@ import pandas as pd
 import evaluation
 from hero_stats import draft_points, load_hero_points
 from http_client import PROJECT_DIR
-from player_ratings import PROCESSED, PlayerRatings, chance, load_pro_maps, replay
+from player_ratings import FILE_AGE, PROCESSED, PlayerRatings, chance, load_pro_maps, replay
 
 MODEL_FILE = PROJECT_DIR / "service" / "model.json"
 RERUNS = 200  # how many times the ratings are calculated again for the likely range
@@ -95,27 +94,26 @@ def team_table(data: pd.DataFrame, maps: pd.DataFrame, ratings: PlayerRatings) -
     return teams
 
 
-def shown_on_site(data: pd.DataFrame) -> pd.Series:
-    """For every Night Shift map: would the site show a chance? Only when both teams have played MIN_MAPS maps or more.
+def shown_on_site(data: pd.DataFrame, file_age: pd.Timedelta = FILE_AGE) -> pd.Series:
+    """For every Night Shift map: would the site show a chance? True or False, with the map_uid as index.
 
-    We count the maps of earlier events, because the site gets a new file before an event and not during it.
+    Only when both teams had played MIN_MAPS Night Shift maps or more at the moment that the file was made.
     """
-    played = Counter()  # team name -> how many Night Shift maps so far
+    night_shift = data[data["is_dlns"]]
+    dates = pd.to_datetime(night_shift["datetime_utc"])
     shown = {}
-    for _, event in data[data["is_dlns"]].groupby("tournament", sort=False):  # sort=False: keep them in time order
-        for game in event.itertuples():
-            shown[game.map_uid] = min(played[game.team1], played[game.team2]) >= MIN_MAPS
-        # first look at all maps of the event, and only then count them
-        played.update(event["team1"])
-        played.update(event["team2"])
+    for date, game in zip(dates, night_shift.itertuples()):
+        in_file = night_shift[dates < date - file_age]
+        played = [((in_file["team1"] == team) | (in_file["team2"] == team)).sum() for team in (game.team1, game.team2)]
+        shown[game.map_uid] = min(played) >= MIN_MAPS
     return pd.Series(shown)
 
 
 def track_record(data: pd.DataFrame, strengths: pd.DataFrame, version: str) -> dict:
     """How good would the site have been on the final test? For GET /track-record.
 
-    So with what the site knew one day before, and only the maps for which it would have shown a chance. The baseline is
-    the one on the site: the first team on the match page always wins. That is easier to beat than the team Elo.
+    So with a file of one day old, and only the maps for which it would have shown a chance. The baseline is the one on
+    the site: the first team on the match page always wins. That is easier to beat than the team Elo.
     """
     def model(train, test):
         s = strengths.loc[test["map_uid"]]
