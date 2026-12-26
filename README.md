@@ -36,14 +36,17 @@ results on every laptop.
    uv sync
    ```
 
-3. Open `iterations/dlns_win_predictor.ipynb` in VS Code, click **Select
-   Kernel** (top right), choose **Python Environments**, then **.venv**, and
-   run all cells. Prefer Jupyter in the browser? Run
-   `uv run --with jupyter jupyter lab` instead.
+3. Open a notebook from `iterations/`, for example `5_draft.ipynb`, in
+   VS Code, click **Select Kernel** (top right), choose **Python
+   Environments**, then **.venv**, and run all cells. Prefer Jupyter in the
+   browser? Run `uv run --with jupyter jupyter lab` instead.
 
 To add a package, run `uv add <package>` and commit `pyproject.toml` and
 `uv.lock`. Everyone else then runs `uv sync` again. Don't commit `.venv`; it is
 in `.gitignore`.
+
+Changed something in `src/` or `service/`? Run the tests, it takes a few
+seconds: `uv run pytest`.
 
 How to rebuild the dataset, and what every column means: see
 [README_data.md](README_data.md).
@@ -58,8 +61,23 @@ dataset in this repo team 1 and team 2 are shuffled, so it is right only
 about 52% of the time. (The old 64% came from the SLMN data, where team 1
 is usually the higher seed.)
 
-Current best: logistic regression, **69.9%** right, log loss **0.605**
-(`iterations/dlns_win_predictor.ipynb`).
+Current best: our final model, **71.7%** right, log loss **0.567**
+(`iterations/5_draft.ipynb`).
+
+## The final model
+
+Every player has a rating. It goes up after a win and down after a loss, like
+an Elo rating in chess. A team is as strong as the average of its three best
+players, and every picked hero adds or takes away a few points. The
+difference between the two teams gives the chance to win.
+
+Our site only knows the names of the teams, not who is going to play. There
+the model gets 69.7% of the maps right (of the 122 maps for which the site
+shows a chance).
+
+* Everything we tried and what we learned: [iterations/README.md](iterations/README.md)
+* The service that gives the chances to the site, and how to put it online:
+  [service/README.md](service/README.md)
 
 ## Data sources
 
@@ -78,16 +96,21 @@ The SLMN.GG scraper (485 maps from 317 matches) is not in this repo yet.
 
 | Part | Owner | Deliverable |
 |---|---|---|
-| A. Data collection: run and extend the scrapers, clean the data, data dictionary | Person A | One clean dataset the others work from |
+| A. Data collection: run and extend the scrapers, clean the data, data dictionary | Person A (Colin) | One clean dataset the others work from |
 | B. Application: an interface that predicts based on the teams and heroes playing | Person B (Quinten) | A working website |
-| C. Model iterations: shared test setup, at least one iteration per person, iteration log | Person C leads, everyone joins | Best model and the iteration log |
+| C. Model iterations: shared test setup, at least one iteration per person, iteration log | Person C (Angel) leads, everyone joins | Best model and the [iteration log](iterations/README.md) |
 
 ## Shared evaluation setup
 
-* Train on older matches, test on newer ones (time based split): train on
-  maps before 1 September 2026, test on Night Shift maps from then on.
-* Compare every model to the Elo baseline (65.1% right, log loss 0.627).
-  Log loss matters most, because we show win percentages.
+* Train on older matches, test on newer ones (time based split).
+* Choose with the **backtest**: 340 Night Shift maps from October 2025 to
+  August 2026, month by month. Report with the **final test**: the 166 Night
+  Shift maps from 1 September 2026 on. Both are in `src/evaluation.py`.
+* A machine learning model is trained on the maps before the test month, and
+  for the final test on the maps before 1 September. Elo ratings keep learning
+  during the test, but only from maps that ended before the next one started.
+* Compare every model to the Elo baseline (final test: 65.1% right, log loss
+  0.627). Log loss matters most, because we show win percentages.
 * Log every iteration: what we tried, the result, what we learned.
 
 ## Branches
