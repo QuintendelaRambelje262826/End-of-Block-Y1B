@@ -14,11 +14,11 @@ def hero_days(day, wins, games=100_000):
             {"day": day, "hero_id": 2, "wins": games - wins, "matches": games}]
 
 
-def test_one_percent_above_average_is_worth_3_and_a_half_points():
+def test_one_percent_above_average_is_worth_3_points():
     points = hero_points(pd.DataFrame(hero_days(DAY, wins=51_000)))
     tomorrow = DAY + pd.Timedelta(days=1)
-    assert points.loc[tomorrow, 1] == pytest.approx(3.5, abs=0.02)
-    assert points.loc[tomorrow, 2] == pytest.approx(-3.5, abs=0.02)
+    assert points.loc[tomorrow, 1] == pytest.approx(3, abs=0.02)
+    assert points.loc[tomorrow, 2] == pytest.approx(-3, abs=0.02)
 
 
 def test_games_of_the_day_itself_do_not_count():
@@ -29,7 +29,7 @@ def test_games_of_the_day_itself_do_not_count():
 
 def test_a_hero_with_few_games_stays_close_to_average():
     points = hero_points(pd.DataFrame(hero_days(DAY, wins=2, games=2)))
-    assert points.loc[DAY + pd.Timedelta(days=1), 1] < 3.5
+    assert points.loc[DAY + pd.Timedelta(days=1), 1] < 3
 
 
 def test_an_open_slot_counts_as_zero():

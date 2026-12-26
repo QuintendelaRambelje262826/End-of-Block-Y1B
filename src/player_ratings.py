@@ -3,14 +3,16 @@
 Rosters in Deadlock move to a new team name all the time. A rating per team name then starts from zero, although the
 people are the same. So we rate the people:
 
-    strength of a team    the average rating of its six players
+    strength of a team    the average rating of its best three players
     chance to win         1 / (1 + 10 ** (-(strength 1 - strength 2) / 400)), the Elo formula from chess
-    after a game          every winner gains K * (1 - the chance the winners had), every loser loses the same
+    after a map           every winner gains K * (1 - the chance the winners had), every loser loses the same.
+                          K is 128 in the first 20 maps of a player, and 32 after that.
+                          Everyone also moves 5% of the way towards the strength of their own team.
 
-Two kinds of games count: the pro maps, and the private games of pro players (mostly scrims, see private_games.py).
+Iterations 2 and 3 used plain Elo, without the three extra rules. Iteration 4 shows what every rule adds.
 
-No looking into the future: all games are on one timeline. A game is predicted at its START, and a result only counts
-after the game has ENDED.
+No looking into the future: all maps are on one timeline. A map is predicted at its START, and a result only counts
+after the map has ENDED.
 """
 
 from __future__ import annotations
@@ -21,13 +23,19 @@ import pandas as pd
 
 from deadlock_api import API_DIR, hero_name_lookup
 from http_client import PROJECT_DIR
-from private_games import GAMES_DIR
 
 PROCESSED = PROJECT_DIR / "data" / "processed"
-START_RATING = 1500
-K = 48  # how fast a rating changes. Anything from 40 to 64 scores the same on the backtest
-MIN_PRO_PLAYERS = 5  # a private game counts when both teams have at least this many pro players
 UNSURE = pd.Timedelta(days=2)  # Liquipedia's own times can be this wrong
+
+START_RATING = 1500
+K = 32  # how fast a rating changes
+K_NEW = 128  # the same for a new player: we don't know them yet, so their first maps have to say a lot
+NEW_MAPS = 20  # for this many maps a player is new
+BEST = 3  # the strength of a team is the average of its best 3 players
+PULL = 0.05  # after every map everyone moves 5% of the way towards the strength of their own team
+
+# The rules of iterations 2 and 3: the same K for everyone, all six players count, and nobody moves towards their team
+PLAIN_ELO = {"k": 48, "k_new": 48, "best": 6, "pull": 0}
 
 
 def chance(strength1: float, strength2: float) -> float:
@@ -36,11 +44,14 @@ def chance(strength1: float, strength2: float) -> float:
 
 
 class PlayerRatings:
-    """The rating of every player at one moment in time. `learn` moves the ratings after every game."""
+    """The rating of every player at one moment in time. `learn` moves the ratings after every map."""
 
-    def __init__(self) -> None:
+    def __init__(self, k: float = K, k_new: float = K_NEW, best: int = BEST, pull: float = PULL) -> None:
+        self.k, self.k_new, self.best, self.pull = k, k_new, best, pull
         # Steam account id -> rating. A player we have never seen before starts at 1500
         self.rating: dict = defaultdict(lambda: START_RATING)
+        # Steam account id -> how many maps this player has played, to know who is new
+        self.maps: dict = defaultdict(int)
         # team name -> the players of its last known map
         self.last_lineup: dict[str, list] = {}
 
@@ -49,16 +60,20 @@ class PlayerRatings:
         return self.last_lineup.get(team, [team])
 
     def strength(self, players: list) -> float:
-        """The strength of a team is the average rating of its players."""
-        return sum(self.rating[player] for player in players) / len(players)
+        """The strength of a team: the average rating of its best players."""
+        best = sorted((self.rating[player] for player in players), reverse=True)[: self.best]
+        return sum(best) / len(best)
 
-    def learn(self, winners: list, losers: list, weight: float = 1) -> None:
-        """Move the ratings after a game. A surprise moves them a lot, a win of the big favourite hardly at all."""
-        change = weight * K * (1 - chance(self.strength(winners), self.strength(losers)))
-        for player in winners:
-            self.rating[player] += change
-        for player in losers:
-            self.rating[player] -= change
+    def learn(self, winners: list, losers: list) -> None:
+        """Move the ratings after a map. A surprise moves them a lot, a win of the big favourite hardly at all."""
+        # calculate both strengths first: every change below has to start from the ratings before the map
+        winner_strength, loser_strength = self.strength(winners), self.strength(losers)
+        surprise = 1 - chance(winner_strength, loser_strength)
+        for players, strength, sign in ((winners, winner_strength, 1), (losers, loser_strength, -1)):
+            for player in players:
+                k = self.k_new if self.maps[player] < NEW_MAPS else self.k
+                self.rating[player] += sign * k * surprise + self.pull * (strength - self.rating[player])
+                self.maps[player] += 1
 
 
 def load_pro_maps() -> pd.DataFrame:
@@ -91,47 +106,14 @@ def load_pro_maps() -> pd.DataFrame:
     return maps[["map_uid", "start", "end", "team1", "team2", "players1", "players2", "heroes1", "heroes2", "team1_win"]]
 
 
-def load_private_games() -> pd.DataFrame:
-    """The private games between pro players that are not one of the pro maps. Same columns, but without team names.
-
-    A pro is somebody who has played a pro map. On the day of a scrim nobody knows who becomes a pro later, so a game
-    only counts from the moment that 5 players of both teams have started a pro map. That moment is then its `end`.
-    """
-    # since when is every player a pro? The start of the first pro map of every Steam account
-    pros = pd.read_csv(PROCESSED / "map_players.csv", usecols=["match_id", "account_id"])
-    times = pd.read_csv(API_DIR / "match_players.csv", usecols=["match_id", "start_time"]).drop_duplicates("match_id")
-    first_pro_map = pros.merge(times, on="match_id").groupby("account_id")["start_time"].min()
-
-    # one row per player per game. Pro maps are played in private lobbies too: leave them out, or they count twice
-    games = pd.concat(pd.read_csv(file) for file in sorted(GAMES_DIR.glob("*.csv")))
-    games = games[~games["match_id"].isin(pros["match_id"])]
-    games = games[games.groupby(["match_id", "team"])["account_id"].transform("size") == 6]  # only complete teams
-    games["start"] = pd.to_datetime(games["start_time"], utc=True)
-    games["end"] = games["start"] + pd.to_timedelta(games["duration_s"], unit="s")
-    games["pro_since"] = pd.to_datetime(games["account_id"].map(first_pro_map), unit="s", utc=True)
-
-    # one row per team per game. The rows are sorted on pro_since, so the 5th date is the moment that we know 5 players
-    teams = games.sort_values("pro_since").groupby(["match_id", "start", "end", "team"]).agg(
-        players=("account_id", list), heroes=("hero_id", list), won=("won", "max"),
-        known_since=("pro_since", lambda dates: dates.iloc[MIN_PRO_PLAYERS - 1]))
-    teams = teams.dropna(subset="known_since")  # empty when a team has fewer than 5 pros
-
-    # one row per game: put the two teams next to each other. "Team0" becomes team 1 and "Team1" becomes team 2
-    amber, sapphire = (teams.xs(side, level="team").reset_index() for side in ("Team0", "Team1"))
-    games = amber.merge(sapphire, on=["match_id", "start", "end"], suffixes=("1", "2"))
-    games["end"] = games[["end", "known_since1", "known_since2"]].max(axis=1)
-    games = games.rename(columns={"match_id": "map_uid", "won1": "team1_win"})
-    return games.drop(columns=["known_since1", "known_since2", "won2"])
-
-
-def replay(games: pd.DataFrame) -> tuple[pd.DataFrame, PlayerRatings]:
-    """Play all games again in the order in which they really happened.
+def replay(games: pd.DataFrame, **rules: float) -> tuple[pd.DataFrame, PlayerRatings]:
+    """Play all games again in the order in which they really happened. `rules` go to PlayerRatings, to try other settings.
 
     Returns the ratings after the last game, and for every game the strength of both teams at its start:
         strength1, strength2    with the players who really play. Known when the map starts, just like the heroes
         site1, site2            with the players of the team's last known map. The site only gets team names, so this
                                 is what it can do
-    With an extra column `weight` in `games`, a game can count for more or less than one game.
+    With an extra column `times` in `games`, a game can count more than once, or not at all.
     """
     # Every game is on the timeline twice: at its start we write down the strengths, at its end we learn the result.
     # So a game that is still being played when another one starts can't help to predict that other game.
@@ -140,7 +122,7 @@ def replay(games: pd.DataFrame) -> tuple[pd.DataFrame, PlayerRatings]:
     timeline += [(game.end, LEARN, game) for game in games.itertuples()]
     timeline.sort(key=lambda event: event[:2])
 
-    ratings = PlayerRatings()
+    ratings = PlayerRatings(**rules)
     strengths = []
     for _, what, game in timeline:
         # the players who really play if the API knows them, otherwise the last known players of the team
@@ -152,7 +134,8 @@ def replay(games: pd.DataFrame) -> tuple[pd.DataFrame, PlayerRatings]:
 
         # the game is over: move the ratings and remember who played for these teams
         winners, losers = (players1, players2) if game.team1_win else (players2, players1)
-        ratings.learn(winners, losers, getattr(game, "weight", 1))
+        for _ in range(getattr(game, "times", 1)):
+            ratings.learn(winners, losers)
         if isinstance(game.team1, str):  # private games have no team names
             ratings.last_lineup[game.team1], ratings.last_lineup[game.team2] = players1, players2
     columns = ["map_uid", "strength1", "strength2", "site1", "site2"]

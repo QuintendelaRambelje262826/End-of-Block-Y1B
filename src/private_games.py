@@ -1,13 +1,12 @@
-"""Optional step: the private games of pro players, mostly scrims.
+"""Only for iteration 3: the private games of pro players, mostly scrims. The final model does NOT use them.
 
 Pro teams practise against each other in private lobbies, and the Deadlock API knows those games: who played, on
-which side, and who won. That says how strong a player is right now, also between tournaments and in brand-new teams.
+which side, and who won. In iteration 3 we tried to learn from them too.
 
 Input:  data/processed/map_players.csv               (build_dataset.py: the Steam ids of the pro players)
 Output: data/raw/deadlock_api/private_games/*.csv    (one file per month, one row per player per game)
 
 The output is NOT in git. Everyone can look these games up in the API, but teams see their scrim results as private.
-The repo only holds what build_model.py calculates with them, without names.
 
 The first run takes about 15 minutes. After that only the newest months are downloaded.
 
@@ -22,14 +21,16 @@ from deadlock_api import API_DIR, API_HOST
 from http_client import PROJECT_DIR, PoliteClient
 
 GAMES_DIR = API_DIR / "private_games"
+PRO_PLAYERS_FILE = PROJECT_DIR / "data" / "processed" / "map_players.csv"
 FIRST_MONTH = "2024-10"  # the API has no private games of pro players before this
 MIN_DURATION_S = 600  # shorter games are mostly restarts
 ACCOUNTS_PER_REQUEST = 400  # more would make the url too long
+MIN_PRO_PLAYERS = 5  # a private game counts when both teams have at least this many pro players
 
 
 def pro_accounts() -> list[int]:
     """The Steam account ids of everybody who ever played a pro map."""
-    players = pd.read_csv(PROJECT_DIR / "data" / "processed" / "map_players.csv", usecols=["account_id"])
+    players = pd.read_csv(PRO_PLAYERS_FILE, usecols=["account_id"])
     return sorted(players["account_id"].dropna().astype("int64").unique())
 
 
@@ -70,6 +71,40 @@ def download_month(client: PoliteClient, month: str, accounts: list[int]) -> pd.
         rows += [row for game in games for row in player_rows(game)]
     # a game with players from two requests comes back twice
     return pd.DataFrame(rows).drop_duplicates(["match_id", "account_id"])
+
+
+def load_private_games() -> pd.DataFrame:
+    """The private games between pro players, in the shape that `replay` in player_ratings.py needs.
+
+    A pro is somebody who has played a pro map. On the day of a scrim nobody knows who becomes a pro later, so a game
+    only counts from the moment that 5 players of both teams have started a pro map. That moment is then its `end`.
+    """
+    # since when is every player a pro? The start of the first pro map of every Steam account
+    pros = pd.read_csv(PRO_PLAYERS_FILE, usecols=["match_id", "account_id"])
+    times = pd.read_csv(API_DIR / "match_players.csv", usecols=["match_id", "start_time"]).drop_duplicates("match_id")
+    first_pro_map = pros.merge(times, on="match_id").groupby("account_id")["start_time"].min()
+
+    # one row per player per game. Pro maps are played in private lobbies too: leave them out, or they count twice
+    games = pd.concat(pd.read_csv(file) for file in sorted(GAMES_DIR.glob("*.csv")))
+    games = games[~games["match_id"].isin(pros["match_id"])]
+    games = games[games.groupby(["match_id", "team"])["account_id"].transform("size") == 6]  # only complete teams
+    games["start"] = pd.to_datetime(games["start_time"], utc=True)
+    games["end"] = games["start"] + pd.to_timedelta(games["duration_s"], unit="s")
+    games["pro_since"] = pd.to_datetime(games["account_id"].map(first_pro_map), unit="s", utc=True)
+
+    # one row per team per game. The rows are sorted on pro_since, so the 5th date is the moment that we know 5 players
+    teams = games.sort_values("pro_since").groupby(["match_id", "start", "end", "team"]).agg(
+        players=("account_id", list), won=("won", "max"),
+        known_since=("pro_since", lambda dates: dates.iloc[MIN_PRO_PLAYERS - 1]))
+    teams = teams.dropna(subset="known_since")  # empty when a team has fewer than 5 pros
+
+    # one row per game: put the two teams next to each other. "Team0" becomes team 1 and "Team1" becomes team 2
+    amber, sapphire = (teams.xs(side, level="team").reset_index() for side in ("Team0", "Team1"))
+    games = amber.merge(sapphire, on=["match_id", "start", "end"], suffixes=("1", "2"))
+    games["end"] = games[["end", "known_since1", "known_since2"]].max(axis=1)
+    games = games.rename(columns={"match_id": "map_uid", "won1": "team1_win"})
+    # private games have no team names, so the ratings learn from them but no team gets a new "last line-up"
+    return games[["map_uid", "start", "end", "players1", "players2", "team1_win"]]
 
 
 def main() -> None:

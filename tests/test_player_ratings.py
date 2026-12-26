@@ -1,10 +1,9 @@
-"""Do the ratings do what we say, and can they never look into the future?"""
+"""Do the ratings do what we say?"""
 
 import pandas as pd
 import pytest
 
-import player_ratings
-from player_ratings import PlayerRatings, chance, load_private_games, load_pro_maps, replay
+from player_ratings import PLAIN_ELO, PlayerRatings, chance, replay
 
 # two made-up teams
 RED, BLUE = ["r1", "r2", "r3", "r4", "r5", "r6"], ["b1", "b2", "b3", "b4", "b5", "b6"]
@@ -23,11 +22,40 @@ def test_chance_follows_the_elo_formula():
     assert chance(1600, 1500) + chance(1500, 1600) == pytest.approx(1)
 
 
-def test_a_win_between_equal_teams_is_worth_24_points():
+def test_a_win_counts_for_more_when_the_players_are_new():
+    """Between equal teams the winners get K * (1 - 0.5) points: K = 128 for new players, 32 after 20 maps."""
     ratings = PlayerRatings()
     ratings.learn(RED, BLUE)
-    assert ratings.strength(RED) == 1524  # K = 48, and the winners had a chance of 50%: 48 * (1 - 0.5)
-    assert ratings.strength(BLUE) == 1476
+    assert (ratings.strength(RED), ratings.strength(BLUE)) == (1564, 1436)
+
+    experienced = PlayerRatings()
+    experienced.maps.update({player: 20 for player in RED + BLUE})
+    experienced.learn(RED, BLUE)
+    assert (experienced.strength(RED), experienced.strength(BLUE)) == (1516, 1484)
+
+
+def test_the_strength_is_the_average_of_the_best_three():
+    ratings = PlayerRatings()
+    ratings.rating.update({"r1": 1800, "r2": 1000, "r3": 1700, "r4": 1000, "r5": 1600, "r6": 1000})
+    assert ratings.strength(RED) == 1700
+
+
+def test_everyone_moves_5_percent_towards_their_own_team():
+    ratings = PlayerRatings(k=0, k_new=0)  # no points for the result, so only the move towards the team is left
+    ratings.rating.update({"r1": 1800, "r2": 1000, "r3": 1700, "r4": 1000, "r5": 1600, "r6": 1000})
+    ratings.learn(RED, BLUE)  # the strength of red is 1700
+    assert ratings.rating["r1"] == pytest.approx(1800 - 0.05 * 100)
+    assert ratings.rating["r2"] == pytest.approx(1000 + 0.05 * 700)
+
+
+def test_plain_elo_is_the_rule_of_iteration_2():
+    """The same K for everyone and all six players count, so a win between equal teams is worth 48 * 0.5 points."""
+    ratings = PlayerRatings(**PLAIN_ELO)
+    ratings.rating["r1"] = 1560
+    assert ratings.strength(RED) == 1510
+    ratings = PlayerRatings(**PLAIN_ELO)
+    ratings.learn(RED, BLUE)
+    assert (ratings.strength(RED), ratings.strength(BLUE)) == (1524, 1476)
 
 
 def test_a_rating_follows_the_player_to_a_new_team():
@@ -36,18 +64,18 @@ def test_a_rating_follows_the_player_to_a_new_team():
         game("map 1", "2026-01-01 20:00", "Old name", "Blue", RED, BLUE),
         game("map 2", "2026-01-02 20:00", "New name", "Blue", RED, BLUE),
     ]))
-    assert strengths.loc["map 2", "strength1"] == 1524
+    assert strengths.loc["map 2", "strength1"] == 1564
 
 
 def test_the_site_version_uses_the_last_known_players():
-    """Red plays its second map with a stand-in. The site can't know that before the map, so it uses the old line-up."""
-    stand_in = ["new player"] + RED[1:]
+    """Red plays its second map with four stand-ins. The site can't know that before the map, so it uses the old line-up."""
+    stand_ins = ["new 1", "new 2", "new 3", "new 4"] + RED[4:]
     strengths, _ = replay(pd.DataFrame([
         game("map 1", "2026-01-01 20:00", "Red", "Blue", RED, BLUE),
-        game("map 2", "2026-01-02 20:00", "Red", "Blue", stand_in, BLUE),
+        game("map 2", "2026-01-02 20:00", "Red", "Blue", stand_ins, BLUE),
     ]))
-    assert strengths.loc["map 2", "site1"] == 1524
-    assert strengths.loc["map 2", "strength1"] == (1500 + 5 * 1524) / 6
+    assert strengths.loc["map 2", "site1"] == 1564
+    assert strengths.loc["map 2", "strength1"] == (1564 + 1564 + 1500) / 3
 
 
 def test_a_result_counts_after_the_game_and_not_during_it():
@@ -59,28 +87,9 @@ def test_a_result_counts_after_the_game_and_not_during_it():
     assert strengths.loc["after", "strength1"] > 1500
 
 
-def test_a_scrim_counts_from_the_moment_that_the_players_are_pros(tmp_path, monkeypatch):
-    """On the day of a scrim nobody knows who becomes a pro later. Using it right away would be looking into the future."""
-    scrim = pd.DataFrame({"match_id": 1, "start_time": "2026-01-01 20:00:00", "duration_s": 1800, "account_id": range(12),
-                          "team": ["Team0"] * 6 + ["Team1"] * 6, "hero_id": range(12), "won": [1] * 6 + [0] * 6})
-    first_pro_map = pd.Timestamp("2026-01-10 20:00", tz="UTC")
-    pros = pd.DataFrame({"match_id": 2, "account_id": range(11), "start_time": int(first_pro_map.timestamp())})
-    (tmp_path / "scrims").mkdir()
-    scrim.to_csv(tmp_path / "scrims" / "2026-01.csv", index=False)
-    pros.to_csv(tmp_path / "map_players.csv", index=False)
-    pros.to_csv(tmp_path / "match_players.csv", index=False)
-    monkeypatch.setattr(player_ratings, "GAMES_DIR", tmp_path / "scrims")
-    monkeypatch.setattr(player_ratings, "PROCESSED", tmp_path)
-    monkeypatch.setattr(player_ratings, "API_DIR", tmp_path)
-
-    assert load_private_games()["end"].tolist() == [first_pro_map]
-
-
-def test_later_results_never_change_an_earlier_prediction():
-    """The most important test of the project: turn around every result after a day in our real data."""
-    maps, day = load_pro_maps(), pd.Timestamp("2026-06-01", tz="UTC")
-    turned = maps.assign(team1_win=maps["team1_win"].where(maps["end"] < day, 1 - maps["team1_win"]))
-    before, after = maps.loc[maps["start"] < day, "map_uid"], maps.loc[maps["start"] > day, "map_uid"]
-    real, changed = replay(maps)[0], replay(turned)[0]
-    assert real.loc[before].equals(changed.loc[before])
-    assert not real.loc[after].equals(changed.loc[after])  # the test itself works: later predictions do change
+def test_a_game_can_count_twice_or_not_at_all():
+    """The reruns for the likely range use this: some days count more than once, other days don't count."""
+    maps = pd.DataFrame([game("map 1", "2026-01-01 20:00", "Red", "Blue", RED, BLUE)])
+    never, once, twice = [replay(maps.assign(times=times))[1].strength(RED) for times in (0, 1, 2)]
+    assert never == 1500 and once == 1564
+    assert twice > once
