@@ -83,8 +83,11 @@ def load_private_games() -> pd.DataFrame:
     times = pd.read_csv(API_DIR / "match_players.csv", usecols=["match_id", "start_time"]).drop_duplicates("match_id")
     first_pro_map = pros.merge(times, on="match_id").groupby("account_id")["start_time"].min()
 
+    files = sorted(GAMES_DIR.glob("*.csv"))
+    if not files:
+        raise FileNotFoundError("The private games are not in git. First run: uv run python src/private_games.py")
     # one row per player per game. Pro maps are played in private lobbies too: leave them out, or they count twice
-    games = pd.concat(pd.read_csv(file) for file in sorted(GAMES_DIR.glob("*.csv")))
+    games = pd.concat(pd.read_csv(file) for file in files)
     games = games[~games["match_id"].isin(pros["match_id"])]
     games = games[games.groupby(["match_id", "team"])["account_id"].transform("size") == 6]  # only complete teams
     games["start"] = pd.to_datetime(games["start_time"], utc=True)
