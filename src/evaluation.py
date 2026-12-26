@@ -113,10 +113,10 @@ def compare(new: pd.DataFrame, old: pd.DataFrame, rounds: int = 5000) -> dict[st
 
 
 def report(name: str, results: pd.DataFrame, baseline: pd.DataFrame | None = None) -> None:
-    """Print one line for the iteration log. With a baseline it also says how much better or worse the model is."""
+    """Print one line for the iteration log. With a baseline it also says how much the log loss changes (see `compare`)."""
     s = scores(results)
-    line = f"{name:<34} accuracy {s['accuracy']:.1%} | log loss {s['log_loss']:.3f} | brier {s['brier']:.3f}"
+    line = f"{name:<32} accuracy {s['accuracy']:.1%} | log loss {s['log_loss']:.3f} | brier {s['brier']:.3f}"
     if baseline is not None:
         c = compare(results, baseline)
-        line += f" | log loss vs baseline {c['difference']:+.3f} (95%: {c['low']:+.3f} to {c['high']:+.3f})"
+        line += f" | vs baseline {c['difference']:+.3f} (95%: {c['low']:+.3f} to {c['high']:+.3f})"
     print(line)
