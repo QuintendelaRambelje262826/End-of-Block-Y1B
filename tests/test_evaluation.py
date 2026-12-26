@@ -1,3 +1,5 @@
+"""Is the test setup fair? A model may only learn from the past, and never sees the answers."""
+
 import pytest
 
 from evaluation import BACKTEST_MONTHS, backtest, compare, final_test, load_data, scores
@@ -8,6 +10,7 @@ DATA = load_data()
 def test_the_backtest_only_trains_on_earlier_months():
     months = []
 
+    # this "model" checks what it gets, and then answers with the Elo chance
     def model(train, test):
         months.append(test["datetime_utc"].min()[:7])
         assert train["datetime_utc"].max() < months[-1]

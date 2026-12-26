@@ -17,6 +17,7 @@ app = FastAPI(title="Deadlock Night Shift win predictor")
 
 
 class Step(BaseModel):
+    """One step of the draft: a team bans or picks a hero. heroId is empty as long as the step isn't done."""
     step: int
     team: Literal[1, 2]
     action: Literal["ban", "pick"]
@@ -24,6 +25,7 @@ class Step(BaseModel):
 
 
 class Draft(BaseModel):
+    """All steps in the order of the draft. An empty list means that the draft has not started."""
     steps: list[Step] = Field(max_length=18)
 
 
@@ -36,16 +38,19 @@ class Question(BaseModel):
 
 @app.get("/")
 def home() -> dict:
+    """To see quickly if the service is running, and with which model."""
     return {"modelVersion": MODEL["modelVersion"], "teams": len(MODEL["teams"])}
 
 
 @app.post("/predict")
 def predict_map(question: Question) -> dict:
+    """The chance of both teams, with the range, the reasons and the suggestions. FastAPI has already checked the question."""
     return predict(question.team1Id, question.team2Id, [step.model_dump() for step in question.draft.steps])
 
 
 @app.get("/track-record")
 def track_record() -> dict:
+    """How good the model was on the final test."""
     return MODEL["trackRecord"]
 
 

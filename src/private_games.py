@@ -28,11 +28,13 @@ ACCOUNTS_PER_REQUEST = 400  # more would make the url too long
 
 
 def pro_accounts() -> list[int]:
+    """The Steam account ids of everybody who ever played a pro map."""
     players = pd.read_csv(PROJECT_DIR / "data" / "processed" / "map_players.csv", usecols=["account_id"])
     return sorted(players["account_id"].dropna().astype("int64").unique())
 
 
 def player_rows(game: dict) -> list[dict]:
+    """One game from the API as 12 rows: who played, on which side, with which hero, and did they win?"""
     return [
         {
             "match_id": game["match_id"],
@@ -48,14 +50,16 @@ def player_rows(game: dict) -> list[dict]:
 
 
 def download_month(client: PoliteClient, month: str, accounts: list[int]) -> pd.DataFrame:
+    """All private games of the pro players in one month."""
     start = pd.Timestamp(month, tz="UTC")
     end = start + pd.DateOffset(months=1)
     rows = []
+    # ask for 400 players at a time
     for i in range(0, len(accounts), ACCOUNTS_PER_REQUEST):
         games = client.get_json("/v1/matches/metadata", {
             "account_ids": ",".join(map(str, accounts[i : i + ACCOUNTS_PER_REQUEST])),
             "match_mode": "private_lobby",
-            "game_mode": "normal",
+            "game_mode": "normal",  # 6 against 6, not Street Brawl
             "min_duration_s": MIN_DURATION_S,
             "min_unix_timestamp": int(start.timestamp()),
             "max_unix_timestamp": int(end.timestamp()) - 1,

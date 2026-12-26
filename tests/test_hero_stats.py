@@ -1,3 +1,5 @@
+"""Is a hero worth the points we say, and only from days before the map?"""
+
 import pandas as pd
 import pytest
 

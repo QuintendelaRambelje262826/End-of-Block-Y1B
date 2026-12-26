@@ -1,13 +1,17 @@
+"""Do the ratings do what we say, and can they never look into the future?"""
+
 import pandas as pd
 import pytest
 
 import player_ratings
 from player_ratings import PlayerRatings, chance, load_private_games, load_pro_maps, replay
 
+# two made-up teams
 RED, BLUE = ["r1", "r2", "r3", "r4", "r5", "r6"], ["b1", "b2", "b3", "b4", "b5", "b6"]
 
 
 def game(name, start, winner, loser, winners, losers, minutes=30):
+    """One made-up game, in the shape that `replay` needs. Team 1 is always the winner."""
     start = pd.Timestamp(start, tz="UTC")
     return {"map_uid": name, "start": start, "end": start + pd.Timedelta(minutes=minutes), "team1": winner, "team2": loser,
             "players1": winners, "players2": losers, "team1_win": 1}
@@ -27,6 +31,7 @@ def test_a_win_between_equal_teams_is_worth_24_points():
 
 
 def test_a_rating_follows_the_player_to_a_new_team():
+    """The whole idea of iteration 2: the same people under a new name keep their points."""
     strengths, _ = replay(pd.DataFrame([
         game("map 1", "2026-01-01 20:00", "Old name", "Blue", RED, BLUE),
         game("map 2", "2026-01-02 20:00", "New name", "Blue", RED, BLUE),
@@ -35,6 +40,7 @@ def test_a_rating_follows_the_player_to_a_new_team():
 
 
 def test_the_site_version_uses_the_last_known_players():
+    """Red plays its second map with a stand-in. The site can't know that before the map, so it uses the old line-up."""
     stand_in = ["new player"] + RED[1:]
     strengths, _ = replay(pd.DataFrame([
         game("map 1", "2026-01-01 20:00", "Red", "Blue", RED, BLUE),

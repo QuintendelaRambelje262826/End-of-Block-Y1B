@@ -1,3 +1,5 @@
+"""Does the service answer the site correctly? These tests ask it real questions, like the site does."""
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -40,6 +42,7 @@ def test_a_strong_pick_helps_and_a_ban_does_not():
 
 
 def test_the_reasons_add_up_to_the_chance():
+    """50% plus the points of all reasons is the chance. 0.11 is what rounding can change."""
     answer = ask([13, 2, BEST])
     assert 50 + sum(reason["points"] for reason in answer["reasons"]) == pytest.approx(100 * answer["pTeam1Map"], abs=0.11)
 
@@ -57,6 +60,7 @@ def test_suggestions_are_free_heroes_for_teams_that_pick_next():
 
 
 def test_the_gain_of_a_suggestion_is_for_the_team_that_picks():
+    """The chance in the answer is about team 1. For team 2 the gain has to be counted from 1 - that chance."""
     answer = ask([13, 2])
     own_chance = {1: answer["pTeam1Map"], 2: 1 - answer["pTeam1Map"]}
     for suggestion in answer["suggestions"]:
