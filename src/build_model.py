@@ -1,4 +1,4 @@
-"""Last step: build the final model and everything the service needs. Run it again before every Night Shift.
+"""Step 6: build the final model and everything the service needs. Run it again before every Night Shift.
 
 The model in one line: the chance that team 1 wins is the Elo formula on
 
@@ -92,26 +92,31 @@ def team_table(data: pd.DataFrame, maps: pd.DataFrame, ratings: PlayerRatings) -
     return teams
 
 
+def maps_in_file(data: pd.DataFrame, file_age: pd.Timedelta = FILE_AGE) -> pd.DataFrame:
+    """What our file knew when a Night Shift map was played: the Night Shift maps of both teams, and how often they had met.
+
+    One row per Night Shift map, with the map_uid as index.
+    """
+    night_shift = data[data["is_dlns"]]
+    dates = pd.to_datetime(night_shift["datetime_utc"])
+    known = {}
+    for date, game in zip(dates, night_shift.itertuples()):
+        in_file = night_shift[dates < date - file_age]
+        has1, has2 = [(in_file["team1"] == team) | (in_file["team2"] == team) for team in (game.team1, game.team2)]
+        known[game.map_uid] = has1.sum(), has2.sum(), in_file[has1 & has2]["series_uid"].nunique()
+    return pd.DataFrame.from_dict(known, orient="index", columns=["maps1", "maps2", "meetings"])
+
+
 def shown_on_site(data: pd.DataFrame, file_age: pd.Timedelta = FILE_AGE) -> pd.Series:
     """For every Night Shift map: would the site show a chance? True or False, with the map_uid as index.
 
     Only when both teams had played MIN_MAPS Night Shift maps or more at the moment that the file was made.
     """
-    night_shift = data[data["is_dlns"]]
-    dates = pd.to_datetime(night_shift["datetime_utc"])
-    shown = {}
-    for date, game in zip(dates, night_shift.itertuples()):
-        in_file = night_shift[dates < date - file_age]
-        played = [((in_file["team1"] == team) | (in_file["team2"] == team)).sum() for team in (game.team1, game.team2)]
-        shown[game.map_uid] = min(played) >= MIN_MAPS
-    return pd.Series(shown)
+    return maps_in_file(data, file_age)[["maps1", "maps2"]].min(axis=1) >= MIN_MAPS
 
 
-def track_record(data: pd.DataFrame, strengths: pd.DataFrame, version: str) -> dict:
-    """How good would the site have been on the final test? For GET /track-record.
-
-    So with a file of one day old, and only the maps for which it would have shown a chance. The baseline is the one on
-    the site: the first team on the match page always wins. That is easier to beat than the team Elo.
+def site_test(data: pd.DataFrame, strengths: pd.DataFrame) -> pd.DataFrame:
+    """The final test as our site: with a file of one day old, and only the maps for which it would have shown a chance.
 
     Two small differences with a real file of one day old: the hero points are from the day of the map, and for a map
     without a real start time the strengths are two days older (see load_pro_maps).
@@ -121,7 +126,16 @@ def track_record(data: pd.DataFrame, strengths: pd.DataFrame, version: str) -> d
         return chance(s["site1"] + s["draft1"], s["site2"] + s["draft2"])
 
     results = evaluation.final_test(data, model).set_index("map_uid")
-    results = results[shown_on_site(data)[results.index]]
+    return results[shown_on_site(data)[results.index]]
+
+
+def track_record(data: pd.DataFrame, strengths: pd.DataFrame, version: str) -> dict:
+    """How good would the site have been on the final test (see site_test)? For GET /track-record.
+
+    The baseline is the one on the site: the first team on the match page always wins. That is easier to beat than the
+    team Elo.
+    """
+    results = site_test(data, strengths)
     favourite = results["p"].where(results["p"] >= 0.5, 1 - results["p"])
     favourite_won = (results["p"] >= 0.5) == (results["team1_win"] == 1)
 
