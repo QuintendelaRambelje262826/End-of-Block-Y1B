@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import re
+from pathlib import Path
 
 import pandas as pd
 
@@ -24,7 +25,7 @@ SITE_DIR = PROJECT_DIR / "data" / "site"
 OUR_NAMES_FILE = PROJECT_DIR / "data" / "player_names.csv"
 STEAM64 = 76561197960265728  # Steam64 id = account id + this number
 HERO_COLUMNS = [f"t{{}}_hero{n}" for n in range(1, 7)] + ["t{}_bans"]
-HOUR, DAY, WEEK = pd.Timedelta(hours=1), pd.Timedelta(days=1), pd.Timedelta(days=7)
+HOUR, WEEK = pd.Timedelta(hours=1), pd.Timedelta(days=7)
 
 # who bans and picks when: 1 is the team that begins (DEFAULT_ORDERS in web/lib/draft.ts)
 AFTER_FIRST_BANS = "pick1 pick2 pick2 pick1 pick1 pick2 ban2 ban1 pick2 pick1 pick1 pick2 pick2 pick1"
@@ -69,12 +70,13 @@ def swap_teams(table: pd.DataFrame, rows: pd.Series, columns: list[str]) -> pd.D
 
 
 def load_api_games() -> pd.DataFrame:
-    """Every pro game in the Deadlock API: the start, the length, and the side and the heroes of the winners."""
+    """Every pro game in the Deadlock API: the start, the length, the side of the winners, and the heroes of both teams."""
     columns = ["match_id", "start_time", "duration_s", "side", "hero", "won"]
     players = pd.read_csv(API_DIR / "match_players.csv", usecols=columns)
     games = players[players["won"] == 1].groupby("match_id").agg(
         api_start=("start_time", "first"), api_length=("duration_s", "first"),
-        api_side=("side", "first"), api_heroes=("hero", set))
+        api_side=("side", "first"), api_winners=("hero", set))
+    games["api_losers"] = players[players["won"] == 0].groupby("match_id")["hero"].agg(set)
     games["api_start"] = pd.to_datetime(games["api_start"], unit="s", utc=True)
     return games
 
@@ -82,13 +84,24 @@ def load_api_games() -> pd.DataFrame:
 def heroes_are_swapped(game: pd.Series) -> bool:
     """Does Liquipedia have the heroes of the losers under the winners?"""
     listed = set(game[[f"t{game['winner']}_hero{n}" for n in range(1, 7)]].dropna())
-    return bool(listed) and isinstance(game["api_heroes"], set) and not listed & game["api_heroes"]
+    return bool(listed) and isinstance(game["api_winners"], set) and not listed & game["api_winners"]
+
+
+def correct_picks(maps: pd.DataFrame) -> None:
+    """When one hero of a team is wrong on Liquipedia, put the hero from the Deadlock API in that place."""
+    for map_uid, game in maps[maps["api_winners"].notna()].iterrows():
+        for team in (1, 2):
+            played = game["api_winners"] if team == game["winner"] else game["api_losers"]
+            listed = game[[f"t{team}_hero{n}" for n in range(1, 7)]]
+            wrong, missing = listed[~listed.isin(played)], played - set(listed)
+            if len(wrong) == len(missing) == 1:
+                maps.at[map_uid, wrong.index[0]] = missing.pop()
 
 
 def load_maps(wrong_winners: pd.Index) -> pd.DataFrame:
     """All Night Shift maps, with the mistakes of Liquipedia put right that we can find with the Deadlock API.
 
-    `wrong_winners`: the matches of which the maps have the wrong winner.
+    `wrong_winners`: the matches where every map has the wrong winner.
     """
     maps = pd.read_csv(PROCESSED / "maps.csv", low_memory=False).query("is_dlns").set_index("map_uid")
     maps["winner"] = maps["winner"].where(~maps["series_uid"].isin(wrong_winners), 3 - maps["winner"])
@@ -97,19 +110,34 @@ def load_maps(wrong_winners: pd.Index) -> pd.DataFrame:
     maps = maps.join(load_api_games(), on="match_id")
     checked = maps.index.isin(pd.read_csv(PROCESSED / "map_players.csv", usecols=["map_uid"])["map_uid"])
     same_length = (maps["length_s"] - maps["api_length"]).abs() <= 5
-    maps.loc[~(checked | same_length), ["api_start", "api_side", "api_heroes"]] = None
+    maps.loc[~(checked | same_length), ["api_start", "api_side", "api_winners", "api_losers"]] = None
 
     maps = swap_teams(maps, maps.apply(heroes_are_swapped, axis=1), HERO_COLUMNS)
+    correct_picks(maps)
     listed_side = maps["team1_side"].where(maps["winner"] == 1, maps["team2_side"])
     winner_is_amber = maps["api_side"].fillna(listed_side) == "amber"
     maps["amber"] = maps["winner"].where(winner_is_amber, 3 - maps["winner"])
     return maps
 
 
+def bracket_rounds(matches: pd.DataFrame) -> pd.Series:
+    """The round of every match: R2M1 is the first match of round 2. In a group, a round doesn't say who plays first."""
+    in_group = matches["stage"].str.startswith("Group")
+    return matches["bracket_key"].str.extract(r"R(\d+)M\d", expand=False).mask(in_group).astype(float)
+
+
+def written_from_other_side(matches: pd.DataFrame) -> pd.Series:
+    """The matches where only the loser has enough wins. Somebody filled in the winner by hand, so the maps are wrong."""
+    won = matches["team1_score"].where(matches["winner"] == 1, matches["team2_score"])
+    lost = matches["team2_score"].where(matches["winner"] == 1, matches["team1_score"])
+    return (won < lost) & (lost >= (matches["bestof"] + 1) / 2)
+
+
 def match_starts(matches: pd.DataFrame, maps: pd.DataFrame) -> pd.Series:
-    """The start of every match: the first map of it in the Deadlock API, or else the time on Liquipedia."""
-    start = maps.groupby("series_uid")["api_start"].min().reindex(matches.index)
-    for match in matches[start.isna()].itertuples():
+    """The start of every match: from the first map of it in the Deadlock API, or else the time on Liquipedia."""
+    first = maps.dropna(subset="api_start").groupby("series_uid").first()
+    start = (first["api_start"] - HOUR * (first["map_number"] - 1)).reindex(matches.index)  # a map takes about an hour
+    for match in matches[start.isna()].sort_values("bracket_round").itertuples():
         same_event = (matches["event"] == match.event) & (matches["stage"] == match.stage)
         round_before = start[same_event & (matches["bracket_round"] < match.bracket_round)].max()
         round_after = start[same_event & (matches["bracket_round"] > match.bracket_round)].min()
@@ -117,18 +145,17 @@ def match_starts(matches: pd.DataFrame, maps: pd.DataFrame) -> pd.Series:
     return start
 
 
-def finished_matches(matches: pd.DataFrame) -> pd.DataFrame:
+def finished_matches(matches: pd.DataFrame, now: pd.Timestamp) -> pd.DataFrame:
     """Give every match a best of that fits its score, because the site uses that to see whether a match is finished.
 
-    With too few wins, a match of the last day is still being played, so we leave it out. An older one was given up: then
-    the winner gets the maps that were left.
+    With too few wins, a match of the last six hours is still being played, so we leave it out. An older one was given up:
+    then the winner gets the maps that were left.
     """
     wins = matches[["team1_score", "team2_score"]].max(axis=1)
-    best_of = matches["bestof"].clip(lower=2 * wins - 1).astype(int)
+    best_of = matches["bestof"].fillna(1).clip(lower=2 * wins - 1).astype(int)
     needed = (best_of + 1) // 2
     scores = {f"team{side}_score": matches[f"team{side}_score"].where(matches["winner"] != side, needed) for side in (1, 2)}
-    older = matches["start"] < matches["start"].max() - DAY
-    return matches.assign(bestof=best_of, **scores)[(wins == needed) | older]
+    return matches.assign(bestof=best_of, **scores)[(wins == needed) | (matches["start"] < now - 6 * HOUR)]
 
 
 def load_matches() -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -136,9 +163,7 @@ def load_matches() -> tuple[pd.DataFrame, pd.DataFrame]:
     matches = pd.read_csv(PROCESSED / "series.csv").query("is_dlns").set_index("series_uid")
     matches["event"] = matches["tournament"].str.removeprefix("Deadlock Night Shift/")
     matches["stage"] = matches["stage"].fillna("Playoffs")
-    # R2M1 is the first match of round 2. A match for the third place (RxMTP) and the matches in a group have no fixed place
-    in_group = matches["stage"].str.startswith("Group")
-    matches["bracket_round"] = pd.to_numeric(matches["bracket_key"].str[1].mask(in_group), errors="coerce")
+    matches["bracket_round"] = bracket_rounds(matches)
     rounds_left = matches.groupby(["event", "stage"])["bracket_round"].transform("max") - matches["bracket_round"]
 
     matches["id"] = [team_id(" ".join(names)) for names in zip(matches["event"], matches["stage"], matches["bracket_key"])]
@@ -146,15 +171,15 @@ def load_matches() -> tuple[pd.DataFrame, pd.DataFrame]:
     listed = matches["round"].fillna("")
     matches["round"] = [round_name(*names) for names in zip(matches["event"], matches["stage"], listed, rounds_left)]
 
-    # when the winner has lost the most maps, the winner is right and the maps are wrong: somebody filled in the winner by hand
-    won = matches["team1_score"].where(matches["winner"] == 1, matches["team2_score"])
-    lost = matches["team2_score"].where(matches["winner"] == 1, matches["team1_score"])
-    matches = swap_teams(matches, won < lost, ["team{}_score"])
-    maps = load_maps(matches.index[won < lost])
+    other_side = written_from_other_side(matches)
+    matches = swap_teams(matches, other_side, ["team{}_score"])
+    maps = load_maps(matches.index[other_side])
 
     matches["start"] = match_starts(matches, maps)
-    matches = finished_matches(matches).sort_values(["start", "id"])
-    return matches, maps[maps["series_uid"].isin(matches.index)]
+    finished = finished_matches(matches, pd.Timestamp.now("UTC")).sort_values(["start", "id"])
+    for match_id in matches["id"][~matches.index.isin(finished.index)]:
+        print(f"Left out, because it isn't finished: {match_id}")
+    return finished, maps[maps["series_uid"].isin(finished.index)]
 
 
 def draft_steps(game: dict, hero_ids: dict[str, int]) -> list[dict]:
@@ -219,19 +244,20 @@ def team_list(matches: pd.DataFrame) -> list[dict]:
     return list(teams.values())
 
 
+def read_names(file: Path) -> dict[int, str]:
+    """The names in a file, by account id. It stops with an error when an account id is missing."""
+    return dict(pd.read_csv(file, keep_default_na=False, dtype={"account_id": "int64"}).itertuples(index=False))
+
+
 def player_list() -> list[dict]:
-    """The last line-up of every team, without the players who play for another team on the site now.
+    """The last line-up of every team, without the players who play for another team now.
 
     Many Steam names are jokes, so we first look in our own list. Some people have two accounts there. Somebody without a
     name is left out.
     """
-    names = {}
-    for file in (NAMES_FILE, OUR_NAMES_FILE):
-        names |= dict(pd.read_csv(file, keep_default_na=False).itertuples(index=False))
+    names = read_names(NAMES_FILE) | read_names(OUR_NAMES_FILE)
     teams = pd.read_csv(PROCESSED / "dlns_teams.csv").dropna(subset="last_lineup_ids")
-
     played = pd.read_csv(PROCESSED / "map_players.csv", usecols=["match_id", "team", "account_id"]).sort_values("match_id")
-    played = played[played["team"].isin(teams["team"])]
     newest_team = dict(zip(played["account_id"].map(names), played["team"]))
     return [{"name": names[player], "teamId": team_id(team.team), "steamId": str(STEAM64 + player)}
             for team in teams.itertuples() for player in map(int, team.last_lineup_ids.split(";"))
@@ -285,7 +311,7 @@ def main() -> None:
     print(f"Saved {len(export['teams'])} teams, {len(export['players'])} players, {len(export['matches'])} matches with "
           f"{drafts} drafts, and our chances for {len(model['maps'])} maps")
 
-    our_names = set(pd.read_csv(OUR_NAMES_FILE)["account_id"])
+    our_names = read_names(OUR_NAMES_FILE)
     players = {int(player["steamId"]) - STEAM64: player["name"] for player in export["players"]}
     steam_names = [f"{name} ({player})" for player, name in players.items() if player not in our_names]
     print(f"Players who are not in {OUR_NAMES_FILE.name} have their Steam name: {', '.join(steam_names)}")

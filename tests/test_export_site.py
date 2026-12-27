@@ -6,8 +6,8 @@ import pandas as pd
 import pytest
 
 import export_site
-from export_site import (draft_steps, event_names, finished_matches, match_list, model_export, player_list, round_name,
-                         start_time, team_list)
+from export_site import (bracket_rounds, draft_steps, event_names, finished_matches, match_list, model_export, player_list,
+                         read_names, round_name, start_time, team_list, written_from_other_side)
 
 HERO_IDS = {f"Hero {n}": n for n in range(1, 19)}
 ROUNDS = ["qualifier", "challenger match", "final"]
@@ -89,26 +89,43 @@ def test_a_time_on_liquipedia_has_to_fit_the_other_rounds(listed, round_before, 
     assert start_time(*map(pd.Timestamp, (listed, round_before, round_after))) == pd.Timestamp(start)
 
 
+def test_only_a_match_in_a_bracket_has_a_round():
+    keys = [("Playoffs", "R2M1"), ("Playoffs", "R12M3"), ("Playoffs", "R3MTP"), ("Playoffs", "M4"), ("Group A", "R2M1")]
+    rounds = bracket_rounds(pd.DataFrame(keys, columns=["stage", "bracket_key"]))
+    assert rounds.fillna(0).tolist() == [2, 12, 0, 0, 0]
+
+
+def test_the_maps_are_only_wrong_when_the_loser_has_enough_wins():
+    """The third match isn't wrong: there, the leading team gave up."""
+    scores = [(1, 0, 1, 1), (3, 1, 2, 1), (3, 1, 0, 2), (3, 2, 1, 1), (1, 1, 1, 2)]
+    matches = pd.DataFrame(scores, columns=["bestof", "team1_score", "team2_score", "winner"])
+    assert written_from_other_side(matches).tolist() == [True, True, False, False, False]
+
+
 def test_the_score_of_every_match_on_the_site_is_final():
     """The site would show a match without enough wins as the next match on the home page."""
     matches = pd.DataFrame([
         ("normal", 3, 2, 1, 1, "2026-12-08"),
-        ("given up", 3, 0, 1, 2, "2026-12-08"),
+        ("given up", 3, 0, 1, 2, "2026-12-15 19:00"),
+        ("given up by the leading team", 3, 1, 0, 2, "2026-12-08"),
         ("wrong best of", 1, 0, 2, 2, "2026-12-08"),
-        ("still being played", 3, 1, 0, 1, "2026-12-15"),
-        ("newest", 1, 1, 0, 1, "2026-12-15"),
+        ("no best of", None, 2, 1, 1, "2026-12-08"),
+        ("still being played", 3, 1, 0, 1, "2026-12-15 21:00"),
+        ("just finished", 1, 1, 0, 1, "2026-12-15 20:00"),
     ], columns=["name", "bestof", "team1_score", "team2_score", "winner", "start"]).astype({"start": "datetime64[us]"})
-    finished = finished_matches(matches).set_index("name")[["bestof", "team1_score", "team2_score"]]
-    assert finished.T.to_dict("list") == {
-        "normal": [3, 2, 1], "given up": [3, 0, 2], "wrong best of": [3, 0, 2], "newest": [1, 1, 0]}
+    finished = finished_matches(matches, pd.Timestamp("2026-12-16 02:00")).set_index("name")
+    assert finished[["bestof", "team1_score", "team2_score"]].T.to_dict("list") == {
+        "normal": [3, 2, 1], "given up": [3, 0, 2], "given up by the leading team": [3, 1, 2], "wrong best of": [3, 0, 2],
+        "no best of": [3, 2, 1], "just finished": [1, 1, 0]}
 
 
 def test_every_player_is_only_in_their_newest_team(tmp_path, monkeypatch):
     files = {
-        "steam.csv": "account_id,steam_name\n1,null\n2,Bo\n3,Bo2\n4,joke\n6,Al\n",  # "null" is a name, not a missing one
+        "steam.csv": "account_id,steam_name\n1,null\n2,Bo\n3,Bo2\n4,joke\n6,Al\n7,Cy\n",  # "null" is a name, not a missing one
         "ours.csv": "account_id,name\n3,Bo\n4,\n",  # Bo has two accounts, and we don't show the name of player 4
-        "dlns_teams.csv": "team,last_lineup_ids\nNew,1;3\nOld,1;2;4;5;6\nGone,\n",
-        "map_players.csv": "match_id,team,account_id\n9,Other,6\n8,New,1\n8,New,3\n7,Old,1\n7,Old,2\n7,Old,4\n7,Old,6\n",
+        "dlns_teams.csv": "team,last_lineup_ids\nNew,1;3\nOld,1;2;4;5;6;7\nGone,\n",
+        "map_players.csv": "match_id,team,account_id\n9,Not on the site,6\n8,New,1\n8,New,3\n"
+                           "7,Old,1\n7,Old,2\n7,Old,4\n7,Old,6\n7,Old,7\n",
     }
     for name, text in files.items():
         (tmp_path / name).write_text(text)
@@ -116,7 +133,14 @@ def test_every_player_is_only_in_their_newest_team(tmp_path, monkeypatch):
     monkeypatch.setattr(export_site, "NAMES_FILE", tmp_path / "steam.csv")
     monkeypatch.setattr(export_site, "OUR_NAMES_FILE", tmp_path / "ours.csv")
     assert [tuple(player.values()) for player in player_list()] == [
-        ("null", "new", "76561197960265729"), ("Bo", "new", "76561197960265731"), ("Al", "old", "76561197960265734")]
+        ("null", "new", "76561197960265729"), ("Bo", "new", "76561197960265731"), ("Cy", "old", "76561197960265735")]
+
+
+def test_our_list_stops_with_an_error_when_an_account_id_is_missing(tmp_path):
+    """Otherwise all ids become text, and then the site has only Steam names."""
+    (tmp_path / "ours.csv").write_text("account_id,name\n3,Bo\n,Al\n")
+    with pytest.raises(ValueError):
+        read_names(tmp_path / "ours.csv")
 
 
 def test_nobody_is_on_the_site_twice_or_without_a_name():
@@ -157,7 +181,9 @@ def test_the_shifts_are_in_order(real):
     ("69-eu-playoffs-r2m1", "2026-12-16 22:29:29"),  # 22:30 on Liquipedia
     ("67-na-playoffs-r1m1", "2026-12-03 01:41:00"),  # the API knows the first map, but with the heroes of the teams swapped
     ("39-eu-playoffs-r1m1", "2026-05-20 20:00:00"),  # the match id on Liquipedia is another game, twelve hours later
+    ("65-eu-playoffs-r2m1", "2026-11-18 23:04:37"),  # the API only knows map 2, that began an hour later
     ("trolli-open-na-playoffs-r2m1", "2025-10-19 18:13:12"),  # not in the API: one hour after the last semifinal
+    ("34-na-playoffs-r2m1", "2026-04-16 02:00:00"),  # not in the API, and on Liquipedia it is a day before the first round
     ("open-group-a-r1m3", "2026-05-30 20:45:00"),  # not in the API: the losers of a group can play later than the winners
 ])
 def test_a_match_starts_when_the_deadlock_api_says(real, match, start):
@@ -165,14 +191,15 @@ def test_a_match_starts_when_the_deadlock_api_says(real, match, start):
 
 
 def test_the_drafts_are_those_of_the_deadlock_api(real):
-    """The API knows the side and the heroes of the winners. On Liquipedia, the two teams are swapped on some maps."""
+    """On Liquipedia, the two teams are swapped on some maps, and on a few maps one hero is wrong."""
     _, maps, hero_ids = real
     drafts = 0
-    for game in maps[maps["api_heroes"].notna()].to_dict("records"):
+    for game in maps[maps["api_winners"].notna()].to_dict("records"):
         steps = draft_steps(game, hero_ids)
         if steps:
-            picks = {step["heroId"] for step in steps if step["action"] == "pick" and step["team"] == game["winner"]}
-            assert len(picks & {hero_ids[hero] for hero in game["api_heroes"]}) >= 4, game["series_uid"]
+            for team, heroes in ((game["winner"], game["api_winners"]), (3 - game["winner"], game["api_losers"])):
+                picks = {step["heroId"] for step in steps if step["action"] == "pick" and step["team"] == team}
+                assert picks == {hero_ids[hero] for hero in heroes}, game["map_uid"]
             assert (steps[0]["team"] == game["winner"]) == (game["api_side"] == "amber"), game["series_uid"]
             drafts += 1
     assert drafts > 400
@@ -191,9 +218,10 @@ def test_the_chances_on_the_match_pages_are_those_of_the_track_record(real, mode
                for game in model["maps"]]
     games = pd.DataFrame(results, columns=["p", "team1_win"])
     record = model["trackRecord"]
-    assert len(games) == record["testMaps"] and games["team1_win"].sum() == record["baselineCorrect"]
+    assert len(games) == record["testMaps"], "did the script leave out a match, because it isn't finished?"
+    assert games["team1_win"].sum() == record["baselineCorrect"]
     assert ((games["p"] >= 0.5) == games["team1_win"]).sum() == record["modelCorrect"]
-    # not exactly the same, because the model still has the swapped heroes of one map
+    # not exactly the same, because two of these maps have wrong heroes on Liquipedia, and the model uses those
     assert ((games["p"] - games["team1_win"]) ** 2).mean() == pytest.approx(record["brier"]["model"], abs=0.0005)
 
 
