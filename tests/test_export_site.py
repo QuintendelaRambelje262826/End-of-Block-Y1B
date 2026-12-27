@@ -6,14 +6,20 @@ import pandas as pd
 import pytest
 
 import export_site
-from export_site import draft_steps, event_names, match_list, model_export, player_list, round_name, team_list
+from export_site import (draft_steps, event_names, finished_matches, match_list, model_export, player_list, round_name,
+                         start_time, team_list)
 
 HERO_IDS = {f"Hero {n}": n for n in range(1, 19)}
+ROUNDS = ["qualifier", "challenger match", "final"]
+SITE_ORDERS = {  # DEFAULT_ORDERS in web/lib/draft.ts
+    2: "ban1,ban2,pick1,pick2,pick2,pick1,pick1,pick2,ban2,ban1,pick2,pick1,pick1,pick2,pick2,pick1",
+    3: "ban1,ban2,ban1,ban2,pick1,pick2,pick2,pick1,pick1,pick2,ban2,ban1,pick2,pick1,pick1,pick2,pick2,pick1",
+}
 
 
 def one_map(bans=2, amber=1, **changes):
-    """One row of maps.csv. Team 1 picks heroes 1 to 6 and team 2 heroes 7 to 12. The bans are heroes 13 and up."""
-    row = {"series_uid": "s", "map_number": 1, "winner": 2, "team2_side": "amber" if amber == 2 else "sapphire"}
+    """One map of load_maps(). Team 1 picks heroes 1 to 6 and team 2 heroes 7 to 12. The bans are heroes 13 and up."""
+    row = {"series_uid": "s", "map_number": 1, "winner": 2, "amber": amber}
     for team, first_ban in ((1, 13), (2, 13 + bans)):
         row |= {f"t{team}_hero{n}": f"Hero {6 * (team - 1) + n}" for n in range(1, 7)}
         row[f"t{team}_bans"] = ";".join(f"Hero {n}" for n in range(first_ban, first_ban + bans))
@@ -34,79 +40,191 @@ def model(real):
 @pytest.mark.parametrize("bans, amber", [(2, 1), (2, 2), (3, 1), (3, 2)])
 def test_a_draft_starts_with_the_amber_team_and_keeps_the_order_of_the_picks(bans, amber):
     steps = draft_steps(one_map(bans, amber), HERO_IDS)
-    assert len(steps) == 12 + 2 * bans and steps[0]["team"] == amber
+    order = SITE_ORDERS[bans] if amber == 1 else SITE_ORDERS[bans].translate(str.maketrans("12", "21"))
+    assert ",".join(f"{step['action']}{step['team']}" for step in steps) == order
+    assert [step["step"] for step in steps] == list(range(1, len(steps) + 1))
     heroes = {(action, team): [step["heroId"] for step in steps if (step["action"], step["team"]) == (action, team)]
               for action in ("pick", "ban") for team in (1, 2)}
     assert heroes[("pick", 1)] == [1, 2, 3, 4, 5, 6] and heroes[("pick", 2)] == [7, 8, 9, 10, 11, 12]
     assert heroes[("ban", 1)] + heroes[("ban", 2)] == list(range(13, 13 + 2 * bans))
 
 
-@pytest.mark.parametrize("missing", [{"t2_hero6": None}, {"t2_bans": None}, {"t1_bans": "Hero 13"}])
-def test_a_draft_with_a_missing_hero_is_left_out(missing):
-    assert draft_steps(one_map(**missing), HERO_IDS) == []
+@pytest.mark.parametrize("mistake", [
+    {"t2_hero6": None}, {"t2_bans": None}, {"t1_bans": "Hero 13"}, {"t1_bans": "Hero 13;Hero 1"},
+    {"t1_bans": "Hero 13;Unknown"}, {"t2_hero6": None, "t2_bans": "Hero 15;Hero 16;Hero 17"},
+])
+def test_a_draft_with_a_missing_or_double_hero_is_left_out(mistake):
+    assert draft_steps(one_map(**mistake), HERO_IDS) == []
 
 
 def test_names_that_the_site_shows():
     assert event_names("69/EU") == ("Shift #69", "EU")
     assert event_names("7/APAC") == ("APAC Shift #7", "APAC")
     assert event_names("Open") == ("Night Shift Open", "EU and NA")
-    assert [round_name("69/EU", "Playoffs", left) for left in (2, 1, 0)] == ["qualifier", "challenger match", "final"]
-    assert [round_name("Open", "Playoffs", left) for left in (1, 0)] == ["semifinal", "final"]
-    assert round_name("Open", "Group A", 1) == "group A"
+    with pytest.raises(KeyError):
+        event_names("New Event")
+
+    assert [round_name("9/EU", "Playoffs", "", left) for left in (2, 1, 0)] == ROUNDS
+    assert [round_name("Open", "Playoffs", "", left) for left in (3, 2, 1)] == ["playoffs", "quarterfinal", "semifinal"]
+    assert round_name("Open", "Playoffs", "", 0) == "final"
+    assert round_name("Open", "Group A", "", 1) == "group A"
 
 
-def test_somebody_who_changed_teams_is_only_in_the_newest_team(tmp_path, monkeypatch):
+def test_a_round_has_its_name_from_liquipedia_unless_it_is_impossible():
+    """On the first evening of a Shift, the qualifier is the last round that we know."""
+    assert [round_name("70/EU", "Playoffs", name, 0) for name in ("Qualifier", "Challenger", "Finals")] == ROUNDS
+    assert round_name("64/NA", "Playoffs", "Finals", 2) == "qualifier"
+
+
+@pytest.mark.parametrize("listed, round_before, round_after, start", [
+    ("2026-12-05 20:00", None, "2026-12-09 21:30", "2026-12-05 20:00"),  # a qualifier can be days before the rest
+    ("2026-12-09 23:00", "2026-12-09 20:00", None, "2026-12-09 23:00"),
+    ("2026-12-09 21:30", None, "2026-12-09 21:30", "2026-12-09 20:30"),
+    ("2026-12-09 20:00", "2026-12-09 20:00", "2026-12-09 21:30", "2026-12-09 21:00"),
+    ("2026-01-08 10:00", None, "2027-01-08 10:30", "2027-01-08 09:30"),
+    ("2026-01-08 10:00", "2027-01-08 09:30", None, "2027-01-08 10:30"),
+    ("2026-12-19 00:30", "2026-12-08 20:00", None, "2026-12-08 21:00"),
+])
+def test_a_time_on_liquipedia_has_to_fit_the_other_rounds(listed, round_before, round_after, start):
+    assert start_time(*map(pd.Timestamp, (listed, round_before, round_after))) == pd.Timestamp(start)
+
+
+def test_the_score_of_every_match_on_the_site_is_final():
+    """The site would show a match without enough wins as the next match on the home page."""
+    matches = pd.DataFrame([
+        ("normal", 3, 2, 1, 1, "2026-12-08"),
+        ("given up", 3, 0, 1, 2, "2026-12-08"),
+        ("wrong best of", 1, 0, 2, 2, "2026-12-08"),
+        ("still being played", 3, 1, 0, 1, "2026-12-15"),
+        ("newest", 1, 1, 0, 1, "2026-12-15"),
+    ], columns=["name", "bestof", "team1_score", "team2_score", "winner", "start"]).astype({"start": "datetime64[us]"})
+    finished = finished_matches(matches).set_index("name")[["bestof", "team1_score", "team2_score"]]
+    assert finished.T.to_dict("list") == {
+        "normal": [3, 2, 1], "given up": [3, 0, 2], "wrong best of": [3, 0, 2], "newest": [1, 1, 0]}
+
+
+def test_every_player_is_only_in_their_newest_team(tmp_path, monkeypatch):
+    files = {
+        "steam.csv": "account_id,steam_name\n1,null\n2,Bo\n3,Bo2\n4,joke\n6,Al\n",  # "null" is a name, not a missing one
+        "ours.csv": "account_id,name\n3,Bo\n4,\n",  # Bo has two accounts, and we don't show the name of player 4
+        "dlns_teams.csv": "team,last_lineup_ids\nNew,1;3\nOld,1;2;4;5;6\nGone,\n",
+        "map_players.csv": "match_id,team,account_id\n9,Other,6\n8,New,1\n8,New,3\n7,Old,1\n7,Old,2\n7,Old,4\n7,Old,6\n",
+    }
+    for name, text in files.items():
+        (tmp_path / name).write_text(text)
     monkeypatch.setattr(export_site, "PROCESSED", tmp_path)
-    monkeypatch.setattr(export_site, "NAMES_FILE", tmp_path / "names.csv")
-    (tmp_path / "names.csv").write_text("account_id,steam_name\n1,null\n2,Bo\n")  # "null" is a name, not a missing one
-    (tmp_path / "dlns_teams.csv").write_text("team,last_played,last_lineup_ids\nNew,2026-12-01,1\nOld,2026-01-01,1;2\nGone,2025-01-01,\n")
-    players = {player["name"]: (player["teamId"], player["steamId"]) for player in player_list()}
-    assert players == {"null": ("new", "76561197960265729"), "Bo": ("old", "76561197960265730")}
+    monkeypatch.setattr(export_site, "NAMES_FILE", tmp_path / "steam.csv")
+    monkeypatch.setattr(export_site, "OUR_NAMES_FILE", tmp_path / "ours.csv")
+    assert [tuple(player.values()) for player in player_list()] == [
+        ("null", "new", "76561197960265729"), ("Bo", "new", "76561197960265731"), ("Al", "old", "76561197960265734")]
+
+
+def test_nobody_is_on_the_site_twice_or_without_a_name():
+    players = player_list()
+    assert all(player["name"].strip() for player in players)
+    assert len({player["steamId"] for player in players}) == len({player["name"] for player in players}) == len(players)
 
 
 def test_every_team_has_a_division_and_its_own_code(real):
     teams = team_list(real[0])
     assert len({team["code"] for team in teams}) == len({team["id"] for team in teams}) == len(teams)
-    assert all(re.fullmatch("[A-Z0-9]{2,5}", team["code"]) and team["division"] in ("EU", "NA", "APAC") for team in teams)
+    for team in teams:
+        assert re.fullmatch("[A-Z0-9]{2,3}", team["code"]) and team["division"] in ("EU", "NA", "APAC"), team
 
 
-def test_every_match_is_finished_and_the_rounds_are_in_order(real):
-    """An unfinished match would be on the home page of the site as the next one."""
+def test_every_match_is_complete_and_the_rounds_are_in_order(real):
     matches = match_list(*real)
     assert len({match["id"] for match in matches}) == len(matches)
     for match in matches:
-        assert max(match["score"]) == (match["bestOf"] + 1) / 2 > min(match["score"])
+        assert max(match["score"]) == (match["bestOf"] + 1) / 2 > min(match["score"]), match["id"]
         winners = [game["winner"] for game in match["maps"]]
-        assert [winners.count(1), winners.count(2)] == match["score"] or len(winners) < sum(match["score"])
-        for game in match["maps"]:
-            heroes = [step["heroId"] for step in game["steps"]]
-            assert game["mapNumber"] <= match["bestOf"] and len(set(heroes)) == len(heroes) in (0, 16, 18)
-    for shift in {match["shift"] for match in matches if "#" in match["shift"]}:
-        for division in ("EU", "NA", "APAC"):
-            rounds = [match["round"] for match in matches if (match["shift"], match["division"]) == (shift, division)]
-            assert rounds == ["qualifier", "challenger match", "final"][3 - len(rounds):]
+        assert [winners.count(1), winners.count(2)] == match["score"] or len(winners) < sum(match["score"]), match["id"]
+        assert all(game["mapNumber"] <= match["bestOf"] for game in match["maps"]), match["id"]
+    for shift, division in {(match["shift"], match["division"]) for match in matches if "#" in match["shift"]}:
+        rounds = [match["round"] for match in matches if (match["shift"], match["division"]) == (shift, division)]
+        assert rounds == [name for name in ROUNDS if name in rounds], (shift, division)
 
 
-def test_a_match_starts_when_the_deadlock_api_says(real):
-    """Liquipedia says 22:30 for this final."""
-    assert real[0].set_index("id")["start"]["69-eu-playoffs-r2m1"] == pd.Timestamp("2026-12-16 22:29:29", tz="UTC")
+def test_the_shifts_are_in_order(real):
+    """When this fails, these matches have a wrong date on Liquipedia, like the old year in January. Anyone can correct it."""
+    shifts = real[0][real[0]["shift"].str.contains("#")]
+    number = shifts["shift"].str.split("#").str[1].astype(int)
+    lowest_after_it = number[::-1].groupby(shifts["division"]).cummin()[::-1]
+    assert list(shifts["id"][number > lowest_after_it]) == []
+
+
+@pytest.mark.parametrize("match, start", [
+    ("69-eu-playoffs-r2m1", "2026-12-16 22:29:29"),  # 22:30 on Liquipedia
+    ("67-na-playoffs-r1m1", "2026-12-03 01:41:00"),  # the API knows the first map, but with the heroes of the teams swapped
+    ("39-eu-playoffs-r1m1", "2026-05-20 20:00:00"),  # the match id on Liquipedia is another game, twelve hours later
+    ("trolli-open-na-playoffs-r2m1", "2025-10-19 18:13:12"),  # not in the API: one hour after the last semifinal
+    ("open-group-a-r1m3", "2026-05-30 20:45:00"),  # not in the API: the losers of a group can play later than the winners
+])
+def test_a_match_starts_when_the_deadlock_api_says(real, match, start):
+    assert real[0].set_index("id")["start"][match] == pd.Timestamp(start, tz="UTC")
+
+
+def test_the_drafts_are_those_of_the_deadlock_api(real):
+    """The API knows the side and the heroes of the winners. On Liquipedia, the two teams are swapped on some maps."""
+    _, maps, hero_ids = real
+    drafts = 0
+    for game in maps[maps["api_heroes"].notna()].to_dict("records"):
+        steps = draft_steps(game, hero_ids)
+        if steps:
+            picks = {step["heroId"] for step in steps if step["action"] == "pick" and step["team"] == game["winner"]}
+            assert len(picks & {hero_ids[hero] for hero in game["api_heroes"]}) >= 4, game["series_uid"]
+            assert (steps[0]["team"] == game["winner"]) == (game["api_side"] == "amber"), game["series_uid"]
+            drafts += 1
+    assert drafts > 400
+
+
+def test_the_winner_of_a_match_is_right_when_its_map_is_written_from_the_other_side(real):
+    match = next(match for match in match_list(*real) if match["id"] == "27-eu-playoffs-r1m1")
+    assert (match["team1Id"], match["score"], match["maps"][0]["winner"]) == ("leviathan", [1, 0], 1)
 
 
 def test_the_chances_on_the_match_pages_are_those_of_the_track_record(real, model):
     """The site shows both, so the favourites that won on the match pages have to be the ones that we counted."""
-    winner = {(match["id"], match["team1Id"], match["team2Id"], game["mapNumber"]): game["winner"]
-              for match in match_list(*real) for game in match["maps"]}
-    games = pd.DataFrame([{"p": game["curve"][-1], "team1_win": winner[tuple(game[key] for key in ("matchId", "team1Id", "team2Id", "mapNumber"))] == 1}
-                          for game in model["maps"]])
+    winners = {(match["id"], match["team1Id"], match["team2Id"], game["mapNumber"]): game["winner"]
+               for match in match_list(*real) for game in match["maps"]}
+    results = [(game["curve"][-1], winners[game["matchId"], game["team1Id"], game["team2Id"], game["mapNumber"]] == 1)
+               for game in model["maps"]]
+    games = pd.DataFrame(results, columns=["p", "team1_win"])
     record = model["trackRecord"]
     assert len(games) == record["testMaps"] and games["team1_win"].sum() == record["baselineCorrect"]
     assert ((games["p"] >= 0.5) == games["team1_win"]).sum() == record["modelCorrect"]
-    assert ((games["p"] - games["team1_win"]) ** 2).mean() == pytest.approx(record["brier"]["model"], abs=0.0002)
-    assert all(len(game["curve"]) == len(game["heroIds"]) + 1 >= 13 for game in model["maps"])
+    # not exactly the same, because the model still has the swapped heroes of one map
+    assert ((games["p"] - games["team1_win"]) ** 2).mean() == pytest.approx(record["brier"]["model"], abs=0.0005)
+
+
+def test_the_line_of_a_draft_belongs_to_its_steps(real, model):
+    steps = {(match["id"], game["mapNumber"]): game["steps"] for match in match_list(*real) for game in match["maps"]}
+    for game in model["maps"]:
+        draft = steps[game["matchId"], game["mapNumber"]]
+        assert game["heroIds"] == [step["heroId"] for step in draft] or (not draft and len(game["heroIds"]) == 12)
+        assert len(game["curve"]) == len(game["heroIds"]) + 1 and game["inTestSet"]
+        for step, before, after in zip(draft, game["curve"], game["curve"][1:]):
+            assert step["action"] == "pick" or before == after, "a ban doesn't change the chance"
+
+
+def test_the_counts_on_a_match_page_are_the_maps_and_meetings_before_that_day(real, model):
+    """A date that is wrong on Liquipedia can give a small difference, but not often."""
+    matches = match_list(*real)
+    start = {match["id"]: pd.Timestamp(match["start"]) for match in matches}
+    different = 0
+    for game in model["maps"]:
+        earlier = [match for match in matches if start[match["id"]] < start[game["matchId"]] - pd.Timedelta(days=1)]
+        teams = [game["team1Id"], game["team2Id"]]
+        maps1, maps2 = [sum(len(match["maps"]) for match in earlier if team in (match["team1Id"], match["team2Id"]))
+                        for team in teams]
+        meetings = sum({match["team1Id"], match["team2Id"]} == set(teams) for match in earlier)
+        different += game["dataCounts"] != {"team1Maps": maps1, "team2Maps": maps2, "meetings": meetings}
+    assert different < 0.05 * len(model["maps"])
 
 
 def test_a_map_without_bans_on_liquipedia_still_has_its_chance_after_the_draft(real, model):
     matches, maps, hero_ids = real
     without_bans = model_export(matches, maps.assign(t1_bans=None), hero_ids)["maps"]
     assert {len(game["heroIds"]) for game in without_bans} == {12}
-    assert [game["curve"][-1] for game in without_bans] == pytest.approx([game["curve"][-1] for game in model["maps"]], abs=0.0001)
+    chances = [game["curve"][-1] for game in model["maps"]]
+    assert [game["curve"][-1] for game in without_bans] == pytest.approx(chances, abs=0.0001)
