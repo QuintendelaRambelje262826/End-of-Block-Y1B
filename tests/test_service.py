@@ -5,12 +5,11 @@ from fastapi.testclient import TestClient
 
 from main import app
 from player_ratings import chance
-from win_model import HERO_POINTS, MODEL
+from win_model import HERO_POINTS, MODEL, likely_range
 
 client = TestClient(app)
 BEST = max(HERO_POINTS, key=HERO_POINTS.get)
-ORDER = [(1, "ban"), (2, "ban"), (1, "pick"), (2, "pick"), (2, "pick"), (1, "pick")]  # the start of a real draft
-# the longest draft of Night Shift: 3 bans and 6 picks for both teams, so 18 steps
+ORDER = [(1, "ban"), (2, "ban"), (1, "pick"), (2, "pick"), (2, "pick"), (1, "pick")]
 LONG_ORDER = [(1, "ban"), (2, "ban")] * 2 + [(1, "pick"), (2, "pick"), (2, "pick"), (1, "pick"), (1, "pick"), (2, "pick"),
               (2, "ban"), (1, "ban"), (2, "pick"), (1, "pick"), (1, "pick"), (2, "pick"), (2, "pick"), (1, "pick")]
 
@@ -55,8 +54,15 @@ def test_the_likely_range_contains_the_chance():
     assert 0 <= low <= ask([13, 2, BEST])["pTeam1Map"] <= high <= 1
 
 
+def test_the_likely_range_contains_the_chance_when_no_rerun_does():
+    """The site refuses an answer with a range that leaves out the chance itself."""
+    equal = {"reruns": [1500] * 10}
+    assert likely_range(equal, equal, {1: 0, 2: 0}, now=0.6) == [0.5, 0.6]
+    assert likely_range(equal, equal, {1: 0, 2: 0}, now=0.4) == [0.4, 0.5]
+
+
 def test_suggestions_are_free_heroes_for_teams_that_pick_next():
-    assert ask()["suggestions"] == []  # both teams ban first
+    assert ask()["suggestions"] == []
     now, later = sorted(ask([BEST, 2])["suggestions"], key=lambda s: s["when"] != "now")
     assert (now["forTeam"], now["when"], later["forTeam"], later["when"]) == (1, "now", 2, "next")
     assert BEST not in [item["heroId"] for item in now["items"]]
@@ -91,7 +97,7 @@ def test_the_gain_of_a_suggestion_is_for_the_team_that_picks():
 
 
 def test_an_unknown_team_has_no_maps():
-    assert ask(team1="never-seen")["dataCounts"]["team1Maps"] == 0  # the site then says "Not enough data to call"
+    assert ask(team1="never-seen")["dataCounts"]["team1Maps"] == 0
     assert ask()["dataCounts"]["team1Maps"] > 0
 
 

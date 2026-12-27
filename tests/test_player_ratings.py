@@ -6,7 +6,6 @@ import pytest
 from evaluation import load_data
 from player_ratings import PLAIN_ELO, PlayerRatings, chance, load_pro_maps, replay
 
-# two made-up teams
 RED, BLUE = ["r1", "r2", "r3", "r4", "r5", "r6"], ["b1", "b2", "b3", "b4", "b5", "b6"]
 
 
@@ -42,11 +41,11 @@ def test_the_strength_is_the_average_of_the_best_three():
 
 
 def test_everyone_moves_5_percent_towards_their_own_team():
-    ratings = PlayerRatings(k=0, k_new=0)  # no points for the result, so only the move towards the team is left
+    ratings = PlayerRatings(k=0, k_new=0)
     ratings.rating.update({"r1": 1800, "r2": 1000, "r3": 1700, "r4": 1000, "r5": 1600, "r6": 1000})
-    ratings.learn(RED, BLUE)  # the strength of red is 1700
-    assert ratings.rating["r1"] == pytest.approx(1800 - 0.05 * 100)
-    assert ratings.rating["r2"] == pytest.approx(1000 + 0.05 * 700)
+    ratings.learn(RED, BLUE)
+    assert ratings.rating["r1"] == pytest.approx(1800 + 0.05 * (1700 - 1800))
+    assert ratings.rating["r2"] == pytest.approx(1000 + 0.05 * (1700 - 1000))
 
 
 def test_plain_elo_is_the_rule_of_iteration_2():
@@ -92,10 +91,10 @@ def test_the_site_does_not_know_the_results_of_the_same_evening():
 def test_a_result_counts_after_the_game_and_not_during_it():
     first = game("long game", "2026-01-01 20:00", "Red", "Blue", RED, BLUE, minutes=60)
     during = game("during", "2026-01-01 20:30", "Red", "Green", RED, ["g"] * 6)
-    after = game("after", "2026-01-01 21:30", "Red", "Green", RED, ["g"] * 6)
-    strengths, _ = replay(pd.DataFrame([first, during, after]))
+    right_after = game("right after", "2026-01-01 21:00", "Red", "Green", RED, ["g"] * 6)
+    strengths, _ = replay(pd.DataFrame([first, during, right_after]))
     assert strengths.loc["during", "strength1"] == 1500
-    assert strengths.loc["after", "strength1"] > 1500
+    assert strengths.loc["right after", "strength1"] > 1500
 
 
 def test_a_game_can_count_twice_or_not_at_all():

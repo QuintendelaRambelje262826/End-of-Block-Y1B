@@ -10,11 +10,10 @@ DATA = load_data()
 def test_the_backtest_only_trains_on_earlier_months():
     months = []
 
-    # this "model" checks what it gets, and then answers with the Elo chance
     def model(train, test):
         months.append(test["datetime_utc"].min()[:7])
         assert train["datetime_utc"].max() < months[-1]
-        assert "team1_win" not in test  # the model can't peek at the answer
+        assert "team1_win" not in test
         return test["elo_win_prob"]
 
     results = backtest(DATA, model)

@@ -27,6 +27,13 @@ def test_games_of_the_day_itself_do_not_count():
     assert points.loc[DAY + pd.Timedelta(days=1), 1] > 0
 
 
+def test_two_weeks_are_14_days_also_when_there_were_no_games_in_between():
+    points = hero_points(pd.DataFrame(hero_days(DAY, wins=60_000) + hero_days(DAY + pd.Timedelta(days=20), wins=50_000)))
+    assert points.loc[DAY + pd.Timedelta(days=14), 1] > 0
+    assert points.loc[DAY + pd.Timedelta(days=15), 1] == 0
+    assert points.loc[DAY + pd.Timedelta(days=21), 1] == 0
+
+
 def test_a_hero_with_few_games_stays_close_to_average():
     points = hero_points(pd.DataFrame(hero_days(DAY, wins=2, games=2)))
     assert points.loc[DAY + pd.Timedelta(days=1), 1] < 2.5
