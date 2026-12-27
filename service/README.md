@@ -27,12 +27,15 @@ MODEL_URL=http://localhost:8000
 
 ## Show the real data on the site (only once)
 
-The site starts with made-up sample teams. When `web` and `service` are in the same branch:
+The site starts with made-up sample teams.
 
-1. Give the site the real teams and matches: do the two commands at the end of "Before every Night Shift". They only work after
+1. Bring `web` and `service` together in one branch. Git then asks about `.gitignore`: keep the lines of both sides, because
+   they keep `.env` and the private games out of Git.
+2. Give the site the real teams and matches: do the two commands at the end of "Before every Night Shift". They only work after
    `npx pnpm@12.14.0 install` in the `web` folder.
-2. Change six files of the site with our patch, from the project folder. Then the site reads the real files, it starts with two
-   teams of one division when there is no next match, and a few labels no longer overlap. After this we don't need the patch.
+3. Change eight files of the site with our patch, from the project folder. Then the site reads the real files, it starts with
+   two teams of one division when there is no next match, a few labels no longer overlap, and its two READMEs are right again.
+   After this we don't need the patch.
 
    ```bash
    git apply --ignore-whitespace service/site_changes.patch
@@ -40,14 +43,16 @@ The site starts with made-up sample teams. When `web` and `service` are in the s
    ```bash
    git rm -f service/site_changes.patch
    ```
-3. Commit and push all changes in `web`, also the two new files `web/data/dlns.json` and `web/data/model-export.json`.
+4. Commit and push all changes in `web`, also the two new files `web/data/dlns.json` and `web/data/model-export.json`.
 
-The tests of the site still use the sample teams. The browser tests need a build with `DATASET=sample`. In PowerShell, from the
-`web` folder:
+The tests of the site still use the sample teams. The browser tests need a build with those teams and without our service. In
+PowerShell, from the `web` folder (the space in `" "` is needed):
 
 ```powershell
-$env:DATASET="sample"; npx pnpm@12.14.0 build; npx pnpm@12.14.0 test:e2e; Remove-Item Env:DATASET
+$env:DATASET="sample"; $env:MODEL_URL=" "; npx pnpm@12.14.0 build; npx pnpm@12.14.0 test:e2e; Remove-Item Env:DATASET, Env:MODEL_URL
 ```
+
+After this, build the site again before you look at it with `start`.
 
 ## Put it online with Vercel
 
@@ -57,14 +62,19 @@ $env:DATASET="sample"; npx pnpm@12.14.0 build; npx pnpm@12.14.0 test:e2e; Remove
 4. Deploy, and open the address with `/teams` behind it to check that it works.
 5. In the Vercel project of the **site**, add the environment variable `MODEL_URL` with the address of this service, and
    deploy the site again. Do this last: when the service is off while the site is built, the home page says "The model is not
-   answering" for the first hour.
+   answering" for the first five minutes.
 
 The service has no passwords or keys.
 
 ## Before every Night Shift
 
-Get the new maps and build the model again. Teams change quickly: a model of a month old is almost as bad as always saying
-50% (see `iterations/5_draft.ipynb`). From the project folder:
+Get the new maps and build the model again, at a moment when nobody is playing a match. Teams change quickly: a model of a month
+old is almost as bad as always saying 50% (see `iterations/5_draft.ipynb`).
+
+* The first time, you need `uv sync` and your contact in `.env`: see "Rebuild the data" in `README_data.md`.
+* Is there a new hero in the game? Then first delete `data/raw/heroes.json`. The second command downloads it again.
+
+From the project folder:
 
 ```bash
 uv run python src/scrape_liquipedia.py --refresh
@@ -88,9 +98,12 @@ uv run python src/build_model.py
 uv run python src/export_site.py
 ```
 
-The last step makes two files in `data/site/` with the real teams, players and matches. It also shows which players have their
-Steam name, with the account id behind it. Is a name new or not nice? Then add the player to `data/player_names.csv` and do the
-last step again.
+The last step makes two files in `data/site/` with the real teams, players and matches. It also shows two lists:
+
+* The matches that are left out, because they aren't finished. Did a team give up? Then the match is in the files when you do
+  the last step again, six hours after its start.
+* The players who have their Steam name, with the account id behind it. Is a name new or not nice? Then add the player to
+  `data/player_names.csv` and do the last step again.
 
 Check everything:
 
@@ -121,7 +134,8 @@ Commit and push the changed files. Vercel then puts the new model and the new si
   because they come from `model-export.json`.
 * **Does the site say "Sample data" at the top?** Then it still uses its made-up teams, like Brass Lanterns.
 * **Line-ups.** The site only sends teams, so the model uses the last known players of a team. After a transfer the chance is
-  only right again when the new players have played a map and the model has been built again.
+  only right again when the new players have played a map and the model has been built again. The site shows the same players,
+  so a stand-in or a coach who played the last map is one of them.
 * **The order of a draft.** Liquipedia has the picks of a team in the right order, but not which team began. With two bans
   we let the Amber team begin, because that fits the data best. With three bans it is a guess. The chance after the whole
   draft is the same either way.
