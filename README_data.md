@@ -65,6 +65,7 @@ tests/                  run them with: uv run pytest
 data/raw/               downloads (re-creatable)
 data/processed/         the tables below
 data/site/              the two files for the site (how to use them: service/README.md)
+data/player_names.csv   the names of the players on the site, see below
 ```
 
 ### `data/processed/model_dataset.csv`: one row per pro map (the one to train on)
@@ -111,6 +112,14 @@ Per-team features (all computed from **earlier** maps only):
 | `dlns_players.csv` | Steam account seen at Night Shift | maps, win rate, teams, most played heroes |
 | `strengths.csv` | pro map | our own numbers: `strength1/2` (strength of both teams at the start of the map, with the players who really played if the Deadlock API knows them, and otherwise the last known players), `site1/2` (what our site knew one day before, with the last known players), `draft1/2` (points of the picked heroes) |
 
+### `data/player_names.csv`: the names of the players on the site
+
+Many Steam names are jokes, so the site shows the name on Liquipedia. We made this list one time, in December 2026, for the
+players in the last line-up of every team: the Steam `account_id` and the `name`. No source has both, so we looked for the
+same name, or else for the person who was in the roster of the same teams at the same events. To test this, we hid the names
+of 133 players that we already knew: it found 129 of them again. A player with an empty name is not on the site, and a player
+who is not in the list has their Steam name.
+
 ## Known limitations
 
 - Older matches (2024 to mid 2025) usually have no Deadlock API data, so player features are mostly empty there.
@@ -119,7 +128,7 @@ Per-team features (all computed from **earlier** maps only):
 - Match times are converted to UTC with a fixed offset per time zone abbreviation, which can be off by an hour around DST changes.
 - Team rebrands are merged only when Liquipedia redirects the old name to the new team page.
 - Steam names change; use `account_id` as the player key.
-- A few maps on Liquipedia have a mistake. We know four maps with the wrong winner: Deadlock Night Shift 27 EU (Leviathan against Lowkey W), Deadlock Night Shift 65 EU (Leviathan against Buff Enjoyers), EGB Deadlock Cup 5 (co4golda against Ai Agents) and Deadlock Collegiate Series Pre-Season 4 (Texas Tech against Penn State, map 2). In 28 maps the heroes are listed under the wrong team.
+- A few maps on Liquipedia have a mistake. Two maps have the wrong winner: Deadlock Night Shift 27 EU (Leviathan against Lowkey W) and EGB Deadlock Cup 5 (co4golda against Ai Agents). Maybe Deadlock Collegiate Series Pre-Season 4 too (Texas Tech against Penn State, map 2), but there the length is also different. In 28 maps the heroes are listed under the wrong team. For the pages of the site, `export_site.py` puts the Night Shift ones right. The model still learns from the maps as they are on Liquipedia.
 - Two teams are in the data under two names, because the redirects only work with the same capital letters: "bunny with clock" is Bird With Clock and "pulsar esports" is Aimerz Esports.
 - For 1 in 100 maps the time on Liquipedia is more than two days wrong. Most times of APAC Night Shifts are 14 hours off: CST is China Standard Time there, and we read it as the American one. When the match id is known, `player_ratings.py` uses the real time from the Deadlock API.
 - Three events are not 6 against 6: BINAMO 2x2 and two Death Slam Street Brawls (42 maps).

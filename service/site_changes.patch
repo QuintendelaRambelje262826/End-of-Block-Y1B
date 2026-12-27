@@ -1,0 +1,132 @@
+diff --git a/web/components/predict/PredictPage.tsx b/web/components/predict/PredictPage.tsx
+index 76309d7..82e449d 100644
+--- a/web/components/predict/PredictPage.tsx
++++ b/web/components/predict/PredictPage.tsx
+@@ -9,12 +9,13 @@ import { listTeams } from "@/lib/queries";
+ import type { MatchLite } from "@/lib/teams";
+ 
+ /**
+- * The Predict page for one open match, or, without one, for the two highest-rated teams. Shared by / (the next
+- * match) and /predict/[id] (any open match).
++ * The Predict page for one open match, or, without one, for the two highest-rated teams of one division. Shared
++ * by / (the next match) and /predict/[id] (any open match).
+  */
+ export async function PredictPage({ match, matches }: { match: MatchLite | undefined; matches: MatchLite[] }) {
+-  // With no open match, start from the two highest-rated teams; the card then explains what it can show.
+-  const topTwo = listTeams(dataset);
++  // With no open match, start from the best team and the next one of its division: a Shift is played per division.
++  const teams = listTeams(dataset);
++  const topTwo = teams.filter((t) => t.division === teams[0].division);
+   const pair = match ? { a: match.team1Id, b: match.team2Id, flipped: false } : { a: topTwo[0].id, b: topTwo[1].id, flipped: false };
+   const steps = match?.currentMap?.steps ?? parsePickBanOrder(DEFAULT_ORDERS["3-ban"]);
+   const bestOf = match?.bestOf ?? 3;
+diff --git a/web/components/predict/SwingChart.tsx b/web/components/predict/SwingChart.tsx
+index 436e830..5d0aba8 100644
+--- a/web/components/predict/SwingChart.tsx
++++ b/web/components/predict/SwingChart.tsx
+@@ -78,8 +78,11 @@ export function SwingChart({ curve, steps, team1, team2, heroesById, mapNumber }
+         (toCome ? ` ${toCome} ${done + 1 === total ? "is" : "are"} still to come.` : "")
+       : `No win chances for this draft yet.`;
+ 
+-  const narrowToCome = 1000 - boundary < 175;
+   const lastY = last ? y(last.pTeam1Map) : MID;
++  // The labels "... ahead" sit at the left edge. One moves to the 50% line when the first steps are drawn there.
++  const firstYs = points.filter((c) => x(c.step) < 240).map((c) => y(c.pTeam1Map));
++  const ahead1Y = firstYs.some((v) => v < 52) ? MID - 8 : 32;
++  const ahead2Y = firstYs.some((v) => v > 188) ? MID + 20 : 216;
+ 
+   return (
+     <svg viewBox="0 0 1000 240" className="block h-auto w-full tabular-nums" role="img" aria-label={label}>
+@@ -99,14 +102,14 @@ export function SwingChart({ curve, steps, team1, team2, heroesById, mapNumber }
+         <text x="52" y={MID + BAND + 4} textAnchor="end">
+           {Math.round((0.5 - half) * 100)}%
+         </text>
+-        <text x="72" y="32">
++        <text x="72" y={ahead1Y}>
+           {team1.name} ahead
+         </text>
+-        <text x="72" y="216">
++        <text x="72" y={ahead2Y}>
+           {team2.name} ahead
+         </text>
+         {toCome ? (
+-          <text x={narrowToCome ? 992 : boundary + 12} y={narrowToCome ? 216 : 32} textAnchor={narrowToCome ? "end" : "start"}>
++          <text x="992" y="216" textAnchor="end">
+             {toCome} to come
+           </text>
+         ) : null}
+diff --git a/web/components/predict/WinChanceCard.tsx b/web/components/predict/WinChanceCard.tsx
+index 0236682..73162f6 100644
+--- a/web/components/predict/WinChanceCard.tsx
++++ b/web/components/predict/WinChanceCard.tsx
+@@ -182,7 +182,7 @@ export function WinChanceCard(props: {
+           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-4">
+             <div className="flex flex-col gap-2.5 rounded bg-raised p-4">
+               <h3 className="text-body font-semibold">Map {mapNumber} win chance</h3>
+-              <div className="flex justify-between text-number font-bold leading-none tabular-nums">
++              <div className="flex justify-between pb-1.5 text-number font-bold leading-none tabular-nums">
+                 <span>
+                   <span className="sr-only">{team1.name} </span>
+                   {m1}%
+diff --git a/web/lib/data.ts b/web/lib/data.ts
+index de96ad5..4c88cba 100644
+--- a/web/lib/data.ts
++++ b/web/lib/data.ts
+@@ -1,15 +1,17 @@
+ /**
+  * The dataset from Person A and the model export from Person C, validated when the server starts or the site
+- * builds. Until scripts/import-data.ts writes data/dlns.json and Person C delivers an export, these are the
+- * sample files with fictional teams (data/sample/), which repeat the numbers of the chosen design.
++ * builds. The tests set DATASET=sample: the sample files have fictional teams, and their numbers never change.
+  */
++import realDataset from "@/data/dlns.json";
++import realExport from "@/data/model-export.json";
+ import sampleDataset from "@/data/sample/dlns.json";
+ import sampleExport from "@/data/sample/model-export.json";
+ import { DatasetSchema, ModelExportSchema, type Dataset, type ModelExport } from "./schemas";
+ import { currentMapOf, type MatchLite } from "./teams";
+ 
+-export const dataset: Dataset = DatasetSchema.parse(sampleDataset);
+-export const modelExport: ModelExport = ModelExportSchema.parse(sampleExport);
++const useSample = process.env.DATASET === "sample";
++export const dataset: Dataset = DatasetSchema.parse(useSample ? sampleDataset : realDataset);
++export const modelExport: ModelExport = ModelExportSchema.parse(useSample ? sampleExport : realExport);
+ 
+ /** Matches without the drafts of finished maps: what the Predict page needs in the browser. */
+ export function matchesLite(): MatchLite[] {
+diff --git a/web/playwright.config.ts b/web/playwright.config.ts
+index c62f2c7..5bb0e42 100644
+--- a/web/playwright.config.ts
++++ b/web/playwright.config.ts
+@@ -3,9 +3,9 @@ import { defineConfig } from "@playwright/test";
+ const port = 3100;
+ 
+ /**
+- * Runs against the production build (run `pnpm build` first). By default it uses the installed Chrome, as in
+- * JIJ Werkplezier, so no separate browser download is needed. Set PLAYWRIGHT_CHROMIUM_PATH to use another
+- * Chromium build instead (for example in a cloud container).
++ * Runs against the production build with the sample data (run `pnpm build` with DATASET=sample first). By default
++ * it uses the installed Chrome, as in JIJ Werkplezier, so no separate browser download is needed. Set
++ * PLAYWRIGHT_CHROMIUM_PATH to use another Chromium build instead (for example in a cloud container).
+  */
+ const chromiumPath = process.env.PLAYWRIGHT_CHROMIUM_PATH;
+ 
+@@ -28,6 +28,6 @@ export default defineConfig({
+     reuseExistingServer: false,
+     timeout: 60_000,
+     // No model service in tests: the site uses the JSON fallback (sample data).
+-    env: { MODEL_URL: "" },
++    env: { MODEL_URL: "", DATASET: "sample" },
+   },
+ });
+diff --git a/web/vitest.config.mts b/web/vitest.config.mts
+index 3bd839f..3fc299e 100644
+--- a/web/vitest.config.mts
++++ b/web/vitest.config.mts
+@@ -9,5 +9,6 @@ export default defineConfig({
+   test: {
+     include: ["tests/unit/**/*.test.ts"],
+     environment: "node",
++    env: { DATASET: "sample" },
+   },
+ });
