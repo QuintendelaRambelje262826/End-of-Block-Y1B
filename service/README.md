@@ -53,17 +53,38 @@ uv run python src/hero_stats.py
 ```bash
 uv run python src/build_model.py
 ```
+```bash
+uv run python src/export_site.py
+```
 
-Commit and push the changed files. Vercel then puts the new `model.json` online.
+The last step makes two files in `data/site/` with the real teams, players and matches. Give them to the site with these two
+commands, from the `web` folder:
+
+```bash
+npx pnpm@12.14.0 import-data ../data/site/export.json --since 2026-08-01 --ranks
+```
+```bash
+cp ../data/site/model-export.json data/model-export.json
+```
+
+Commit and push the changed files. Vercel then puts the new model and the new site online.
 
 ## Good to know
 
 * **Team ids.** The id is the name in small letters with a `-` for everything that is not a letter or a number: `Virtus.pro`
   is `virtus-pro`. The site has to use the same ids, see `GET /teams`. A team we don't know gets 0 maps, and then the site
   shows "Not enough data to call". So that is also what you see with the made-up sample teams of the site.
-* **Is the service off?** Then the site shows the track record of its sample data, and those numbers are made up. Check
-  that the real one says 122 maps.
+* **Is the service off?** Then the site has no chances for a new draft. The track record and the old matches still work,
+  because they come from `model-export.json`. Does the track record say 177 maps? Then the site still uses its made-up
+  sample data.
 * **Line-ups.** The site only sends teams, so the model uses the last known players of a team. After a transfer the chance is
   only right again when the new players have played a map and the model has been built again.
+* **The order of a draft.** Liquipedia has the picks of a team in the right order, but not which team began. With two bans
+  we let the Amber team begin, because that fits the data best. With three bans it is a guess. The chance after the whole
+  draft is the same either way.
+* **The season.** The numbers of the teams and the heroes only count matches from 1 August 2026 (`--since`). That is our
+  own choice: we found no official start of a season.
+* **The next match.** The site only shows played matches. In our download of Liquipedia, no match of the next Night Shift
+  has two known teams yet.
 * **The likely range.** We calculated the ratings 200 times again, every time as if other days had been played. In 8 out of 10
   of those times the chance is between the two numbers.
