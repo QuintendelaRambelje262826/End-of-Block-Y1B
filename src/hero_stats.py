@@ -49,16 +49,13 @@ def download() -> pd.DataFrame:
 
 def hero_points(days: pd.DataFrame) -> pd.DataFrame:
     """The rating points of every hero (columns: hero ids) for a map on that day (rows). 0 is an average hero."""
-    # one row per day, one column per hero. Days without games get a row with zeros, so 14 rows are always 14 days
     table = days.pivot(index="day", columns="hero_id", values=["wins", "matches"])
     every_day = pd.date_range(table.index.min(), table.index.max() + pd.Timedelta(days=1))
     table = table.reindex(every_day).fillna(0)
 
-    # add up the last 14 days. shift(1) moves everything one day down, so a map only uses days before its own day
     last_weeks = table.rolling(WINDOW_DAYS, min_periods=1).sum().shift(1).fillna(0)
     wins, games = last_weeks["wins"], last_weeks["matches"]
 
-    # how far is every hero above or below the average? The extra PRIOR_GAMES pull heroes with few games towards 0
     average = wins.sum(axis=1) / games.sum(axis=1)
     percent_above_average = 100 * (wins - games.mul(average, axis=0)) / (games + PRIOR_GAMES)
     return (POINTS_PER_PERCENT * percent_above_average).fillna(0)
@@ -70,8 +67,8 @@ def load_hero_points() -> pd.DataFrame:
 
 
 def draft_points(points: pd.DataFrame, day: pd.Timestamp, hero_ids: list[int]) -> float:
-    """The points of a team's picks together. Works for a half finished draft too: an open slot counts as 0."""
-    if day not in points.index:  # a map from before we had hero stats
+    """The points of a team's picks together. An open slot counts as 0, and so does a hero on a day without hero stats."""
+    if day not in points.index:
         return 0.0
     today = points.loc[day]
     return float(sum(today.get(hero, 0) for hero in hero_ids))
