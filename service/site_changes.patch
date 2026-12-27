@@ -1,0 +1,189 @@
+diff --git a/web/README.md b/web/README.md
+index db8edab..cf4bd33 100644
+--- a/web/README.md
++++ b/web/README.md
+@@ -31,7 +31,7 @@ Open http://localhost:3000. Other scripts:
+ | `typecheck` | `next typegen` and `tsc --noEmit` |
+ | `lint` | ESLint 9 with `eslint-config-next` |
+ | `test` | Vitest unit tests (`tests/unit`) |
+-| `test:e2e` | Playwright end-to-end and axe tests (`tests/e2e`) against the production build: run `build` first |
++| `test:e2e` | Playwright end-to-end and axe tests (`tests/e2e`) against the production build: run `build` with `DATASET=sample` and without `MODEL_URL` first |
+ | `import-data` | Turns Person A's export into `data/dlns.json` ([data/README.md](data/README.md)) |
+ | `make-sample` | Writes the fictional sample season in `data/sample/` (seeded, so the same every run) |
+ 
+@@ -59,14 +59,14 @@ Playwright uses your installed Chrome, as in JIJ. To use another Chromium, set
+ 
+ ## How the data gets in
+ 
+-* **Person A's dataset.** `lib/data.ts` imports `data/sample/dlns.json` and validates it with
+-  `DatasetSchema`. `pnpm import-data` turns Person A's export into `data/dlns.json` in the same shape,
+-  with the team and hero stats derived from the matches and, with `--ranks`, the players' ranks;
+-  then the import in `lib/data.ts` switches to it. The export format and the questions for Person A
++* **Person A's dataset.** `lib/data.ts` imports `data/dlns.json` and validates it with
++  `DatasetSchema`; with `DATASET=sample` it uses `data/sample/dlns.json`. `pnpm import-data` turns
++  Person A's export into `data/dlns.json` in the same shape, with the team and hero stats derived from
++  the matches and, with `--ranks`, the players' ranks. The export format and the questions for Person A
+   are in [data/README.md](data/README.md). Bad data fails the import and the build.
+ * **Person C's model.** With `MODEL_URL` set (see `.env.example`), `/api/predict` forwards the
+   request to `MODEL_URL/predict` with a 3 second timeout and validates the answer. Without it, or
+-  when the service fails, the site uses the model export (`data/sample/model-export.json` for now):
++  when the service fails, the site uses the model export (`data/model-export.json`):
+   win chances for the recorded draft, step by step. A draft that differs from the recorded one then
+   gets an honest "No win chance for this draft" with undo and reset.
+ * **Deadlock API.** Heroes, rank badges and ranked win rates (Phantom and up, last 30 days) are
+diff --git a/web/components/predict/PredictPage.tsx b/web/components/predict/PredictPage.tsx
+index 76309d7..82e449d 100644
+--- a/web/components/predict/PredictPage.tsx
++++ b/web/components/predict/PredictPage.tsx
+@@ -9,12 +9,13 @@ import { listTeams } from "@/lib/queries";
+ import type { MatchLite } from "@/lib/teams";
+ 
+ /**
+- * The Predict page for one open match, or, without one, for the two highest-rated teams. Shared by / (the next
+- * match) and /predict/[id] (any open match).
++ * The Predict page for one open match, or, without one, for the two highest-rated teams of one division. Shared
++ * by / (the next match) and /predict/[id] (any open match).
+  */
+ export async function PredictPage({ match, matches }: { match: MatchLite | undefined; matches: MatchLite[] }) {
+-  // With no open match, start from the two highest-rated teams; the card then explains what it can show.
+-  const topTwo = listTeams(dataset);
++  // With no open match, start from the best team and the next one of its division: a Shift is played per division.
++  const teams = listTeams(dataset);
++  const topTwo = teams.filter((t) => t.division === teams[0].division);
+   const pair = match ? { a: match.team1Id, b: match.team2Id, flipped: false } : { a: topTwo[0].id, b: topTwo[1].id, flipped: false };
+   const steps = match?.currentMap?.steps ?? parsePickBanOrder(DEFAULT_ORDERS["3-ban"]);
+   const bestOf = match?.bestOf ?? 3;
+diff --git a/web/components/predict/SwingChart.tsx b/web/components/predict/SwingChart.tsx
+index 436e830..5d0aba8 100644
+--- a/web/components/predict/SwingChart.tsx
++++ b/web/components/predict/SwingChart.tsx
+@@ -78,8 +78,11 @@ export function SwingChart({ curve, steps, team1, team2, heroesById, mapNumber }
+         (toCome ? ` ${toCome} ${done + 1 === total ? "is" : "are"} still to come.` : "")
+       : `No win chances for this draft yet.`;
+ 
+-  const narrowToCome = 1000 - boundary < 175;
+   const lastY = last ? y(last.pTeam1Map) : MID;
++  // The labels "... ahead" sit at the left edge. One moves to the 50% line when the first steps are drawn there.
++  const firstYs = points.filter((c) => x(c.step) < 240).map((c) => y(c.pTeam1Map));
++  const ahead1Y = firstYs.some((v) => v < 52) ? MID - 8 : 32;
++  const ahead2Y = firstYs.some((v) => v > 188) ? MID + 20 : 216;
+ 
+   return (
+     <svg viewBox="0 0 1000 240" className="block h-auto w-full tabular-nums" role="img" aria-label={label}>
+@@ -99,14 +102,14 @@ export function SwingChart({ curve, steps, team1, team2, heroesById, mapNumber }
+         <text x="52" y={MID + BAND + 4} textAnchor="end">
+           {Math.round((0.5 - half) * 100)}%
+         </text>
+-        <text x="72" y="32">
++        <text x="72" y={ahead1Y}>
+           {team1.name} ahead
+         </text>
+-        <text x="72" y="216">
++        <text x="72" y={ahead2Y}>
+           {team2.name} ahead
+         </text>
+         {toCome ? (
+-          <text x={narrowToCome ? 992 : boundary + 12} y={narrowToCome ? 216 : 32} textAnchor={narrowToCome ? "end" : "start"}>
++          <text x="992" y="216" textAnchor="end">
+             {toCome} to come
+           </text>
+         ) : null}
+diff --git a/web/components/predict/WinChanceCard.tsx b/web/components/predict/WinChanceCard.tsx
+index 0236682..73162f6 100644
+--- a/web/components/predict/WinChanceCard.tsx
++++ b/web/components/predict/WinChanceCard.tsx
+@@ -182,7 +182,7 @@ export function WinChanceCard(props: {
+           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-4">
+             <div className="flex flex-col gap-2.5 rounded bg-raised p-4">
+               <h3 className="text-body font-semibold">Map {mapNumber} win chance</h3>
+-              <div className="flex justify-between text-number font-bold leading-none tabular-nums">
++              <div className="flex justify-between pb-1.5 text-number font-bold leading-none tabular-nums">
+                 <span>
+                   <span className="sr-only">{team1.name} </span>
+                   {m1}%
+diff --git a/web/data/README.md b/web/data/README.md
+index c63719b..e770110 100644
+--- a/web/data/README.md
++++ b/web/data/README.md
+@@ -5,7 +5,8 @@
+ | `sample/dlns.json` | Sample season with 12 fictional teams and 115 matches, every map drafted; keeps the semifinal and the numbers of the chosen design | `pnpm make-sample` (seeded, the same every run) |
+ | `sample/model-export.json` | Sample model export: the semifinal's draft step by step, a chance for 177 finished test-set maps, and the track record computed from them | `pnpm make-sample` |
+ | `heroes.fallback.json`, `ranks.fallback.json` | Hero and rank names with image URLs (no images), for when the Deadlock API is down | From the Deadlock API |
+-| `dlns.json` | The real dataset (not there yet) | `pnpm import-data` from Person A's export |
++| `dlns.json` | The real dataset | `pnpm import-data` from Person A's export |
++| `model-export.json` | The real model export: the track record and a chance for each of its maps | `src/export_site.py`, then copied to this folder |
+ 
+ ## For Person A: the export format
+ 
+@@ -97,8 +98,7 @@ npx pnpm@12.14.0 import-data path/to/export.json --since 2026-08-01 --ranks
+ ```
+ 
+ `--since` limits the derived stats to the season (comfort heroes say "this season"); `--ranks` needs
+-network access to api.deadlock-api.com. Then change the import at the top of `lib/data.ts` from
+-`@/data/sample/dlns.json` to `@/data/dlns.json` and rebuild.
++network access to api.deadlock-api.com. Then build the site again.
+ 
+ ## Questions for Person A
+ 
+diff --git a/web/lib/data.ts b/web/lib/data.ts
+index de96ad5..4c88cba 100644
+--- a/web/lib/data.ts
++++ b/web/lib/data.ts
+@@ -1,15 +1,17 @@
+ /**
+  * The dataset from Person A and the model export from Person C, validated when the server starts or the site
+- * builds. Until scripts/import-data.ts writes data/dlns.json and Person C delivers an export, these are the
+- * sample files with fictional teams (data/sample/), which repeat the numbers of the chosen design.
++ * builds. The tests set DATASET=sample: the sample files have fictional teams, and their numbers never change.
+  */
++import realDataset from "@/data/dlns.json";
++import realExport from "@/data/model-export.json";
+ import sampleDataset from "@/data/sample/dlns.json";
+ import sampleExport from "@/data/sample/model-export.json";
+ import { DatasetSchema, ModelExportSchema, type Dataset, type ModelExport } from "./schemas";
+ import { currentMapOf, type MatchLite } from "./teams";
+ 
+-export const dataset: Dataset = DatasetSchema.parse(sampleDataset);
+-export const modelExport: ModelExport = ModelExportSchema.parse(sampleExport);
++const useSample = process.env.DATASET === "sample";
++export const dataset: Dataset = DatasetSchema.parse(useSample ? sampleDataset : realDataset);
++export const modelExport: ModelExport = ModelExportSchema.parse(useSample ? sampleExport : realExport);
+ 
+ /** Matches without the drafts of finished maps: what the Predict page needs in the browser. */
+ export function matchesLite(): MatchLite[] {
+diff --git a/web/playwright.config.ts b/web/playwright.config.ts
+index c62f2c7..cb2b9a4 100644
+--- a/web/playwright.config.ts
++++ b/web/playwright.config.ts
+@@ -3,9 +3,9 @@ import { defineConfig } from "@playwright/test";
+ const port = 3100;
+ 
+ /**
+- * Runs against the production build (run `pnpm build` first). By default it uses the installed Chrome, as in
+- * JIJ Werkplezier, so no separate browser download is needed. Set PLAYWRIGHT_CHROMIUM_PATH to use another
+- * Chromium build instead (for example in a cloud container).
++ * Runs against the production build with the sample data (run `pnpm build` with DATASET=sample and without MODEL_URL
++ * first). By default it uses the installed Chrome, as in JIJ Werkplezier, so no separate browser download is needed.
++ * Set PLAYWRIGHT_CHROMIUM_PATH to use another Chromium build instead (for example in a cloud container).
+  */
+ const chromiumPath = process.env.PLAYWRIGHT_CHROMIUM_PATH;
+ 
+@@ -28,6 +28,6 @@ export default defineConfig({
+     reuseExistingServer: false,
+     timeout: 60_000,
+     // No model service in tests: the site uses the JSON fallback (sample data).
+-    env: { MODEL_URL: "" },
++    env: { MODEL_URL: "", DATASET: "sample" },
+   },
+ });
+diff --git a/web/vitest.config.mts b/web/vitest.config.mts
+index 3bd839f..3fc299e 100644
+--- a/web/vitest.config.mts
++++ b/web/vitest.config.mts
+@@ -9,5 +9,6 @@ export default defineConfig({
+   test: {
+     include: ["tests/unit/**/*.test.ts"],
+     environment: "node",
++    env: { DATASET: "sample" },
+   },
+ });

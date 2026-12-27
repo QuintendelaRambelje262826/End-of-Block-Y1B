@@ -33,9 +33,12 @@ uv run python src/scrape_liquipedia.py  # ~1-2 min  -> data/raw/liquipedia_pages
 uv run python src/parse_liquipedia.py   # seconds   -> data/processed/{tournaments,series,maps,rosters}.csv
 uv run python src/deadlock_api.py       # ~1 h first time, resumable -> data/raw/deadlock_api/*.csv
 uv run python src/build_dataset.py      # seconds   -> data/processed/model_dataset.csv + summaries
+uv run python src/hero_stats.py         # ~1 min    -> data/raw/deadlock_api/hero_days.csv
+uv run python src/build_model.py        # seconds   -> data/processed/strengths.csv, service/model.json
+uv run python src/export_site.py        # seconds   -> data/site/export.json, data/site/model-export.json
 ```
 
-`scrape_liquipedia.py` reuses its cache unless you pass `--refresh` (do that weekly to get new Night Shift results).
+`scrape_liquipedia.py` reuses its cache unless you pass `--refresh` (do that before every Night Shift, then run all steps again).
 `deadlock_api.py` only fetches match ids it hasn't seen; `--scope dlns-teams` limits it to maps of Night Shift teams.
 
 ## Files
@@ -49,9 +52,20 @@ src/
   deadlock_api.py       step 3: player stats per match id + hero list + Steam names
   features.py           MatchHistory: leak-free pre-match features (Elo, form, draft, players)
   build_dataset.py      step 4: model_dataset.csv and Night Shift team/player summaries
-  predictor.py          map and best-of-N win probability for a new matchup
+  predictor.py          map and best-of-N win probability for a new matchup (iteration 1)
+  evaluation.py         the test setup that every iteration uses: backtest, final test and scores
+  hero_stats.py         step 5: how strong every hero is, from public games
+  player_ratings.py     a rating for every player, and the strength of a team
+  build_model.py        step 6: the final model, for the notebooks and for the site
+  export_site.py        step 7: the teams, players, matches and our old chances, for the pages of the site
+  private_games.py      only for iterations 3 and 4: download the private games of pro players (not in git)
+service/                the prediction service for the site
+iterations/             the notebooks and the iteration log
+tests/                  run them with: uv run pytest
 data/raw/               downloads (re-creatable)
 data/processed/         the tables below
+data/site/              the two files for the site (how to use them: service/README.md)
+data/player_names.csv   the names of the players on the site, see below
 ```
 
 ### `data/processed/model_dataset.csv`: one row per pro map (the one to train on)
@@ -96,6 +110,15 @@ Per-team features (all computed from **earlier** maps only):
 | `map_players.csv` | player per map | Steam `account_id`, current `steam_name`, hero, K/D/A, net worth, damage, ... linked to the Liquipedia team |
 | `dlns_teams.csv` | Night Shift team | current Elo, Night Shift record, last known lineup |
 | `dlns_players.csv` | Steam account seen at Night Shift | maps, win rate, teams, most played heroes |
+| `strengths.csv` | pro map | our own numbers: `strength1/2` (strength of both teams at the start of the map, with the players who really played if the Deadlock API knows them, and otherwise the last known players), `site1/2` (what our site knew one day before, with the last known players), `draft1/2` (points of the picked heroes) |
+
+### `data/player_names.csv`: the names of the players on the site
+
+Many Steam names are jokes, so the site shows the name on Liquipedia. We made this list one time, in December 2026, for the
+players in the last line-up of every team: the Steam `account_id` and the `name`. No source has both, so we looked for the
+same name, or else for the person who was in the roster of the same teams at the same events. To test this, we hid the names
+of 133 players that we already knew: it found 129 of them again. A player with an empty name is not on the site, and a player
+who is not in the list has their Steam name.
 
 ## Known limitations
 
@@ -105,3 +128,7 @@ Per-team features (all computed from **earlier** maps only):
 - Match times are converted to UTC with a fixed offset per time zone abbreviation, which can be off by an hour around DST changes.
 - Team rebrands are merged only when Liquipedia redirects the old name to the new team page.
 - Steam names change; use `account_id` as the player key.
+- A few maps on Liquipedia have a mistake. Two maps have the wrong winner: Deadlock Night Shift 27 EU (Leviathan against Lowkey W) and EGB Deadlock Cup 5 (co4golda against Ai Agents). Maybe Deadlock Collegiate Series Pre-Season 4 too (Texas Tech against Penn State, map 2), but there the length is also different. In 28 maps the heroes are listed under the wrong team, and in 31 maps a team has a wrong hero. For the pages of the site, `export_site.py` puts the Night Shift ones right. The model still learns from the maps as they are on Liquipedia.
+- Two teams are in the data under two names, because the redirects only work with the same capital letters: "bunny with clock" is Bird With Clock and "pulsar esports" is Aimerz Esports.
+- For 1 in 100 maps the time on Liquipedia is more than two days wrong. Most times of APAC Night Shifts are 14 hours off: CST is China Standard Time there, and we read it as the American one. When the match id is known, `player_ratings.py` uses the real time from the Deadlock API. Six Night Shift matches only have a date, so the site shows them at midnight (UTC).
+- Three events are not 6 against 6: BINAMO 2x2 and two Death Slam Street Brawls (42 maps).
