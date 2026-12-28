@@ -1,0 +1,327 @@
+[
+ {
+  "id": 1,
+  "name": "Infernus",
+  "class_name": "hero_inferno"
+ },
+ {
+  "id": 2,
+  "name": "Seven",
+  "class_name": "hero_gigawatt"
+ },
+ {
+  "id": 3,
+  "name": "Vindicta",
+  "class_name": "hero_hornet"
+ },
+ {
+  "id": 4,
+  "name": "Lady Geist",
+  "class_name": "hero_ghost"
+ },
+ {
+  "id": 6,
+  "name": "Abrams",
+  "class_name": "hero_atlas"
+ },
+ {
+  "id": 7,
+  "name": "Wraith",
+  "class_name": "hero_wraith"
+ },
+ {
+  "id": 8,
+  "name": "McGinnis",
+  "class_name": "hero_forge"
+ },
+ {
+  "id": 10,
+  "name": "Paradox",
+  "class_name": "hero_chrono"
+ },
+ {
+  "id": 11,
+  "name": "Dynamo",
+  "class_name": "hero_dynamo"
+ },
+ {
+  "id": 12,
+  "name": "Kelvin",
+  "class_name": "hero_kelvin"
+ },
+ {
+  "id": 13,
+  "name": "Haze",
+  "class_name": "hero_haze"
+ },
+ {
+  "id": 14,
+  "name": "Holliday",
+  "class_name": "hero_astro"
+ },
+ {
+  "id": 15,
+  "name": "Bebop",
+  "class_name": "hero_bebop"
+ },
+ {
+  "id": 16,
+  "name": "Calico",
+  "class_name": "hero_nano"
+ },
+ {
+  "id": 17,
+  "name": "Grey Talon",
+  "class_name": "hero_orion"
+ },
+ {
+  "id": 18,
+  "name": "Mo & Krill",
+  "class_name": "hero_krill"
+ },
+ {
+  "id": 19,
+  "name": "Shiv",
+  "class_name": "hero_shiv"
+ },
+ {
+  "id": 20,
+  "name": "Ivy",
+  "class_name": "hero_tengu"
+ },
+ {
+  "id": 21,
+  "name": "Kali",
+  "class_name": "hero_kali"
+ },
+ {
+  "id": 25,
+  "name": "Warden",
+  "class_name": "hero_warden"
+ },
+ {
+  "id": 27,
+  "name": "Yamato",
+  "class_name": "hero_yamato"
+ },
+ {
+  "id": 31,
+  "name": "Lash",
+  "class_name": "hero_lash"
+ },
+ {
+  "id": 35,
+  "name": "Viscous",
+  "class_name": "hero_viscous"
+ },
+ {
+  "id": 38,
+  "name": "Gunslinger",
+  "class_name": "hero_gunslinger"
+ },
+ {
+  "id": 39,
+  "name": "The Boss",
+  "class_name": "hero_yakuza"
+ },
+ {
+  "id": 48,
+  "name": "Wrecker",
+  "class_name": "hero_wrecker"
+ },
+ {
+  "id": 49,
+  "name": "Rutger",
+  "class_name": "hero_rutger"
+ },
+ {
+  "id": 50,
+  "name": "Pocket",
+  "class_name": "hero_synth"
+ },
+ {
+  "id": 51,
+  "name": "Thumper",
+  "class_name": "hero_thumper"
+ },
+ {
+  "id": 52,
+  "name": "Mirage",
+  "class_name": "hero_mirage"
+ },
+ {
+  "id": 53,
+  "name": "Fathom",
+  "class_name": "hero_slork"
+ },
+ {
+  "id": 54,
+  "name": "Cadence",
+  "class_name": "hero_cadence"
+ },
+ {
+  "id": 56,
+  "name": "Bomber",
+  "class_name": "hero_bomber"
+ },
+ {
+  "id": 57,
+  "name": "Shield Guy",
+  "class_name": "hero_shieldguy"
+ },
+ {
+  "id": 58,
+  "name": "Vyper",
+  "class_name": "hero_viper"
+ },
+ {
+  "id": 59,
+  "name": "Vandal",
+  "class_name": "hero_vandal"
+ },
+ {
+  "id": 60,
+  "name": "Sinclair",
+  "class_name": "hero_magician"
+ },
+ {
+  "id": 61,
+  "name": "Trapper",
+  "class_name": "hero_trapper"
+ },
+ {
+  "id": 62,
+  "name": "Raven",
+  "class_name": "hero_operative"
+ },
+ {
+  "id": 63,
+  "name": "Mina",
+  "class_name": "hero_vampirebat"
+ },
+ {
+  "id": 64,
+  "name": "Drifter",
+  "class_name": "hero_drifter"
+ },
+ {
+  "id": 65,
+  "name": "Venator",
+  "class_name": "hero_priest"
+ },
+ {
+  "id": 66,
+  "name": "Victor",
+  "class_name": "hero_frank"
+ },
+ {
+  "id": 67,
+  "name": "Paige",
+  "class_name": "hero_bookworm"
+ },
+ {
+  "id": 68,
+  "name": "Boho",
+  "class_name": "hero_boho"
+ },
+ {
+  "id": 69,
+  "name": "The Doorman",
+  "class_name": "hero_doorman"
+ },
+ {
+  "id": 70,
+  "name": "Skyrunner",
+  "class_name": "hero_skyrunner"
+ },
+ {
+  "id": 71,
+  "name": "Swan",
+  "class_name": "hero_swan"
+ },
+ {
+  "id": 72,
+  "name": "Billy",
+  "class_name": "hero_punkgoat"
+ },
+ {
+  "id": 73,
+  "name": "Druid",
+  "class_name": "hero_druid"
+ },
+ {
+  "id": 74,
+  "name": "Graf",
+  "class_name": "hero_graf"
+ },
+ {
+  "id": 75,
+  "name": "Fortuna",
+  "class_name": "hero_fortuna"
+ },
+ {
+  "id": 76,
+  "name": "Graves",
+  "class_name": "hero_necro"
+ },
+ {
+  "id": 77,
+  "name": "Apollo",
+  "class_name": "hero_fencer"
+ },
+ {
+  "id": 78,
+  "name": "Deadman Danny",
+  "class_name": "hero_deadpack"
+ },
+ {
+  "id": 79,
+  "name": "Rem",
+  "class_name": "hero_familiar"
+ },
+ {
+  "id": 80,
+  "name": "Silver",
+  "class_name": "hero_werewolf"
+ },
+ {
+  "id": 81,
+  "name": "Celeste",
+  "class_name": "hero_unicorn"
+ },
+ {
+  "id": 82,
+  "name": "Opera",
+  "class_name": "hero_opera"
+ },
+ {
+  "id": 83,
+  "name": "hero_testhero",
+  "class_name": "hero_testhero"
+ },
+ {
+  "id": 84,
+  "name": "Rat King",
+  "class_name": "hero_ratking"
+ },
+ {
+  "id": 85,
+  "name": "Solomon",
+  "class_name": "hero_chessmaster"
+ },
+ {
+  "id": 86,
+  "name": "Violet",
+  "class_name": "hero_artist"
+ },
+ {
+  "id": 87,
+  "name": "Nurse Harrow",
+  "class_name": "hero_nurse"
+ },
+ {
+  "id": 88,
+  "name": "Baba",
+  "class_name": "hero_baba"
+ }
+]
