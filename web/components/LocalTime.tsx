@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { DLNS_TIME_ZONE, formatMatchTime } from "@/lib/format";
+import { DLNS_TIME_ZONE, formatDay, formatMatchTime } from "@/lib/format";
 
 const noSubscription = () => () => {};
 
@@ -18,4 +18,10 @@ function useTimeZone(): string | null {
 export function LocalTime({ iso }: { iso: string }) {
   const timeZone = useTimeZone();
   return <time dateTime={iso}>{formatMatchTime(iso, timeZone ?? DLNS_TIME_ZONE)}</time>;
+}
+
+/** The day of a match in the viewer's time zone, for example "18 Dec 2026". */
+export function LocalDay({ iso }: { iso: string }) {
+  const timeZone = useTimeZone();
+  return <time dateTime={iso}>{formatDay(iso, timeZone ?? DLNS_TIME_ZONE)}</time>;
 }

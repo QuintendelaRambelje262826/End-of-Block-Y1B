@@ -13,15 +13,18 @@ function parts(iso: string, timeZone: string, options: Intl.DateTimeFormatOption
   return values;
 }
 
-/** "20 Nov 2026" */
+/** A date without a time is stored as midnight UTC. A match that really started then looks the same in the data. */
+const isOnlyDate = (iso: string) => new Date(iso).getTime() % 86_400_000 === 0;
+
+/** "20 Nov 2026". A date without a time is the same day everywhere. */
 export function formatDay(iso: string, timeZone = DLNS_TIME_ZONE): string {
-  const v = parts(iso, timeZone, { day: "numeric", month: "short", year: "numeric" });
+  const v = parts(iso, isOnlyDate(iso) ? "UTC" : timeZone, { day: "numeric", month: "short", year: "numeric" });
   return `${v.day} ${v.month} ${v.year}`;
 }
 
-/** "Thu 18 Dec 2026, 21:00 CET". Some old matches only have a date, stored as midnight UTC: those get no time. */
+/** "Fri 18 Dec 2026, 21:00 CET". Some old matches only have a date: those get no time. */
 export function formatMatchTime(iso: string, timeZone = DLNS_TIME_ZONE): string {
-  if (new Date(iso).getTime() % 86_400_000 === 0) return formatDay(iso, "UTC");
+  if (isOnlyDate(iso)) return formatDay(iso);
   const v = parts(iso, timeZone, {
     weekday: "short",
     day: "numeric",
@@ -33,6 +36,12 @@ export function formatMatchTime(iso: string, timeZone = DLNS_TIME_ZONE): string 
     timeZoneName: "short",
   });
   return `${v.weekday} ${v.day} ${v.month} ${v.year}, ${v.hour}:${v.minute} ${v.timeZoneName}`;
+}
+
+/** A group of win chances: "60 to 70%", and "80% or more" for the last one. */
+export function bandLabel(from: number, to: number): string {
+  const low = Math.round(from * 100);
+  return to >= 1 ? `${low}% or more` : `${low} to ${Math.round(to * 100)}%`;
 }
 
 /** "24,889" */

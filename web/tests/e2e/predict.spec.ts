@@ -15,7 +15,7 @@ test("shows the prediction for the upcoming match", async ({ page }) => {
   await expect(seriesBar(page)).toHaveAccessibleName("Series win chance: Brass Lanterns 64 percent, Velvet Syndicate 36 percent");
   await expect(page.getByText("Brass Lanterns have a slight edge: they win this series about 2 times in 3.")).toBeVisible();
   await expect(page.getByText("Velvet Syndicate still win about 1 series in 3.", { exact: false })).toBeVisible();
-  await expect(page.getByText(/^Slight edge for Brass Lanterns\. Likely range \d+% to \d+%\.$/)).toBeVisible();
+  await expect(page.getByText(/^Slight edge for Brass Lanterns\. Likely range for Brass Lanterns: \d+% to \d+%\.$/)).toBeVisible();
   await expect(page.getByText("Fri 18 Dec 2026, 21:00 CET")).toBeVisible();
 });
 
@@ -64,6 +64,33 @@ test("two other teams start a what-if from an empty draft", async ({ page }) => 
   await expect(page.getByText("Not a scheduled DLNS match", { exact: false })).toBeVisible();
   await expect(page.getByText("No steps done yet.", { exact: false })).toBeVisible();
   await expect(seriesBar(page)).toHaveAccessibleName(/^Series win chance: Copper Moths \d+ percent, Velvet Syndicate \d+ percent$/);
+});
+
+test("a slow answer never shows the chance of the teams chosen before", async ({ page }) => {
+  let answer = () => {};
+  const asked = new Promise<void>((resolve) => (answer = resolve));
+  await page.route("**/api/predict", async (route) => {
+    await asked;
+    await route.continue();
+  });
+  await page.getByRole("combobox", { name: "Team 1" }).selectOption("copper-moths");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Copper Moths vs Velvet Syndicate");
+  await expect(page.getByText("Calculating the win chance for these two teams.")).toBeVisible();
+  await expect(seriesBar(page)).toHaveCount(0);
+  answer();
+  await expect(seriesBar(page)).toHaveAccessibleName(/^Series win chance: Copper Moths \d+ percent/);
+});
+
+test("undo and reset keep the keyboard focus when they turn themselves off", async ({ page }) => {
+  await page.getByRole("combobox", { name: "Team 1" }).selectOption("copper-moths");
+  const clock = page.getByRole("heading", { name: "On the clock" });
+  await heroTiles(page).first().click();
+  for (const button of ["Undo", "Reset"]) {
+    await page.getByRole("button", { name: /^Ban .+ for Copper Moths, step 1$/ }).click();
+    await page.getByRole("button", { name: button, exact: true }).press("Enter");
+    await expect(clock).toBeFocused();
+    await expect(page.getByRole("button", { name: button, exact: true })).toBeDisabled();
+  }
 });
 
 test("hero search and role filter", async ({ page }) => {

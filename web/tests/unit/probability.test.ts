@@ -9,29 +9,32 @@ import {
   replayCells,
   seriesChanceWithCurrentMap,
   seriesHeadline,
-  seriesWinChance,
   toPercent,
   underdogLine,
   winRaceChance,
+  type BestOf,
 } from "@/lib/probability";
 
-describe("seriesWinChance (brief, section 14)", () => {
+/** A series where every map has the same chance, as before any draft. */
+const seriesOf = (p: number, bestOf: BestOf) => seriesChanceWithCurrentMap({ pCurrentMap: p, pLaterMaps: p, bestOf });
+
+describe("a series where every map has the same chance", () => {
   it("returns the map chance for a best of 1", () => {
-    expect(seriesWinChance(0.61, 1)).toBeCloseTo(0.61, 10);
+    expect(seriesOf(0.61, 1)).toBeCloseTo(0.61, 10);
   });
   it("gives 0.66 for a best of 3 at 0.61", () => {
-    expect(seriesWinChance(0.61, 3)).toBeCloseTo(0.6623, 4);
-    expect(Math.round(seriesWinChance(0.61, 3) * 100)).toBe(66);
+    expect(seriesOf(0.61, 3)).toBeCloseTo(0.6623, 4);
+    expect(Math.round(seriesOf(0.61, 3) * 100)).toBe(66);
   });
   it("gives 0.70 for a best of 5 at 0.61", () => {
-    expect(Math.round(seriesWinChance(0.61, 5) * 100)).toBe(70);
+    expect(Math.round(seriesOf(0.61, 5) * 100)).toBe(70);
   });
   it("matches the closed form p^2 (3 - 2p) for a best of 3", () => {
-    for (const p of [0.1, 0.35, 0.5, 0.77, 0.95]) expect(seriesWinChance(p, 3)).toBeCloseTo(p * p * (3 - 2 * p), 12);
+    for (const p of [0.1, 0.35, 0.5, 0.77, 0.95]) expect(seriesOf(p, 3)).toBeCloseTo(p * p * (3 - 2 * p), 12);
   });
   it("is symmetric: both teams' series chances add up to 1", () => {
     for (const bestOf of [1, 3, 5] as const) {
-      for (const p of [0.2, 0.5, 0.64]) expect(seriesWinChance(p, bestOf) + seriesWinChance(1 - p, bestOf)).toBeCloseTo(1, 12);
+      for (const p of [0.2, 0.5, 0.64]) expect(seriesOf(p, bestOf) + seriesOf(1 - p, bestOf)).toBeCloseTo(1, 12);
     }
   });
 });
@@ -44,9 +47,6 @@ describe("winRaceChance", () => {
 });
 
 describe("seriesChanceWithCurrentMap", () => {
-  it("equals the plain series chance before the draft, when both chances are the same", () => {
-    expect(seriesChanceWithCurrentMap({ pCurrentMap: 0.581, pLaterMaps: 0.581, bestOf: 3 })).toBeCloseTo(seriesWinChance(0.581, 3), 12);
-  });
   it("uses the pre-draft chance for later maps (sample: 61% now, 58.1% later)", () => {
     const p = seriesChanceWithCurrentMap({ pCurrentMap: 0.611, pLaterMaps: 0.581, bestOf: 3 });
     expect(p).toBeCloseTo(0.611 * (1 - 0.419 ** 2) + 0.389 * 0.581 ** 2, 12);

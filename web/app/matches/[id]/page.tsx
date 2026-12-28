@@ -13,7 +13,7 @@ import { getHeroes, getRanks, type Hero } from "@/lib/deadlock-api";
 import { currentStep, doneCount, draftState, type Side } from "@/lib/draft";
 import { capitalise } from "@/lib/format";
 import { predictMatch } from "@/lib/model";
-import { mapVerdict } from "@/lib/prediction";
+import { TOO_LITTLE_MAPS, mapVerdict } from "@/lib/prediction";
 import { percentPair } from "@/lib/probability";
 import { getMatch, testSetChance, type MapChance } from "@/lib/queries";
 import type { MapResult, Match, Team } from "@/lib/schemas";
@@ -102,10 +102,19 @@ function ModelVerdict({ chance, map, teams }: { chance: MapChance; map: MapResul
       <SplitBar left={percents[0]} height="h-2.5" />
       <p>{mapVerdict({ ...chance, draftSteps: map.steps.length, winner: map.winner, names: [teams[0].name, teams[1].name] })}</p>
       <p className="text-meta text-muted">
-        This chance uses only what was known the day before the match. <Link href="/track-record">How often the model is right</Link>
+        This chance uses only what was known 24 hours before the match. <Link href="/track-record">How often the model is right</Link>
       </p>
     </div>
   );
+}
+
+/** Says so when the score counts more maps than the data has, for example after a forfeit. */
+function missingMaps({ score, maps }: Match): string {
+  const total = (score?.[0] ?? 0) + (score?.[1] ?? 0);
+  const missing = total - maps.length;
+  if (missing <= 0) return "";
+  if (maps.length === 0) return "The maps of this match are not in the data, only its score.";
+  return `The data has ${maps.length} of the ${total} maps in this score. The ${missing === 1 ? "other was" : "others were"} given up or not recorded.`;
 }
 
 function MapSection({ map, match, teams, isCurrent, heroesById }: { map: MapResult; match: Match; teams: Teams; isCurrent: boolean; heroesById: Map<number, Hero> }) {
@@ -154,7 +163,8 @@ export default async function MatchPage({ params }: PageProps<"/matches/[id]">) 
   const maps = match.maps.toSorted((a, b) => a.mapNumber - b.mapNumber);
   const tested = maps.some((map) => testSetChance(modelExport, match, map.mapNumber));
   const { testPeriod } = modelExport.trackRecord;
-  const [heroes, ranks, prediction] = await Promise.all([getHeroes(), getRanks(), finished ? null : predictMatch(live)]);
+  const prediction = finished ? null : predictMatch(live);
+  const [heroes, ranks] = await Promise.all([getHeroes(), getRanks()]);
   const heroesById = new Map(heroes.map((h) => [h.id, h]));
 
   return (
@@ -170,10 +180,14 @@ export default async function MatchPage({ params }: PageProps<"/matches/[id]">) 
         </div>
         <Scoreboard teams={teams} score={match.score ?? [0, 0]} />
         <p className="text-title font-semibold">{statusLine(live, teams)}</p>
-        {finished && maps.length === 0 ? <p className="text-muted">The maps of this match are not in the data, only its score.</p> : null}
+        {finished && missingMaps(match) ? <p className="text-muted">{missingMaps(match)}</p> : null}
+        {finished && maps.some((map) => map.steps.length > 0) ? (
+          <p className="text-muted">Liquipedia gives the order of each team&apos;s bans and picks, but not which team began. That is our estimate.</p>
+        ) : null}
         {finished && maps.length > 0 && !tested ? (
           <p className="text-muted">
-            The model&apos;s chance is not shown here, because this match is not in the model&apos;s test ({testPeriod}). <Link href="/track-record">How the test works</Link>
+            The model&apos;s chance is not shown here, because this match is not in the model&apos;s test. The test has the maps from {testPeriod} with known picks,
+            where both teams had played at least {TOO_LITTLE_MAPS} DLNS maps 24 hours before the match. <Link href="/track-record">How the test works</Link>
           </p>
         ) : null}
         <SampleNotice />

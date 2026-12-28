@@ -155,8 +155,4 @@ describe("a partial map list", () => {
     const stats = deriveTeamStats(teams, [partial]);
     expect(stats[partial.team1Id].maps).toEqual({ won: 2, lost: 1 });
   });
-  it("trusts the map winners when the score disagrees", () => {
-    const odd = { ...season[0], id: "odd", score: [0, 2] as [number, number] };
-    expect(decidedMaps([odd]).map((m) => m.winner)).toEqual(decidedMaps([{ ...season[0], score: undefined }]).map((m) => m.winner));
-  });
 });

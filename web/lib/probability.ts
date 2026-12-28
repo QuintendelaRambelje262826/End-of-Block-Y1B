@@ -34,15 +34,6 @@ export function mapsToWin(bestOf: BestOf): number {
 }
 
 /**
- * Chance to win a best-of series when every map is won with chance p, maps independent (brief, section 9).
- * Bo1 returns p; Bo3 is p^2 (3 - 2p).
- */
-export function seriesWinChance(p: number, bestOf: BestOf): number {
-  const n = mapsToWin(bestOf);
-  return winRaceChance(p, n, n);
-}
-
-/**
  * Series chance while a map is being drafted. The current map has its own chance, which includes the draft so
  * far; later maps use the chance before any draft, because their drafts have not happened yet. Using the
  * current map's chance for every map would count the draft's effect again on maps it does not apply to.

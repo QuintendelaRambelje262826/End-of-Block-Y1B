@@ -1,7 +1,4 @@
-/**
- * The answers of the read-only API routes (build brief, section 5): teams, one team, matches, one match.
- * Pure functions over the dataset, so the routes stay thin and these stay tested.
- */
+/** What the pages and the read-only API routes ask of the dataset. Pure functions, unit tested. */
 import type { Hero } from "./deadlock-api";
 import type { Dataset, Match, ModelExport, Player, Rank, Team, TeamStats } from "./schemas";
 import { averageRank, headToHead, isFinished, lite, liteWithCurrentMap, upcomingMatch, type HeadToHead, type MatchLite } from "./teams";
@@ -81,6 +78,13 @@ export function divisionTables(data: Dataset): DivisionTable[] {
   });
 }
 
+/** The two teams for a what-if when no match is planned: the best team and the next one of its division. */
+export function bestPair(data: Dataset): [string, string] {
+  const [best, second] = listTeams(data);
+  const division = divisionTables(data).find((d) => d.division === best.division);
+  return [best.id, (division?.teams[1] ?? second).id];
+}
+
 /** One finished match of a team, seen from that team. */
 export type TeamResult = { id: string; shift: string; round: string; opponentId: string; mapsFor: number; mapsAgainst: number };
 
@@ -110,20 +114,17 @@ export function teamResults(data: Dataset, id: string): { season: TeamResult[]; 
   return { season: season.map((m) => resultFor(id, m)), earlier: earlier.map((m) => resultFor(id, m)) };
 }
 
-/** The matches of one Shift (one evening of a division, or of all of them), with the start of its first match. */
-export type ShiftResults = { shift: string; start: string; matches: MatchLite[] };
+/** The matches of one Shift. The divisions play a Shift with the same number on different days. */
+export type ShiftResults = { shift: string; matches: MatchLite[] };
+
+function byShift(matches: MatchLite[]): ShiftResults[] {
+  return [...Map.groupBy(matches, (m) => m.shift)].map(([shift, played]) => ({ shift, matches: played }));
+}
 
 /** Finished matches by Shift, newest first: this season, and before it. */
 export function resultsByShift(data: Dataset): { season: ShiftResults[]; earlier: ShiftResults[] } {
-  const shifts = new Map<string, ShiftResults>();
-  // Newest first, so the last match added to a Shift is its first match.
-  for (const m of listMatches(data, "finished")) {
-    const group = shifts.get(m.shift) ?? { shift: m.shift, start: m.start, matches: [] };
-    group.matches.push(m);
-    group.start = m.start;
-    shifts.set(m.shift, group);
-  }
-  return bySeason(data, [...shifts.values()]);
+  const { season, earlier } = bySeason(data, listMatches(data, "finished"));
+  return { season: byShift(season), earlier: byShift(earlier) };
 }
 
 /** A team's next unfinished match, with the map being drafted, or undefined. */
@@ -142,7 +143,7 @@ export type MapChance = { before: number; after: number; covered: number };
  */
 export function testSetChance(exp: ModelExport, match: Pick<Match, "id" | "team1Id" | "team2Id">, mapNumber: number): MapChance | undefined {
   const entry = exp.maps.find((m) => m.matchId === match.id && m.mapNumber === mapNumber && m.inTestSet);
-  if (!entry || entry.curve.length === 0) return undefined;
+  if (!entry) return undefined;
   const flipped = entry.team1Id === match.team2Id && entry.team2Id === match.team1Id;
   if (!flipped && !(entry.team1Id === match.team1Id && entry.team2Id === match.team2Id)) return undefined;
   const before = entry.curve[0];

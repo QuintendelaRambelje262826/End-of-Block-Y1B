@@ -3,6 +3,7 @@ import { HeroTable, type HeroRow } from "@/components/HeroTable";
 import { PageIntro } from "@/components/PageIntro";
 import { dataset } from "@/lib/data";
 import { getHeroes, getRankedHeroStats } from "@/lib/deadlock-api";
+import { MIN_MAPS_FOR_RATE, plural } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Heroes" };
 export const revalidate = 3600;
@@ -28,12 +29,12 @@ export default async function HeroesPage() {
             All heroes
           </h2>
           <p className="text-muted">
-            DLNS: picks, wins and bans over {draftedMaps} {draftedMaps === 1 ? "map" : "maps"} with a recorded draft.
+            DLNS this season: picks, wins and bans over {plural(draftedMaps, "map")} with a recorded draft.
           </p>
         </div>
         <HeroTable rows={rows} draftedMaps={draftedMaps} rankedAvailable={ranked !== null} />
         <p className="text-meta text-muted">
-          A percentage needs at least 5 maps behind it. Ranked: Deadlock API (deadlock-api.com, not endorsed by Valve), games in the last 30 days where both teams averaged Phantom 1
+          A percentage needs at least {MIN_MAPS_FOR_RATE} maps behind it. Ranked: Deadlock API (deadlock-api.com, not endorsed by Valve), games in the last 30 days where both teams averaged Phantom 1
           or higher.
         </p>
       </section>

@@ -1,14 +1,15 @@
 /**
- * The pure half of scripts/import-data.ts: checks Person A's export, adds the derived stats and the players'
+ * The pure half of scripts/import-data.ts: checks the export of the data part, adds the derived stats and the players'
  * ranks, and returns the dataset the site reads (data/dlns.json). Unit tested; the script only does the
  * reading, fetching and writing.
  */
 import { z } from "zod";
 import { deriveHeroStats, deriveTeamStats, draftedMapCount } from "./derive";
-import { DatasetSchema, MatchSchema, PlayerSchema, TeamSchema, type Dataset, type Rank } from "./schemas";
+import { DatasetSchema, MatchSchema, PlayerSchema, TeamSchema, type Dataset, type ModelExport, type Rank } from "./schemas";
 import { isFinished } from "./teams";
+import type { WinModel } from "./win-model";
 
-/** What Person A's export holds: the contract types of build brief section 5. See data/README.md. */
+/** What data/site/export.json holds. See data/README.md. */
 export const ExportSchema = z.object({
   teams: z.array(TeamSchema).min(2),
   players: z.array(PlayerSchema),
@@ -37,11 +38,11 @@ const AccountRankSchema = z.object({
 
 /**
  * Reads the Deadlock API's batch rank answer (GET /v1/players/rank). Unranked players (rank 0) and rows that
- * don't fit the rank scale are left out, so the site shows "Rank unknown" for them.
+ * don't fit the rank scale are left out, so the site shows "Rank unknown" for them. Throws when it is no list at all.
  */
 export function parseRanks(json: unknown): RankLookup {
+  if (!Array.isArray(json)) throw new Error("The Deadlock API's answer for ranks is not a list");
   const lookup: RankLookup = new Map();
-  if (!Array.isArray(json)) return lookup;
   for (const row of json) {
     const parsed = AccountRankSchema.safeParse(row);
     if (!parsed.success) continue;
@@ -49,6 +50,23 @@ export function parseRanks(json: unknown): RankLookup {
     if (rank >= 1 && rank <= 11 && subrank >= 1 && subrank <= 6) lookup.set(account_id, { tier: rank, subrank });
   }
   return lookup;
+}
+
+/**
+ * Throws when the export, the model and what the model said about old maps don't belong together. Then the site would
+ * show the track record of another model, or a chance next to the wrong match.
+ */
+export function checkSameBuild(data: Pick<ExportData, "teams" | "matches">, model: Pick<WinModel, "modelVersion" | "teams">, { trackRecord, maps }: ModelExport) {
+  const newTeams = data.teams.filter((team) => !Object.hasOwn(model.teams, team.id)).map((team) => team.id);
+  if (newTeams.length > 0) throw new Error(`The model doesn't know these teams, so build it again: ${newTeams.join(", ")}`);
+  if (trackRecord.modelVersion !== model.modelVersion) {
+    throw new Error(`The track record is of model ${trackRecord.modelVersion}, but the model is ${model.modelVersion}`);
+  }
+  const tested = maps.filter((map) => map.inTestSet).length;
+  if (tested !== trackRecord.testMaps) throw new Error(`The track record has ${trackRecord.testMaps} test maps, but there are chances for ${tested}`);
+  const played = new Set(data.matches.flatMap((match) => match.maps.map((map) => `${match.id} map ${map.mapNumber}`)));
+  const unknown = maps.map((map) => `${map.matchId} map ${map.mapNumber}`).filter((map) => !played.has(map));
+  if (unknown.length > 0) throw new Error(`The model has chances for maps that are not in the export: ${unknown.join(", ")}`);
 }
 
 export type BuildOptions = {

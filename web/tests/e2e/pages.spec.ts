@@ -44,6 +44,7 @@ test("a finished match shows every map's draft, the winner and the model's test-
   await expect(page.getByRole("heading", { name: "Head to head before this match" })).toBeVisible();
   await expect(page.getByText("Brass Lanterns led 2-1 in matches, 5-3 in maps.")).toBeVisible();
   await expect(page.getByText("Both teams as they are now, not at the time of this match.")).toBeVisible();
+  await expect(page.getByText("but not which team began", { exact: false })).toBeVisible();
 });
 
 test("a match outside the test set shows no model chance, and says why", async ({ page }) => {
@@ -74,6 +75,20 @@ test("the Matches list opens a match page", async ({ page }) => {
   await page.getByRole("link", { name: /^Brass Lanterns 2-1 Velvet Syndicate Brass Lanterns won\./ }).click();
   await expect(page).toHaveURL(/\/matches\/sample-shift-63$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Brass Lanterns vs Velvet Syndicate");
+});
+
+test.describe("for a viewer in New Zealand", () => {
+  test.use({ timezoneId: "Pacific/Auckland" });
+
+  test("the Matches list and the match page give the same day", async ({ page }) => {
+    // Shift #63 started in the evening in Europe, which is the next morning in New Zealand.
+    await page.goto("/matches/sample-shift-63");
+    const day = page.locator("main time").first();
+    await expect(day).toContainText(/ NZDT$|GMT\+13$/);
+    const [date] = (await day.innerText()).replace(/^\w+ /, "").split(",");
+    await page.goto("/matches");
+    await expect(page.locator('a[href="/matches/sample-shift-63"] time')).toHaveText(date);
+  });
 });
 
 test("the hero table sorts, searches and filters", async ({ page }) => {

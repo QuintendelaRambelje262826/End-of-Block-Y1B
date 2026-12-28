@@ -6,7 +6,7 @@
 
 All four options show exactly the same content ([content-spec.md](content-spec.md), sample
 data with fictional teams), so they differ only in look, layout, density and one signature
-idea. They live side by side on a Claude design canvas (private to Quinten; ask him to share
+idea. They live side by side on a Claude design canvas (private to Quinten, who can share
 it): <https://claude.ai/artifact/2qYJmJ6T7pkqBW8JqqzdpP>. The sources are in
 [canvas-source/src](canvas-source/src).
 

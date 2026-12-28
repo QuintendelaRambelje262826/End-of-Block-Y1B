@@ -1,7 +1,7 @@
 # DLNS Predictor: the website
 
-A Next.js site that shows which team is favoured in a Deadlock Night Shift match, by how much and why. Every ban and
-pick you try in the draft changes the chance right away. It also shows how often the model has been right.
+A Next.js site that shows which team is favoured in a Deadlock Night Shift match, by how much and why. Every pick
+you try in the draft changes the chance right away. It also shows how often the model has been right.
 
 It runs on the real data of the project (Night Shift matches up to 18 December 2026) and has the final model built in,
 so it needs no other server and no keys.
@@ -28,11 +28,10 @@ Then open http://localhost:3000. The other scripts:
 | `import-data` | Brings new data and the new model into the site, see [data/README.md](data/README.md) |
 | `make-sample` | Writes the made-up season for the tests in `data/sample/`, the same every time |
 
-The browser tests use the Chrome on your computer. For another Chromium, set `PLAYWRIGHT_CHROMIUM_PATH`. In PowerShell
-(the space in `" "` is needed, it turns off a `MODEL_URL` in `.env.local`):
+The browser tests use the Chrome on your computer. For another Chromium, set `PLAYWRIGHT_CHROMIUM_PATH`. In PowerShell:
 
 ```powershell
-$env:DATASET="sample"; $env:MODEL_URL=" "; npx pnpm@12.14.0 build; npx pnpm@12.14.0 test:e2e; Remove-Item Env:DATASET, Env:MODEL_URL
+$env:DATASET="sample"; npx pnpm@12.14.0 build; npx pnpm@12.14.0 test:e2e; Remove-Item Env:DATASET
 ```
 
 After that, build the site again before you look at it with `start`.
@@ -54,9 +53,8 @@ After that, build the site again before you look at it with `start`.
 * **Data.** `lib/data.ts` reads the files in `data/` and checks them with the schemas in `lib/schemas.ts`. A file with
   a mistake stops the build. With `DATASET=sample` it reads the made-up season.
 * **Model.** `lib/win-model.ts` is a copy in TypeScript of `../service/win_model.py`. The questions and answers in
-  `../tests/fixtures/model_contract.json` check that both give the same chances. `POST /api/predict` uses it. If
-  `MODEL_URL` is set (see `.env.example`), the site asks that service first, and uses its own model when there is no good
-  answer within 3 seconds.
+  `../tests/fixtures/model_contract.json` check that both give the same chances. The browser asks `POST /api/predict` for
+  a new chance after every step of the draft.
 * **From chances to words.** `lib/probability.ts` works out the chance of the series, the whole percentages and the words
   ("slight edge", "2 times in 3"). `lib/prediction.ts` makes the sentences.
 * **Statistics.** `lib/derive.ts` calculates the numbers of the teams and heroes when data comes in. `lib/queries.ts`
@@ -75,7 +73,7 @@ After that, build the site again before you look at it with `start`.
    `package.json` ([Vercel: Corepack](https://vercel.com/docs/builds/configure-a-build)).
 4. Deploy, and open the site on a phone and on a laptop.
 
-`MODEL_URL` is not needed. After an `import-data`, commit the files in `data/` and push: Vercel then deploys again.
+The site needs no other settings. After an `import-data`, commit the files in `data/` and push: Vercel then deploys again.
 
 ## Good to know
 

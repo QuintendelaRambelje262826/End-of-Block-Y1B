@@ -2,6 +2,7 @@
  * How good the model is, against "team 1 always wins" (build brief, 6.11). Ranges are 95% Wilson intervals,
  * computed here from the counts, so the panel and the numbers can't disagree.
  */
+import { bandLabel } from "@/lib/format";
 import type { TrackRecord } from "@/lib/schemas";
 import { toPercent } from "@/lib/probability";
 import { rangesOverlap, wilson } from "@/lib/stats";
@@ -15,14 +16,6 @@ function floorTo(x: number, step: number) {
 }
 function ceilTo(x: number, step: number) {
   return Math.ceil(x / step - 1e-9) * step;
-}
-
-function binLabel(from: number, to: number) {
-  return to >= 1 ? `${Math.round(from * 100)}%+` : `${Math.round(from * 100)}-${Math.round(to * 100)}%`;
-}
-
-function binWords(from: number, to: number) {
-  return to >= 1 ? `above ${Math.round(from * 100)} percent` : `${Math.round(from * 100)} to ${Math.round(to * 100)} percent`;
 }
 
 function AccuracyRow({ label, value, range, domain, strong }: { label: string; value: number; range: [number, number]; domain: [number, number]; strong: boolean }) {
@@ -46,8 +39,7 @@ function CalibrationChart({ record }: { record: TrackRecord }) {
   // A bin without test maps has nothing to plot.
   const bins = record.calibration.filter((b) => b.maps > 0).map((b) => {
     const said = b.meanPredicted ?? (b.from + Math.min(b.to, 1)) / 2;
-    const observed = b.maps > 0 ? b.favouriteWon / b.maps : 0;
-    return { ...b, said, observed, range: wilson(b.favouriteWon, b.maps) };
+    return { ...b, said, observed: b.favouriteWon / b.maps, range: wilson(b.favouriteWon, b.maps) };
   });
   const xHi = Math.max(0.9, ceilTo(Math.max(...bins.map((b) => b.said)), 0.1));
   const yLo = Math.min(0.3, floorTo(Math.min(...bins.map((b) => b.range[0])), 0.1));
@@ -60,7 +52,7 @@ function CalibrationChart({ record }: { record: TrackRecord }) {
   const within = bins.filter((b) => b.range[0] <= b.said && b.said <= b.range[1]).length;
   const label =
     "Calibration: " +
-    bins.map((b) => `predictions of ${binWords(b.from, b.to)} came true ${share(b.observed)} percent of the time`).join(", ") +
+    bins.map((b) => `predictions of ${bandLabel(b.from, b.to)} came true ${share(b.observed)} percent of the time`).join(", ") +
     (within === bins.length ? ". All within their likely ranges of the perfect line." : `. ${within} of ${bins.length} within their likely ranges of the perfect line.`);
 
   return (
@@ -92,7 +84,7 @@ function CalibrationChart({ record }: { record: TrackRecord }) {
   );
 }
 
-export function TrackRecordPanel({ record, headingId = "track-h" }: { record: TrackRecord; headingId?: string }) {
+export function TrackRecordPanel({ record }: { record: TrackRecord }) {
   const accuracy = record.modelCorrect / record.testMaps;
   const baseline = record.baselineCorrect / record.testMaps;
   const accRange = wilson(record.modelCorrect, record.testMaps);
@@ -109,8 +101,8 @@ export function TrackRecordPanel({ record, headingId = "track-h" }: { record: Tr
       : `Likely ranges ${pct(accRange[0])} to ${pct(accRange[1])} and ${pct(baseRange[0])} to ${pct(baseRange[1])} do not overlap: always picking team 1 is better than the model.`;
 
   return (
-    <section id="track-record" aria-labelledby={headingId} className="section-x-sm flex scroll-mt-4 flex-col gap-3.5 rounded bg-surface py-6">
-      <h2 id={headingId} className="text-title font-semibold">
+    <section id="track-record" aria-labelledby="track-h" className="section-x-sm flex scroll-mt-4 flex-col gap-3.5 rounded bg-surface py-6">
+      <h2 id="track-h" className="text-title font-semibold">
         How sure is the model?
       </h2>
       {/* Two columns on wide screens: accuracy against the baseline, then calibration. */}
@@ -181,7 +173,7 @@ export function TrackRecordPanel({ record, headingId = "track-h" }: { record: Tr
                   return (
                     <tr key={b.from}>
                       <th scope="row" className="text-left font-medium">
-                        {binLabel(b.from, b.to)}
+                        {bandLabel(b.from, b.to)}
                       </th>
                       <td className="text-right">{b.maps}</td>
                       <td className="text-right">{b.maps > 0 ? `${share(b.favouriteWon / b.maps)}%` : "none"}</td>

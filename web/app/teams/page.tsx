@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { HeroIcon, TeamCode } from "@/components/marks";
 import { PageIntro } from "@/components/PageIntro";
-import { FormChips } from "@/components/predict/TeamPanels";
+import { FormChips, MapRecord } from "@/components/predict/TeamPanels";
 import { dataset } from "@/lib/data";
 import { getHeroes, type Hero } from "@/lib/deadlock-api";
-import { plural, ratePercent, wonLost } from "@/lib/format";
+import { plural, wonLost } from "@/lib/format";
 import { divisionTables, withHeroes, type DivisionTable } from "@/lib/queries";
 
 export const metadata: Metadata = { title: "Teams" };
@@ -13,7 +13,6 @@ export const revalidate = 3600;
 
 function TeamRow({ team, heroesById }: { team: DivisionTable["teams"][number]; heroesById: Map<number, Hero> }) {
   const { stats } = team;
-  const share = ratePercent(stats.maps.won, stats.maps.won + stats.maps.lost);
   const mostPicked = withHeroes(stats.draft?.picks ?? [], heroesById).slice(0, 3);
   return (
     <tr>
@@ -27,13 +26,7 @@ function TeamRow({ team, heroesById }: { team: DivisionTable["teams"][number]; h
       <td className="text-right font-semibold">{stats.rating}</td>
       <td className="text-right">{wonLost(stats.matches)}</td>
       <td className="text-right">
-        {share ? (
-          <>
-            {share} <span className="text-muted">({wonLost(stats.maps)})</span>
-          </>
-        ) : (
-          wonLost(stats.maps)
-        )}
+        <MapRecord maps={stats.maps} />
       </td>
       <td className="text-left">
         <FormChips form={stats.form} />

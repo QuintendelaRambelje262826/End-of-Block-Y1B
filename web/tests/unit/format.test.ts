@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fallbackRanks } from "@/lib/deadlock-api";
-import { formatCount, formatDay, formatMatchTime, mapsWon, noHeroesText, ordinal, plural, rankName, ratePercent } from "@/lib/format";
+import { bandLabel, formatCount, formatDay, formatMatchTime, mapsWon, noHeroesText, ordinal, plural, rankName, ratePercent } from "@/lib/format";
 
 describe("dates", () => {
   it("are in British English and in the time of DLNS", () => {
@@ -10,6 +10,7 @@ describe("dates", () => {
   it("have no time when the data only has a date, stored as midnight UTC", () => {
     expect(formatMatchTime("2026-08-17T00:00:00.000Z")).toBe("17 Aug 2026");
     expect(formatMatchTime("2026-08-17T00:00:00.000Z", "America/New_York")).toBe("17 Aug 2026");
+    expect(formatDay("2026-08-17T00:00:00.000Z", "America/New_York")).toBe("17 Aug 2026");
   });
 });
 
@@ -27,6 +28,10 @@ describe("ratePercent", () => {
 });
 
 describe("words around numbers", () => {
+  it("name a group of win chances, also the last one", () => {
+    expect(bandLabel(0.6, 0.7)).toBe("60 to 70%");
+    expect(bandLabel(0.8, 1)).toBe("80% or more");
+  });
   it("counts", () => {
     expect([1, 2, 3, 4, 11, 12, 13, 21, 22, 112].map(ordinal)).toEqual(["1st", "2nd", "3rd", "4th", "11th", "12th", "13th", "21st", "22nd", "112th"]);
     expect([plural(1, "map"), plural(48, "map"), plural(2, "match", "matches")]).toEqual(["1 map", "48 maps", "2 matches"]);

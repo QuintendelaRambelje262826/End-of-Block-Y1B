@@ -142,9 +142,9 @@ function HeroDetail(props: {
     };
   }, []);
 
-  const dlnsLine = dlns
-    ? `DLNS: picked in ${mapsWon(dlns.maps, dlns.won)}.`
-    : "DLNS: no picks in the data yet.";
+  const dlnsLine = dlns?.maps
+    ? `DLNS this season: picked in ${mapsWon(dlns.maps, dlns.won)}.`
+    : "DLNS this season: not picked.";
   const rankedLine =
     ranked === undefined
       ? "Ranked games (Deadlock API): not available right now."

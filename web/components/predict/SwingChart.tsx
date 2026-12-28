@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import { HeroIcon } from "@/components/marks";
+import { HeroIcon, teamFill } from "@/components/marks";
 import type { Hero } from "@/lib/deadlock-api";
 import { doneCount, type DraftStep } from "@/lib/draft";
-import { possessive } from "@/lib/format";
+import { capitalise, possessive } from "@/lib/format";
 import { biggestSwing } from "@/lib/prediction";
 import { percentPair } from "@/lib/probability";
 import type { Team } from "@/lib/schemas";
@@ -15,7 +15,6 @@ const MID = 120;
 const BAND = 72;
 
 const pct = (p: number) => percentPair(p)[0];
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 function stepRange(from: number, to: number) {
   return from === to ? `Step ${from}` : `Steps ${from} to ${to}`;
@@ -165,7 +164,7 @@ export function StepStrip({ curve, steps, team1, team2, heroesById }: { curve: P
             aria-label={aria}
             className={`${slot} ${isNow ? "bg-ink font-semibold text-ground" : isDone ? "" : "bg-inset text-faint"}`}
           >
-            <span aria-hidden="true" className={`mb-1.5 h-1 self-stretch ${s.team === 1 ? "bg-team-1" : "hatch bg-team-2"} ${isDone || isNow ? "" : "opacity-45"}`} />
+            <span aria-hidden="true" className={`mb-1.5 h-1 self-stretch ${teamFill(s.team)} ${isDone || isNow ? "" : "opacity-45"}`} />
             <span className="font-bold">{s.step}</span>
             {isDone && hero ? (
               <HeroIcon hero={hero} size={36} banned={s.action === "ban"} />
@@ -174,7 +173,7 @@ export function StepStrip({ curve, steps, team1, team2, heroesById }: { curve: P
                 {isNow ? "Now" : ""}
               </span>
             )}
-            <span>{cap(s.action)}</span>
+            <span>{capitalise(s.action)}</span>
             <span>{team.code}</span>
           </div>
         );

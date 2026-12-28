@@ -16,7 +16,7 @@ import { readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import type { z } from "zod";
 import { formatDay, plural } from "../lib/format";
-import { ExportSchema, accountId, buildDataset, parseRanks, type RankLookup } from "../lib/importer";
+import { ExportSchema, accountId, buildDataset, checkSameBuild, parseRanks, type RankLookup } from "../lib/importer";
 import { ModelExportSchema } from "../lib/schemas";
 import { WinModelSchema } from "../lib/win-model";
 import { writeJson } from "./json-file";
@@ -26,7 +26,13 @@ const RANK_API = "https://api.deadlock-api.com/v1/players/rank";
 const BATCH = 100;
 
 function read<T extends z.ZodType>(file: string, schema: T): z.infer<T> {
-  const parsed = schema.safeParse(JSON.parse(readFileSync(file, "utf8")));
+  let json: unknown;
+  try {
+    json = JSON.parse(readFileSync(file, "utf8"));
+  } catch (error) {
+    throw new Error(`${file} can't be read: ${error instanceof Error ? error.message : error}`);
+  }
+  const parsed = schema.safeParse(json);
   if (parsed.success) return parsed.data;
   const issues = parsed.error.issues.slice(0, 20).map((issue) => `  ${issue.path.join(".") || "(root)"}: ${issue.message}`);
   throw new Error([`${file} is not in the right format:`, ...issues].join("\n"));
@@ -40,6 +46,7 @@ async function fetchRanks(ids: number[]): Promise<RankLookup> {
     if (!res.ok) throw new Error(`Deadlock API answered ${res.status} for ranks`);
     for (const [id, rank] of parseRanks(await res.json())) ranks.set(id, rank);
   }
+  if (ids.length > 0 && ranks.size === 0) throw new Error("The Deadlock API has no rank for any player. Try again later, or use --no-ranks");
   console.log(`${ranks.size} of ${ids.length} players have a current rank.`);
   return ranks;
 }
@@ -50,8 +57,7 @@ async function main() {
   const exported = read("../data/site/export.json", ExportSchema);
   const modelExport = read("../data/site/model-export.json", ModelExportSchema);
   const winModel = read("../service/model.json", WinModelSchema);
-  const unknown = exported.teams.filter((team) => !winModel.teams[team.id]);
-  if (unknown.length > 0) throw new Error(`The model doesn't know these teams, so build it again: ${unknown.map((team) => team.id).join(", ")}`);
+  checkSameBuild(exported, winModel, modelExport);
 
   const steamIds = exported.players.flatMap((player) => (player.steamId ? [accountId(player.steamId)] : []));
   const ranks = values["no-ranks"] ? undefined : await fetchRanks([...new Set(steamIds)]);

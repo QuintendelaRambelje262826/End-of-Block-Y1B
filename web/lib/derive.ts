@@ -1,8 +1,8 @@
 /**
- * Stats the site works out from the DLNS match history itself (build brief, section 5: "computed from
- * data/dlns.json"). scripts/import-data.ts runs these once per build and stores the results in data/dlns.json
- * as `teamStats` and `heroStats`. Pure functions, unit tested.
+ * Stats the site works out from the DLNS match history itself. `pnpm import-data` runs these and stores the results in
+ * data/dlns.json, as `teamStats`, `heroStats` and `draftedMaps`. Pure functions, unit tested.
  */
+import { otherSide } from "./draft";
 import type { Match, Team, TeamStats } from "./schemas";
 import { isFinished } from "./teams";
 
@@ -27,7 +27,6 @@ function inScope(m: Pick<Match, "start">, options: DeriveOptions) {
  * Every decided map, oldest first. Map winners are used when the data has them. Maps the score counts but the
  * data leaves out (older records with only a series score, or a partial map list) are filled in from the score;
  * their order inside the match is unknown, so they alternate, starting with the team that won more of them.
- * When the map winners and the score disagree, the map winners count.
  */
 export function decidedMaps(matches: readonly Match[], options: DeriveOptions = {}): MapOutcome[] {
   const out: MapOutcome[] = [];
@@ -39,14 +38,13 @@ export function decidedMaps(matches: readonly Match[], options: DeriveOptions = 
       .map((map) => map.winner!);
     let left1 = m.score ? m.score[0] - winners.filter((w) => w === 1).length : 0;
     let left2 = m.score ? m.score[1] - winners.filter((w) => w === 2).length : 0;
-    if (left1 < 0 || left2 < 0) left1 = left2 = 0;
     let next: 1 | 2 = left1 >= left2 ? 1 : 2;
     while (left1 + left2 > 0) {
-      if ((next === 1 && left1 === 0) || (next === 2 && left2 === 0)) next = next === 1 ? 2 : 1;
+      if ((next === 1 && left1 === 0) || (next === 2 && left2 === 0)) next = otherSide(next);
       winners.push(next);
       if (next === 1) left1 -= 1;
       else left2 -= 1;
-      next = next === 1 ? 2 : 1;
+      next = otherSide(next);
     }
     winners.forEach((winner, i) => out.push({ matchId: m.id, start: m.start, order: i, team1Id: m.team1Id, team2Id: m.team2Id, winner }));
   }

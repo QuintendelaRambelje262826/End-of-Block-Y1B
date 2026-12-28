@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LocalTime } from "@/components/LocalTime";
+import { LocalDay, LocalTime } from "@/components/LocalTime";
 import { TeamSwatch } from "@/components/marks";
 import { PageIntro } from "@/components/PageIntro";
 import { dataset } from "@/lib/data";
-import { formatDay, plural } from "@/lib/format";
+import { plural } from "@/lib/format";
 import { listMatches, resultsByShift, type ShiftResults } from "@/lib/queries";
 import { isFinished, type MatchLite } from "@/lib/teams";
 
@@ -35,7 +35,12 @@ function MatchRow({ match }: { match: MatchLite }) {
         <span className="text-center font-semibold text-ink tabular-nums">{winner ? `${maps1}-${maps2}` : "vs"}</span>
         {name(2)}
         <span className="col-span-3 text-center text-meta text-muted">
-          {winner ? <span className="sr-only">{teamNames.get(winner === 1 ? match.team1Id : match.team2Id)} won. </span> : null}
+          {winner ? (
+            <>
+              <span className="sr-only">{teamNames.get(winner === 1 ? match.team1Id : match.team2Id)} won. </span>
+              <LocalDay iso={match.start} />,{" "}
+            </>
+          ) : null}
           {match.division}, {match.round}, best of {match.bestOf}
         </span>
       </Link>
@@ -44,12 +49,9 @@ function MatchRow({ match }: { match: MatchLite }) {
 }
 
 function Shifts({ shifts }: { shifts: ShiftResults[] }) {
-  return shifts.map(({ shift, start, matches }) => (
+  return shifts.map(({ shift, matches }) => (
     <div key={shift} className="flex flex-col gap-1">
-      <h3 className="flex flex-wrap items-baseline gap-x-2 border-b border-line pb-2 text-body font-semibold">
-        {shift}
-        <span className="font-normal text-muted">{formatDay(start)}</span>
-      </h3>
+      <h3 className="border-b border-line pb-2 text-body font-semibold">{shift}</h3>
       <ul className="flex flex-col">
         {matches.map((m) => (
           <MatchRow key={m.id} match={m} />
@@ -67,7 +69,10 @@ export default function MatchesPage() {
   return (
     <>
       <PageIntro title="Matches">
-        <p>Every DLNS match in the data. Each one opens its match page: the drafts of every map, who won, and the model&apos;s chance.</p>
+        <p>
+          Every DLNS match in the data. Each one opens its match page, with who won every map, the drafts we have, and the model&apos;s chance if the match is in its
+          test.
+        </p>
       </PageIntro>
 
       {upcoming.length > 0 ? (
@@ -96,7 +101,7 @@ export default function MatchesPage() {
           <h2 id="results-h" className="text-title font-semibold">
             Results this season
           </h2>
-          {season.length > 0 ? <p className="text-muted">{countMatches(season)}, newest first. The winner is in bold.</p> : null}
+          {season.length > 0 ? <p className="text-muted">{countMatches(season)}, newest Shift first. The winner is in bold.</p> : null}
         </div>
         {season.length > 0 ? <Shifts shifts={season} /> : <p className="text-muted">No finished matches this season.</p>}
         {earlier.length > 0 ? (

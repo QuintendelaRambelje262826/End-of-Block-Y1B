@@ -1,14 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
+import { LocalDay } from "@/components/LocalTime";
 import { HeroIcon, TeamSwatch } from "@/components/marks";
 import type { Hero, RankInfo } from "@/lib/deadlock-api";
-import { formatDay, mapsWon, plural, rankName, ratePercent, wonLost } from "@/lib/format";
+import { mapsWon, plural, rankName, ratePercent, wonLost } from "@/lib/format";
 import type { Player, Team, TeamStats } from "@/lib/schemas";
+import { hasMaps } from "@/lib/queries";
 import { averageRank, formLabel, type HeadToHead } from "@/lib/teams";
 
 /** The last five results as W and L chips, newest right, with the words for screen readers. */
 export function FormChips({ form }: { form: readonly ("W" | "L")[] }) {
-  if (form.length === 0) return <span className="text-muted">No matches yet</span>;
+  if (form.length === 0) return <span className="text-muted">No matches this season</span>;
   return (
     <span role="img" aria-label={formLabel(form)} className="inline-flex gap-[3px]">
       {form.map((f, i) => (
@@ -21,6 +23,22 @@ export function FormChips({ form }: { form: readonly ("W" | "L")[] }) {
         </span>
       ))}
     </span>
+  );
+}
+
+/** "63% (24-14)", or only "2-1" with too few maps for a percentage. In a right-hand column the percentage comes last. */
+export function MapRecord({ maps, mirrored = false }: { maps: TeamStats["maps"]; mirrored?: boolean }) {
+  const share = ratePercent(maps.won, maps.won + maps.lost);
+  if (!share) return wonLost(maps);
+  const record = <span className="text-muted">({wonLost(maps)})</span>;
+  return mirrored ? (
+    <>
+      {record} {share}
+    </>
+  ) : (
+    <>
+      {share} {record}
+    </>
   );
 }
 
@@ -43,7 +61,7 @@ function Meetings({ meetings, team1, team2 }: { meetings: HeadToHead["meetings"]
       {meetings.map((m) => (
         <li key={m.id} className="flex justify-between gap-3">
           <Link href={`/matches/${m.id}`} className="text-muted">
-            {formatDay(m.start)}, {m.shift}
+            <LocalDay iso={m.start} />, {m.shift}
           </Link>
           <span className="text-right">
             {(m.winnerId === team1.id ? team1 : team2).name} won {m.winnerMaps}-{m.loserMaps}
@@ -71,10 +89,7 @@ export function TeamComparison(props: {
   const { team1, team2, stats1, stats2 } = props;
   const avg1 = averageRank(props.players.filter((p) => p.teamId === team1.id));
   const avg2 = averageRank(props.players.filter((p) => p.teamId === team2.id));
-  const mapsPct = (s: TeamStats) => ratePercent(s.maps.won, s.maps.won + s.maps.lost);
   const statRow = "text-center text-meta font-medium text-muted";
-  // A rating and its rank only mean something once a team has a decided map.
-  const rated = (s: TeamStats) => s.maps.won + s.maps.lost > 0;
   const none = <span className="text-muted">No data</span>;
   return (
     <section aria-labelledby="cmp-h" className="section-x-sm flex flex-col gap-3 rounded bg-surface py-6">
@@ -82,13 +97,13 @@ export function TeamComparison(props: {
         <h2 id="cmp-h" className="text-title font-semibold">
           Team comparison
         </h2>
-        {props.beforeMatch ? <p className="text-muted">Both teams as they are now, not at the time of this match.</p> : null}
+        <p className="text-muted">DLNS results of this season.{props.beforeMatch ? " Both teams as they are now, not at the time of this match." : ""}</p>
       </div>
       {/* Scrolls sideways on the narrowest screens (320px), so it takes keyboard focus (WCAG 2.1.1). */}
       <div className="thin-scroll overflow-x-auto" role="region" aria-label="Team comparison table" tabIndex={0}>
         <table className="data-table min-w-[300px]">
           <caption className="sr-only">
-            {team1.name} and {team2.name} compared, DLNS only
+            {team1.name} and {team2.name} compared on their DLNS results of this season
           </caption>
           <thead>
             <tr>
@@ -112,7 +127,7 @@ export function TeamComparison(props: {
           <tbody>
             <tr>
               <td className="text-left font-semibold">
-                {stats1 && rated(stats1) ? (
+                {hasMaps(stats1) ? (
                   <>
                     {stats1.rating} <span className="font-normal text-muted">#{stats1.ratingRank}</span>
                   </>
@@ -124,7 +139,7 @@ export function TeamComparison(props: {
                 DLNS rating, rank in division
               </th>
               <td className="text-right font-semibold">
-                {stats2 && rated(stats2) ? (
+                {hasMaps(stats2) ? (
                   <>
                     <span className="font-normal text-muted">#{stats2.ratingRank}</span> {stats2.rating}
                   </>
@@ -141,27 +156,11 @@ export function TeamComparison(props: {
               <td className="text-right">{stats2 ? wonLost(stats2.matches) : none}</td>
             </tr>
             <tr>
-              <td className="text-left">
-                {stats1 ? (
-                  <>
-                    {mapsPct(stats1)} <span className="text-muted">({wonLost(stats1.maps)})</span>
-                  </>
-                ) : (
-                  none
-                )}
-              </td>
+              <td className="text-left">{stats1 ? <MapRecord maps={stats1.maps} /> : none}</td>
               <th scope="row" className={statRow}>
                 Maps won
               </th>
-              <td className="text-right">
-                {stats2 ? (
-                  <>
-                    <span className="text-muted">({wonLost(stats2.maps)})</span> {mapsPct(stats2)}
-                  </>
-                ) : (
-                  none
-                )}
-              </td>
+              <td className="text-right">{stats2 ? <MapRecord maps={stats2.maps} mirrored /> : none}</td>
             </tr>
             <tr>
               <td className="text-left">{stats1 ? <FormChips form={stats1.form} /> : none}</td>
@@ -180,8 +179,8 @@ export function TeamComparison(props: {
           </tbody>
         </table>
       </div>
-      <p className="text-meta text-muted">DLNS rating: an Elo-style score from DLNS maps only. 1500 is average.</p>
-      <h3 className="mt-2 text-body font-semibold">{props.beforeMatch ? "Head to head before this match" : "Head to head"}</h3>
+      <p className="text-meta text-muted">DLNS rating: an Elo-style score from this season&apos;s DLNS maps only. 1500 is average.</p>
+      <h3 className="mt-2 text-body font-semibold">{props.beforeMatch ? "Head to head before this match" : "Head to head"}, all seasons</h3>
       <p>{headToHeadSentence(props.h2h, team1, team2, props.beforeMatch ?? false)}</p>
       <Meetings meetings={props.h2h.meetings.slice(0, LATEST_MEETINGS)} team1={team1} team2={team2} />
       {props.h2h.meetings.length > LATEST_MEETINGS ? (
@@ -227,7 +226,7 @@ export function ComfortHeroes(props: { teams: [Team, Team]; stats: [TeamStats | 
                 })}
               </ul>
             ) : (
-              <p className="text-muted">No DLNS maps yet.</p>
+              <p className="text-muted">No DLNS maps this season.</p>
             )}
           </div>
         );

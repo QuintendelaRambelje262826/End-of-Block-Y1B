@@ -1,9 +1,10 @@
 /**
- * zod schemas for every file from Person A and every answer from Person C (build brief, section 5).
- * Bad data fails loudly at build time or in the route handler, never silently on the page.
+ * zod schemas for the site's data files and the questions to /api/predict. Bad data stops the import or the build, or
+ * gets a 400 from the route handler. It never ends up on a page. The answer of the model is a plain type.
  */
 import { z } from "zod";
 import { emptyDraft, isPrefixFilled, type DraftStep } from "./draft";
+import { mapsToWin } from "./probability";
 
 const chance = z.number().min(0).max(1);
 const side = z.union([z.literal(1), z.literal(2)]);
@@ -17,8 +18,6 @@ export const TeamSchema = z.object({
   name: z.string().min(1),
   code: z.string().regex(/^[A-Z0-9]{2,5}$/, { error: "A team code is 2 to 5 capital letters or digits" }),
   division: z.enum(["EU", "NA", "APAC"]),
-  logoUrl: z.url().optional(),
-  color: z.string().optional(),
 });
 
 export const DraftStepSchema = z.object({
@@ -81,12 +80,17 @@ export const MatchSchema = z
   })
   .superRefine((m, ctx) => {
     if (m.team1Id === m.team2Id) ctx.addIssue({ code: "custom", path: ["team2Id"], message: "A team can't play itself" });
-    const need = (m.bestOf + 1) / 2;
+    const need = mapsToWin(m.bestOf);
     if (m.score && (m.score[0] > need || m.score[1] > need)) {
       ctx.addIssue({ code: "custom", path: ["score"], message: `A best of ${m.bestOf} ends at ${need} maps` });
     }
     if (m.score && m.score[0] >= need && m.score[1] >= need) {
       ctx.addIssue({ code: "custom", path: ["score"], message: `Only one team can reach ${need} maps in a best of ${m.bestOf}` });
+    }
+    for (const team of [1, 2] as const) {
+      const won = m.maps.filter((map) => map.winner === team).length;
+      const inScore = m.score?.[team - 1] ?? 0;
+      if (won > inScore) ctx.addIssue({ code: "custom", path: ["maps"], message: `Team ${team} won ${won} of these maps, but only ${inScore} in the score` });
     }
     const numbers = m.maps.map((map) => map.mapNumber);
     if (new Set(numbers).size !== numbers.length) ctx.addIssue({ code: "custom", path: ["maps"], message: "Two maps share a map number" });
@@ -152,6 +156,7 @@ export const DatasetSchema = z
     if (new Set(d.teams.map((t) => t.code)).size !== d.teams.length) {
       ctx.addIssue({ code: "custom", path: ["teams"], message: "Two teams share a code" });
     }
+    if (new Set(d.matches.map((m) => m.id)).size !== d.matches.length) ctx.addIssue({ code: "custom", path: ["matches"], message: "Two matches share an id" });
     d.matches.forEach((m, i) => {
       for (const key of ["team1Id", "team2Id"] as const) {
         if (!ids.has(m[key])) ctx.addIssue({ code: "custom", path: ["matches", i, key], message: `Unknown team "${m[key]}"` });
@@ -164,32 +169,6 @@ export const DatasetSchema = z
       if (!ids.has(key)) ctx.addIssue({ code: "custom", path: ["teamStats", key], message: `Unknown team "${key}"` });
     }
   });
-
-/** The answer of the model (lib/win-model.ts) and of the prediction service. */
-export const PredictionSchema = z
-  .object({
-    modelVersion: z.string().min(1),
-    /** Team 1's chance to win the map, with the draft so far. */
-    pTeam1Map: chance,
-    rangeTeam1Map: z.tuple([chance, chance]),
-    beforeDraft: z.object({ pTeam1Map: chance }),
-    /** Percentage points for team 1, added to an even 50%. */
-    reasons: z.array(z.object({ label: z.string().min(1), points: z.number() })),
-    /** Night Shift maps of each team, and matches against each other. */
-    dataCounts: z.object({ team1Maps: count, team2Maps: count, meetings: count }),
-    /** Team 1's map chance after each done step; step 0 is before the draft. */
-    draftCurve: z.array(z.object({ step: count, pTeam1Map: chance })).min(1),
-    suggestions: z.array(
-      z.object({
-        forTeam: side,
-        /** "now": the team on the clock; "next": that team's next pick, after the other team's step. */
-        when: z.enum(["now", "next"]),
-        /** The team's own map chance after the pick, and the points the pick adds to it. */
-        items: z.array(z.object({ heroId: z.number().int().positive(), pTeamMap: chance, delta: z.number() })),
-      }),
-    ),
-  })
-  .refine((p) => p.rangeTeam1Map[0] <= p.pTeam1Map && p.pTeam1Map <= p.rangeTeam1Map[1], { path: ["rangeTeam1Map"], error: "The likely range must contain the win chance" });
 
 /** The model's results on its test maps. */
 export const TrackRecordSchema = z
@@ -268,21 +247,15 @@ export type Player = z.infer<typeof PlayerSchema>;
 export type Rank = z.infer<typeof RankSchema>;
 export type TeamStats = z.infer<typeof TeamStatsSchema>;
 export type Dataset = z.infer<typeof DatasetSchema>;
-export type Prediction = z.infer<typeof PredictionSchema>;
-export type Suggestion = Prediction["suggestions"][number];
 export type TrackRecord = z.infer<typeof TrackRecordSchema>;
 export type ModelExport = z.infer<typeof ModelExportSchema>;
 export type Role = z.infer<typeof RoleSchema>;
 
-/** The body of POST /api/predict, the same as the prediction service gets. */
+/** The body of POST /api/predict. */
 export const PredictRequestSchema = z
   .object({
-    /** The DLNS match being predicted; missing for a what-if between two teams. */
-    matchId: z.string().min(1).max(64).optional(),
     team1Id: z.string().min(1).max(64),
     team2Id: z.string().min(1).max(64),
-    bestOf,
-    mapNumber: z.number().int().min(1).max(5),
     // At most 18 steps: a longer list is refused before its items are even looked at.
     draft: z.object({ format: formatSchema, steps: z.array(DraftStepSchema).max(18) }),
   })
@@ -292,3 +265,27 @@ export const PredictRequestSchema = z
   });
 
 export type PredictRequest = z.infer<typeof PredictRequestSchema>;
+
+/** The best picks for one team. */
+export type Suggestion = {
+  forTeam: 1 | 2;
+  /** "now": the team on the clock; "next": that team's next pick, after the other team's step. */
+  when: "now" | "next";
+  /** The team's own map chance after the pick. */
+  items: { heroId: number; pTeamMap: number }[];
+};
+
+/** The answer of the model (lib/win-model.ts). Every chance is from 0 to 1. */
+export type Prediction = {
+  modelVersion: string;
+  /** Team 1's chance to win the map, with the draft so far. */
+  pTeam1Map: number;
+  /** The likely range of that chance, lowest first. */
+  rangeTeam1Map: [number, number];
+  beforeDraft: { pTeam1Map: number };
+  /** Night Shift maps of each team, and matches against each other. */
+  dataCounts: { team1Maps: number; team2Maps: number; meetings: number };
+  /** Team 1's map chance after each done step; step 0 is before the draft. */
+  draftCurve: { step: number; pTeam1Map: number }[];
+  suggestions: Suggestion[];
+};

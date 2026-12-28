@@ -188,7 +188,7 @@ function Results({ id }: { id: string }) {
   );
 }
 
-async function NextMatch({ match }: { match: MatchLite }) {
+function NextMatch({ match }: { match: MatchLite }) {
   const team1 = teamsById.get(match.team1Id)!;
   const team2 = teamsById.get(match.team2Id)!;
   return (
@@ -204,7 +204,7 @@ async function NextMatch({ match }: { match: MatchLite }) {
           , {match.shift}, {match.round}. <LocalTime iso={match.start} />.
         </p>
       </div>
-      <ChanceSummary match={match} team1={team1} team2={team2} prediction={await predictMatch(match)} />
+      <ChanceSummary match={match} team1={team1} team2={team2} prediction={predictMatch(match)} />
     </section>
   );
 }

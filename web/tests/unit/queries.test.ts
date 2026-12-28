@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { dataset, modelExport } from "@/lib/data";
 import { ExportSchema, buildDataset } from "@/lib/importer";
-import { divisionTables, getMatch, getTeam, hasMaps, isMatchStatus, listMatches, listTeams, nextMatchOf, resultsByShift, teamResults, testSetChance, withHeroes } from "@/lib/queries";
+import { bestPair, divisionTables, getMatch, getTeam, hasMaps, isMatchStatus, listMatches, listTeams, nextMatchOf, resultsByShift, teamResults, testSetChance, withHeroes } from "@/lib/queries";
 
 describe("listTeams", () => {
   it("puts the highest rating first", () => {
@@ -80,6 +80,18 @@ describe("divisionTables", () => {
   });
 });
 
+describe("bestPair", () => {
+  it("takes the best team and the next one of the same division", () => {
+    expect(bestPair(dataset)).toEqual(["brass-lanterns", "midnight-ferry"]);
+    // Also when the second best team of all plays in another division.
+    const data = structuredClone(dataset);
+    const [topOfNa] = divisionTables(data).find((d) => d.division === "NA")!.teams;
+    data.teamStats[topOfNa.id].rating = data.teamStats["midnight-ferry"].rating + 1;
+    expect(listTeams(data)[1].id).toBe(topOfNa.id);
+    expect(bestPair(data)).toEqual(["brass-lanterns", "midnight-ferry"]);
+  });
+});
+
 describe("the season", () => {
   const since = "2026-10-01T00:00:00.000Z";
   const data = buildDataset(ExportSchema.parse(dataset), { generatedAt: dataset.generatedAt, since });
@@ -96,12 +108,21 @@ describe("the season", () => {
     const { won, lost } = data.teamStats["brass-lanterns"].matches;
     expect([season.length, earlier.length]).toEqual([won + lost, 19 - won - lost]);
   });
-  it("groups results by Shift, newest first, with the start of the first match", () => {
+  it("groups results by Shift, newest first", () => {
     const { season, earlier } = resultsByShift(data);
     expect(season[0].shift).toBe("Shift #66");
-    expect(season.at(-1)!.start >= since && earlier[0].start < since).toBe(true);
     expect([...season, ...earlier].flatMap((s) => s.matches)).toHaveLength(114);
-    for (const { start, matches } of season) expect(start).toBe(matches.map((m) => m.start).sort()[0]);
+  });
+  it("splits a Shift that was played before and after the start of the season", () => {
+    const shift = resultsByShift(data).season.at(-1)!;
+    const starts = shift.matches.map((m) => m.start).sort();
+    const seasonStart = starts.at(-1)!;
+    expect(starts[0] < seasonStart).toBe(true);
+    const { season, earlier } = resultsByShift({ ...data, seasonStart });
+    expect(season.at(-1)!.shift).toBe(shift.shift);
+    expect(earlier[0].shift).toBe(shift.shift);
+    expect(season.flatMap((s) => s.matches).every((m) => m.start >= seasonStart)).toBe(true);
+    expect(earlier.flatMap((s) => s.matches).every((m) => m.start < seasonStart)).toBe(true);
   });
 });
 

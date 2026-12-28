@@ -1,7 +1,6 @@
 /**
- * Draft order and the draft simulator's moves. Pure functions, unit tested.
- * The order always comes from the data (SLMN.GG's `pick_ban_order`); the defaults below are only used when a
- * record has none, and say which order DLNS used at the time of writing.
+ * The draft order and the moves you can make in a draft. Pure functions, unit tested. A recorded draft has its own
+ * steps in the data. An empty one gets the steps of the orders below.
  */
 
 export type Side = 1 | 2;
@@ -16,10 +15,7 @@ export type DraftStep = {
   heroId?: number;
 };
 
-/**
- * DLNS draft orders as seen in SLMN.GG records. The 3-ban order is an assumption until the data confirms it
- * (build brief, open decision 2).
- */
+/** The two draft orders of DLNS. Every recorded draft follows one of them, with either team starting. */
 export const DEFAULT_ORDERS: Record<DraftFormat, string> = {
   "2-ban": "ban1,ban2,pick1,pick2,pick2,pick1,pick1,pick2,ban2,ban1,pick2,pick1,pick1,pick2,pick2,pick1",
   "3-ban": "ban1,ban2,ban1,ban2,pick1,pick2,pick2,pick1,pick1,pick2,ban2,ban1,pick2,pick1,pick1,pick2,pick2,pick1",

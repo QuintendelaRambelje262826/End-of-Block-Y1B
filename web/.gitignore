@@ -25,9 +25,8 @@ next-env.d.ts
 npm-debug.log*
 .pnpm-debug.log*
 
-# env files: only the example is committed
+# env files
 .env*
-!.env.example
 
 # vercel
 .vercel

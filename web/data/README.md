@@ -48,14 +48,15 @@ It checks all three files first. When something is wrong, it says which field an
 | steps | `step`, `team`, `action`, `heroId` | The draft in order: 16 steps with two bans per team, 18 with three. An empty list when we don't know the draft |
 
 The import also checks that ids and codes are unique, that every match has teams that exist, that a hero is in a draft only
-once, that no score is higher than possible, and that the model knows every team. The exact rules are in
-`../lib/schemas.ts`.
+once, that no score is higher than possible, that no team won more maps than its score says, and that the model knows
+every team. The track record has to be of the same model, with a chance for every one of its test maps. The exact rules are
+in `../lib/schemas.ts` and `../lib/importer.ts`.
 
 ## What the site works out itself
 
 * Per team: matches and maps won, the last five matches, the DLNS rating (Elo over maps, 1500 is average) with its place in
   the division, the most picked heroes, and the bans by and against the team.
-* Per hero: maps picked and won.
+* Per hero: maps picked, won and banned.
 * `dataUpTo`: the start of the newest finished match, shown at the top of every page.
 
 ---

@@ -1,11 +1,11 @@
 "use client";
 
-import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
+import { useMemo, useRef, useState, type ReactNode } from "react";
 import { applyHero, currentStep, doneCount, draftState, emptyDraft, formatOf, swapSides, undoLast, type DraftStep } from "@/lib/draft";
 import { mirrorPrediction, seriesChanceOf, sharedSteps, tooLittleData } from "@/lib/prediction";
 import { percentPair, type BestOf } from "@/lib/probability";
 import type { Prediction, PredictRequest, TrackRecord } from "@/lib/schemas";
-import { possessive } from "@/lib/format";
+import { bandLabel, possessive } from "@/lib/format";
 import { findOpenMatch, headToHead, resolveOpenMatch } from "@/lib/teams";
 import { DraftBoard } from "./DraftBoard";
 import { DraftTable } from "./DraftTable";
@@ -22,8 +22,7 @@ function upsetFacts(record: TrackRecord, pTeam1Map: number): { band: string; und
   const fav = Math.max(pTeam1Map, 1 - pTeam1Map);
   const bin = record.calibration.find((b) => fav >= b.from && (fav < b.to || b.to >= 1));
   if (!bin || bin.maps === 0) return null;
-  const band = bin.to >= 1 ? `${Math.round(bin.from * 100)}% or more` : `${Math.round(bin.from * 100)} to ${Math.round(bin.to * 100)}%`;
-  return { band, underdogWins: bin.maps - bin.favouriteWon, maps: bin.maps };
+  return { band: bandLabel(bin.from, bin.to), underdogWins: bin.maps - bin.favouriteWon, maps: bin.maps };
 }
 
 /** The hero the pool opens on: the first suggestion for the team on the clock. */
@@ -61,41 +60,29 @@ export function PredictView({ data, trackRecordSlot }: { data: PredictData; trac
   const match = open?.match;
   const mapNumber = match?.currentMap?.mapNumber ?? 1;
 
-  const requestPrediction = useCallback(
-    async (nextPair: Pair, nextSteps: DraftStep[]) => {
-      // Only the newest question counts: an older request is stopped, and its answer ignored.
-      inFlight.current?.abort();
-      const controller = new AbortController();
-      inFlight.current = controller;
-      setStatus("loading");
-      const found = resolveOpenMatch(data.matches, nextPair, pinnedId)?.match;
-      const body: PredictRequest = {
-        matchId: found?.id,
-        team1Id: nextPair.a,
-        team2Id: nextPair.b,
-        bestOf: found?.bestOf ?? 3,
-        mapNumber: found?.currentMap?.mapNumber ?? 1,
-        draft: { format: formatOf(nextSteps), steps: nextSteps },
-      };
-      try {
-        const res = await fetch("/api/predict", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify(body),
-          signal: controller.signal,
-        });
-        if (!res.ok) throw new Error(`The site answered ${res.status}`);
-        // The route handler has already checked the answer.
-        const prediction = (await res.json()) as Prediction;
-        if (controller.signal.aborted) return;
-        setAnswer({ prediction, pair: nextPair, steps: nextSteps });
-        setStatus("ready");
-      } catch {
-        if (!controller.signal.aborted) setStatus("error");
-      }
-    },
-    [data.matches, pinnedId],
-  );
+  async function requestPrediction(nextPair: Pair, nextSteps: DraftStep[]) {
+    // Only the newest question counts: an older request is stopped, and its answer ignored.
+    inFlight.current?.abort();
+    const controller = new AbortController();
+    inFlight.current = controller;
+    setStatus("loading");
+    const body: PredictRequest = { team1Id: nextPair.a, team2Id: nextPair.b, draft: { format: formatOf(nextSteps), steps: nextSteps } };
+    try {
+      const res = await fetch("/api/predict", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(body),
+        signal: controller.signal,
+      });
+      if (!res.ok) throw new Error(`The site answered ${res.status}`);
+      const prediction = (await res.json()) as Prediction;
+      if (controller.signal.aborted) return;
+      setAnswer({ prediction, pair: nextPair, steps: nextSteps });
+      setStatus("ready");
+    } catch {
+      if (!controller.signal.aborted) setStatus("error");
+    }
+  }
 
   // What the page shows: the model's view, mirrored when the teams are swapped.
   const flipped = pair.flipped;
@@ -111,9 +98,10 @@ export function PredictView({ data, trackRecordSlot }: { data: PredictData; trac
   const formatScore = match && match.bestOf === bestOf ? viewScore : ([0, 0] as const);
   const seriesP = seriesChanceOf(view, bestOf, formatScore);
   const beforeSeriesP = seriesChanceOf({ ...view, pTeam1Map: view.beforeDraft.pTeam1Map }, bestOf, formatScore);
-  const tooLittle = tooLittleData(view);
-  // The chart shows what the last answer said about these two teams, up to the steps both drafts share.
+  // Just after a change of teams the last answer is still about the old ones: then the page shows none of its numbers.
   const samePair = answer.pair.a === pair.a && answer.pair.b === pair.b;
+  const tooLittle = samePair && tooLittleData(view);
+  // The chart shows what the last answer said, up to the steps both drafts share.
   const shared = samePair ? sharedSteps(answer.steps, steps) : -1;
   const curve = tooLittle ? [] : view.draftCurve.filter((c) => c.step <= shared);
   const done = doneCount(viewSteps);
@@ -140,18 +128,25 @@ export function PredictView({ data, trackRecordSlot }: { data: PredictData; trac
     void requestPrediction(pair, result.steps);
   }
 
+  /** Undo and Reset turn off when there is nothing left to undo. The focus then moves to their panel, not to <body>. */
+  function focusClock() {
+    document.getElementById("clock-h")?.focus();
+  }
+
   function undo() {
     const last = [...steps].reverse().find((s) => s.heroId !== undefined);
     if (!last) return;
     const next = undoLast(steps);
     setSteps(next);
     setAnnouncement(`Step ${last.step} undone.`);
+    if (doneCount(next) === 0) focusClock();
     void requestPrediction(pair, next);
   }
 
   function reset() {
     setSteps(baseSteps);
-    setAnnouncement("Draft reset to the recorded state.");
+    setAnnouncement("Draft reset.");
+    focusClock();
     void requestPrediction(pair, baseSteps);
   }
 
@@ -210,6 +205,7 @@ export function PredictView({ data, trackRecordSlot }: { data: PredictData; trac
         team1={team1}
         team2={team2}
         view={view}
+        isForTheseTeams={samePair}
         seriesP={seriesP}
         beforeSeriesP={beforeSeriesP}
         bestOf={bestOf}

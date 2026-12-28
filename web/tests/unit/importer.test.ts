@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import sampleDataset from "@/data/sample/dlns.json";
-import { ExportSchema, accountId, buildDataset, parseRanks } from "@/lib/importer";
-import { DatasetSchema } from "@/lib/schemas";
+import { modelExport, winModel } from "@/lib/data";
+import { ExportSchema, accountId, buildDataset, checkSameBuild, parseRanks } from "@/lib/importer";
 
 const exportData = ExportSchema.parse({ teams: sampleDataset.teams, players: sampleDataset.players, matches: sampleDataset.matches });
 
@@ -25,15 +25,31 @@ describe("parseRanks", () => {
       { nonsense: true },
     ]);
     expect([...ranks.entries()]).toEqual([[5, { tier: 9, subrank: 4 }]]);
-    expect(parseRanks({ error: "rate limited" }).size).toBe(0);
+  });
+  it("refuses an answer that is not a list", () => {
+    expect(() => parseRanks({ error: "rate limited" })).toThrow(/not a list/);
+  });
+});
+
+describe("checkSameBuild", () => {
+  const [tested, ...otherMaps] = modelExport.maps;
+  it("accepts an export, a model and a track record that belong together", () => {
+    expect(() => checkSameBuild(exportData, winModel, modelExport)).not.toThrow();
+  });
+  it.each([
+    ["a team the model doesn't know", { ...exportData, teams: [...exportData.teams, { ...exportData.teams[0], id: "newcomers" }] }, modelExport, /newcomers/],
+    ["the track record of another model", exportData, { ...modelExport, trackRecord: { ...modelExport.trackRecord, modelVersion: "older" } }, /older/],
+    ["a test map without its chances", exportData, { ...modelExport, maps: otherMaps }, /test maps/],
+    ["chances for a map that was not played", exportData, { ...modelExport, maps: [{ ...tested, mapNumber: 5 }, ...otherMaps] }, /map 5/],
+  ])("refuses %s", (_name, data, exported, message) => {
+    expect(() => checkSameBuild(data, winModel, exported)).toThrow(message);
   });
 });
 
 describe("buildDataset", () => {
   const dataset = buildDataset(exportData, { generatedAt: "2026-12-16T12:00:00.000Z" });
 
-  it("makes a valid dataset from the sample export", () => {
-    expect(DatasetSchema.safeParse(dataset).success).toBe(true);
+  it("doesn't call an import sample data", () => {
     expect(dataset.sample).toBe(false);
   });
 
@@ -52,10 +68,10 @@ describe("buildDataset", () => {
     expect(stats.reduce((sum, s) => sum + s.maps.won, 0)).toBe(stats.reduce((sum, s) => sum + s.maps.lost, 0));
   });
 
-  it("adds ranks from the Deadlock API to players with a Steam64 id", () => {
+  it("adds ranks from the Deadlock API to players with a Steam64 id, and leaves the id out", () => {
     const withSteam = { ...exportData, players: [{ name: "Tester", teamId: "brass-lanterns", steamId: "76561197984628250" }] };
     const ranked = buildDataset(withSteam, { generatedAt: "2026-12-16T12:00:00.000Z", ranks: new Map([[24362522, { tier: 9, subrank: 4 }]]) });
-    expect(ranked.players[0].rank).toEqual({ tier: 9, subrank: 4 });
+    expect(ranked.players).toEqual([{ name: "Tester", teamId: "brass-lanterns", rank: { tier: 9, subrank: 4 } }]);
   });
 
   it("refuses an export that breaks the contract", () => {

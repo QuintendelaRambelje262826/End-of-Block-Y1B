@@ -45,7 +45,7 @@ What that means for Claude in this project:
    the files for the site (`data/site/`).
 2. `import-data` checks those files and copies them to `web/data/`, together with the statistics it works out.
 3. The site calculates every chance itself with `web/lib/win-model.ts`. Angel's service (`service/`) does the same in
-   Python. The site only uses it when `MODEL_URL` is set.
+   Python, for others. The site doesn't ask it anything.
 
 The steps before every Night Shift are in [service/README.md](service/README.md).
 
@@ -58,6 +58,7 @@ The steps before every Night Shift are in [service/README.md](service/README.md)
 * The site shows a chance for an old match only when the model had not seen that match before (`inTestSet`).
 * Liquipedia's data is CC BY-SA 3.0, so the credit in the footer has to stay.
 * Hero portraits and rank badges are Valve's. The site loads them from the Deadlock API. Don't put them in Git.
-* Steam ids and private games stay out of `web/` and out of Git.
+* Steam ids stay out of `web/`. They are in `data/`, because the data part links players with them.
+* Private games stay out of Git: teams see their scrim results as private.
 * The site is a fan project: no Valve or Night Shift logos, and no words from betting such as "odds".
 * Texts on the site and in the READMEs are in plain, short English, without dashes between sentences.

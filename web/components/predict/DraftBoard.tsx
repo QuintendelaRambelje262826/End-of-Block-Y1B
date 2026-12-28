@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import { HeroCard, HeroIcon, TeamBadge, TeamSwatch, teamBar, type Side } from "@/components/marks";
+import { HeroCard, HeroIcon, TeamBadge, TeamSwatch, teamFill } from "@/components/marks";
 import type { Hero } from "@/lib/deadlock-api";
-import { currentStep, type DraftStep } from "@/lib/draft";
+import { currentStep, type DraftStep, type Side } from "@/lib/draft";
 import type { Team } from "@/lib/schemas";
 
 function PickSlot({ step, index, side, hero, isCurrent }: { step: DraftStep; index: number; side: Side; hero?: Hero; isCurrent: boolean }) {
@@ -10,7 +10,7 @@ function PickSlot({ step, index, side, hero, isCurrent }: { step: DraftStep; ind
       {hero ? (
         <>
           <HeroCard hero={hero} sizes="(min-width: 1100px) 80px, (min-width: 640px) 16vw, 33vw" className="rounded-t" />
-          <span aria-hidden="true" className={`-mt-1 h-1 rounded-b ${teamBar(side)}`} />
+          <span aria-hidden="true" className={`-mt-1 h-1 rounded-b ${teamFill(side)}`} />
           <span className="font-semibold">{hero.name}</span>
           <span className="text-muted">Step {step.step}</span>
         </>
@@ -100,7 +100,10 @@ export function DraftBoard(props: {
     <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 board:grid-cols-[minmax(0,1fr)_176px_minmax(0,1fr)]">
       <TeamDraft side={1} team={props.team1} steps={props.steps} current={current} heroesById={props.heroesById} />
       <div className="flex flex-col items-center gap-2.5 rounded bg-raised px-3 pt-4 pb-5 text-center">
-        <h3 className="text-body font-semibold">On the clock</h3>
+        {/* Takes the focus when Undo or Reset turns itself off. */}
+        <h3 id="clock-h" tabIndex={-1} className="text-body font-semibold">
+          On the clock
+        </h3>
         {current && onClock ? (
           <>
             <p className="flex flex-col leading-tight">

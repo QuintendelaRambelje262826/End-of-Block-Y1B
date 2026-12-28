@@ -4,10 +4,10 @@
  */
 import Image from "next/image";
 import type { Hero } from "@/lib/deadlock-api";
+import type { Side } from "@/lib/draft";
 
-export type Side = 1 | 2;
-
-function teamFill(side: Side) {
+/** The team's colour as a background. */
+export function teamFill(side: Side) {
   return side === 1 ? "bg-team-1" : "hatch bg-team-2";
 }
 
@@ -49,10 +49,6 @@ export function TeamCode({ code, size = 44 }: { code: string; size?: 32 | 44 }) 
 /** A small square in the team's colour, for headings and legends. */
 export function TeamSwatch({ side, size = 10 }: { side: Side; size?: 10 | 12 }) {
   return <span aria-hidden="true" className={`${teamFill(side)} inline-block flex-none rounded ${size === 10 ? "size-2.5" : "size-3"}`} />;
-}
-
-export function teamBar(side: Side) {
-  return teamFill(side);
 }
 
 /** A hero's square icon (128px source). Banned heroes are grey and struck through. */

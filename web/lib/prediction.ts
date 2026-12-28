@@ -34,7 +34,6 @@ export function mirrorPrediction(p: Prediction): Prediction {
     pTeam1Map: 1 - p.pTeam1Map,
     rangeTeam1Map: [1 - p.rangeTeam1Map[1], 1 - p.rangeTeam1Map[0]],
     beforeDraft: { pTeam1Map: 1 - p.beforeDraft.pTeam1Map },
-    reasons: p.reasons.map((r) => ({ ...r, points: -r.points })),
     dataCounts: { team1Maps: p.dataCounts.team2Maps, team2Maps: p.dataCounts.team1Maps, meetings: p.dataCounts.meetings },
     draftCurve: p.draftCurve.map((c) => ({ step: c.step, pTeam1Map: 1 - c.pTeam1Map })),
     suggestions: p.suggestions.map((s) => ({ ...s, forTeam: otherSide(s.forTeam) })),
@@ -57,18 +56,18 @@ export function biggestSwing(curve: readonly { step: number; pTeam1Map: number }
 }
 
 /**
- * Reasons seen from the leading team, in whole points, biggest first. The biggest one takes up the rounding, so 50%
- * plus all reasons is exactly the chance on the page.
+ * What the leading team's chance is made of, in whole points, biggest first. Taken from the percentages on the page:
+ * an even 50% plus the ratings is the chance before the draft, and plus the draft it is the chance now.
  */
-export function reasonsForLeader(p: Pick<Prediction, "pTeam1Map" | "reasons">, leader: Side): { label: string; points: number }[] {
-  const [biggest, ...others] = p.reasons
-    .map((r) => ({ label: r.label, points: leader === 1 ? r.points : -r.points }))
+export function reasonsForLeader(p: Pick<Prediction, "pTeam1Map" | "beforeDraft">, leader: Side): { label: string; points: number }[] {
+  const before = percentPair(p.beforeDraft.pTeam1Map)[leader - 1];
+  const now = percentPair(p.pTeam1Map)[leader - 1];
+  return [
+    { label: "Player ratings", points: before - 50 },
+    { label: "Draft so far", points: now - before },
+  ]
+    .filter((r) => r.points !== 0)
     .sort((a, b) => Math.abs(b.points) - Math.abs(a.points));
-  if (!biggest) return [];
-  const rounded = others.map((r) => ({ ...r, points: Math.round(r.points) }));
-  const total = percentPair(p.pTeam1Map)[leader - 1] - 50;
-  const rest = rounded.reduce((left, r) => left - r.points, total);
-  return [{ ...biggest, points: rest }, ...rounded].filter((r) => r.points !== 0);
 }
 
 /**

@@ -4,7 +4,7 @@ import type { Hero, RankedHeroStats, RankInfo } from "@/lib/deadlock-api";
 import type { Player, Prediction, Team, TeamStats, TrackRecord } from "@/lib/schemas";
 import type { MatchLite } from "@/lib/teams";
 
-/** Everything the Predict page needs in the browser, prepared by app/page.tsx on the server. */
+/** Everything the Predict page needs in the browser, prepared by PredictPage.tsx on the server. */
 export type PredictData = {
   teams: Team[];
   teamStats: Record<string, TeamStats>;

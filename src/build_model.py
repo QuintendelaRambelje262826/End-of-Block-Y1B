@@ -1,4 +1,4 @@
-"""Step 6: build the final model and everything the service needs. Run it again before every Night Shift.
+"""Step 6: build the final model, with everything the site and the service need. Run it again before every Night Shift.
 
 The model in one line: the chance that team 1 wins is the Elo formula on
 
@@ -11,7 +11,7 @@ Input:  the files of the earlier steps and the hero wins of hero_stats.py
 Output: data/processed/strengths.csv    for every pro map: the strength of both teams with the players who really play
                                         if the API knows them (strength1, strength2), what our site knew one day
                                         before (site1, site2), and the draft points (draft1, draft2)
-        service/model.json              everything the service needs to answer the site
+        service/model.json              everything the site and the service need to give a chance
 
 Run from the project folder:  uv run python src/build_model.py
 """

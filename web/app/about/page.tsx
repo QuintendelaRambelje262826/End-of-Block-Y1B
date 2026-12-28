@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PageIntro } from "@/components/PageIntro";
 import { dataset, modelExport } from "@/lib/data";
 import { MIN_MAPS_FOR_RATE, formatDay } from "@/lib/format";
+import { TOO_LITTLE_MAPS } from "@/lib/prediction";
 
 export const metadata: Metadata = { title: "About" };
 
@@ -18,7 +19,7 @@ export default function AboutPage() {
       <PageIntro title="About">
         <p>
           A fan-made tool for the Night Shift Hackathon. For any two Deadlock Night Shift (DLNS) teams it shows who is favoured, by how much and why, and how each
-          ban and pick in the draft moves that chance. It also shows how often the model has been right.
+          pick in the draft moves that chance. It also shows how often the model has been right.
         </p>
       </PageIntro>
 
@@ -32,6 +33,10 @@ export default function AboutPage() {
           and worked out the statistics ourselves. Player stats, ranks, hero portraits and ranked win rates come from the{" "}
           <a href="https://deadlock-api.com/">Deadlock API</a>, a community project that is not endorsed by Valve.
         </p>
+        <p>
+          Liquipedia gives the order of each team&apos;s bans and picks, but not which team began. That part of a finished draft is our estimate. It makes no difference
+          to the chance after the whole draft.
+        </p>
         <p className="text-muted">
           Two kinds of numbers are kept apart everywhere: DLNS matches, and public ranked games. DLNS team and hero stats count this season
           {dataset.seasonStart ? `, from ${formatDay(dataset.seasonStart)}` : ""}. A rate is only shown as a percentage once it rests on at least {MIN_MAPS_FOR_RATE} maps.
@@ -44,12 +49,13 @@ export default function AboutPage() {
         </h2>
         <p>
           Every player has a rating that goes up after a win and down after a loss, like an Elo rating in chess. A team is as strong as the average of its three best
-          players, and every picked hero adds or takes away a few points. The difference between the two teams gives the chance to win a map. The model uses the last
-          known line-up of a team, so it notices a transfer once the new players have played.
+          players, and every picked hero adds or takes away a few points. A ban does not change the chance itself, it only takes a hero away. The difference between the
+          two teams gives the chance to win a map. The model uses the last known line-up of a team, so it notices a transfer once the new players have played.
         </p>
         <p>
-          On the {testMaps} newest maps ({testPeriod}), with only what was known the day before, it picked the winner {share(modelCorrect)} of the time. Always picking
-          team 1 was right {share(baselineCorrect)} of the time. See the <Link href="/track-record">track record</Link>.
+          We tested it on {testMaps} maps from {testPeriod}: every map with known picks where both teams had played at least {TOO_LITTLE_MAPS} DLNS maps 24 hours before
+          the match. With only what was known by then, it picked the winner {share(modelCorrect)} of the time. Always picking team 1 was right {share(baselineCorrect)} of the
+          time. See the <Link href="/track-record">track record</Link>.
         </p>
       </section>
 

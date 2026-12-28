@@ -30,7 +30,7 @@ describe("parsePickBanOrder (brief, section 14)", () => {
     expect(steps[12]).toEqual({ step: 13, team: 2, action: "pick" });
     expect(formatOf(steps)).toBe("3-ban");
   });
-  it("accepts spaces and capitals, as SLMN.GG text might have", () => {
+  it("accepts spaces and capitals", () => {
     expect(parsePickBanOrder(" Ban1, PICK2 ,")).toEqual([
       { step: 1, team: 1, action: "ban" },
       { step: 2, team: 2, action: "pick" },

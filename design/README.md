@@ -24,7 +24,7 @@ below is the history of that first design, from 15 to 18 December 2026.
 To see the chosen design properly, download or clone the repo and open `chosen/preview.html` in
 a browser (GitHub only shows its code). It needs an internet connection for the hero art and
 the font. All four options sit side by side on a Claude design canvas, private to Quinten
-(ask him to share it): <https://claude.ai/artifact/2qYJmJ6T7pkqBW8JqqzdpP>.
+(who can share it): <https://claude.ai/artifact/2qYJmJ6T7pkqBW8JqqzdpP>.
 
 **Everything in the design is sample data:** the teams, players, results and win chances
 are made up. Only the hero names, hero art and rank names are real.

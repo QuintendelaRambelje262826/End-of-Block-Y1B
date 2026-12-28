@@ -32,7 +32,7 @@ export function ChanceSummary({ match, team1, team2, prediction }: { match: Matc
   const mapFavourite = m1 >= m2 ? { team: team1, pct: m1 } : { team: team2, pct: m2 };
   const map = match.currentMap;
   const done = map ? doneCount(map.steps) : 0;
-  const draftState = !map ? "" : done === 0 ? "before the draft" : done === map.steps.length ? "after the draft" : `after ${done} of ${map.steps.length} draft steps`;
+  const when = !map ? "" : done === 0 ? "before the draft" : done === map.steps.length ? "after the draft" : `after ${done} of ${map.steps.length} draft steps`;
   return (
     <div className="flex flex-col gap-3">
       <LowDataNote team={fewest.side === 1 ? team1 : team2} maps={fewest.maps} />
@@ -58,7 +58,7 @@ export function ChanceSummary({ match, team1, team2, prediction }: { match: Matc
       <p className="font-semibold">{seriesHeadline(favourite.team.name, favourite.pct)}</p>
       {map ? (
         <p className="text-muted">
-          Map {map.mapNumber}, {draftState}: {team1.name} {m1}%, {team2.name} {m2}%. {mapConfidenceLine(mapFavourite.team.name, mapFavourite.pct)}
+          Map {map.mapNumber}, {when}: {team1.name} {m1}%, {team2.name} {m2}%. {mapConfidenceLine(mapFavourite.team.name, mapFavourite.pct)}
         </p>
       ) : null}
       {predictLink}

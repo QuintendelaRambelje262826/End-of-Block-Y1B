@@ -1,10 +1,10 @@
 import { Fragment } from "react";
 import { LowDataNote, PercentPair, SplitBar } from "@/components/chance";
-import { TeamBadge } from "@/components/marks";
+import { TeamBadge, teamFill } from "@/components/marks";
 import { plural } from "@/lib/format";
-import { TOO_LITTLE_MAPS, fewestMaps, reasonsForLeader } from "@/lib/prediction";
+import { fewestMaps, reasonsForLeader, tooLittleData } from "@/lib/prediction";
 import type { BestOf } from "@/lib/probability";
-import { mapConfidenceLine, percentPair, replayCells, seriesHeadline, toPercent, underdogLine } from "@/lib/probability";
+import { mapConfidenceLine, percentPair, replayCells, seriesHeadline, underdogLine } from "@/lib/probability";
 import type { Prediction, Team } from "@/lib/schemas";
 import type { Status } from "./types";
 
@@ -13,6 +13,8 @@ type Props = {
   team2: Team;
   /** The answer as shown: team 1 is on the left. */
   view: Prediction;
+  /** False while the answer is still about the teams that were chosen before. */
+  isForTheseTeams: boolean;
   seriesP: number;
   beforeSeriesP: number;
   bestOf: BestOf;
@@ -34,7 +36,7 @@ function ReplayStrip({ cells, team1, team2 }: { cells: number; team1: Team; team
       {[0, 5, 10, 15].map((start) => (
         <span key={start} className="flex gap-[3px]">
           {[0, 1, 2, 3, 4].map((i) => (
-            <span key={i} className={`size-3 rounded sm:size-4 ${start + i < cells ? "bg-team-1" : "hatch bg-team-2"}`} />
+            <span key={i} className={`size-3 rounded sm:size-4 ${teamFill(start + i < cells ? 1 : 2)}`} />
           ))}
         </span>
       ))}
@@ -63,7 +65,8 @@ function MapChance({ team1, team2, view, mapNumber }: Pick<Props, "team1" | "tea
   const [m1, m2] = percentPair(view.pTeam1Map);
   const [low, high] = view.rangeTeam1Map;
   // The sentence gives the range from the favourite's side, like the chance in it.
-  const [favourite, percent, from, to] = m1 >= m2 ? [team1, m1, low, high] : [team2, m2, 1 - high, 1 - low];
+  const favourite = m1 >= m2 ? { name: team1.name, percent: m1, i: 0 } : { name: team2.name, percent: m2, i: 1 };
+  const [from, to] = [low, high].map((p) => percentPair(p)[favourite.i]).sort((a, b) => a - b);
   return (
     <div className="flex flex-col gap-2.5 rounded bg-raised p-4">
       <h3 className="text-body font-semibold">Map {mapNumber} win chance</h3>
@@ -72,7 +75,8 @@ function MapChance({ team1, team2, view, mapNumber }: Pick<Props, "team1" | "tea
         <div className="absolute -top-2 bottom-0 border-x-2 border-t-2 border-ink" style={{ left: `${low * 100}%`, width: `${(high - low) * 100}%` }} />
       </SplitBar>
       <p className="text-muted">
-        {mapConfidenceLine(favourite.name, percent)} Likely range {toPercent(from)}% to {toPercent(to)}%.
+        {mapConfidenceLine(favourite.name, favourite.percent)}
+        {from < to ? ` Likely range for ${favourite.name}: ${from}% to ${to}%.` : ""}
       </p>
     </div>
   );
@@ -95,7 +99,7 @@ function Reasons({ team1, team2, view, mapNumber }: Pick<Props, "team1" | "team2
               <span>{label}</span>
               {/* A full bar is 50 points: all the way from an even map to a certain win. */}
               <span className="flex h-2 rounded bg-line" aria-hidden="true">
-                <span className={`rounded ${helpsTeam1 ? "bg-team-1" : "hatch bg-team-2"}`} style={{ width: `${Math.abs(points) * 2}%` }} />
+                <span className={`rounded ${teamFill(helpsTeam1 ? 1 : 2)}`} style={{ width: `${Math.abs(points) * 2}%` }} />
               </span>
               <span className="text-right font-semibold tabular-nums">{points > 0 ? `+${points}` : points}</span>
             </Fragment>
@@ -113,7 +117,7 @@ function Basis({ team1, team2, view, beforeSeriesP }: Pick<Props, "team1" | "tea
     <div className="flex flex-col gap-2.5 rounded bg-raised p-4">
       <h3 className="text-body font-semibold">What it is based on</h3>
       <p>
-        {plural(team1Maps, "DLNS map")} for {team1.name}, {team2Maps} for {team2.name}, {plural(meetings, "meeting")}.
+        The model has seen {plural(team1Maps, "DLNS map")} of {team1.name}, {team2Maps} of {team2.name} and {plural(meetings, "meeting")}, over all seasons.
       </p>
       <p className="text-muted">
         Before the draft: {team1.name} {percentPair(view.beforeDraft.pTeam1Map)[0]}% for the map, {percentPair(beforeSeriesP)[0]}% for the series.
@@ -126,7 +130,7 @@ function Chances(props: Props) {
   const { team1, team2, view, bestOf, upset } = props;
   const fewest = fewestMaps(view);
   const fewestTeam = fewest.side === 1 ? team1 : team2;
-  if (fewest.maps < TOO_LITTLE_MAPS) {
+  if (tooLittleData(view)) {
     return (
       <p className="rounded bg-raised p-4 text-title font-semibold">
         Not enough data to call: {fewestTeam.name} have played {plural(fewest.maps, "DLNS map")}.
@@ -200,7 +204,13 @@ export function WinChanceCard(props: Props) {
           <TeamBadge code={team2.code} side={2} />
         </div>
       </div>
-      {status === "error" ? <LoadError onRetry={props.onRetry} /> : <Chances {...props} />}
+      {status === "error" ? (
+        <LoadError onRetry={props.onRetry} />
+      ) : props.isForTheseTeams ? (
+        <Chances {...props} />
+      ) : (
+        <p className="text-muted">Calculating the win chance for these two teams.</p>
+      )}
     </section>
   );
 }

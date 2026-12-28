@@ -1,6 +1,6 @@
 import { HeroCard, TeamSwatch } from "@/components/marks";
 import type { Hero } from "@/lib/deadlock-api";
-import { toPercent } from "@/lib/probability";
+import { percentPair } from "@/lib/probability";
 import type { Suggestion, Team } from "@/lib/schemas";
 
 type Props = {
@@ -37,7 +37,7 @@ export function Suggestions({ suggestions, team1, team2, heroesById, mapNumber, 
                   const hero = heroesById.get(heroId);
                   if (!hero) return null;
                   // The difference between the two numbers on the page, so they always agree.
-                  const after = toPercent(pTeamMap);
+                  const after = percentPair(pTeamMap)[0];
                   const points = after - now;
                   return (
                     <li key={heroId} className="flex items-center gap-3 rounded bg-raised py-1.5 pr-3 pl-1.5">

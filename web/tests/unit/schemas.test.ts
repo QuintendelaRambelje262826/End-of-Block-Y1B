@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import sampleDataset from "@/data/sample/dlns.json";
 import sampleExport from "@/data/sample/model-export.json";
-import { DatasetSchema, MatchSchema, ModelExportSchema, PredictionSchema, PredictRequestSchema, TrackRecordSchema } from "@/lib/schemas";
+import { DatasetSchema, MatchSchema, ModelExportSchema, PredictRequestSchema, TrackRecordSchema } from "@/lib/schemas";
 
 const clone = <T,>(x: T): T => structuredClone(x);
 
@@ -35,31 +35,15 @@ describe("DatasetSchema rejects a broken dataset (brief, section 14)", () => {
     d.matches[0].maps[0].steps.pop();
     expect(DatasetSchema.safeParse(d).success).toBe(false);
   });
+  it("rejects two matches with the same id", () => {
+    const d = clone(sampleDataset);
+    d.matches[1].id = d.matches[0].id;
+    expect(DatasetSchema.safeParse(d).success).toBe(false);
+  });
   it("rejects a team code that is not 2 to 5 capitals", () => {
     const d = clone(sampleDataset);
     d.teams[0].code = "brass";
     expect(DatasetSchema.safeParse(d).success).toBe(false);
-  });
-});
-
-describe("PredictionSchema", () => {
-  const good = {
-    modelVersion: "test",
-    pTeam1Map: 0.61,
-    rangeTeam1Map: [0.54, 0.68],
-    beforeDraft: { pTeam1Map: 0.58 },
-    reasons: [{ label: "Player ratings", points: 8 }],
-    dataCounts: { team1Maps: 46, team2Maps: 44, meetings: 4 },
-    draftCurve: [{ step: 0, pTeam1Map: 0.58 }],
-    suggestions: [],
-  };
-  it.each([
-    ["a good answer", good, true],
-    ["a percentage instead of a chance", { ...good, pTeam1Map: 61 }, false],
-    ["a range that does not contain the chance", { ...good, rangeTeam1Map: [0.7, 0.8] }, false],
-    ["an answer without its map counts", { ...good, dataCounts: undefined }, false],
-  ])("checks %s", (_name, answer, valid) => {
-    expect(PredictionSchema.safeParse(answer).success).toBe(valid);
   });
 });
 
@@ -73,7 +57,7 @@ describe("TrackRecordSchema", () => {
 
 describe("PredictRequestSchema", () => {
   it("rejects the same team twice", () => {
-    const req = { team1Id: "a", team2Id: "a", bestOf: 3, mapNumber: 1, draft: { format: "3-ban", steps: [] } };
+    const req = { team1Id: "a", team2Id: "a", draft: { format: "3-ban", steps: [] } };
     expect(PredictRequestSchema.safeParse(req).success).toBe(false);
   });
 });
@@ -96,6 +80,15 @@ describe("MatchSchema", () => {
   it("refuses a score where both teams reached the maps needed", () => {
     expect(MatchSchema.safeParse({ ...match, score: [2, 2] }).success).toBe(false);
     expect(MatchSchema.safeParse({ ...match, score: [2, 1] }).success).toBe(true);
+  });
+  it("refuses more maps won by a team than its score", () => {
+    const finished = sampleDataset.matches.find((m) => m.id === "sample-shift-63")!;
+    expect(finished.score).toEqual([2, 1]);
+    expect(MatchSchema.safeParse({ ...finished, score: [1, 2] }).success).toBe(false);
+    // Without a score the match would count as one that still has to start.
+    expect(MatchSchema.safeParse({ ...finished, score: undefined }).success).toBe(false);
+    // Fewer is fine: a map can be missing from the data.
+    expect(MatchSchema.safeParse({ ...finished, maps: finished.maps.slice(0, 1) }).success).toBe(true);
   });
   it("refuses two maps with the same number, or a map the format does not have", () => {
     const finished = sampleDataset.matches.find((m) => m.id === "sample-shift-63")!;

@@ -1,12 +1,11 @@
 import type { Hero } from "@/lib/deadlock-api";
 import { doneCount, type DraftStep } from "@/lib/draft";
+import { capitalise } from "@/lib/format";
 import { biggestSwing } from "@/lib/prediction";
 import { percentPair, pointsChange } from "@/lib/probability";
 import type { Team } from "@/lib/schemas";
 
 type Point = { step: number; pTeam1Map: number };
-
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** The swing chart and step strip as a table: the same data for screen readers and for reading closely. */
 export function DraftTable({ curve, steps, team1, team2, heroesById, mapNumber }: { curve: Point[]; steps: DraftStep[]; team1: Team; team2: Team; heroesById: Map<number, Hero>; mapNumber: number }) {
@@ -64,7 +63,7 @@ export function DraftTable({ curve, steps, team1, team2, heroesById, mapNumber }
                     {s.step}
                   </th>
                   <td>{(s.team === 1 ? team1 : team2).code}</td>
-                  <td>{cap(s.action)}</td>
+                  <td>{capitalise(s.action)}</td>
                   <td>{hero ? hero.name : s.step === done + 1 ? "On the clock" : "To come"}</td>
                   <td className="text-right">{after !== undefined ? `${after}%` : ""}</td>
                   <td className="text-right">

@@ -4,6 +4,7 @@ import { swapSides, undoLast, type DraftStep } from "@/lib/draft";
 import { biggestSwing, mapVerdict, mirrorPrediction, reasonsForLeader, seriesChanceOf, sharedSteps, tooLittleData } from "@/lib/prediction";
 import { percentPair } from "@/lib/probability";
 import { upcomingMatch } from "@/lib/teams";
+import type { Prediction } from "@/lib/schemas";
 import { predictWith } from "@/lib/win-model";
 
 /** The sample's semifinal: Brass Lanterns against Velvet Syndicate, 12 of 18 steps drafted. */
@@ -20,9 +21,15 @@ describe("the chance for a draft", () => {
   });
   it("mirrors exactly when the teams are swapped", () => {
     const swapped = predictWith(winModel, { team1Id: team2Id, team2Id: team1Id, draft: { format: "3-ban", steps: swapSides(currentMap!.steps) } });
-    const mirrored = mirrorPrediction(swapped);
-    expect(mirrored.pTeam1Map).toBeCloseTo(now.pTeam1Map, 10);
-    expect(mirrored).toMatchObject({ dataCounts: now.dataCounts, reasons: now.reasons });
+    // 1 - 0.4 is not exactly 0.6 for a computer, and the model lists the picks of team 1 first.
+    const comparable = (p: Prediction): unknown =>
+      JSON.parse(
+        JSON.stringify({ ...p, suggestions: p.suggestions.toSorted((a, b) => a.forTeam - b.forTeam) }, (_key, value: unknown) =>
+          typeof value === "number" ? Number(value.toFixed(8)) : value,
+        ),
+      );
+    expect(now.suggestions).not.toEqual([]);
+    expect(comparable(mirrorPrediction(swapped))).toEqual(comparable(now));
     expect(mirrorPrediction({ ...now, dataCounts: { team1Maps: 46, team2Maps: 44, meetings: 4 } }).dataCounts).toEqual({ team1Maps: 44, team2Maps: 46, meetings: 4 });
   });
   it("gives the series chance: this map with its draft, later maps without one", () => {
@@ -32,20 +39,25 @@ describe("the chance for a draft", () => {
 });
 
 describe("reasonsForLeader", () => {
-  it("adds up to the chance on the page, from either side", () => {
-    for (const leader of [1, 2] as const) {
-      const points = reasonsForLeader(now, leader).reduce((sum, r) => sum + r.points, 0);
-      expect(50 + points).toBe(percentPair(now.pTeam1Map)[leader - 1]);
+  const reasons = (before: number, after: number, leader: 1 | 2) => reasonsForLeader({ beforeDraft: { pTeam1Map: before }, pTeam1Map: after }, leader);
+
+  it("adds up to the chances on the page, before the draft and now, from either side", () => {
+    for (const [before, after] of [[now.beforeDraft.pTeam1Map, now.pTeam1Map], [0.8645, 0.8871], [0.4951, 0.3049]]) {
+      for (const leader of [1, 2] as const) {
+        const points = new Map(reasons(before, after, leader).map((r) => [r.label, r.points]));
+        const ratings = points.get("Player ratings") ?? 0;
+        expect(50 + ratings).toBe(percentPair(before)[leader - 1]);
+        expect(50 + ratings + (points.get("Draft so far") ?? 0)).toBe(percentPair(after)[leader - 1]);
+      }
     }
   });
-  it("lets the biggest reason take up the rounding, and leaves out reasons of 0 points", () => {
-    const reasons = [
-      { label: "Player ratings", points: 36.3 },
-      { label: "Draft so far", points: 2.4 },
-    ];
-    expect(reasonsForLeader({ pTeam1Map: 0.887, reasons }, 1).map((r) => r.points)).toEqual([37, 2]);
-    expect(reasonsForLeader({ pTeam1Map: 0.86, reasons: [reasons[0], { label: "Draft so far", points: 0 }] }, 1).map((r) => r.label)).toEqual(["Player ratings"]);
-    expect(reasonsForLeader({ pTeam1Map: 0.5, reasons: [] }, 1)).toEqual([]);
+  it("puts the biggest first, and leaves out what adds nothing", () => {
+    expect(reasons(0.52, 0.61, 1)).toEqual([
+      { label: "Draft so far", points: 9 },
+      { label: "Player ratings", points: 2 },
+    ]);
+    expect(reasons(0.86, 0.86, 1).map((r) => r.label)).toEqual(["Player ratings"]);
+    expect(reasons(0.5, 0.5, 1)).toEqual([]);
   });
 });
 

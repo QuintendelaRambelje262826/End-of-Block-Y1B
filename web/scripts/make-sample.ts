@@ -12,6 +12,7 @@
 import heroesFile from "../data/heroes.fallback.json";
 import { DEFAULT_ORDERS, parsePickBanOrder, type DraftFormat, type DraftStep } from "../lib/draft";
 import { ExportSchema, buildDataset } from "../lib/importer";
+import { mapsToWin } from "../lib/probability";
 import { ModelExportSchema, type Match, type ModelExport, type Player, type Team } from "../lib/schemas";
 import { headToHead, lite } from "../lib/teams";
 import { WinModelSchema } from "../lib/win-model";
@@ -175,7 +176,7 @@ function fixedWinners(score: [number, number]): (1 | 2)[] {
 
 function playMatch(args: { id: string; shift: number; division: "EU" | "NA"; team1: Spec; team2: Spec; bestOf: 1 | 3; round: string; winners?: (1 | 2)[] }): Match {
   const format: DraftFormat = args.shift >= 60 ? "3-ban" : "2-ban";
-  const need = (args.bestOf + 1) / 2;
+  const need = mapsToWin(args.bestOf);
   const maps: Match["maps"] = [];
   const score: [number, number] = [0, 0];
   for (let mapNumber = 1; score[0] < need && score[1] < need; mapNumber++) {

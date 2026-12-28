@@ -2,6 +2,8 @@
  * Team helpers that work on plain data, so both the server and the browser can use them. Pure, unit tested.
  */
 import { emptyDraft } from "./draft";
+import { capitalise } from "./format";
+import { mapsToWin } from "./probability";
 import type { MapResult, Match, Player, Rank } from "./schemas";
 
 /** The compact match the Predict page receives: no drafts for finished matches. */
@@ -11,7 +13,7 @@ export type MatchLite = Omit<Match, "maps"> & {
 };
 
 export function isFinished(m: Pick<Match, "bestOf" | "score">): boolean {
-  const need = (m.bestOf + 1) / 2;
+  const need = mapsToWin(m.bestOf);
   return Boolean(m.score && (m.score[0] >= need || m.score[1] >= need));
 }
 
@@ -125,7 +127,5 @@ export function averageRank(players: readonly Pick<Player, "rank">[]): Rank | un
 
 /** "Win, win, loss, win, win" for screen readers. */
 export function formLabel(form: readonly ("W" | "L")[]): string {
-  const words = form.map((f) => (f === "W" ? "win" : "loss"));
-  const text = words.join(", ");
-  return text.charAt(0).toUpperCase() + text.slice(1);
+  return capitalise(form.map((f) => (f === "W" ? "win" : "loss")).join(", "));
 }

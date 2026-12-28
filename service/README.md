@@ -23,12 +23,7 @@ From the project folder:
 uv run uvicorn main:app --app-dir service
 ```
 
-Then open http://localhost:8000/docs. To let the site ask this service first, make the file `web/.env.local` with this
-line, and start the site again:
-
-```
-MODEL_URL=http://localhost:8000
-```
+Then open http://localhost:8000/docs.
 
 ## Put it online with Vercel (optional)
 
@@ -36,8 +31,6 @@ MODEL_URL=http://localhost:8000
 2. Make a **new** Vercel project from this repository. The site has its own project.
 3. Set **Root Directory** to `service`. Vercel finds FastAPI by itself (it looks for `app` in `main.py`).
 4. Deploy, and open the address with `/teams` behind it to check that it works.
-5. Do you want the site to use it? In the Vercel project of the **site**, add the environment variable `MODEL_URL` with the
-   address of this service, and deploy the site again.
 
 The service has no passwords or keys.
 
@@ -104,9 +97,8 @@ Commit and push the changed files. Vercel then puts the new model and the new si
 * **Team ids.** The id is the name in small letters with a `-` for everything that is not a letter or a number: `Virtus.pro`
   is `virtus-pro`. The site uses the same ids, see `GET /teams`. A team we don't know gets 0 maps, and then the site shows
   "Not enough data to call".
-* **Is the service off?** Then the site uses its own copy of the model.
 * **Does the site say "Sample data" at the top?** Then it was built with `DATASET=sample`, for the browser tests.
-* **Line-ups.** The site only sends teams, so the model uses the last known players of a team. After a transfer the chance is
+* **Line-ups.** A question only has teams, so the model uses the last known players of a team. After a transfer the chance is
   only right again when the new players have played a map and the model has been built again. The site shows the same players,
   so a stand-in or a coach who played the last map is one of them.
 * **The order of a draft.** Liquipedia has the picks of a team in the right order, but not which team began. With two bans

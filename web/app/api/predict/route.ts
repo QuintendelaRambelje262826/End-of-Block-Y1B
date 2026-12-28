@@ -20,5 +20,5 @@ export async function POST(request: Request) {
   }
   const parsed = PredictRequestSchema.safeParse(body);
   if (!parsed.success) return refuse(400, parsed.error.issues.slice(0, 3).map((issue) => issue.message));
-  return Response.json(await predict(parsed.data), { headers: { "cache-control": "no-store" } });
+  return Response.json(predict(parsed.data), { headers: { "cache-control": "no-store" } });
 }

@@ -7,7 +7,7 @@ export function SampleNotice() {
   return (
     <p className="flex flex-wrap items-center gap-2 text-muted">
       <span className="rounded bg-line px-2 py-0.5 text-meta font-semibold text-ink">Sample data</span>
-      The teams, matches and model numbers are fictional until the real DLNS data and model results arrive.
+      The teams, matches and model numbers on this site are made up, for testing.
     </p>
   );
 }

@@ -24,13 +24,15 @@ test("GET /api/matches with and without a status", async ({ request }) => {
 });
 
 test("POST /api/predict answers any two teams, and refuses a broken question", async ({ request }) => {
-  const question = { team1Id: "brass-lanterns", team2Id: "velvet-syndicate", bestOf: 3, mapNumber: 1, draft: { format: "3-ban", steps: [] } };
+  const question = { team1Id: "brass-lanterns", team2Id: "velvet-syndicate", draft: { format: "3-ban", steps: [] } };
   const answer = await request.post("/api/predict", { data: question });
   expect(answer.status()).toBe(200);
   expect((await answer.json()).pTeam1Map).toBeCloseTo(0.5785, 4);
   // A team the model doesn't know has no maps, so the page says there is not enough data.
-  const unknown = await request.post("/api/predict", { data: { ...question, team2Id: "someone-else" } });
-  expect((await unknown.json()).dataCounts.team2Maps).toBe(0);
+  for (const team2Id of ["someone-else", "constructor"]) {
+    const unknown = await request.post("/api/predict", { data: { ...question, team2Id } });
+    expect((await unknown.json()).dataCounts.team2Maps).toBe(0);
+  }
 
   const tooManySteps = Array.from({ length: 19 }, (_, i) => ({ step: 1 + (i % 18), team: 1, action: "ban" }));
   for (const [data, status] of [
