@@ -2,17 +2,21 @@
  * The answers of the read-only API routes (build brief, section 5): teams, one team, matches, one match.
  * Pure functions over the dataset, so the routes stay thin and these stay tested.
  */
+import type { Hero } from "./deadlock-api";
 import type { Dataset, Match, ModelExport, Player, Rank, Team, TeamStats } from "./schemas";
-import { averageRank, currentMapOf, headToHead, isFinished, upcomingMatch, type HeadToHead, type MatchLite } from "./teams";
+import { averageRank, headToHead, isFinished, lite, liteWithCurrentMap, upcomingMatch, type HeadToHead, type MatchLite } from "./teams";
 
 export type TeamSummary = Team & { stats: TeamStats | null };
 export type TeamDetail = TeamSummary & { roster: Player[]; averageRank: Rank | null; recentMatches: MatchLite[] };
 export type MatchStatus = "upcoming" | "finished";
 export type MatchDetail = { match: Match; headToHead: HeadToHead };
 
-/** A match without its drafts, as in lib/teams.ts. */
-export function lite(m: Match): MatchLite {
-  return { id: m.id, start: m.start, division: m.division, shift: m.shift, round: m.round, bestOf: m.bestOf, team1Id: m.team1Id, team2Id: m.team2Id, score: m.score, slmnUrl: m.slmnUrl };
+/** Adds the hero to every entry. Heroes that the Deadlock API doesn't list are left out. */
+export function withHeroes<T extends { heroId: number }>(entries: readonly T[], heroesById: ReadonlyMap<number, Hero>): (T & { hero: Hero })[] {
+  return entries.flatMap((entry) => {
+    const hero = heroesById.get(entry.heroId);
+    return hero ? [{ ...entry, hero }] : [];
+  });
 }
 
 /** True when a team has at least one decided DLNS map: only then do its rating and rank mean anything. */
@@ -61,45 +65,71 @@ export function getMatch(data: Dataset, id: string): MatchDetail | undefined {
   return { match, headToHead: headToHead(before, match.team1Id, match.team2Id) };
 }
 
-/** `divisionRank` is null for a team without a decided map; `ranked` counts the teams that have one. */
-export type DivisionTable = { division: string; ranked: number; teams: (TeamSummary & { divisionRank: number | null })[] };
+/** The teams of one division that played a decided map this season, best first, and the ones that did not. */
+export type DivisionTable = { division: string; teams: (TeamSummary & { stats: TeamStats })[]; inactive: Team[] };
 
-/**
- * Teams by division, highest rating first, with the rank within their division (equal ratings share a rank, as
- * in lib/derive.ts). Divisions never play each other, so a rating only compares teams of the same division.
- */
+/** Teams by division. Each division plays its own Shifts, so a rating only compares teams of the same division. */
 export function divisionTables(data: Dataset): DivisionTable[] {
-  const divisions = [...new Set(data.teams.map((t) => t.division))];
-  return divisions.map((division) => {
-    const teams = listTeams(data)
-      .filter((t) => t.division === division)
-      .map((t) => ({ ...t, divisionRank: hasMaps(t.stats) ? t.stats.ratingRank : null }));
-    return { division, ranked: teams.filter((t) => t.divisionRank !== null).length, teams };
+  const teams = listTeams(data);
+  return [...new Set(data.teams.map((t) => t.division))].map((division) => {
+    const members = teams.filter((t) => t.division === division);
+    return {
+      division,
+      teams: members.flatMap((t) => (hasMaps(t.stats) ? [{ ...t, stats: t.stats }] : [])),
+      inactive: members.filter((t) => !hasMaps(t.stats)),
+    };
   });
 }
 
 /** One finished match of a team, seen from that team. */
-export type SeasonStop = { id: string; start: string; shift: string; round: string; opponentId: string; won: boolean; mapsFor: number; mapsAgainst: number };
+export type TeamResult = { id: string; shift: string; round: string; opponentId: string; mapsFor: number; mapsAgainst: number };
 
-/** A team's finished matches since the season start, oldest first: its season as one line. */
-export function teamSeason(data: Dataset, id: string): SeasonStop[] {
-  return data.matches
-    .filter((m) => (m.team1Id === id || m.team2Id === id) && isFinished(m) && m.score && (!data.seasonStart || m.start >= data.seasonStart))
-    .sort((a, b) => a.start.localeCompare(b.start))
-    .map((m) => {
-      const isTeam1 = m.team1Id === id;
-      const mapsFor = isTeam1 ? m.score![0] : m.score![1];
-      const mapsAgainst = isTeam1 ? m.score![1] : m.score![0];
-      return { id: m.id, start: m.start, shift: m.shift, round: m.round, opponentId: isTeam1 ? m.team2Id : m.team1Id, won: mapsFor > mapsAgainst, mapsFor, mapsAgainst };
-    });
+function resultFor(teamId: string, m: Match): TeamResult {
+  const [maps1, maps2] = m.score ?? [0, 0];
+  const isTeam1 = m.team1Id === teamId;
+  return {
+    id: m.id,
+    shift: m.shift,
+    round: m.round,
+    opponentId: isTeam1 ? m.team2Id : m.team1Id,
+    mapsFor: isTeam1 ? maps1 : maps2,
+    mapsAgainst: isTeam1 ? maps2 : maps1,
+  };
+}
+
+/** Splits matches at the season start, so every page counts the same season as the stats do. */
+function bySeason<T extends Pick<Match, "start">>(data: Dataset, matches: T[]): { season: T[]; earlier: T[] } {
+  const start = data.seasonStart ?? "";
+  return { season: matches.filter((m) => m.start >= start), earlier: matches.filter((m) => m.start < start) };
+}
+
+/** A team's finished matches, oldest first: this season, and before it. */
+export function teamResults(data: Dataset, id: string): { season: TeamResult[]; earlier: TeamResult[] } {
+  const played = data.matches.filter((m) => (m.team1Id === id || m.team2Id === id) && isFinished(m)).sort((a, b) => a.start.localeCompare(b.start));
+  const { season, earlier } = bySeason(data, played);
+  return { season: season.map((m) => resultFor(id, m)), earlier: earlier.map((m) => resultFor(id, m)) };
+}
+
+/** The matches of one Shift (one evening of a division, or of all of them), with the start of its first match. */
+export type ShiftResults = { shift: string; start: string; matches: MatchLite[] };
+
+/** Finished matches by Shift, newest first: this season, and before it. */
+export function resultsByShift(data: Dataset): { season: ShiftResults[]; earlier: ShiftResults[] } {
+  const shifts = new Map<string, ShiftResults>();
+  // Newest first, so the last match added to a Shift is its first match.
+  for (const m of listMatches(data, "finished")) {
+    const group = shifts.get(m.shift) ?? { shift: m.shift, start: m.start, matches: [] };
+    group.matches.push(m);
+    group.start = m.start;
+    shifts.set(m.shift, group);
+  }
+  return bySeason(data, [...shifts.values()]);
 }
 
 /** A team's next unfinished match, with the map being drafted, or undefined. */
 export function nextMatchOf(data: Dataset, id: string): MatchLite | undefined {
   const next = upcomingMatch(data.matches.filter((m) => m.team1Id === id || m.team2Id === id));
-  if (!next) return undefined;
-  const current = currentMapOf(next);
-  return current ? { ...lite(next), currentMap: current } : lite(next);
+  return next && liteWithCurrentMap(next);
 }
 
 /** The model's chance for team 1 of a finished map, before the draft and after the `covered` steps it saw. */

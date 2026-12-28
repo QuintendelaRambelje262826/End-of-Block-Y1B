@@ -19,8 +19,9 @@ export function formatDay(iso: string, timeZone = DLNS_TIME_ZONE): string {
   return `${v.day} ${v.month} ${v.year}`;
 }
 
-/** "Thu 18 Dec 2026, 21:00 CET" */
+/** "Thu 18 Dec 2026, 21:00 CET". Some old matches only have a date, stored as midnight UTC: those get no time. */
 export function formatMatchTime(iso: string, timeZone = DLNS_TIME_ZONE): string {
+  if (new Date(iso).getTime() % 86_400_000 === 0) return formatDay(iso, "UTC");
   const v = parts(iso, timeZone, {
     weekday: "short",
     day: "numeric",
@@ -59,16 +60,22 @@ export function possessive(name: string): string {
   return name.endsWith("s") ? `${name}'` : `${name}'s`;
 }
 
-/**
- * A rate as a whole percentage, "46%", or null below `minimum` maps (build brief, section 9). A rate that is not
- * zero never shows as "0%": one map in 223 is "<1%".
- */
-export function ratePercent(part: number, whole: number, minimum = 5): string | null {
-  if (whole < minimum || whole === 0) return null;
+/** With fewer maps than this, the site shows counts and no percentage. */
+export const MIN_MAPS_FOR_RATE = 5;
+
+/** A rate as a whole percentage, "46%", or null with too few maps. One map in 223 is "<1%", never "0%". */
+export function ratePercent(part: number, whole: number): string | null {
+  if (whole < MIN_MAPS_FOR_RATE) return null;
   const pct = (part / whole) * 100;
   if (part > 0 && Math.round(pct) === 0) return "<1%";
   if (part < whole && Math.round(pct) === 100) return ">99%";
   return `${Math.round(pct)}%`;
+}
+
+/** "11 maps, won 7 (64%)" */
+export function mapsWon(maps: number, won: number): string {
+  const rate = ratePercent(won, maps);
+  return `${plural(maps, "map")}, won ${won}${rate ? ` (${rate})` : ""}`;
 }
 
 const PLURAL_ROLE: Record<Role, string> = { brawler: "brawlers", marksman: "marksmen", mystic: "mystics", healer: "healers", assassin: "assassins" };

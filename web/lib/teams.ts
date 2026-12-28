@@ -1,11 +1,11 @@
 /**
  * Team helpers that work on plain data, so both the server and the browser can use them. Pure, unit tested.
  */
-import { DEFAULT_ORDERS, parsePickBanOrder } from "./draft";
+import { emptyDraft } from "./draft";
 import type { MapResult, Match, Player, Rank } from "./schemas";
 
 /** The compact match the Predict page receives: no drafts for finished matches. */
-export type MatchLite = Pick<Match, "id" | "start" | "division" | "shift" | "round" | "bestOf" | "team1Id" | "team2Id" | "score" | "slmnUrl"> & {
+export type MatchLite = Omit<Match, "maps"> & {
   /** The map being played or drafted now, for unfinished matches. */
   currentMap?: Pick<MapResult, "mapNumber" | "format" | "steps">;
 };
@@ -25,11 +25,22 @@ export function currentMapOf(m: Pick<Match, "bestOf" | "score" | "maps">): Match
   const maps = [...m.maps].sort((a, b) => a.mapNumber - b.mapNumber);
   const open = maps.find((map) => map.winner === undefined);
   if (open) {
-    return { mapNumber: open.mapNumber, format: open.format, steps: open.steps.length > 0 ? open.steps : parsePickBanOrder(DEFAULT_ORDERS[open.format]) };
+    return { mapNumber: open.mapNumber, format: open.format, steps: open.steps.length > 0 ? open.steps : emptyDraft(open.format) };
   }
   const format = maps[maps.length - 1]?.format ?? "3-ban";
   const played = Math.max(maps.length, m.score ? m.score[0] + m.score[1] : 0);
-  return { mapNumber: played + 1, format, steps: parsePickBanOrder(DEFAULT_ORDERS[format]) };
+  return { mapNumber: played + 1, format, steps: emptyDraft(format) };
+}
+
+/** A match without the drafts of its maps. */
+export function lite({ maps, ...match }: Match): MatchLite {
+  return match;
+}
+
+/** The same, with the map being played or drafted now. */
+export function liteWithCurrentMap(m: Match): MatchLite {
+  const currentMap = currentMapOf(m);
+  return currentMap ? { ...lite(m), currentMap } : lite(m);
 }
 
 /** The next match to show: the earliest one that is not finished. */

@@ -64,6 +64,10 @@ describe("seriesChanceWithCurrentMap", () => {
 });
 
 describe("whole percentages", () => {
+  it("are the same seen from either team, for every chance with three decimals", () => {
+    for (let i = 0; i <= 1000; i++) expect(percentPair(i / 1000)).toEqual(percentPair(1 - i / 1000).reverse());
+    expect(percentPair(0.875)).toEqual([88, 12]);
+  });
   it("rounds and clamps to 1..99", () => {
     expect(toPercent(0.611)).toBe(61);
     expect(toPercent(0)).toBe(1);

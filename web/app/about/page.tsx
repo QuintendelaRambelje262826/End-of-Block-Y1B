@@ -1,20 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageIntro } from "@/components/PageIntro";
+import { dataset, modelExport } from "@/lib/data";
+import { MIN_MAPS_FOR_RATE, formatDay } from "@/lib/format";
 
 export const metadata: Metadata = { title: "About" };
 
 const h2 = "text-title font-semibold";
 const section = "section-x-sm flex flex-col gap-3 rounded bg-surface py-6";
 
-/** Method, sources and the full disclaimer (build brief, sections 2 and 13). */
+/** Method, sources and the disclaimer. */
 export default function AboutPage() {
+  const { testMaps, testPeriod, modelCorrect, baselineCorrect } = modelExport.trackRecord;
+  const share = (right: number) => `${Math.round((right / testMaps) * 100)}%`;
   return (
     <>
       <PageIntro title="About">
         <p>
-          A fan-made tool for the DLNS hackathon. For each Deadlock Night Shift match it shows which team is favoured, by how much and why, and how each ban
-          and pick in the draft moves that chance. It also shows, honestly, how often the model has been right.
+          A fan-made tool for the Night Shift Hackathon. For any two Deadlock Night Shift (DLNS) teams it shows who is favoured, by how much and why, and how each
+          ban and pick in the draft moves that chance. It also shows how often the model has been right.
         </p>
       </PageIntro>
 
@@ -23,13 +27,14 @@ export default function AboutPage() {
           The data
         </h2>
         <p>
-          DLNS teams, matches, drafts and results come from SLMN.GG (<a href="https://dlns.slmn.gg/">dlns.slmn.gg</a>). Hero names, portraits, rank badges and
-          ranked win rates come from the Deadlock API (<a href="https://deadlock-api.com/">deadlock-api.com</a>), a community project that is not endorsed by
-          Valve.
+          Teams, matches, drafts and results come from <a href="https://liquipedia.net/deadlock/">Liquipedia</a>, under{" "}
+          <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. We corrected mistakes that we could check against the game&apos;s own records,
+          and worked out the statistics ourselves. Player stats, ranks, hero portraits and ranked win rates come from the{" "}
+          <a href="https://deadlock-api.com/">Deadlock API</a>, a community project that is not endorsed by Valve.
         </p>
         <p className="text-muted">
-          Two scopes are kept apart everywhere: &quot;DLNS only&quot; for tournament numbers, and &quot;Ranked games, Phantom and up (Deadlock API)&quot; for
-          public matchmaking. A rate is only shown as a percentage once it rests on at least 5 maps.
+          Two kinds of numbers are kept apart everywhere: DLNS matches, and public ranked games. DLNS team and hero stats count this season
+          {dataset.seasonStart ? `, from ${formatDay(dataset.seasonStart)}` : ""}. A rate is only shown as a percentage once it rests on at least {MIN_MAPS_FOR_RATE} maps.
         </p>
       </section>
 
@@ -38,9 +43,13 @@ export default function AboutPage() {
           The model
         </h2>
         <p>
-          A teammate builds the model. It estimates each team&apos;s chance to win a map from the teams&apos; DLNS results and the draft. It is tested on the
-          newest maps, which it never saw while learning, and compared with the simplest rule: team 1 always wins, which is right on 64% of DLNS maps. See the{" "}
-          <Link href="/track-record">track record</Link>.
+          Every player has a rating that goes up after a win and down after a loss, like an Elo rating in chess. A team is as strong as the average of its three best
+          players, and every picked hero adds or takes away a few points. The difference between the two teams gives the chance to win a map. The model uses the last
+          known line-up of a team, so it notices a transfer once the new players have played.
+        </p>
+        <p>
+          On the {testMaps} newest maps ({testPeriod}), with only what was known the day before, it picked the winner {share(modelCorrect)} of the time. Always picking
+          team 1 was right {share(baselineCorrect)} of the time. See the <Link href="/track-record">track record</Link>.
         </p>
       </section>
 
@@ -58,6 +67,10 @@ export default function AboutPage() {
             Words always sit beside a number: a coin flip is 50 to 55%, a slight edge 56 to 65%, favoured 66 to 80%, and a strong favourite above 80%.
           </li>
           <li>&quot;2 times in 3&quot; rounds the chance to the nearest simple fraction, and the underdog&apos;s chance is always given too.</li>
+          <li>
+            The likely range of a win chance comes from calculating the ratings 200 times again, each time as if other match days had been played. In 8 out of 10 of
+            those times the chance is inside the range.
+          </li>
           <li>
             Likely ranges on the track record are 95% intervals (the Wilson score interval). When two ranges overlap, the difference between them may be luck.
           </li>
@@ -93,11 +106,10 @@ export default function AboutPage() {
           Disclaimer
         </h2>
         <p>
-          Fan project for the DLNS hackathon. Not affiliated with Valve or SLMN.GG. Deadlock is a trademark of Valve Corporation. Hero art and rank badges are by
-          Valve, shown through the Deadlock API.
+          Fan project for the Night Shift Hackathon. Not affiliated with Valve, Deadlock Night Shift or Liquipedia. Deadlock is a trademark of Valve Corporation. Hero
+          art and rank badges are by Valve, shown through the Deadlock API.
         </p>
-        <p>Win chances are statistical estimates, not betting advice. The site shows no odds and links to no betting sites.</p>
-        <p className="text-muted">&quot;DLNS Predictor&quot; is a working name until the DLNS organisers agree to it.</p>
+        <p>Win chances are statistical estimates, not betting advice.</p>
       </section>
     </>
   );

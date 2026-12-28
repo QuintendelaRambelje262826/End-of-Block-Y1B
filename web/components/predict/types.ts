@@ -18,15 +18,14 @@ export type PredictData = {
   initial: {
     /** The match the page was opened for (/predict/[id], or the next match on /); it stays chosen until the teams change. */
     matchId?: string;
-    /** a and b are team 1 and team 2 as the model sees them; `flipped` shows them the other way round. */
     pair: Pair;
     steps: DraftStep[];
     bestOf: BestOf;
-    prediction: Prediction | null;
-    error: PredictError | null;
+    prediction: Prediction;
   };
 };
 
+/** a and b are team 1 and team 2 as the model sees them; `flipped` shows them the other way round. */
 export type Pair = { a: string; b: string; flipped: boolean };
+/** "error": the last request failed, so the win chance on screen may not fit the draft any more. */
 export type Status = "ready" | "loading" | "error";
-export type PredictError = "unavailable" | "not_covered" | "no_pair" | "network";

@@ -1,15 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
+import { HeroFilters, matchesFilters, type RoleFilter } from "@/components/HeroFilters";
+import { HeroIcon } from "@/components/marks";
 import type { Hero } from "@/lib/deadlock-api";
-import { formatCount, noHeroesText, ratePercent } from "@/lib/format";
+import { MIN_MAPS_FOR_RATE, capitalise, formatCount, noHeroesText, plural, ratePercent } from "@/lib/format";
 import { toPercent } from "@/lib/probability";
-import type { Role } from "@/lib/schemas";
-
-const ROLES: readonly Role[] = ["brawler", "marksman", "mystic", "healer", "assassin"];
-/** A rate needs at least this many maps before it is shown as a percentage (build brief, section 9). */
-const MIN_MAPS = 5;
 
 export type HeroRow = {
   hero: Hero;
@@ -21,181 +17,126 @@ export type HeroRow = {
   ranked: { wins: number; matches: number } | null;
 };
 
-export type SortKey = "name" | "role" | "picks" | "winRate" | "bans" | "ranked";
+const COLUMNS = {
+  name: { label: "Hero", caption: "name", align: "left" },
+  role: { label: "Role", caption: "role", align: "left" },
+  picks: { label: "DLNS picked", caption: "DLNS picks", align: "right" },
+  winRate: { label: "DLNS won", caption: "DLNS win rate", align: "right" },
+  bans: { label: "DLNS banned", caption: "DLNS bans", align: "right" },
+  ranked: { label: "Ranked win rate", caption: "ranked win rate", align: "right" },
+} as const;
+
+export type SortKey = keyof typeof COLUMNS;
 export type Sort = { key: SortKey; descending: boolean };
 
-const normalise = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+/** Names and roles start at A, numbers at the highest. */
+const startsDescending = (key: SortKey) => key !== "name" && key !== "role";
 
-/** The value a column sorts by. Rates from too few maps or games sort below every real rate. */
-function sortValue(row: HeroRow, key: SortKey): number | string {
+/** What a column sorts by; null when a hero has no rate to show. */
+function sortValue(row: HeroRow, key: SortKey): number | string | null {
   switch (key) {
     case "name":
       return row.hero.name;
     case "role":
       return row.hero.role;
-    case "picks":
-      return row.picks;
     case "winRate":
-      return row.picks >= MIN_MAPS ? row.won / row.picks : -1;
-    case "bans":
-      return row.bans;
+      return row.picks >= MIN_MAPS_FOR_RATE ? row.won / row.picks : null;
     case "ranked":
-      return row.ranked && row.ranked.matches > 0 ? row.ranked.wins / row.ranked.matches : -1;
+      return row.ranked && row.ranked.matches > 0 ? row.ranked.wins / row.ranked.matches : null;
+    default:
+      return row[key];
   }
 }
 
 export function compareHeroRows(a: HeroRow, b: HeroRow, sort: Sort): number {
+  const byName = a.hero.name.localeCompare(b.hero.name);
   const x = sortValue(a, sort.key);
   const y = sortValue(b, sort.key);
-  // Rows without a rate (-1) go last whichever way the column runs; they are not the lowest rates.
-  if (typeof x === "number" && typeof y === "number" && x < 0 !== y < 0) return x < 0 ? 1 : -1;
-  const order = typeof x === "string" && typeof y === "string" ? x.localeCompare(y) : (x as number) - (y as number);
-  // Ties fall back to the hero's name, A to Z, whichever way the column runs.
-  return (sort.descending ? -order : order) || a.hero.name.localeCompare(b.hero.name);
+  // Heroes without a rate go last whichever way the column runs: they are not the lowest rates.
+  if (x === null || y === null) return Number(x === null) - Number(y === null) || byName;
+  const order = typeof x === "string" ? x.localeCompare(String(y)) : x - Number(y);
+  return (sort.descending ? -order : order) || byName;
 }
 
-function SortHeader(props: { label: string; column: SortKey; sort: Sort; onSort: (key: SortKey) => void; align: "left" | "right" }) {
-  const active = props.sort.key === props.column;
+function SortHeader({ column, sort, onSort }: { column: SortKey; sort: Sort; onSort: (key: SortKey) => void }) {
+  const { label, align } = COLUMNS[column];
+  const active = sort.key === column;
+  const right = align === "right";
   return (
-    <th scope="col" aria-sort={active ? (props.sort.descending ? "descending" : "ascending") : undefined} className={`p-0 ${props.align === "right" ? "text-right" : "text-left"}`}>
+    <th scope="col" aria-sort={active ? (sort.descending ? "descending" : "ascending") : undefined} className={`p-0 ${right ? "text-right" : "text-left"}`}>
       <button
         type="button"
-        onClick={() => props.onSort(props.column)}
-        className={`inline-flex min-h-11 items-center gap-1 rounded px-2 hover:text-ink ${active ? "font-semibold text-ink" : ""} ${props.align === "right" ? "flex-row-reverse" : ""}`}
+        onClick={() => onSort(column)}
+        className={`inline-flex min-h-11 items-center gap-1 rounded px-2 hover:text-ink ${active ? "font-semibold text-ink" : ""} ${right ? "flex-row-reverse" : ""}`}
       >
-        {props.label}
-        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" className={active ? "" : "opacity-0"}>
-          <path d={active && !props.sort.descending ? "M6 2 10 8H2Z" : "M6 10 2 4h8Z"} fill="currentColor" />
-        </svg>
+        {label}
+        <span aria-hidden="true" className={active ? "" : "invisible"}>
+          {active && !sort.descending ? "↑" : "↓"}
+        </span>
       </button>
     </th>
   );
 }
 
-/**
- * Every hero with its DLNS picks, wins and bans and its ranked win rate, as one table: search, a role filter and
- * sortable columns. Every rate carries its count; DLNS and ranked numbers stay in separate columns.
- */
+/** "103 maps, 46%", or a muted word when there is nothing to count. */
+function CountCell({ count, rate, none }: { count: string | null; rate: string | null; none: string }) {
+  return (
+    <td className="text-right">
+      {count ?? <span className="text-muted">{none}</span>}
+      {count && rate ? <span className="text-muted">, {rate}</span> : null}
+    </td>
+  );
+}
+
+/** Every hero with its DLNS picks, wins and bans and its ranked win rate, in one table that searches, filters and sorts. */
 export function HeroTable({ rows, draftedMaps, rankedAvailable }: { rows: HeroRow[]; draftedMaps: number; rankedAvailable: boolean }) {
   const [query, setQuery] = useState("");
-  const [role, setRole] = useState<Role | "all">("all");
+  const [role, setRole] = useState<RoleFilter>("all");
   const [sort, setSort] = useState<Sort>({ key: "picks", descending: true });
-  const q = normalise(query);
-  const shown = rows.filter((r) => (role === "all" || r.hero.role === role) && normalise(r.hero.name).includes(q)).sort((a, b) => compareHeroRows(a, b, sort));
+  const shown = rows.filter((r) => matchesFilters(r.hero, query, role)).sort((a, b) => compareHeroRows(a, b, sort));
 
   function onSort(key: SortKey) {
-    // A new column starts with its most telling order: names A to Z, numbers highest first.
-    setSort((s) => (s.key === key ? { key, descending: !s.descending } : { key, descending: key !== "name" && key !== "role" }));
+    setSort((s) => ({ key, descending: s.key === key ? !s.descending : startsDescending(key) }));
   }
-
-  const pct = (part: number, whole: number) => ratePercent(part, whole, MIN_MAPS);
-  const empty = noHeroesText(query, role);
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-end gap-3">
-        <div className="flex flex-[1_1_220px] flex-col gap-1">
-          <label htmlFor="hero-table-search" className="text-meta text-muted">
-            Search heroes
-          </label>
-          <span className="relative flex">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="absolute top-[13px] left-3 text-muted">
-              <circle cx="11" cy="11" r="7" />
-              <path d="m20 20-3.5-3.5" />
-            </svg>
-            <input
-              id="hero-table-search"
-              type="search"
-              placeholder="Hero name"
-              autoComplete="off"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              className="min-h-11 flex-1 rounded border border-field-border bg-ground pr-3 pl-[38px] text-ink"
-            />
-          </span>
-        </div>
-        <div role="group" aria-label="Filter by role" className="flex flex-wrap gap-1">
-          {(["all", ...ROLES] as const).map((r) => {
-            const pressed = role === r;
-            return (
-              <button
-                key={r}
-                type="button"
-                aria-pressed={pressed}
-                onClick={() => setRole(r)}
-                className={`min-h-11 rounded px-3.5 ${pressed ? "bg-ink font-bold text-ground" : "bg-raised text-ink hover:bg-raised-selected"}`}
-              >
-                {r === "all" ? "All" : cap(r)}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      <HeroFilters id="hero-table-search" query={query} onQuery={setQuery} role={role} onRole={setRole} />
       <p className="sr-only" aria-live="polite">
         {shown.length === rows.length ? "" : `${shown.length} of ${rows.length} heroes shown.`}
       </p>
+      {shown.length === 0 ? <p className="text-muted">{noHeroesText(query, role)}</p> : null}
       {shown.length > 0 ? (
         // Scrolls sideways on phones, so it takes keyboard focus (WCAG 2.1.1).
         <div className="thin-scroll overflow-x-auto" role="region" aria-label="Heroes table" tabIndex={0}>
           <table className="data-table min-w-[760px]">
             <caption className="sr-only">
-              Heroes, sorted by {sort.key === "winRate" ? "DLNS win rate" : sort.key === "ranked" ? "ranked win rate" : sort.key}, {sort.descending ? "highest first" : "lowest first"}
+              Heroes, sorted by {COLUMNS[sort.key].caption}
             </caption>
             <thead>
               <tr>
-                <SortHeader label="Hero" column="name" sort={sort} onSort={onSort} align="left" />
-                <SortHeader label="Role" column="role" sort={sort} onSort={onSort} align="left" />
-                <SortHeader label="DLNS picked" column="picks" sort={sort} onSort={onSort} align="right" />
-                <SortHeader label="DLNS won" column="winRate" sort={sort} onSort={onSort} align="right" />
-                <SortHeader label="DLNS banned" column="bans" sort={sort} onSort={onSort} align="right" />
-                <SortHeader label="Ranked win rate" column="ranked" sort={sort} onSort={onSort} align="right" />
+                {(Object.keys(COLUMNS) as SortKey[]).map((column) => (
+                  <SortHeader key={column} column={column} sort={sort} onSort={onSort} />
+                ))}
               </tr>
             </thead>
             <tbody>
-              {shown.map((r) => (
-                <tr key={r.hero.id}>
+              {shown.map(({ hero, picks, won, bans, ranked }) => (
+                <tr key={hero.id}>
                   <th scope="row" className="text-left font-semibold">
                     <span className="flex items-center gap-2.5">
-                      <Image src={r.hero.icon} alt="" width={32} height={32} className="block size-8 rounded" />
-                      {r.hero.name}
+                      <HeroIcon hero={hero} size={32} />
+                      {hero.name}
                     </span>
                   </th>
-                  <td className="text-left">{cap(r.hero.role)}</td>
+                  <td className="text-left">{capitalise(hero.role)}</td>
+                  <CountCell count={picks > 0 ? plural(picks, "map") : null} rate={ratePercent(picks, draftedMaps)} none="Not picked" />
+                  <CountCell count={picks > 0 ? `${won} of ${picks}` : null} rate={ratePercent(won, picks)} none="None" />
+                  <CountCell count={bans > 0 ? plural(bans, "map") : null} rate={ratePercent(bans, draftedMaps)} none="Not banned" />
                   <td className="text-right">
-                    {r.picks > 0 ? (
+                    {ranked && ranked.matches > 0 ? (
                       <>
-                        {r.picks} {r.picks === 1 ? "map" : "maps"}
-                        {pct(r.picks, draftedMaps) ? <span className="text-muted">, {pct(r.picks, draftedMaps)}</span> : null}
-                      </>
-                    ) : (
-                      <span className="text-muted">Not picked</span>
-                    )}
-                  </td>
-                  <td className="text-right">
-                    {r.picks > 0 ? (
-                      <>
-                        {r.won} of {r.picks}
-                        {pct(r.won, r.picks) ? <span className="text-muted">, {pct(r.won, r.picks)}</span> : null}
-                      </>
-                    ) : (
-                      <span className="text-muted">None</span>
-                    )}
-                  </td>
-                  <td className="text-right">
-                    {r.bans > 0 ? (
-                      <>
-                        {r.bans} {r.bans === 1 ? "map" : "maps"}
-                        {pct(r.bans, draftedMaps) ? <span className="text-muted">, {pct(r.bans, draftedMaps)}</span> : null}
-                      </>
-                    ) : (
-                      <span className="text-muted">Not banned</span>
-                    )}
-                  </td>
-                  <td className="text-right">
-                    {r.ranked && r.ranked.matches > 0 ? (
-                      <>
-                        {toPercent(r.ranked.wins / r.ranked.matches)}% <span className="text-muted">of {formatCount(r.ranked.matches)}</span>
+                        {toPercent(ranked.wins / ranked.matches)}% <span className="text-muted">of {formatCount(ranked.matches)}</span>
                       </>
                     ) : (
                       <span className="text-muted">{rankedAvailable ? "No games" : "Not available"}</span>
@@ -206,9 +147,7 @@ export function HeroTable({ rows, draftedMaps, rankedAvailable }: { rows: HeroRo
             </tbody>
           </table>
         </div>
-      ) : (
-        <p className="text-muted">{empty}</p>
-      )}
+      ) : null}
     </div>
   );
 }

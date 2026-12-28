@@ -9,13 +9,10 @@ function SwapButton({ onSwap, className }: { onSwap: () => void; className: stri
   return (
     <button
       type="button"
-      aria-label="Swap teams"
       onClick={onSwap}
-      className={`size-11 items-center justify-center rounded bg-raised text-ink hover:bg-raised-selected ${className}`}
+      className={`min-h-11 items-center justify-center rounded bg-raised px-3 text-ink hover:bg-raised-selected ${className}`}
     >
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M4 8h15l-4-4M20 16H5l4 4" />
-      </svg>
+      Swap<span className="sr-only"> teams</span>
     </button>
   );
 }
@@ -68,16 +65,10 @@ export function MatchSection(props: {
         {match ? (
           <>
             <p className="text-muted">
-              {match.division} division, {match.shift}, {match.round}. <LocalTime iso={match.start} />.
+              {match.division}, {match.shift}, {match.round}. <LocalTime iso={match.start} />.
             </p>
             <p className="text-muted">
               Best of {match.bestOf}. Series {props.score[0]} to {props.score[1]}, map {props.mapNumber} of {match.bestOf}, {props.draftState}.
-              {match.slmnUrl ? (
-                <>
-                  {" "}
-                  <a href={match.slmnUrl}>Match page on SLMN.GG</a>
-                </>
-              ) : null}
             </p>
           </>
         ) : (

@@ -23,19 +23,22 @@ test("GET /api/matches with and without a status", async ({ request }) => {
   expect((await request.get("/api/matches/nope")).status()).toBe(404);
 });
 
-test("POST /api/predict validates the body and says why it has no answer", async ({ request }) => {
-  expect((await request.post("/api/predict", { data: "not json", headers: { "content-type": "application/json" } })).status()).toBe(400);
-  expect((await request.post("/api/predict", { data: { team1Id: "a", team2Id: "a" } })).status()).toBe(400);
+test("POST /api/predict answers any two teams, and refuses a broken question", async ({ request }) => {
+  const question = { team1Id: "brass-lanterns", team2Id: "velvet-syndicate", bestOf: 3, mapNumber: 1, draft: { format: "3-ban", steps: [] } };
+  const answer = await request.post("/api/predict", { data: question });
+  expect(answer.status()).toBe(200);
+  expect((await answer.json()).pTeam1Map).toBeCloseTo(0.5785, 4);
+  // A team the model doesn't know has no maps, so the page says there is not enough data.
+  const unknown = await request.post("/api/predict", { data: { ...question, team2Id: "someone-else" } });
+  expect((await unknown.json()).dataCounts.team2Maps).toBe(0);
 
-  const body = { team1Id: "brass-lanterns", team2Id: "velvet-syndicate", bestOf: 3, mapNumber: 1, draft: { format: "3-ban", steps: [] } };
-  const tooMany = Array.from({ length: 19 }, (_, i) => ({ step: 1 + (i % 18), team: 1, action: "ban" }));
-  expect((await request.post("/api/predict", { data: { ...body, draft: { format: "3-ban", steps: tooMany } } })).status()).toBe(400);
-  expect((await request.post("/api/predict", { data: { ...body, padding: "x".repeat(20_000) } })).status()).toBe(413);
-  const ok = await request.post("/api/predict", { data: body });
-  expect(ok.status()).toBe(200);
-  expect((await ok.json()).pTeam1Map).toBeCloseTo(0.581, 6);
-
-  const unknownPair = await request.post("/api/predict", { data: { ...body, team2Id: "someone-else" } });
-  expect(unknownPair.status()).toBe(503);
-  expect(await unknownPair.json()).toEqual({ error: "model_unavailable", detail: "no_pair" });
+  const tooManySteps = Array.from({ length: 19 }, (_, i) => ({ step: 1 + (i % 18), team: 1, action: "ban" }));
+  for (const [data, status] of [
+    ["not json", 400],
+    [{ ...question, team2Id: question.team1Id }, 400],
+    [{ ...question, draft: { format: "3-ban", steps: tooManySteps } }, 400],
+    [{ ...question, padding: "x".repeat(20_000) }, 413],
+  ] as const) {
+    expect((await request.post("/api/predict", { data, headers: { "content-type": "application/json" } })).status()).toBe(status);
+  }
 });

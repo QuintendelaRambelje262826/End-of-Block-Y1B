@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { dataset } from "@/lib/data";
-import { getMatch, getTeam, isMatchStatus, listMatches, listTeams } from "@/lib/queries";
+import { dataset, modelExport } from "@/lib/data";
+import { ExportSchema, buildDataset } from "@/lib/importer";
+import { divisionTables, getMatch, getTeam, hasMaps, isMatchStatus, listMatches, listTeams, nextMatchOf, resultsByShift, teamResults, testSetChance, withHeroes } from "@/lib/queries";
 
 describe("listTeams", () => {
   it("puts the highest rating first", () => {
@@ -57,5 +58,82 @@ describe("getMatch", () => {
   });
   it("is undefined for an unknown match", () => {
     expect(getMatch(dataset, "nope")).toBeUndefined();
+  });
+});
+
+describe("divisionTables", () => {
+  // The sample with one more team, which has not played.
+  const newcomers = { id: "newcomers", name: "Newcomers", code: "NEW", division: "EU" };
+  const data = buildDataset(ExportSchema.parse({ ...dataset, teams: [...dataset.teams, newcomers] }), { generatedAt: dataset.generatedAt });
+  const [eu, na] = divisionTables(data);
+
+  it("ranks teams within their division, equal ratings sharing a rank", () => {
+    expect([eu.division, na.division]).toEqual(["EU", "NA"]);
+    expect(eu.teams.map((t) => `${t.stats.ratingRank} ${t.code}`).slice(0, 4)).toEqual(["1 BRL", "2 MDF", "2 VLV", "4 CPM"]);
+    expect(na.teams[0].stats.ratingRank).toBe(1);
+  });
+  it("keeps a team without a decided map apart, without a rank on the page", () => {
+    expect(eu.teams).toHaveLength(8);
+    expect(eu.inactive.map((t) => t.code)).toEqual(["NEW"]);
+    expect(listTeams(data).at(-1)?.code).toBe("NEW");
+    expect(hasMaps(data.teamStats.newcomers)).toBe(false);
+  });
+});
+
+describe("the season", () => {
+  const since = "2026-10-01T00:00:00.000Z";
+  const data = buildDataset(ExportSchema.parse(dataset), { generatedAt: dataset.generatedAt, since });
+
+  it("splits a team's results at the same date as its stats", () => {
+    const all = teamResults(dataset, "brass-lanterns");
+    expect(all.season).toHaveLength(19);
+    expect(all.earlier).toEqual([]);
+    expect(all.season[0]).toEqual({ id: "sample-shift-48", shift: "Shift #48", round: "group stage", opponentId: "velvet-syndicate", mapsFor: 2, mapsAgainst: 0 });
+    // Shift #54: listed as team 1, lost 1-2.
+    expect(all.season.find((r) => r.shift === "Shift #54")).toMatchObject({ mapsFor: 1, mapsAgainst: 2 });
+
+    const { season, earlier } = teamResults(data, "brass-lanterns");
+    const { won, lost } = data.teamStats["brass-lanterns"].matches;
+    expect([season.length, earlier.length]).toEqual([won + lost, 19 - won - lost]);
+  });
+  it("groups results by Shift, newest first, with the start of the first match", () => {
+    const { season, earlier } = resultsByShift(data);
+    expect(season[0].shift).toBe("Shift #66");
+    expect(season.at(-1)!.start >= since && earlier[0].start < since).toBe(true);
+    expect([...season, ...earlier].flatMap((s) => s.matches)).toHaveLength(114);
+    for (const { start, matches } of season) expect(start).toBe(matches.map((m) => m.start).sort()[0]);
+  });
+});
+
+describe("nextMatchOf", () => {
+  it("finds a team's open match with the map being drafted", () => {
+    const next = nextMatchOf(dataset, "velvet-syndicate")!;
+    expect([next.id, next.currentMap?.mapNumber, "maps" in next]).toEqual(["sample-shift-67-semifinal", 1, false]);
+    expect(nextMatchOf(dataset, "coastline-radio")).toBeUndefined();
+  });
+});
+
+describe("testSetChance", () => {
+  const match = dataset.matches.find((m) => m.id === "sample-shift-63")!;
+  const { curve } = modelExport.maps.find((e) => e.matchId === match.id && e.mapNumber === 1)!;
+  it("gives the model's chance before and after the draft", () => {
+    expect(testSetChance(modelExport, match, 1)).toEqual({ before: curve[0], after: curve.at(-1), covered: 18 });
+  });
+  it("turns the chance round when the export lists the teams the other way", () => {
+    const turned = testSetChance(modelExport, { ...match, team1Id: match.team2Id, team2Id: match.team1Id }, 1)!;
+    expect(turned.before).toBeCloseTo(1 - curve[0], 10);
+    expect(turned.after).toBeCloseTo(1 - curve.at(-1)!, 10);
+  });
+  it("shows nothing for a map outside the test set", () => {
+    expect(testSetChance(modelExport, { ...match, id: "sample-shift-48" }, 1)).toBeUndefined();
+    const learned = { ...modelExport, maps: modelExport.maps.map((m) => ({ ...m, inTestSet: false })) };
+    expect(testSetChance(learned, match, 1)).toBeUndefined();
+  });
+});
+
+describe("withHeroes", () => {
+  it("leaves out heroes that the hero list doesn't have", () => {
+    const haze = { id: 13, name: "Haze", role: "assassin" as const, icon: "", card: "" };
+    expect(withHeroes([{ heroId: 99, maps: 4 }, { heroId: 13, maps: 2 }], new Map([[13, haze]]))).toEqual([{ heroId: 13, maps: 2, hero: haze }]);
   });
 });

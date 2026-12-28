@@ -1,6 +1,6 @@
 {
   "sample": true,
-  "dataUpTo": "Shift #66",
+  "dataUpTo": "2026-12-12T02:00:00.000Z",
   "generatedAt": "2026-12-16T09:00:00Z",
   "teams": [
     { "id": "brass-lanterns", "name": "Brass Lanterns", "code": "BRL", "division": "EU" },

@@ -2,7 +2,7 @@
  * Helpers that turn a Prediction into what the page shows. Pure, unit tested.
  */
 import type { Prediction } from "./schemas";
-import { otherSide } from "./draft";
+import { otherSide, type Side } from "./draft";
 import { confidenceWord, frequencyPhrase, percentPair, seriesChanceWithCurrentMap, type BestOf } from "./probability";
 
 /** A team needs this many DLNS maps before its numbers count as solid (build brief, section 10). */
@@ -10,8 +10,14 @@ export const LOW_DATA_MAPS = 5;
 /** Below this many DLNS maps for either team, the site shows "Not enough data to call" instead of a number. */
 export const TOO_LITTLE_MAPS = 3;
 
+/** The team with the fewest DLNS maps, because it decides how much the chance is worth. */
+export function fewestMaps({ dataCounts }: Pick<Prediction, "dataCounts">): { side: Side; maps: number } {
+  const { team1Maps, team2Maps } = dataCounts;
+  return team1Maps <= team2Maps ? { side: 1, maps: team1Maps } : { side: 2, maps: team2Maps };
+}
+
 export function tooLittleData(p: Pick<Prediction, "dataCounts">): boolean {
-  return Math.min(p.dataCounts.team1Maps, p.dataCounts.team2Maps) < TOO_LITTLE_MAPS;
+  return fewestMaps(p).maps < TOO_LITTLE_MAPS;
 }
 
 /** How many leading steps two drafts both have done, with the same heroes. */
@@ -26,16 +32,12 @@ export function mirrorPrediction(p: Prediction): Prediction {
   return {
     ...p,
     pTeam1Map: 1 - p.pTeam1Map,
-    rangeTeam1Map: p.rangeTeam1Map ? [1 - p.rangeTeam1Map[1], 1 - p.rangeTeam1Map[0]] : undefined,
-    pTeam1Series: p.pTeam1Series === undefined ? undefined : 1 - p.pTeam1Series,
-    beforeDraft: {
-      pTeam1Map: 1 - p.beforeDraft.pTeam1Map,
-      pTeam1Series: p.beforeDraft.pTeam1Series === undefined ? undefined : 1 - p.beforeDraft.pTeam1Series,
-    },
+    rangeTeam1Map: [1 - p.rangeTeam1Map[1], 1 - p.rangeTeam1Map[0]],
+    beforeDraft: { pTeam1Map: 1 - p.beforeDraft.pTeam1Map },
     reasons: p.reasons.map((r) => ({ ...r, points: -r.points })),
     dataCounts: { team1Maps: p.dataCounts.team2Maps, team2Maps: p.dataCounts.team1Maps, meetings: p.dataCounts.meetings },
-    draftCurve: p.draftCurve?.map((c) => ({ step: c.step, pTeam1Map: 1 - c.pTeam1Map })),
-    suggestions: p.suggestions?.map((s) => ({ ...s, forTeam: otherSide(s.forTeam) })),
+    draftCurve: p.draftCurve.map((c) => ({ step: c.step, pTeam1Map: 1 - c.pTeam1Map })),
+    suggestions: p.suggestions.map((s) => ({ ...s, forTeam: otherSide(s.forTeam) })),
   };
 }
 
@@ -54,12 +56,19 @@ export function biggestSwing(curve: readonly { step: number; pTeam1Map: number }
   return best;
 }
 
-/** Reasons seen from the leading team: points toward the leader, biggest first. */
-export function reasonsForLeader(p: Prediction, leader: 1 | 2): { label: string; points: number }[] {
-  return p.reasons
+/**
+ * Reasons seen from the leading team, in whole points, biggest first. The biggest one takes up the rounding, so 50%
+ * plus all reasons is exactly the chance on the page.
+ */
+export function reasonsForLeader(p: Pick<Prediction, "pTeam1Map" | "reasons">, leader: Side): { label: string; points: number }[] {
+  const [biggest, ...others] = p.reasons
     .map((r) => ({ label: r.label, points: leader === 1 ? r.points : -r.points }))
-    .filter((r) => Math.round(r.points) !== 0)
     .sort((a, b) => Math.abs(b.points) - Math.abs(a.points));
+  if (!biggest) return [];
+  const rounded = others.map((r) => ({ ...r, points: Math.round(r.points) }));
+  const total = percentPair(p.pTeam1Map)[leader - 1] - 50;
+  const rest = rounded.reduce((left, r) => left - r.points, total);
+  return [{ ...biggest, points: rest }, ...rounded].filter((r) => r.points !== 0);
 }
 
 /**

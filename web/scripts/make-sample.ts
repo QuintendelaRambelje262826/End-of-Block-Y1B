@@ -9,11 +9,13 @@
  * 12-step draft and map 1 prediction, their four earlier meetings with the same scores, and both rosters.
  * Everything else is fiction, labelled as sample data on every page. Real data comes from pnpm import-data.
  */
-import { writeFileSync } from "node:fs";
 import heroesFile from "../data/heroes.fallback.json";
 import { DEFAULT_ORDERS, parsePickBanOrder, type DraftFormat, type DraftStep } from "../lib/draft";
 import { ExportSchema, buildDataset } from "../lib/importer";
 import { ModelExportSchema, type Match, type ModelExport, type Player, type Team } from "../lib/schemas";
+import { headToHead, lite } from "../lib/teams";
+import { WinModelSchema } from "../lib/win-model";
+import { writeJson } from "./json-file";
 
 // Seeded randomness (mulberry32), so the sample never changes between runs.
 let state = 20261218;
@@ -267,9 +269,6 @@ const dataset = buildDataset(exportData, { generatedAt: "2026-12-16T09:00:00Z", 
 const TEST_FROM = 52;
 const MEAN_STRENGTH = TEAMS.reduce((sum, t) => sum + t.strength, 0) / TEAMS.length;
 const elo = new Map<string, number>(TEAMS.map((t) => [t.id, 1500 + 0.6 * (t.strength - MEAN_STRENGTH)]));
-const mapsPlayed = new Map<string, number>(TEAMS.map((t) => [t.id, 0]));
-const met = new Map<string, number>();
-const pairKey = (a: string, b: string) => [a, b].sort().join("|");
 const exportMaps: ModelExport["maps"] = [];
 type Scored = { p: number; team1Won: boolean };
 const scored: Scored[] = [];
@@ -290,7 +289,6 @@ for (const m of [...dataset.matches].filter((x) => x.id !== semifinal.id).sort((
       const curve = Array.from({ length: n + 1 }, (_, i) =>
         i === 0 ? round3(pre) : i === n ? round3(final) : round3(clamp(sigmoid(logit(pre) + (logit(final) - logit(pre)) * (i / n) + 0.04 * normal()), 0.03, 0.97)),
       );
-      const ratingPoints = Math.round((expected - 0.5) * 100);
       exportMaps.push({
         matchId: m.id,
         team1Id: m.team1Id,
@@ -298,8 +296,6 @@ for (const m of [...dataset.matches].filter((x) => x.id !== semifinal.id).sort((
         mapNumber: map.mapNumber,
         heroIds: map.steps.map((s) => s.heroId!),
         curve,
-        baseReasons: ratingPoints !== 0 ? [{ label: "DLNS rating gap", points: ratingPoints }] : [],
-        dataCounts: { team1Maps: mapsPlayed.get(m.team1Id)!, team2Maps: mapsPlayed.get(m.team2Id)!, meetings: met.get(pairKey(m.team1Id, m.team2Id)) ?? 0 },
         inTestSet: true,
       });
       scored.push({ p: curve[n], team1Won: map.winner === 1 });
@@ -307,10 +303,7 @@ for (const m of [...dataset.matches].filter((x) => x.id !== semifinal.id).sort((
     const change = 24 * ((map.winner === 1 ? 1 : 0) - expected);
     elo.set(m.team1Id, r1 + change);
     elo.set(m.team2Id, r2 - change);
-    mapsPlayed.set(m.team1Id, mapsPlayed.get(m.team1Id)! + 1);
-    mapsPlayed.set(m.team2Id, mapsPlayed.get(m.team2Id)! + 1);
   }
-  met.set(pairKey(m.team1Id, m.team2Id), (met.get(pairKey(m.team1Id, m.team2Id)) ?? 0) + 1);
 }
 
 // The track record, computed from the test-set chances above: the model's pick is team 1 at 50% or more.
@@ -335,10 +328,7 @@ const calibration = BINS.map(([from, to]) => {
 });
 const brier = (p: (s: Scored) => number) => round3(scored.reduce((sum, s) => sum + (p(s) - (s.team1Won ? 1 : 0)) ** 2, 0) / testMaps);
 
-const brl = dataset.teamStats["brass-lanterns"];
-const vlv = dataset.teamStats["velvet-syndicate"];
 const modelExport = ModelExportSchema.parse({
-  modelVersion: "sample",
   trackRecord: {
     modelVersion: "sample",
     testMaps,
@@ -348,55 +338,30 @@ const modelExport = ModelExportSchema.parse({
     brier: { model: brier((s) => s.p), baseline: brier(() => baselineRate), coinFlip: 0.25 },
     calibration,
   },
-  maps: [
-    {
-      // The design's semifinal prediction, unchanged except for the data counts, which now come from the season.
-      matchId: semifinal.id,
-      team1Id: "brass-lanterns",
-      team2Id: "velvet-syndicate",
-      mapNumber: 1,
-      heroIds: SEMIFINAL_HEROES,
-      curve: [0.581, 0.583, 0.592, 0.59, 0.601, 0.612, 0.582, 0.571, 0.589, 0.608, 0.598, 0.6, 0.611],
-      rangeTeam1Map: [0.54, 0.68],
-      baseReasons: [
-        { label: "DLNS rating gap", points: 6 },
-        { label: "Recent form", points: 2 },
-      ],
-      dataCounts: { team1Maps: brl.maps.won + brl.maps.lost, team2Maps: vlv.maps.won + vlv.maps.lost, meetings: 4 },
-      suggestions: {
-        "12": [
-          {
-            forTeam: 2,
-            when: "now",
-            items: [
-              { heroId: 27, pTeamMap: 0.43, delta: 4 },
-              { heroId: 15, pTeamMap: 0.42, delta: 3 },
-              { heroId: 4, pTeamMap: 0.41, delta: 2 },
-            ],
-          },
-          {
-            forTeam: 1,
-            when: "next",
-            items: [
-              { heroId: 8, delta: 2 },
-              { heroId: 6, delta: 2 },
-              { heroId: 12, delta: 1 },
-            ],
-          },
-        ],
-      },
-    },
-    ...exportMaps,
-  ],
+  maps: exportMaps,
 });
 
-/** Two-space JSON with every object or array that holds no other on one line: short, and still readable in a diff. */
-function format(value: unknown): string {
-  const oneLine = (leaf: string) => leaf.replace(/\s*\n\s*/g, " ").replace(/\[ /g, "[").replace(/ \]/g, "]");
-  return `${JSON.stringify(value, null, 2).replace(/\{[^{}[\]]*\}|\[[^{}[\]]*\]/g, oneLine)}\n`;
-}
-writeFileSync("data/sample/dlns.json", format(dataset));
-writeFileSync("data/sample/model-export.json", format(modelExport));
+// The model file that answers new questions, in the format of service/model.json. The heroes both teams picked in the
+// semifinal have fixed points, so its draft moves the chance up for Brass Lanterns.
+const SEMIFINAL_POINTS: Record<number, number> = { 1: 10, 11: 9, 65: 6, 81: 3, 25: -6, 20: 1 };
+const tenths = (x: number) => Math.round(x * 10) / 10;
+const allMatches = dataset.matches.map(lite);
+const winModel = WinModelSchema.parse({
+  modelVersion: "sample",
+  heroPoints: Object.fromEntries(HEROES.map((id) => [id, SEMIFINAL_POINTS[id] ?? tenths(24 * rand() - 13)])),
+  teams: Object.fromEntries(
+    TEAMS.map((t) => {
+      const { won, lost } = dataset.teamStats[t.id].maps;
+      const meetings = TEAMS.map((other) => [other.id, headToHead(allMatches, t.id, other.id).meetings.length] as const).filter(([, count]) => count > 0);
+      const reruns = Array.from({ length: 50 }, () => tenths(t.strength + 25 * normal()));
+      return [t.id, { maps: won + lost, meetings: Object.fromEntries(meetings), strength: t.strength, reruns }];
+    }),
+  ),
+});
+
+writeJson("data/sample/dlns.json", dataset);
+writeJson("data/sample/model-export.json", modelExport);
+writeJson("data/sample/model.json", winModel);
 console.log(
   `Sample season: ${dataset.teams.length} teams, ${dataset.matches.length} matches, ${dataset.draftedMaps} drafted maps. ` +
     `Test set: ${testMaps} maps, model ${modelCorrect} right (${Math.round((modelCorrect / testMaps) * 100)}%), ` +

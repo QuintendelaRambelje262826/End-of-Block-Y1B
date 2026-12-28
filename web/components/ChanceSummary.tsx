@@ -1,33 +1,23 @@
 import Link from "next/link";
 import { TeamSwatch } from "@/components/marks";
-import { OFFLINE_TEXT, SplitBar } from "@/components/predict/WinChanceCard";
+import { LowDataNote, SplitBar } from "@/components/chance";
 import { doneCount } from "@/lib/draft";
-import type { PredictOutcome } from "@/lib/model";
-import { LOW_DATA_MAPS, seriesChanceOf, tooLittleData } from "@/lib/prediction";
+import { fewestMaps, seriesChanceOf, tooLittleData } from "@/lib/prediction";
 import { mapConfidenceLine, percentPair, seriesHeadline } from "@/lib/probability";
-import type { Team } from "@/lib/schemas";
+import type { Prediction, Team } from "@/lib/schemas";
 import type { MatchLite } from "@/lib/teams";
 
 /**
  * The win chance of an open match in a few lines, for the team and match pages: the series chance, the map being
  * drafted, and the way into the full prediction on the Predict page. Team 1 and team 2 are the match's.
  */
-export function ChanceSummary({ match, team1, team2, outcome }: { match: MatchLite; team1: Team; team2: Team; outcome: PredictOutcome }) {
+export function ChanceSummary({ match, team1, team2, prediction }: { match: MatchLite; team1: Team; team2: Team; prediction: Prediction }) {
   const predictLink = (
     <p>
       <Link href={`/predict/${match.id}`}>Open the draft and the full prediction on the Predict page</Link>
     </p>
   );
-  if (!outcome.ok) {
-    return (
-      <div className="flex flex-col gap-2">
-        <p className="font-semibold">{OFFLINE_TEXT[outcome.reason].title}</p>
-        {predictLink}
-      </div>
-    );
-  }
-  const p = outcome.prediction;
-  if (tooLittleData(p)) {
+  if (tooLittleData(prediction)) {
     return (
       <div className="flex flex-col gap-2">
         <p className="font-semibold">Not enough DLNS data to call this match yet.</p>
@@ -35,11 +25,9 @@ export function ChanceSummary({ match, team1, team2, outcome }: { match: MatchLi
       </div>
     );
   }
-  const counts = p.dataCounts;
-  const fewest = counts.team1Maps <= counts.team2Maps ? { team: team1, maps: counts.team1Maps } : { team: team2, maps: counts.team2Maps };
-  const score = match.score ?? ([0, 0] as const);
-  const [s1, s2] = percentPair(seriesChanceOf(p, match.bestOf, score));
-  const [m1, m2] = percentPair(p.pTeam1Map);
+  const fewest = fewestMaps(prediction);
+  const [s1, s2] = percentPair(seriesChanceOf(prediction, match.bestOf, match.score ?? [0, 0]));
+  const [m1, m2] = percentPair(prediction.pTeam1Map);
   const favourite = s1 >= s2 ? { team: team1, pct: s1 } : { team: team2, pct: s2 };
   const mapFavourite = m1 >= m2 ? { team: team1, pct: m1 } : { team: team2, pct: m2 };
   const map = match.currentMap;
@@ -47,15 +35,7 @@ export function ChanceSummary({ match, team1, team2, outcome }: { match: MatchLi
   const draftState = !map ? "" : done === 0 ? "before the draft" : done === map.steps.length ? "after the draft" : `after ${done} of ${map.steps.length} draft steps`;
   return (
     <div className="flex flex-col gap-3">
-      {fewest.maps < LOW_DATA_MAPS ? (
-        // The same caveat as the Predict page's card (build brief, section 10).
-        <p className="flex flex-wrap items-center gap-2">
-          <span className="rounded bg-line px-2 py-0.5 text-meta font-semibold">Low data</span>
-          <span className="text-muted">
-            {fewest.team.name} have only {fewest.maps} DLNS {fewest.maps === 1 ? "map" : "maps"}, so treat this as a rough guess.
-          </span>
-        </p>
-      ) : null}
+      <LowDataNote team={fewest.side === 1 ? team1 : team2} maps={fewest.maps} />
       <div className="flex items-end justify-between gap-4">
         <span className="flex flex-col leading-tight">
           <span className="inline-flex items-center gap-1.5 text-meta text-muted">

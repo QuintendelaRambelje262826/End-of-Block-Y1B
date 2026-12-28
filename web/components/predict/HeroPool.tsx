@@ -4,16 +4,12 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { Hero, RankedHeroStats } from "@/lib/deadlock-api";
 import { currentStep, type DraftStep } from "@/lib/draft";
-import { formatCount, noHeroesText } from "@/lib/format";
+import { HeroFilters, matchesFilters, type RoleFilter } from "@/components/HeroFilters";
+import { formatCount, mapsWon, noHeroesText } from "@/lib/format";
 import { toPercent } from "@/lib/probability";
-import type { Role, Team } from "@/lib/schemas";
+import type { Team } from "@/lib/schemas";
 
-const ROLES: readonly Role[] = ["brawler", "marksman", "mystic", "healer", "assassin"];
-/** A rate needs at least this many maps before it is shown as a percentage (build brief, section 9). */
-const MIN_MAPS = 5;
 
-const normalise = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 type Usage = { action: "ban" | "pick"; side: 1 | 2; step: number };
 
@@ -35,12 +31,11 @@ export function HeroPool(props: {
   announcement: string;
 }) {
   const [query, setQuery] = useState("");
-  const [role, setRole] = useState<Role | "all">("all");
+  const [role, setRole] = useState<RoleFilter>("all");
   const usage = new Map<number, Usage>();
   for (const s of props.steps) if (s.heroId !== undefined) usage.set(s.heroId, { action: s.action, side: s.team, step: s.step });
   const teamOf = (side: 1 | 2) => (side === 1 ? props.team1 : props.team2);
-  const q = normalise(query);
-  const shown = props.heroes.filter((h) => (role === "all" || h.role === role) && normalise(h.name).includes(q));
+  const shown = props.heroes.filter((h) => matchesFilters(h, query, role));
   const selected = props.heroes.find((h) => h.id === props.selectedHeroId);
   const current = currentStep(props.steps);
 
@@ -49,44 +44,7 @@ export function HeroPool(props: {
       <h2 id="pool-h" className="text-title font-semibold">
         Hero pool
       </h2>
-      <div className="flex flex-wrap items-end gap-3">
-        <div className="flex flex-[1_1_220px] flex-col gap-1">
-          <label htmlFor="hero-search" className="text-meta text-muted">
-            Search heroes
-          </label>
-          <span className="relative flex">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="absolute top-[13px] left-3 text-muted">
-              <circle cx="11" cy="11" r="7" />
-              <path d="m20 20-3.5-3.5" />
-            </svg>
-            <input
-              id="hero-search"
-              type="search"
-              placeholder="Hero name"
-              autoComplete="off"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              className="min-h-11 flex-1 rounded border border-field-border bg-ground pr-3 pl-[38px] text-ink"
-            />
-          </span>
-        </div>
-        <div role="group" aria-label="Filter by role" className="flex flex-wrap gap-1">
-          {(["all", ...ROLES] as const).map((r) => {
-            const pressed = role === r;
-            return (
-              <button
-                key={r}
-                type="button"
-                aria-pressed={pressed}
-                onClick={() => setRole(r)}
-                className={`min-h-11 rounded px-3.5 ${pressed ? "bg-ink font-bold text-ground" : "bg-raised text-ink hover:bg-raised-selected"}`}
-              >
-                {r === "all" ? "All" : cap(r)}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      <HeroFilters id="hero-search" query={query} onQuery={setQuery} role={role} onRole={setRole} />
       <p className="sr-only" aria-live="polite">
         {shown.length === props.heroes.length ? "" : `${shown.length} of ${props.heroes.length} heroes shown.`}
       </p>
@@ -185,7 +143,7 @@ function HeroDetail(props: {
   }, []);
 
   const dlnsLine = dlns
-    ? `DLNS: picked in ${dlns.maps} ${dlns.maps === 1 ? "map" : "maps"}, won ${dlns.won}${dlns.maps >= MIN_MAPS ? ` (${Math.round((dlns.won / dlns.maps) * 100)}%)` : ""}.`
+    ? `DLNS: picked in ${mapsWon(dlns.maps, dlns.won)}.`
     : "DLNS: no picks in the data yet.";
   const rankedLine =
     ranked === undefined

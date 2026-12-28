@@ -20,9 +20,8 @@ export async function generateMetadata({ params }: PageProps<"/predict/[id]">): 
 
 export default async function PredictMatchPage({ params }: PageProps<"/predict/[id]">) {
   const { id } = await params;
-  const matches = matchesLite();
-  const match = matches.find((m) => m.id === id);
+  const match = matchesLite().find((m) => m.id === id);
   if (!match) notFound();
   if (isFinished(match)) redirect(`/matches/${id}`);
-  return <PredictPage match={match} matches={matches} />;
+  return <PredictPage match={match} />;
 }

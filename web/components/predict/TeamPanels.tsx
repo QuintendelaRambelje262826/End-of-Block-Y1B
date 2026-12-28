@@ -2,12 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { HeroIcon, TeamSwatch } from "@/components/marks";
 import type { Hero, RankInfo } from "@/lib/deadlock-api";
-import { formatDay, rankName, wonLost } from "@/lib/format";
+import { formatDay, mapsWon, plural, rankName, ratePercent, wonLost } from "@/lib/format";
 import type { Player, Team, TeamStats } from "@/lib/schemas";
 import { averageRank, formLabel, type HeadToHead } from "@/lib/teams";
-
-/** A rate needs at least this many maps before it is shown as a percentage (build brief, section 9). */
-const MIN_MAPS = 5;
 
 /** The last five results as W and L chips, newest right, with the words for screen readers. */
 export function FormChips({ form }: { form: readonly ("W" | "L")[] }) {
@@ -37,6 +34,26 @@ function headToHeadSentence(h: HeadToHead, team1: Team, team2: Team, beforeMatch
   return `${beforeMatch ? "They were level" : "Level"} at ${a}-${b} in matches, ${x}-${y} in maps.`;
 }
 
+const LATEST_MEETINGS = 5;
+
+/** Earlier matches between two teams, newest first, each a link to its match page. */
+function Meetings({ meetings, team1, team2 }: { meetings: HeadToHead["meetings"]; team1: Team; team2: Team }) {
+  return (
+    <ul className="flex flex-col gap-1.5 text-meta">
+      {meetings.map((m) => (
+        <li key={m.id} className="flex justify-between gap-3">
+          <Link href={`/matches/${m.id}`} className="text-muted">
+            {formatDay(m.start)}, {m.shift}
+          </Link>
+          <span className="text-right">
+            {(m.winnerId === team1.id ? team1 : team2).name} won {m.winnerMaps}-{m.loserMaps}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /**
  * One plain table: team 1 value, the stat, team 2 value (build brief, 6.8), then the head to head. On the page of
  * a finished match, `beforeMatch` says that the stats are today's and the head to head counts earlier meetings.
@@ -54,7 +71,7 @@ export function TeamComparison(props: {
   const { team1, team2, stats1, stats2 } = props;
   const avg1 = averageRank(props.players.filter((p) => p.teamId === team1.id));
   const avg2 = averageRank(props.players.filter((p) => p.teamId === team2.id));
-  const mapsPct = (s?: TeamStats) => (s && s.maps.won + s.maps.lost >= MIN_MAPS ? `${Math.round((s.maps.won / (s.maps.won + s.maps.lost)) * 100)}%` : "");
+  const mapsPct = (s: TeamStats) => ratePercent(s.maps.won, s.maps.won + s.maps.lost);
   const statRow = "text-center text-meta font-medium text-muted";
   // A rating and its rank only mean something once a team has a decided map.
   const rated = (s: TeamStats) => s.maps.won + s.maps.lost > 0;
@@ -166,19 +183,12 @@ export function TeamComparison(props: {
       <p className="text-meta text-muted">DLNS rating: an Elo-style score from DLNS maps only. 1500 is average.</p>
       <h3 className="mt-2 text-body font-semibold">{props.beforeMatch ? "Head to head before this match" : "Head to head"}</h3>
       <p>{headToHeadSentence(props.h2h, team1, team2, props.beforeMatch ?? false)}</p>
-      {props.h2h.meetings.length > 0 ? (
-        <ul className="flex flex-col gap-1.5 text-meta">
-          {props.h2h.meetings.map((m) => (
-            <li key={m.id} className="flex justify-between gap-3">
-              <Link href={`/matches/${m.id}`} className="text-muted">
-                {formatDay(m.start)}, {m.shift}
-              </Link>
-              <span>
-                {(m.winnerId === team1.id ? team1 : team2).name} won {m.winnerMaps}-{m.loserMaps}
-              </span>
-            </li>
-          ))}
-        </ul>
+      <Meetings meetings={props.h2h.meetings.slice(0, LATEST_MEETINGS)} team1={team1} team2={team2} />
+      {props.h2h.meetings.length > LATEST_MEETINGS ? (
+        <details>
+          <summary>{plural(props.h2h.meetings.length - LATEST_MEETINGS, "earlier meeting")}</summary>
+          <Meetings meetings={props.h2h.meetings.slice(LATEST_MEETINGS)} team1={team1} team2={team2} />
+        </details>
       ) : null}
     </section>
   );
@@ -210,8 +220,7 @@ export function ComfortHeroes(props: { teams: [Team, Team]; stats: [TeamStats | 
                       <HeroIcon hero={hero} size={32} />
                       <span className="font-semibold">{hero.name}</span>
                       <span className="ml-auto text-meta text-muted tabular-nums">
-                        {c.maps} {c.maps === 1 ? "map" : "maps"}, won {c.won}
-                        {c.maps >= MIN_MAPS ? ` (${Math.round((c.won / c.maps) * 100)}%)` : ""}
+                        {mapsWon(c.maps, c.won)}
                       </span>
                     </li>
                   );
@@ -229,7 +238,7 @@ export function ComfortHeroes(props: { teams: [Team, Team]; stats: [TeamStats | 
 
 /** One team's players with their rank badge and the rank written out. */
 export function RosterList({ players, ranks }: { players: Player[]; ranks: RankInfo[] }) {
-  if (players.length === 0) return <p className="text-muted">No players in the data yet.</p>;
+  if (players.length === 0) return <p className="text-muted">No current players known.</p>;
   return (
     <ul className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-x-4 gap-y-1.5">
       {players.map((p) => {

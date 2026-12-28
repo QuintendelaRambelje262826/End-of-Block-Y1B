@@ -38,7 +38,7 @@ describe("buildDataset", () => {
   });
 
   it("says how fresh the data is: the latest finished match", () => {
-    expect(dataset.dataUpTo).toBe("Shift #66");
+    expect(dataset.dataUpTo).toBe("2026-12-12T02:00:00.000Z");
   });
 
   it("derives the stats from the matches, the same as the stored sample", () => {

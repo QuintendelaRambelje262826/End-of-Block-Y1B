@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import { TopBar } from "@/components/TopBar";
 import { Footer } from "@/components/Footer";
 import { dataset } from "@/lib/data";
+import { formatDay } from "@/lib/format";
 import "./globals.css";
 
 // Self-hosted through next/font: the browser asks Google for nothing (build brief, section 3).
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#161b22", colorScheme: "dark" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  const dataLabel = dataset.sample ? "Sample data" : dataset.dataUpTo ? `Data up to ${dataset.dataUpTo}` : "No finished matches yet";
+  const dataLabel = dataset.sample ? "Sample data" : dataset.dataUpTo ? `Data up to ${formatDay(dataset.dataUpTo)}` : "No finished matches yet";
   return (
     <html lang="en-GB" className={inter.variable}>
       <body className="min-h-screen">

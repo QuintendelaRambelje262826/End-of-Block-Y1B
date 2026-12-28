@@ -1,9 +1,9 @@
 "use client";
 
 import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
-import { DEFAULT_ORDERS, applyHero, currentStep, doneCount, formatOf, isComplete, parsePickBanOrder, swapSides, undoLast, type DraftStep } from "@/lib/draft";
-import { mirrorPrediction, sharedSteps, tooLittleData } from "@/lib/prediction";
-import { percentPair, seriesChanceWithCurrentMap, type BestOf } from "@/lib/probability";
+import { applyHero, currentStep, doneCount, draftState, emptyDraft, formatOf, swapSides, undoLast, type DraftStep } from "@/lib/draft";
+import { mirrorPrediction, seriesChanceOf, sharedSteps, tooLittleData } from "@/lib/prediction";
+import { percentPair, type BestOf } from "@/lib/probability";
 import type { Prediction, PredictRequest, TrackRecord } from "@/lib/schemas";
 import { possessive } from "@/lib/format";
 import { findOpenMatch, headToHead, resolveOpenMatch } from "@/lib/teams";
@@ -14,8 +14,8 @@ import { MatchSection } from "./MatchSection";
 import { Suggestions } from "./Suggestions";
 import { StepStrip, SwingChart } from "./SwingChart";
 import { ComfortHeroes, Rosters, TeamComparison } from "./TeamPanels";
-import type { Pair, PredictData, PredictError, Status } from "./types";
-import { OFFLINE_TEXT, WinChanceCard } from "./WinChanceCard";
+import type { Pair, PredictData, Status } from "./types";
+import { WinChanceCard } from "./WinChanceCard";
 
 /** For "On maps like this one, where the favourite had 60 to 70%, underdogs won 12 of 38 test maps." */
 function upsetFacts(record: TrackRecord, pTeam1Map: number): { band: string; underdogWins: number; maps: number } | null {
@@ -26,11 +26,9 @@ function upsetFacts(record: TrackRecord, pTeam1Map: number): { band: string; und
   return { band, underdogWins: bin.maps - bin.favouriteWon, maps: bin.maps };
 }
 
-function firstSuggestion(prediction: Prediction | null, steps: DraftStep[]): number | null {
-  const current = currentStep(steps);
-  const used = new Set(steps.flatMap((s) => (s.heroId ? [s.heroId] : [])));
-  const now = prediction?.suggestions?.find((s) => s.when === "now" && s.forTeam === current?.team);
-  return now?.items.find((i) => !used.has(i.heroId))?.heroId ?? null;
+/** The hero the pool opens on: the first suggestion for the team on the clock. */
+function firstSuggestion(prediction: Prediction): number | null {
+  return prediction.suggestions.find((s) => s.when === "now")?.items[0]?.heroId ?? null;
 }
 
 function sameSteps(a: DraftStep[], b: DraftStep[]) {
@@ -50,18 +48,13 @@ export function PredictView({ data, trackRecordSlot }: { data: PredictData; trac
   const [steps, setSteps] = useState<DraftStep[]>(data.initial.steps);
   const [baseSteps, setBaseSteps] = useState<DraftStep[]>(data.initial.steps);
   const [bestOf, setBestOf] = useState<BestOf>(data.initial.bestOf);
-  const [prediction, setPrediction] = useState<Prediction | null>(data.initial.prediction);
-  // The teams and draft the current prediction answers, so the chart never shows an answer to another question.
-  const [predictedFor, setPredictedFor] = useState<{ pair: Pair; steps: DraftStep[] } | null>(
-    data.initial.prediction ? { pair: data.initial.pair, steps: data.initial.steps } : null,
-  );
-  const [status, setStatus] = useState<Status>(data.initial.prediction ? "ready" : "error");
-  const [error, setError] = useState<PredictError | null>(data.initial.error);
-  const [selectedHeroId, setSelectedHeroId] = useState<number | null>(() => firstSuggestion(data.initial.prediction, data.initial.steps));
+  // The latest answer with the question it belongs to, so the chart never shows an answer to another question.
+  const [answer, setAnswer] = useState({ prediction: data.initial.prediction, pair: data.initial.pair, steps: data.initial.steps });
+  const [status, setStatus] = useState<Status>("ready");
+  const [selectedHeroId, setSelectedHeroId] = useState<number | null>(() => firstSuggestion(data.initial.prediction));
   const [announcement, setAnnouncement] = useState("");
   // The match the page was opened for; dropped once the viewer picks other teams.
   const [pinnedId, setPinnedId] = useState<string | undefined>(data.initial.matchId);
-  const requestId = useRef(0);
   const inFlight = useRef<AbortController | null>(null);
 
   const open = resolveOpenMatch(data.matches, pair, pinnedId);
@@ -70,18 +63,18 @@ export function PredictView({ data, trackRecordSlot }: { data: PredictData; trac
 
   const requestPrediction = useCallback(
     async (nextPair: Pair, nextSteps: DraftStep[]) => {
-      const id = ++requestId.current;
+      // Only the newest question counts: an older request is stopped, and its answer ignored.
       inFlight.current?.abort();
       const controller = new AbortController();
       inFlight.current = controller;
       setStatus("loading");
-      const found = resolveOpenMatch(data.matches, nextPair, pinnedId);
+      const found = resolveOpenMatch(data.matches, nextPair, pinnedId)?.match;
       const body: PredictRequest = {
-        matchId: found?.match.id,
+        matchId: found?.id,
         team1Id: nextPair.a,
         team2Id: nextPair.b,
-        bestOf: found?.match.bestOf ?? 3,
-        mapNumber: found?.match.currentMap?.mapNumber ?? 1,
+        bestOf: found?.bestOf ?? 3,
+        mapNumber: found?.currentMap?.mapNumber ?? 1,
         draft: { format: formatOf(nextSteps), steps: nextSteps },
       };
       try {
@@ -91,22 +84,14 @@ export function PredictView({ data, trackRecordSlot }: { data: PredictData; trac
           body: JSON.stringify(body),
           signal: controller.signal,
         });
-        if (id !== requestId.current) return;
-        if (res.ok) {
-          // The route handler has already validated the model's answer.
-          setPrediction((await res.json()) as Prediction);
-          setPredictedFor({ pair: nextPair, steps: nextSteps });
-          setStatus("ready");
-          setError(null);
-        } else {
-          const payload = (await res.json().catch(() => null)) as { detail?: string } | null;
-          setStatus("error");
-          setError(payload?.detail === "not_covered" || payload?.detail === "no_pair" ? payload.detail : "unavailable");
-        }
+        if (!res.ok) throw new Error(`The site answered ${res.status}`);
+        // The route handler has already checked the answer.
+        const prediction = (await res.json()) as Prediction;
+        if (controller.signal.aborted) return;
+        setAnswer({ prediction, pair: nextPair, steps: nextSteps });
+        setStatus("ready");
       } catch {
-        if (controller.signal.aborted || id !== requestId.current) return;
-        setStatus("error");
-        setError("network");
+        if (!controller.signal.aborted) setStatus("error");
       }
     },
     [data.matches, pinnedId],
@@ -116,7 +101,7 @@ export function PredictView({ data, trackRecordSlot }: { data: PredictData; trac
   const flipped = pair.flipped;
   const team1 = teamsById.get(flipped ? pair.b : pair.a)!;
   const team2 = teamsById.get(flipped ? pair.a : pair.b)!;
-  const view = prediction ? (flipped ? mirrorPrediction(prediction) : prediction) : null;
+  const view = flipped ? mirrorPrediction(answer.prediction) : answer.prediction;
   const viewSteps = flipped ? swapSides(steps) : steps;
   // The score in the order of pair.a and pair.b, whichever way round the match lists the teams.
   const listed = match?.score ?? ([0, 0] as const);
@@ -124,32 +109,26 @@ export function PredictView({ data, trackRecordSlot }: { data: PredictData; trac
   const viewScore = (flipped ? [score[1], score[0]] : [score[0], score[1]]) as [number, number];
   // The real score only counts in the real format; another format is a what-if that starts at 0 to 0.
   const formatScore = match && match.bestOf === bestOf ? viewScore : ([0, 0] as const);
-  const seriesP = view ? seriesChanceWithCurrentMap({ pCurrentMap: view.pTeam1Map, pLaterMaps: view.beforeDraft.pTeam1Map, bestOf, score: formatScore }) : null;
-  const beforeSeriesP = view
-    ? seriesChanceWithCurrentMap({ pCurrentMap: view.beforeDraft.pTeam1Map, pLaterMaps: view.beforeDraft.pTeam1Map, bestOf, score: formatScore })
-    : null;
-  const tooLittle = view ? tooLittleData(view) : false;
-  // The chart only shows what the last answer said about these two teams, up to the steps both drafts share.
-  const samePair = predictedFor !== null && predictedFor.pair.a === pair.a && predictedFor.pair.b === pair.b;
-  const shared = samePair && predictedFor ? sharedSteps(predictedFor.steps, steps) : -1;
-  const answeredCurve = view?.draftCurve ?? (view && predictedFor ? [{ step: doneCount(predictedFor.steps), pTeam1Map: view.pTeam1Map }] : []);
-  const curve = tooLittle || !samePair ? [] : answeredCurve.filter((c) => c.step <= shared);
-  // Without the model's step-by-step curve there is nothing to chart (brief 6.5): the strip and the table stay.
-  const hasCurve = Boolean(view?.draftCurve) && curve.length > 0;
-  const draftState = doneCount(steps) === 0 ? "draft not started" : isComplete(steps) ? "draft complete" : "draft in progress";
+  const seriesP = seriesChanceOf(view, bestOf, formatScore);
+  const beforeSeriesP = seriesChanceOf({ ...view, pTeam1Map: view.beforeDraft.pTeam1Map }, bestOf, formatScore);
+  const tooLittle = tooLittleData(view);
+  // The chart shows what the last answer said about these two teams, up to the steps both drafts share.
+  const samePair = answer.pair.a === pair.a && answer.pair.b === pair.b;
+  const shared = samePair ? sharedSteps(answer.steps, steps) : -1;
+  const curve = tooLittle ? [] : view.draftCurve.filter((c) => c.step <= shared);
   const done = doneCount(viewSteps);
   const bans = viewSteps.filter((s) => s.action === "ban").length / 2;
   const h2h = headToHead(data.matches, team1.id, team2.id);
-  const [m1, m2] = view ? percentPair(view.pTeam1Map) : [50, 50];
-  // One live region, always mounted: it announces new win chances, and also when there is none any more.
-  const liveSummary =
-    status === "error"
-      ? `${OFFLINE_TEXT[error ?? "unavailable"].title}.`
-      : !view || seriesP === null || status !== "ready"
-        ? ""
-        : tooLittle
-        ? "Not enough data to call this match."
-        : `${team1.name} ${percentPair(seriesP)[0]}%, ${team2.name} ${percentPair(seriesP)[1]}% to win the series. Map ${mapNumber}: ${m1}% to ${m2}%.`;
+  const [m1, m2] = percentPair(view.pTeam1Map);
+  const [s1, s2] = percentPair(seriesP);
+  // One live region, always mounted: it announces every new win chance, and also when there is none.
+  const liveSummary = {
+    loading: "",
+    error: "The win chance could not be loaded.",
+    ready: tooLittle
+      ? "Not enough data to call this match."
+      : `${team1.name} ${s1}%, ${team2.name} ${s2}% to win the series. Map ${mapNumber}: ${m1}% to ${m2}%.`,
+  }[status];
 
   function draftHero(heroId: number) {
     const current = currentStep(steps);
@@ -193,7 +172,7 @@ export function PredictView({ data, trackRecordSlot }: { data: PredictData; trac
     const found = findOpenMatch(data.matches, d1, d2);
     setPinnedId(undefined);
     const nextPair: Pair = found ? { a: found.match.team1Id, b: found.match.team2Id, flipped: found.flipped } : { a: d1, b: d2, flipped: false };
-    const nextSteps = found?.match.currentMap?.steps ?? parsePickBanOrder(DEFAULT_ORDERS["3-ban"]);
+    const nextSteps = found?.match.currentMap?.steps ?? emptyDraft("3-ban");
     setPair(nextPair);
     setSteps(nextSteps);
     setBaseSteps(nextSteps);
@@ -216,7 +195,7 @@ export function PredictView({ data, trackRecordSlot }: { data: PredictData; trac
         match={match}
         score={viewScore}
         mapNumber={mapNumber}
-        draftState={draftState}
+        draftState={draftState(steps)}
         bestOf={bestOf}
         onBestOf={setBestOf}
         onTeam={chooseTeam}
@@ -236,13 +215,8 @@ export function PredictView({ data, trackRecordSlot }: { data: PredictData; trac
         bestOf={bestOf}
         mapNumber={mapNumber}
         status={status}
-        error={error}
-        upset={view ? upsetFacts(data.trackRecord, view.pTeam1Map) : null}
+        upset={upsetFacts(data.trackRecord, view.pTeam1Map)}
         onRetry={() => void requestPrediction(pair, steps)}
-        onUndo={undo}
-        onReset={reset}
-        canUndo={canUndo}
-        canReset={canReset}
       />
 
       <section aria-labelledby="draft-h" className="section-x flex flex-col gap-7 rounded bg-surface py-6">
@@ -263,27 +237,19 @@ export function PredictView({ data, trackRecordSlot }: { data: PredictData; trac
             <h3 className="text-body font-semibold">How the draft moved the win chance</h3>
             <p className="text-muted">{`${possessive(team1.name)} chance to win map ${mapNumber} after each step.`}</p>
           </div>
-          {!hasCurve ? (
-            <p className="text-muted">
-              {tooLittle
-                ? "Not enough DLNS data to chart the win chance."
-                : view && !view.draftCurve
-                  ? "The model gives no win chance per step, so there is no chart; the table has the current chance."
-                  : "No win chances to chart for this draft yet."}
-            </p>
-          ) : null}
+          {tooLittle ? <p className="text-muted">Not enough DLNS data to chart the win chance.</p> : null}
           <p className="text-meta text-muted wide:hidden">Swipe sideways to see all {viewSteps.length} steps.</p>
           <div className="thin-scroll overflow-x-auto" role="region" aria-label="Draft swing chart" tabIndex={0}>
             <div className="min-w-[1000px]">
-              {hasCurve ? <SwingChart curve={curve} steps={viewSteps} team1={team1} team2={team2} heroesById={heroesById} mapNumber={mapNumber} /> : null}
+              {curve.length > 0 ? <SwingChart curve={curve} steps={viewSteps} team1={team1} team2={team2} heroesById={heroesById} mapNumber={mapNumber} /> : null}
               <StepStrip curve={curve} steps={viewSteps} team1={team1} team2={team2} heroesById={heroesById} />
             </div>
           </div>
           <DraftTable curve={curve} steps={viewSteps} team1={team1} team2={team2} heroesById={heroesById} mapNumber={mapNumber} />
         </div>
 
-        {view?.suggestions && status === "ready" && !tooLittle ? (
-          <Suggestions suggestions={view.suggestions} steps={viewSteps} team1={team1} team2={team2} heroesById={heroesById} mapNumber={mapNumber} teamPercent={[m1, m2]} />
+        {status === "ready" && !tooLittle ? (
+          <Suggestions suggestions={view.suggestions} team1={team1} team2={team2} heroesById={heroesById} mapNumber={mapNumber} teamPercent={[m1, m2]} />
         ) : null}
       </section>
 

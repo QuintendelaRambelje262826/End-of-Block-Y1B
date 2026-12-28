@@ -3,7 +3,7 @@
  * Bad data fails loudly at build time or in the route handler, never silently on the page.
  */
 import { z } from "zod";
-import { DEFAULT_ORDERS, isPrefixFilled, parsePickBanOrder, type DraftStep } from "./draft";
+import { emptyDraft, isPrefixFilled, type DraftStep } from "./draft";
 
 const chance = z.number().min(0).max(1);
 const side = z.union([z.literal(1), z.literal(2)]);
@@ -32,7 +32,7 @@ const formatSchema = z.enum(["2-ban", "3-ban"]);
 
 /** Checks one map's draft: numbering, length, picks and bans per team, done steps first, no hero twice. */
 function checkDraft(steps: DraftStep[], format: z.infer<typeof formatSchema>, ctx: z.RefinementCtx, path: (string | number)[]) {
-  const expected = parsePickBanOrder(DEFAULT_ORDERS[format]).length;
+  const expected = emptyDraft(format).length;
   if (steps.length !== expected) {
     ctx.addIssue({ code: "custom", path, message: `A ${format} draft has ${expected} steps, this one has ${steps.length}` });
     return;
@@ -78,8 +78,6 @@ export const MatchSchema = z
     team2Id: z.string().min(1),
     score: z.tuple([count, count]).optional(),
     maps: z.array(MapResultSchema),
-    /** The match page on SLMN.GG; missing in the sample data, which has fictional matches. */
-    slmnUrl: z.url().optional(),
   })
   .superRefine((m, ctx) => {
     if (m.team1Id === m.team2Id) ctx.addIssue({ code: "custom", path: ["team2Id"], message: "A team can't play itself" });
@@ -134,8 +132,8 @@ export const DatasetSchema = z
   .object({
     /** True for the sample data with fictional teams. */
     sample: z.boolean(),
-    /** The Shift of the latest finished match, for example "Shift #68"; missing when none is finished yet. */
-    dataUpTo: z.string().min(1).optional(),
+    /** The start of the latest finished match; missing when none is finished yet. */
+    dataUpTo: z.iso.datetime({ offset: true }).optional(),
     generatedAt: z.iso.datetime({ offset: true }),
     /** The season start the stats were derived from (`import-data --since`); missing when every match counts. */
     seasonStart: z.iso.datetime({ offset: true }).optional(),
@@ -167,53 +165,33 @@ export const DatasetSchema = z
     }
   });
 
-export const ReasonSchema = z.object({
-  label: z.string().min(1),
-  /** Percentage points for team 1, added to an even 50%. */
-  points: z.number(),
-});
-
-export const SuggestionSchema = z.object({
-  forTeam: side,
-  /** "now": the team on the clock; "next": that team's next pick, after the other team's step. */
-  when: z.enum(["now", "next"]),
-  items: z
-    .array(
-      z.object({
-        heroId: z.number().int().positive(),
-        /** The team's own map chance after the pick, when known. */
-        pTeamMap: chance.optional(),
-        /** Points the pick adds to the team's map chance. */
-        delta: z.number(),
-      }),
-    )
-    .max(5),
-});
-
-export const DataCountsSchema = z.object({ team1Maps: count, team2Maps: count, meetings: count });
-
-/** Person C's answer to POST /predict. */
+/** The answer of the model (lib/win-model.ts) and of the prediction service. */
 export const PredictionSchema = z
   .object({
     modelVersion: z.string().min(1),
+    /** Team 1's chance to win the map, with the draft so far. */
     pTeam1Map: chance,
-    rangeTeam1Map: z.tuple([chance, chance]).optional(),
-    /** Optional: the site derives the series chance itself (lib/probability.ts). */
-    pTeam1Series: chance.optional(),
-    beforeDraft: z.object({ pTeam1Map: chance, pTeam1Series: chance.optional() }),
-    reasons: z.array(ReasonSchema).max(6),
-    dataCounts: DataCountsSchema,
+    rangeTeam1Map: z.tuple([chance, chance]),
+    beforeDraft: z.object({ pTeam1Map: chance }),
+    /** Percentage points for team 1, added to an even 50%. */
+    reasons: z.array(z.object({ label: z.string().min(1), points: z.number() })),
+    /** Night Shift maps of each team, and matches against each other. */
+    dataCounts: z.object({ team1Maps: count, team2Maps: count, meetings: count }),
     /** Team 1's map chance after each done step; step 0 is before the draft. */
-    draftCurve: z.array(z.object({ step: z.number().int().min(0).max(18), pTeam1Map: chance })).optional(),
-    suggestions: z.array(SuggestionSchema).optional(),
+    draftCurve: z.array(z.object({ step: count, pTeam1Map: chance })).min(1),
+    suggestions: z.array(
+      z.object({
+        forTeam: side,
+        /** "now": the team on the clock; "next": that team's next pick, after the other team's step. */
+        when: z.enum(["now", "next"]),
+        /** The team's own map chance after the pick, and the points the pick adds to it. */
+        items: z.array(z.object({ heroId: z.number().int().positive(), pTeamMap: chance, delta: z.number() })),
+      }),
+    ),
   })
-  .superRefine((p, ctx) => {
-    if (p.rangeTeam1Map && !(p.rangeTeam1Map[0] <= p.pTeam1Map && p.pTeam1Map <= p.rangeTeam1Map[1])) {
-      ctx.addIssue({ code: "custom", path: ["rangeTeam1Map"], message: "The likely range must contain the win chance" });
-    }
-  });
+  .refine((p) => p.rangeTeam1Map[0] <= p.pTeam1Map && p.pTeam1Map <= p.rangeTeam1Map[1], { path: ["rangeTeam1Map"], error: "The likely range must contain the win chance" });
 
-/** Person C's test results on the shared time-based split (GET /track-record). */
+/** The model's results on its test maps. */
 export const TrackRecordSchema = z
   .object({
     modelVersion: z.string().min(1),
@@ -253,49 +231,34 @@ export const TrackRecordSchema = z
     });
   });
 
-/**
- * The JSON fallback Person C exports when no live model service runs (build brief, section 4): for each map in
- * the dataset, team 1's map chance after every step of the recorded draft. Only "change any hero" needs the
- * live service.
- */
+/** What the model said about finished maps, before they were played, and its track record (src/export_site.py). */
 export const ModelExportSchema = z.object({
-  modelVersion: z.string().min(1),
   trackRecord: TrackRecordSchema,
-  /** One entry per map of a match: a second entry for the same map would never be read. */
-  maps: z.array(
-    z
-      .object({
-        matchId: z.string().min(1),
-        team1Id: z.string().min(1),
-        team2Id: z.string().min(1),
-        mapNumber: z.number().int().min(1),
-        /** The recorded draft's heroes, in step order, done steps only. */
-        heroIds: z.array(z.number().int().positive()),
-        /** Team 1's map chance before the draft (index 0) and after each recorded step. */
-        curve: z.array(chance),
-        /** Likely range for the last recorded state only. */
-        rangeTeam1Map: z.tuple([chance, chance]).optional(),
-        /** Reasons before the draft; "Draft so far" is added from the curve. */
-        baseReasons: z.array(ReasonSchema),
-        dataCounts: DataCountsSchema,
-        /** Keyed by the number of done steps. */
-        suggestions: z.record(z.string(), z.array(SuggestionSchema)).optional(),
-        /** A finished map the model was not trained on: only these show the model's chance next to the result. */
-        inTestSet: z.boolean().optional(),
-      })
-      .superRefine((m, ctx) => {
-        if (m.curve.length !== m.heroIds.length + 1) {
-          ctx.addIssue({ code: "custom", path: ["curve"], message: "The curve needs one value before the draft and one per recorded step" });
-        }
-      }),
-  ).superRefine((maps, ctx) => {
-    const seen = new Set<string>();
-    maps.forEach((m, i) => {
-      const key = `${m.matchId}#${m.mapNumber}`;
-      if (seen.has(key)) ctx.addIssue({ code: "custom", path: [i], message: `Map ${m.mapNumber} of ${m.matchId} appears twice` });
-      seen.add(key);
-    });
-  }),
+  maps: z
+    .array(
+      z
+        .object({
+          matchId: z.string().min(1),
+          team1Id: z.string().min(1),
+          team2Id: z.string().min(1),
+          mapNumber: z.number().int().min(1),
+          /** The heroes the chance has seen, in step order. */
+          heroIds: z.array(z.number().int().positive()),
+          /** Team 1's map chance before the draft, and after each of those heroes. */
+          curve: z.array(chance),
+          /** Only maps of the test set show the model's chance next to the result. */
+          inTestSet: z.boolean().optional(),
+        })
+        .refine((m) => m.curve.length === m.heroIds.length + 1, { path: ["curve"], error: "The curve needs one value before the draft and one per hero" }),
+    )
+    .superRefine((maps, ctx) => {
+      const seen = new Set<string>();
+      maps.forEach((m, i) => {
+        const key = `${m.matchId} map ${m.mapNumber}`;
+        if (seen.has(key)) ctx.addIssue({ code: "custom", path: [i], message: `${key} appears twice` });
+        seen.add(key);
+      });
+    }),
 });
 
 export type Team = z.infer<typeof TeamSchema>;
@@ -305,14 +268,13 @@ export type Player = z.infer<typeof PlayerSchema>;
 export type Rank = z.infer<typeof RankSchema>;
 export type TeamStats = z.infer<typeof TeamStatsSchema>;
 export type Dataset = z.infer<typeof DatasetSchema>;
-export type Reason = z.infer<typeof ReasonSchema>;
-export type Suggestion = z.infer<typeof SuggestionSchema>;
 export type Prediction = z.infer<typeof PredictionSchema>;
+export type Suggestion = Prediction["suggestions"][number];
 export type TrackRecord = z.infer<typeof TrackRecordSchema>;
 export type ModelExport = z.infer<typeof ModelExportSchema>;
 export type Role = z.infer<typeof RoleSchema>;
 
-/** The body of POST /api/predict, the same shape the model service receives. */
+/** The body of POST /api/predict, the same as the prediction service gets. */
 export const PredictRequestSchema = z
   .object({
     /** The DLNS match being predicted; missing for a what-if between two teams. */

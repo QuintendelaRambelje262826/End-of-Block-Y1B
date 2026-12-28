@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-/** The team, match and hero pages with the sample season (data/sample, written by scripts/make-sample.ts). */
+/** The team, match and hero pages with the sample season. */
 
 test("the Teams list groups teams by division and opens a team page", async ({ page }) => {
   await page.goto("/teams");
@@ -15,10 +15,10 @@ test("a team page shows how the team drafts, its season and its next match", asy
   await page.goto("/teams/brass-lanterns");
   await expect(page.getByText("1st of 8 in EU")).toBeVisible();
   await expect(page.getByRole("list", { name: "Most picked heroes" }).getByRole("listitem")).toHaveCount(6);
-  await expect(page.getByRole("list", { name: "Heroes banned against them most" }).getByRole("listitem")).toHaveCount(5);
+  await expect(page.getByRole("list", { name: "Banned against them" }).getByRole("listitem")).toHaveCount(5);
   // Every rate carries its sample size.
-  await expect(page.getByRole("list", { name: "Heroes they ban most" })).toContainText(/banned in \d+ of 48 maps/);
-  const season = page.getByRole("list", { name: "Season, one stop per match, oldest first" }).getByRole("link");
+  await expect(page.getByRole("list", { name: "Bans most" })).toContainText(/banned in \d+ of 48 maps/);
+  const season = page.getByRole("list", { name: "Matches this season, oldest first" }).getByRole("link");
   await expect(season).toHaveCount(19);
   await expect(season.first()).toHaveAccessibleName("Shift #48, group stage: won 2-0 against Velvet Syndicate");
   await expect(page.getByText("Brass Lanterns have a slight edge: they win this series about 2 times in 3.")).toBeVisible();
@@ -49,7 +49,7 @@ test("a finished match shows every map's draft, the winner and the model's test-
 test("a match outside the test set shows no model chance, and says why", async ({ page }) => {
   await page.goto("/matches/sample-shift-48");
   await expect(page.getByRole("heading", { name: "The model's chance" })).toHaveCount(0);
-  await expect(page.getByText(/No model chance for this map: it is not in the model's test set/).first()).toBeVisible();
+  await expect(page.getByText("because this match is not in the model's test", { exact: false })).toBeVisible();
 });
 
 test("the upcoming match page gives the win chance and links to the Predict page", async ({ page }) => {

@@ -40,6 +40,11 @@ export function parsePickBanOrder(order: string): DraftStep[] {
   });
 }
 
+/** All steps of a draft that has not started. */
+export function emptyDraft(format: DraftFormat): DraftStep[] {
+  return parsePickBanOrder(DEFAULT_ORDERS[format]);
+}
+
 /** 2-ban drafts have 16 steps, 3-ban drafts 18. */
 export function formatOf(steps: readonly DraftStep[]): DraftFormat {
   const bans = steps.filter((s) => s.action === "ban").length;
@@ -61,6 +66,12 @@ export function doneCount(steps: readonly DraftStep[]): number {
 
 export function isComplete(steps: readonly DraftStep[]): boolean {
   return steps.length > 0 && steps.every((s) => s.heroId !== undefined);
+}
+
+/** "draft not started", "draft in progress" or "draft complete" */
+export function draftState(steps: readonly DraftStep[]): string {
+  if (doneCount(steps) === 0) return "draft not started";
+  return isComplete(steps) ? "draft complete" : "draft in progress";
 }
 
 /** Every hero picked or banned in this map. A hero can only appear once per map. */

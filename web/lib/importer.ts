@@ -64,14 +64,15 @@ export type BuildOptions = {
 
 /** The dataset for data/dlns.json. Throws with zod's issues when the result breaks the schema. */
 export function buildDataset(data: ExportData, options: BuildOptions): Dataset {
-  const players = data.players.map((p) => {
-    const rank = p.steamId ? options.ranks?.get(accountId(p.steamId)) : undefined;
-    return rank ? { ...p, rank } : p;
+  // The Steam id only serves to look up the rank: the site doesn't need it, so it stays out of the result.
+  const players = data.players.map(({ steamId, ...player }) => {
+    const rank = steamId ? options.ranks?.get(accountId(steamId)) : undefined;
+    return rank ? { ...player, rank } : player;
   });
   const latest = data.matches.filter((m) => isFinished(m)).sort((a, b) => b.start.localeCompare(a.start))[0];
   return DatasetSchema.parse({
     sample: options.sample ?? false,
-    ...(latest ? { dataUpTo: latest.shift } : {}),
+    ...(latest ? { dataUpTo: latest.start } : {}),
     generatedAt: options.generatedAt,
     ...(options.since ? { seasonStart: options.since } : {}),
     teams: data.teams,
