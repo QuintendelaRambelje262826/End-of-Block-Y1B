@@ -1,0 +1,63 @@
+# Night Shift match predictor
+
+Our entry for the [Night Shift Hackathon](https://hackathon.dlns.gg/): a website that shows which team is
+favoured in a Deadlock Night Shift (DLNS) match, by how much and why, and how the draft moves that chance.
+Hand it in before 1 January 2027, through the form on the hackathon page. It has to be finished and working by then.
+
+Colin makes the data (`src/`, `data/`), Angel the model (`iterations/`, `service/`), Quinten the website (`web/`).
+Everyone works on their own branch. Quinten's is `person-b-quinten-application`.
+
+## The hackathon's rule about AI
+
+> AI-assisted coding (e.g. Claude Code, Codex) is allowed for code only. Any (suspected) use of AI for assets,
+> UI, art, etc. will lead to disqualification. AI-assisted coding is allowed, but code quality is taken into
+> account when judging, so use it at your own peril.
+>
+> [hackathon.dlns.gg, Rules, "AI for code only"](https://hackathon.dlns.gg/#rules), read on 28 December 2026
+
+What that means for Claude in this project:
+
+* Claude writes code, tests, data work and documentation.
+* A person makes every choice about how the site looks: colours, fonts, sizes, spacing, layout, icons, images, and
+  the way a chance is drawn. Build what they specify. If a task needs a visual choice that nobody made, keep what is
+  there, add the question to [design/who-made-what.md](design/who-made-what.md), and say so.
+* No images, logos, icons or illustrations made by Claude, also not as SVG or CSS. Charts that code draws from data
+  are fine, but a person decides what they look like.
+* Leave out design skills and image tools here, also when they are installed on your computer.
+* Say honestly how something was made. The first design came from Claude, and `design/` shows that. Don't remove or
+  reword that history. When something is redesigned by a person, add who did it and when.
+
+## Commands
+
+| What | Command, from the project folder |
+|---|---|
+| Python packages, tests | `uv sync`, `uv run pytest` |
+| Site: install, run | `npx pnpm@12.14.0 --dir web install`, then `... --dir web dev` |
+| Site: quick checks | `... --dir web test`, `... --dir web typecheck`, `... --dir web lint` |
+| Site: browser tests | `DATASET=sample ... --dir web build`, then `... --dir web test:e2e` |
+| New data into the site | `... --dir web import-data` |
+
+`...` stands for `npx pnpm@12.14.0`. A change is done when the checks of the part you touched pass.
+
+## How it fits together
+
+1. `src/` turns Liquipedia and the Deadlock API into `data/`, builds the model (`service/model.json`) and writes
+   the files for the site (`data/site/`).
+2. `import-data` checks those files and copies them to `web/data/`, together with the statistics it works out.
+3. The site calculates every chance itself with `web/lib/win-model.ts`. Angel's service (`service/`) does the same in
+   Python. The site only uses it when `MODEL_URL` is set.
+
+The steps before every Night Shift are in [service/README.md](service/README.md).
+
+## Good to know
+
+* `web/lib/win-model.ts` and `service/win_model.py` are the same model twice. Change both, then run
+  `uv run python tests/test_model_contract.py` to write the shared list of answers again. Both test suites check it.
+* The files in `web/data/` are made by scripts. Don't edit them by hand.
+* `DATASET=sample` shows made-up teams. Only the browser tests use it.
+* The site shows a chance for an old match only when the model had not seen that match before (`inTestSet`).
+* Liquipedia's data is CC BY-SA 3.0, so the credit in the footer has to stay.
+* Hero portraits and rank badges are Valve's. The site loads them from the Deadlock API. Don't put them in Git.
+* Steam ids and private games stay out of `web/` and out of Git.
+* The site is a fan project: no Valve or Night Shift logos, and no words from betting such as "odds".
+* Texts on the site and in the READMEs are in plain, short English, without dashes between sentences.

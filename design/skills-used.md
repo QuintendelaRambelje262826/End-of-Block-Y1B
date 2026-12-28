@@ -1,11 +1,19 @@
-# Design skills: where they come from
+# Design skills that were used, and why they are gone
 
-These are the same design skills as in the JIJ Werkplezier project
+From 15 to 18 December 2026 Claude Code used these design skills for the site: for the four design options, the
+design system ([DESIGN.md](DESIGN.md)) and Impeccable's reviews of the built pages. On 28 December we read the
+hackathon's rule that AI may only be used for code ([who-made-what.md](who-made-what.md)). Since then this project
+doesn't use them, and they are no longer in `.claude/` on this branch. They are still in the Git history (up to
+commit `157f37f`) and in the JIJ project. The rest of this page is as it was on 15 December.
+
+---
+
+## Where they came from
+
+These were the same design skills as in the JIJ Werkplezier project
 (`QuintendelaRambelje262826/JIJ-Werkplezier-Web`, branch
 `claude/agitated-antonelli-369d04`, commit `4d23918`, copied on 15 December 2026).
-The files are byte-for-byte copies; nothing was edited. Claude Code loads every
-folder here that holds a `SKILL.md`, so anyone on the team who opens this repo
-in Claude Code gets them.
+The files were byte-for-byte copies; nothing was edited.
 
 | Skill | What it is for | Original source |
 |---|---|---|
@@ -40,3 +48,7 @@ testing). Copy them from the JIJ repo the same way if the website ends up needin
 The JIJ project's own design files (`PRODUCT.md`, `DESIGN.md`, `.impeccable/`) describe
 that product, not this one, so they were not copied. Impeccable creates fresh ones for
 this project when you run its `init` step.
+
+---
+
+Written with the assistance of Claude Opus 5.5 and Opus 5.6 (Anthropic, 2026).

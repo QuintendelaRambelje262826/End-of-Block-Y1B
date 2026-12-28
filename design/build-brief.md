@@ -1,5 +1,9 @@
 # Build brief: the DLNS Predictor website (Next.js)
 
+> **History, not instructions.** This page describes the first design, which Claude proposed and Quinten chose in
+> December 2026, with sample data. The site has changed since then, and the hackathon doesn't allow AI for design. What
+> counts now: [../CLAUDE.md](../CLAUDE.md), [who-made-what.md](who-made-what.md) and [../web/README.md](../web/README.md).
+
 | | |
 |---|---|
 | Owner | Person B (Quinten) |
@@ -7,7 +11,7 @@
 | Deadline | DLNS hackathon, 1 January 2027 |
 | Design to build | [chosen/](chosen/): Option A with the draft block from Option C |
 | Reference | [Desktop screenshot](chosen/screens/desktop-1440.webp), [phone screenshot](chosen/screens/phone-390.webp), [standalone preview](chosen/preview.html) (open in a browser), [design canvas](https://claude.ai/artifact/2qYJmJ6T7pkqBW8JqqzdpP) |
-| Background | [PRODUCT.md](../PRODUCT.md), [research.md](research.md), [options.md](options.md) |
+| Background | [PRODUCT.md](PRODUCT.md), [research.md](research.md), [options.md](options.md) |
 
 Everything in the mockups is sample data with fictional teams. This brief says what to build
 with real data.
@@ -515,7 +519,7 @@ Christmas sits inside this plan, so agree who is available when.
 
 ## 17. Design direction (Impeccable)
 
-The direction is recorded for Impeccable in `.impeccable/surfaces/web-app-page-tsx.md`, so
+The direction is recorded for Impeccable in `design/impeccable/surfaces/web-app-page-tsx.md`, so
 Claude Code sessions that build `web/app/page.tsx` with the Impeccable skill pick it up.
 In short: the category standard, a clean dark scoreboard, played straight at full craft, with
 the Live Desk draft block from Option C. It refuses an "odds" banner with decimals; the one
@@ -529,7 +533,7 @@ against the track record". It is built code-first; there is no image comp.
 * DLNS data: [dlns.slmn.gg](https://dlns.slmn.gg/)
 * Accessibility: [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 * Design skills used: [Impeccable](https://github.com/pbakaus/impeccable) and the others in
-  [.claude/skills/SOURCES.md](../.claude/skills/SOURCES.md)
+  [skills-used.md](skills-used.md)
 
 ---
 

@@ -1,5 +1,9 @@
 # The four design options and the choice
 
+> **History, not instructions.** This page describes the first design, which Claude proposed and Quinten chose in
+> December 2026, with sample data. The site has changed since then, and the hackathon doesn't allow AI for design. What
+> counts now: [../CLAUDE.md](../CLAUDE.md), [who-made-what.md](who-made-what.md) and [../web/README.md](../web/README.md).
+
 All four options show exactly the same content ([content-spec.md](content-spec.md), sample
 data with fictional teams), so they differ only in look, layout, density and one signature
 idea. They live side by side on a Claude design canvas (private to Quinten; ask him to share
@@ -11,7 +15,7 @@ it): <https://claude.ai/artifact/2qYJmJ6T7pkqBW8JqqzdpP>. The sources are in
 1. Front-end research ([research.md](research.md)) fixed the content and the rules for showing
    a win chance.
 2. The [Impeccable](https://github.com/pbakaus/impeccable) design skill set up the product
-   brief ([PRODUCT.md](../PRODUCT.md)) after three questions: main user (DLNS viewers),
+   brief ([PRODUCT.md](PRODUCT.md)) after three questions: main user (DLNS viewers),
    stack (Next.js) and name (with "DLNS").
 3. Impeccable's direction roll (seed `459ac16c867afea9`, operate mode, because the page is a
    working screen) picked candidate 5 from our own list of seven visual worlds, ordered by

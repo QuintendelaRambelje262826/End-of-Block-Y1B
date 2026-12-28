@@ -1,5 +1,9 @@
 # Product
 
+> **History, not instructions.** This page describes the first design, which Claude proposed and Quinten chose in
+> December 2026, with sample data. The site has changed since then, and the hackathon doesn't allow AI for design. What
+> counts now: [../CLAUDE.md](../CLAUDE.md), [who-made-what.md](who-made-what.md) and [../web/README.md](../web/README.md).
+
 <!-- impeccable:product-schema 1 -->
 
 ## Platform

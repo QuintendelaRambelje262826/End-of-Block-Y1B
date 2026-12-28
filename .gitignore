@@ -13,12 +13,8 @@ data/raw/deadlock_api/private_games/
 node_modules/
 .DS_Store
 
-# Impeccable design skill: rounds, sketches and reviews stay local; surface briefs are shared
-.impeccable/mocks/
-.impeccable/questions/
-.impeccable/review/
-.impeccable/live/*
-!.impeccable/live/config.json
+# Working files of the Impeccable design skill (no longer used, see CLAUDE.md)
+.impeccable/
 
 # Output of design/canvas-source/build.py
 design/canvas-source/out/

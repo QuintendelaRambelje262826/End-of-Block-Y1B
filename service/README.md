@@ -1,7 +1,12 @@
 # Prediction service
 
-This is our final model as a small web service. The site asks it for a chance, for example after every pick of a draft.
-Everything the model knows is in `model.json`, so this folder works on its own.
+This is our final model as a small web service. Everything the model knows is in `model.json`, so this folder works on its
+own.
+
+**The site doesn't need this service.** It has its own copy of the model (`web/lib/win-model.ts`) and the same `model.json`.
+The service is useful for others, for example a bot or a stream overlay, and to try the model at `/docs`. Did you change
+`win_model.py`? Then change `web/lib/win-model.ts` too and run `uv run python tests/test_model_contract.py`. The tests of
+both parts check that they give the same answers.
 
 | Address | What it answers |
 |---|---|
@@ -18,51 +23,21 @@ From the project folder:
 uv run uvicorn main:app --app-dir service
 ```
 
-Then open http://localhost:8000/docs. To use it in the site, make the file `web/.env.local` with this line, and start the site
-again:
+Then open http://localhost:8000/docs. To let the site ask this service first, make the file `web/.env.local` with this
+line, and start the site again:
 
 ```
 MODEL_URL=http://localhost:8000
 ```
 
-## Show the real data on the site (only once)
-
-The site starts with made-up sample teams.
-
-1. Bring `web` and `service` together in one branch. Git then asks about `.gitignore`: keep the lines of both sides, because
-   they keep `.env` and the private games out of Git.
-2. Give the site the real teams and matches: do the two commands at the end of "Before every Night Shift". They only work after
-   `npx pnpm@12.14.0 install` in the `web` folder.
-3. Change eight files of the site with our patch, from the project folder. Then the site reads the real files, it starts with
-   two teams of one division when there is no next match, a few labels no longer overlap, and its two READMEs are right again.
-   After this we don't need the patch.
-
-   ```bash
-   git apply --ignore-whitespace service/site_changes.patch
-   ```
-   ```bash
-   git rm -f service/site_changes.patch
-   ```
-4. Commit and push all changes in `web`, also the two new files `web/data/dlns.json` and `web/data/model-export.json`.
-
-The tests of the site still use the sample teams. The browser tests need a build with those teams and without our service. In
-PowerShell, from the `web` folder (the space in `" "` is needed):
-
-```powershell
-$env:DATASET="sample"; $env:MODEL_URL=" "; npx pnpm@12.14.0 build; npx pnpm@12.14.0 test:e2e; Remove-Item Env:DATASET, Env:MODEL_URL
-```
-
-After this, build the site again before you look at it with `start`.
-
-## Put it online with Vercel
+## Put it online with Vercel (optional)
 
 1. Merge everything into `main` first, because that is the branch that Vercel puts online.
 2. Make a **new** Vercel project from this repository. The site has its own project.
 3. Set **Root Directory** to `service`. Vercel finds FastAPI by itself (it looks for `app` in `main.py`).
 4. Deploy, and open the address with `/teams` behind it to check that it works.
-5. In the Vercel project of the **site**, add the environment variable `MODEL_URL` with the address of this service, and
-   deploy the site again. Do this last: when the service is off while the site is built, the home page says "The model is not
-   answering" for the first five minutes.
+5. Do you want the site to use it? In the Vercel project of the **site**, add the environment variable `MODEL_URL` with the
+   address of this service, and deploy the site again.
 
 The service has no passwords or keys.
 
@@ -114,25 +89,23 @@ uv run pytest
 When a test fails, it usually says which match is strange. Often that is a mistake on Liquipedia, like the old year in January.
 Anyone can correct it there. Then start again from the first command.
 
-Give the two files to the site, from the `web` folder:
+Give the data and the model to the site, from the `web` folder (the first time after `npx pnpm@12.14.0 install`):
 
 ```bash
-npx pnpm@12.14.0 import-data ../data/site/export.json --since 2026-08-01 --ranks
+npx pnpm@12.14.0 import-data
 ```
-```bash
-cp ../data/site/model-export.json data/model-export.json
-```
+
+It reads the two files in `data/site/` and `service/model.json`, checks them and writes them to `web/data/`.
 
 Commit and push the changed files. Vercel then puts the new model and the new site online.
 
 ## Good to know
 
 * **Team ids.** The id is the name in small letters with a `-` for everything that is not a letter or a number: `Virtus.pro`
-  is `virtus-pro`. The site has to use the same ids, see `GET /teams`. A team we don't know gets 0 maps, and then the site
-  shows "Not enough data to call". So that is also what you see with the made-up sample teams of the site.
-* **Is the service off?** Then the site has no chances for a new draft. The track record and the old matches still work,
-  because they come from `model-export.json`.
-* **Does the site say "Sample data" at the top?** Then it still uses its made-up teams, like Brass Lanterns.
+  is `virtus-pro`. The site uses the same ids, see `GET /teams`. A team we don't know gets 0 maps, and then the site shows
+  "Not enough data to call".
+* **Is the service off?** Then the site uses its own copy of the model.
+* **Does the site say "Sample data" at the top?** Then it was built with `DATASET=sample`, for the browser tests.
 * **Line-ups.** The site only sends teams, so the model uses the last known players of a team. After a transfer the chance is
   only right again when the new players have played a map and the model has been built again. The site shows the same players,
   so a stand-in or a coach who played the last map is one of them.

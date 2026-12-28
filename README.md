@@ -4,7 +4,8 @@ Our end of block challenge (Year 1, Block B), done early as an entry for the
 **Deadlock Night Shift (DLNS) hackathon**. DLNS is a weekly Deadlock esports
 tournament. The hackathon task we picked: **predict which team wins a match**.
 
-* Hackathon deadline: **1 January 2027**
+* Hackathon deadline: **before 1 January 2027**, so hand it in on 31 December at
+  the latest, through the form on [hackathon.dlns.gg](https://hackathon.dlns.gg/)
 * Success: a submitted hackathon entry that beats the baseline, or gives better
   win probabilities than it.
 
@@ -77,7 +78,8 @@ the model gets 69.7% of the maps right (of the 122 maps for which the site
 shows a chance).
 
 * Everything we tried and what we learned: [iterations/README.md](iterations/README.md)
-* The service that gives the chances to the site, and how to put it online:
+* The website, with this model built in: [web/README.md](web/README.md)
+* The model as a separate service, and how to update everything:
   [service/README.md](service/README.md)
 
 ## Data sources
@@ -127,13 +129,20 @@ The SLMN.GG scraper (485 maps from 317 matches) is not in this repo yet.
 
 | Path | What |
 |---|---|
-| [PRODUCT.md](PRODUCT.md) | Product brief: users, purpose, constraints |
-| [DESIGN.md](DESIGN.md) | The design system as built: colours, type, shapes, components, rules (written from the site by Impeccable's documenter) |
-| [design/](design/README.md) | Person B's design: the chosen design, the four options, the research with sources |
-| [design/build-brief.md](design/build-brief.md) | The spec for building the website in Next.js, including the data contract with Person A and Person C |
-| [web/](web/README.md) | The website (Next.js), runs on sample data until Person A's dataset and Person C's model plug in. How to run it is in its README |
-| [.claude/skills/](.claude/skills/SOURCES.md) | The design skills for Claude Code (the same as in JIJ Werkplezier) |
+| [src/](README_data.md), `data/` | Person A's part: the scripts that make the dataset, and the dataset |
+| [iterations/](iterations/README.md) | Person C's part: every model we tried, in notebooks |
+| [service/](service/README.md) | The final model as a small web service, and the steps before every Night Shift |
+| [web/](web/README.md) | Person B's part: the website, with the real data and the final model built in |
+| [design/](design/README.md) | How the design of the website came about, and [who made what](design/who-made-what.md) |
+| [CLAUDE.md](CLAUDE.md) | What Claude Code has to know in this project, with the hackathon's rule about AI |
+| `tests/`, `web/tests/` | The tests: `uv run pytest` for Python, and see [web/](web/README.md) for the site |
+
+## How we used AI
+
+The hackathon allows AI for code only ([rules](https://hackathon.dlns.gg/#rules)). For the website, Claude Code wrote the
+code, the tests and the documentation. There are no pictures made by AI in it. The first layout of the site was proposed by
+Claude and chosen by Quinten: [design/who-made-what.md](design/who-made-what.md) tells exactly what was made by whom.
 
 ---
 
-README drafted with the assistance of Claude Opus 5.5 (Anthropic, 2026).
+README written with the assistance of Claude Opus 5.5 and Opus 5.6 (Anthropic, 2026).

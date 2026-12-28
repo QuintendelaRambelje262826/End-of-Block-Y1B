@@ -83,4 +83,4 @@ favoured, above 80% strong favourite (our own bands, built on the sources above)
 ---
 
 Research gathered with the assistance of Claude Opus 5.5 (Anthropic, 2026), using web
-research agents and the design skills in `.claude/skills/`.
+research agents and the design skills in [skills-used.md](skills-used.md).
