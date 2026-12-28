@@ -19,13 +19,16 @@ disqualification" ([rules](https://hackathon.dlns.gg/#rules)). This page is our 
 There are no pictures made by AI on the site. On 28 December we removed the small logo, the search icons, the swap
 arrows and the sort arrow, because Claude had drawn those.
 
-The first row is the risk. The rule names "UI", and only the Night Shift team can say if a layout that AI proposed and
-a person chose is allowed. Until they answer, the safe way is that a person designs it again.
+On 28 December Quinten decided how we read the rule: the UI may be made with AI as long as it is code, without pictures
+made by AI. So the design stays. The first row is still a risk: the rule names "UI", and only the Night Shift team can
+say if a layout that AI proposed and a person chose is allowed.
 
-## Decisions for a person
+**Answer of the Night Shift team:** none yet. Put their words here, with who said it, when, and a link.
 
-Fill in the last two columns, with a sketch or a Figma link if you have one. Claude then only builds what is written
-here. Leaving something as it is counts as a decision too, but then the first row above stays true for that part.
+## If a person wants to change the look
+
+You don't have to fill this in. It is a list of the parts you can change, with a sketch or a Figma link if you have one.
+What stays as it is, stays "proposed by Claude, chosen by Quinten".
 
 | Decision | What it is now | Where in the code | Your choice | By and when |
 |---|---|---|---|---|

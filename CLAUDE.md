@@ -15,15 +15,16 @@ Everyone works on their own branch. Quinten's is `person-b-quinten-application`.
 >
 > [hackathon.dlns.gg, Rules, "AI for code only"](https://hackathon.dlns.gg/#rules), read on 28 December 2026
 
+Quinten decided on 28 December 2026 how we read this: the UI may be made with AI, as long as it is code. No pictures
+made by AI. The rule itself still names "UI", and we have no written answer of the Night Shift team yet. When there is
+one, put it in [design/who-made-what.md](design/who-made-what.md) and follow it.
+
 What that means for Claude in this project:
 
-* Claude writes code, tests, data work and documentation.
-* A person makes every choice about how the site looks: colours, fonts, sizes, spacing, layout, icons, images, and
-  the way a chance is drawn. Build what they specify. If a task needs a visual choice that nobody made, keep what is
-  there, add the question to [design/who-made-what.md](design/who-made-what.md), and say so.
-* No images, logos, icons or illustrations made by Claude, also not as SVG or CSS. Charts that code draws from data
-  are fine, but a person decides what they look like.
-* Leave out design skills and image tools here, also when they are installed on your computer.
+* Claude writes code, tests, data work and documentation. That includes the UI: layout, colours, sizes and charts, in
+  HTML, CSS and TypeScript.
+* No photos, images, logos, icons or illustrations made by AI, also not as SVG or CSS. Don't use image tools here.
+* Ask Quinten before a big change of the look. Write in `design/who-made-what.md` who proposed it and who chose it.
 * Say honestly how something was made. The first design came from Claude, and `design/` shows that. Don't remove or
   reword that history. When something is redesigned by a person, add who did it and when.
 
