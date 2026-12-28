@@ -182,7 +182,7 @@ export function WinChanceCard(props: {
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-4">
             <div className="flex flex-col gap-2.5 rounded bg-raised p-4">
               <h3 className="text-body font-semibold">Map {mapNumber} win chance</h3>
-              <div className="flex justify-between text-number font-bold leading-none tabular-nums">
+              <div className="flex justify-between pb-1.5 text-number font-bold leading-none tabular-nums">
                 <span>
                   <span className="sr-only">{team1.name} </span>
                   {m1}%

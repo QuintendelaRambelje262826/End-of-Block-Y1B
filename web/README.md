@@ -31,7 +31,7 @@ Open http://localhost:3000. Other scripts:
 | `typecheck` | `next typegen` and `tsc --noEmit` |
 | `lint` | ESLint 9 with `eslint-config-next` |
 | `test` | Vitest unit tests (`tests/unit`) |
-| `test:e2e` | Playwright end-to-end and axe tests (`tests/e2e`) against the production build: run `build` first |
+| `test:e2e` | Playwright end-to-end and axe tests (`tests/e2e`) against the production build: run `build` with `DATASET=sample` and without `MODEL_URL` first |
 | `import-data` | Turns Person A's export into `data/dlns.json` ([data/README.md](data/README.md)) |
 | `make-sample` | Writes the fictional sample season in `data/sample/` (seeded, so the same every run) |
 
@@ -59,14 +59,14 @@ Playwright uses your installed Chrome, as in JIJ. To use another Chromium, set
 
 ## How the data gets in
 
-* **Person A's dataset.** `lib/data.ts` imports `data/sample/dlns.json` and validates it with
-  `DatasetSchema`. `pnpm import-data` turns Person A's export into `data/dlns.json` in the same shape,
-  with the team and hero stats derived from the matches and, with `--ranks`, the players' ranks;
-  then the import in `lib/data.ts` switches to it. The export format and the questions for Person A
+* **Person A's dataset.** `lib/data.ts` imports `data/dlns.json` and validates it with
+  `DatasetSchema`; with `DATASET=sample` it uses `data/sample/dlns.json`. `pnpm import-data` turns
+  Person A's export into `data/dlns.json` in the same shape, with the team and hero stats derived from
+  the matches and, with `--ranks`, the players' ranks. The export format and the questions for Person A
   are in [data/README.md](data/README.md). Bad data fails the import and the build.
 * **Person C's model.** With `MODEL_URL` set (see `.env.example`), `/api/predict` forwards the
   request to `MODEL_URL/predict` with a 3 second timeout and validates the answer. Without it, or
-  when the service fails, the site uses the model export (`data/sample/model-export.json` for now):
+  when the service fails, the site uses the model export (`data/model-export.json`):
   win chances for the recorded draft, step by step. A draft that differs from the recorded one then
   gets an honest "No win chance for this draft" with undo and reset.
 * **Deadlock API.** Heroes, rank badges and ranked win rates (Phantom and up, last 30 days) are

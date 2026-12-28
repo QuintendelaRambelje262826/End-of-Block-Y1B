@@ -78,8 +78,11 @@ export function SwingChart({ curve, steps, team1, team2, heroesById, mapNumber }
         (toCome ? ` ${toCome} ${done + 1 === total ? "is" : "are"} still to come.` : "")
       : `No win chances for this draft yet.`;
 
-  const narrowToCome = 1000 - boundary < 175;
   const lastY = last ? y(last.pTeam1Map) : MID;
+  // The labels "... ahead" sit at the left edge. One moves to the 50% line when the first steps are drawn there.
+  const firstYs = points.filter((c) => x(c.step) < 240).map((c) => y(c.pTeam1Map));
+  const ahead1Y = firstYs.some((v) => v < 52) ? MID - 8 : 32;
+  const ahead2Y = firstYs.some((v) => v > 188) ? MID + 20 : 216;
 
   return (
     <svg viewBox="0 0 1000 240" className="block h-auto w-full tabular-nums" role="img" aria-label={label}>
@@ -99,14 +102,14 @@ export function SwingChart({ curve, steps, team1, team2, heroesById, mapNumber }
         <text x="52" y={MID + BAND + 4} textAnchor="end">
           {Math.round((0.5 - half) * 100)}%
         </text>
-        <text x="72" y="32">
+        <text x="72" y={ahead1Y}>
           {team1.name} ahead
         </text>
-        <text x="72" y="216">
+        <text x="72" y={ahead2Y}>
           {team2.name} ahead
         </text>
         {toCome ? (
-          <text x={narrowToCome ? 992 : boundary + 12} y={narrowToCome ? 216 : 32} textAnchor={narrowToCome ? "end" : "start"}>
+          <text x="992" y="216" textAnchor="end">
             {toCome} to come
           </text>
         ) : null}

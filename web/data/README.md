@@ -5,7 +5,8 @@
 | `sample/dlns.json` | Sample season with 12 fictional teams and 115 matches, every map drafted; keeps the semifinal and the numbers of the chosen design | `pnpm make-sample` (seeded, the same every run) |
 | `sample/model-export.json` | Sample model export: the semifinal's draft step by step, a chance for 177 finished test-set maps, and the track record computed from them | `pnpm make-sample` |
 | `heroes.fallback.json`, `ranks.fallback.json` | Hero and rank names with image URLs (no images), for when the Deadlock API is down | From the Deadlock API |
-| `dlns.json` | The real dataset (not there yet) | `pnpm import-data` from Person A's export |
+| `dlns.json` | The real dataset | `pnpm import-data` from Person A's export |
+| `model-export.json` | The real model export: the track record and a chance for each of its maps | `src/export_site.py`, then copied to this folder |
 
 ## For Person A: the export format
 
@@ -97,8 +98,7 @@ npx pnpm@12.14.0 import-data path/to/export.json --since 2026-08-01 --ranks
 ```
 
 `--since` limits the derived stats to the season (comfort heroes say "this season"); `--ranks` needs
-network access to api.deadlock-api.com. Then change the import at the top of `lib/data.ts` from
-`@/data/sample/dlns.json` to `@/data/dlns.json` and rebuild.
+network access to api.deadlock-api.com. Then build the site again.
 
 ## Questions for Person A
 

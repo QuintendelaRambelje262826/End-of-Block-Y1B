@@ -9,12 +9,13 @@ import { listTeams } from "@/lib/queries";
 import type { MatchLite } from "@/lib/teams";
 
 /**
- * The Predict page for one open match, or, without one, for the two highest-rated teams. Shared by / (the next
- * match) and /predict/[id] (any open match).
+ * The Predict page for one open match, or, without one, for the two highest-rated teams of one division. Shared
+ * by / (the next match) and /predict/[id] (any open match).
  */
 export async function PredictPage({ match, matches }: { match: MatchLite | undefined; matches: MatchLite[] }) {
-  // With no open match, start from the two highest-rated teams; the card then explains what it can show.
-  const topTwo = listTeams(dataset);
+  // With no open match, start from the best team and the next one of its division: a Shift is played per division.
+  const teams = listTeams(dataset);
+  const topTwo = teams.filter((t) => t.division === teams[0].division);
   const pair = match ? { a: match.team1Id, b: match.team2Id, flipped: false } : { a: topTwo[0].id, b: topTwo[1].id, flipped: false };
   const steps = match?.currentMap?.steps ?? parsePickBanOrder(DEFAULT_ORDERS["3-ban"]);
   const bestOf = match?.bestOf ?? 3;
