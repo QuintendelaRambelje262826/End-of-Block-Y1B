@@ -1,10 +1,9 @@
-"""The prediction service for the site.
+"""Our model as a small web service, for others.
 
 Run it on your own computer, from the project folder:  uv run uvicorn main:app --app-dir service
-Then open http://localhost:8000/docs to try it, and start the site with MODEL_URL=http://localhost:8000
+Then open http://localhost:8000/docs to try it. The site doesn't need this service: it has its own copy of the model.
 
-The site has to use the team ids of GET /teams. A team with another id is a new team for us, and then the site says "Not
-enough data to call". That also happens with the made-up sample teams of the site.
+Use the team ids of GET /teams. A team with another id is a new team for us, with 0 maps.
 """
 
 from __future__ import annotations
@@ -33,7 +32,7 @@ class Draft(BaseModel):
 
 
 class Question(BaseModel):
-    """The site also sends matchId, bestOf and mapNumber. The model doesn't need them, so they are ignored."""
+    """Two teams and the draft of one map."""
     team1Id: str
     team2Id: str
     draft: Draft
@@ -59,6 +58,6 @@ def track_record() -> dict:
 
 @app.get("/teams")
 def teams() -> list[dict]:
-    """Which team ids we know. The site has to use the same ones."""
+    """The teams we know. Use these ids in a question."""
     return [{"id": team_id, "name": team["name"], "maps": team["maps"], "strength": team["strength"]}
             for team_id, team in MODEL["teams"].items()]

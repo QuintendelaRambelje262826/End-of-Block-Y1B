@@ -8,3 +8,13 @@ __pycache__/
 
 # Private games of pro players: teams see their scrim results as private (src/private_games.py downloads them)
 data/raw/deadlock_api/private_games/
+
+# Node leftovers (web/ has its own .gitignore)
+node_modules/
+.DS_Store
+
+# Working files of the Impeccable design skill (no longer used, see CLAUDE.md)
+.impeccable/
+
+# Output of design/canvas-source/build.py
+design/canvas-source/out/

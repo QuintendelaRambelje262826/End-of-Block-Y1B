@@ -23,7 +23,7 @@ def chance(points1: float, points2: float) -> float:
 
 def likely_range(team1: dict, team2: dict, draft: dict[int, float], now: float) -> list[float]:
     """We calculated the ratings again 200 times, every time as if other days had been played (see build_model.py).
-    In 8 out of 10 of those reruns the chance is between these two numbers. The site refuses a range without `now` in it."""
+    In 8 out of 10 of those reruns the chance is between these two numbers. The range always holds `now`."""
     chances = sorted(chance(points1 + draft[1], points2 + draft[2]) for points1, points2 in zip(team1["reruns"], team2["reruns"]))
     tenth = len(chances) // 10
     return [min(chances[tenth], now), max(chances[-1 - tenth], now)]

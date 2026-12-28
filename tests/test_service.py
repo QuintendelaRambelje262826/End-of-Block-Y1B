@@ -1,4 +1,4 @@
-"""Does the service answer the site correctly? These tests ask it real questions, like the site does."""
+"""Does the service answer correctly? These tests ask it real questions."""
 
 import pytest
 from fastapi.testclient import TestClient
@@ -18,7 +18,7 @@ def ask(heroes=(), team1="melee-creeps", team2="abrahams", order=ORDER):
     """Ask the service for a chance, with these heroes already banned and picked, in the order of the draft."""
     steps = [{"step": i + 1, "team": team, "action": action, **({"heroId": heroes[i]} if i < len(heroes) else {})}
              for i, (team, action) in enumerate(order)]
-    question = {"team1Id": team1, "team2Id": team2, "bestOf": 3, "mapNumber": 1, "draft": {"format": "2-ban", "steps": steps}}
+    question = {"team1Id": team1, "team2Id": team2, "draft": {"format": "2-ban", "steps": steps}}
     answer = client.post("/predict", json=question)
     assert answer.status_code == 200
     return answer.json()
@@ -55,7 +55,7 @@ def test_the_likely_range_contains_the_chance():
 
 
 def test_the_likely_range_contains_the_chance_when_no_rerun_does():
-    """The site refuses an answer with a range that leaves out the chance itself."""
+    """The range is stretched, so it always holds the chance itself."""
     equal = {"reruns": [1500] * 10}
     assert likely_range(equal, equal, {1: 0, 2: 0}, now=0.6) == [0.5, 0.6]
     assert likely_range(equal, equal, {1: 0, 2: 0}, now=0.4) == [0.4, 0.5]

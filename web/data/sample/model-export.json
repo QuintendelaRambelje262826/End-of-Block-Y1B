@@ -1,0 +1,1611 @@
+{
+  "trackRecord": {
+    "modelVersion": "sample",
+    "testMaps": 177,
+    "testPeriod": "Sep to Dec 2026",
+    "modelCorrect": 119,
+    "baselineCorrect": 113,
+    "brier": { "model": 0.22, "baseline": 0.231, "coinFlip": 0.25 },
+    "calibration": [
+      { "from": 0.5, "to": 0.6, "meanPredicted": 0.555, "maps": 41, "favouriteWon": 24 },
+      { "from": 0.6, "to": 0.7, "meanPredicted": 0.651, "maps": 62, "favouriteWon": 42 },
+      { "from": 0.7, "to": 0.8, "meanPredicted": 0.747, "maps": 58, "favouriteWon": 41 },
+      { "from": 0.8, "to": 1, "meanPredicted": 0.834, "maps": 16, "favouriteWon": 12 }
+    ]
+  },
+  "maps": [
+    {
+      "matchId": "sample-shift-52-vlv-irg",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "iron-gondola",
+      "mapNumber": 1,
+      "heroIds": [6, 20, 81, 72, 18, 77, 4, 8, 12, 15, 60, 52, 25, 31, 14, 58],
+      "curve": [0.669, 0.669, 0.688, 0.683, 0.671, 0.678, 0.675, 0.672, 0.681, 0.689, 0.692, 0.676, 0.684, 0.673, 0.693, 0.683, 0.701],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-52-vlv-irg",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "iron-gondola",
+      "mapNumber": 2,
+      "heroIds": [77, 25, 81, 2, 60, 13, 19, 65, 4, 20, 18, 79, 15, 8, 14, 27],
+      "curve": [0.729, 0.725, 0.721, 0.721, 0.702, 0.692, 0.695, 0.694, 0.669, 0.663, 0.672, 0.669, 0.672, 0.64, 0.647, 0.635, 0.635],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-52-cpm-sto",
+      "team1Id": "copper-moths",
+      "team2Id": "static-orchard",
+      "mapNumber": 1,
+      "heroIds": [10, 80, 27, 8, 52, 3, 50, 7, 63, 78, 6, 11, 20, 18, 58, 14],
+      "curve": [0.666, 0.669, 0.666, 0.686, 0.677, 0.689, 0.697, 0.69, 0.693, 0.702, 0.722, 0.717, 0.721, 0.713, 0.711, 0.74, 0.731],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-52-cpm-sto",
+      "team1Id": "copper-moths",
+      "team2Id": "static-orchard",
+      "mapNumber": 2,
+      "heroIds": [7, 4, 27, 10, 18, 3, 63, 8, 76, 17, 52, 87, 14, 77, 58, 80],
+      "curve": [0.679, 0.681, 0.669, 0.692, 0.671, 0.678, 0.686, 0.686, 0.685, 0.686, 0.689, 0.691, 0.695, 0.71, 0.697, 0.709, 0.704],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-52-brl-hlp",
+      "team1Id": "brass-lanterns",
+      "team2Id": "hollow-pines",
+      "mapNumber": 1,
+      "heroIds": [11, 2, 67, 17, 15, 1, 78, 27, 87, 8, 69, 65, 12, 86, 3, 6],
+      "curve": [0.777, 0.784, 0.785, 0.769, 0.77, 0.763, 0.774, 0.773, 0.765, 0.773, 0.779, 0.774, 0.771, 0.766, 0.747, 0.774, 0.762],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-52-brl-hlp",
+      "team1Id": "brass-lanterns",
+      "team2Id": "hollow-pines",
+      "mapNumber": 2,
+      "heroIds": [2, 6, 8, 17, 72, 25, 1, 27, 87, 3, 15, 11, 65, 69, 86, 10],
+      "curve": [0.758, 0.773, 0.765, 0.763, 0.769, 0.765, 0.779, 0.783, 0.78, 0.781, 0.788, 0.785, 0.787, 0.782, 0.786, 0.803, 0.794],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-52-brl-hlp",
+      "team1Id": "brass-lanterns",
+      "team2Id": "hollow-pines",
+      "mapNumber": 3,
+      "heroIds": [11, 1, 65, 17, 69, 8, 78, 6, 2, 52, 35, 76, 12, 27, 60, 10],
+      "curve": [0.745, 0.748, 0.763, 0.747, 0.754, 0.758, 0.738, 0.745, 0.75, 0.752, 0.758, 0.739, 0.763, 0.758, 0.767, 0.754, 0.758],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-52-mdf-sgc",
+      "team1Id": "midnight-ferry",
+      "team2Id": "signal-choir",
+      "mapNumber": 1,
+      "heroIds": [10, 7, 60, 25, 72, 3, 76, 35, 8, 64, 16, 4, 88, 15, 84, 78],
+      "curve": [0.7, 0.703, 0.683, 0.706, 0.71, 0.711, 0.713, 0.717, 0.711, 0.716, 0.724, 0.716, 0.718, 0.723, 0.743, 0.721, 0.732],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-52-mdf-sgc",
+      "team1Id": "midnight-ferry",
+      "team2Id": "signal-choir",
+      "mapNumber": 2,
+      "heroIds": [10, 72, 25, 31, 76, 4, 3, 15, 88, 87, 64, 80, 60, 81, 12, 66],
+      "curve": [0.706, 0.722, 0.721, 0.721, 0.726, 0.733, 0.736, 0.728, 0.738, 0.727, 0.735, 0.738, 0.752, 0.759, 0.741, 0.759, 0.768],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-52-clr-hbg",
+      "team1Id": "coastline-radio",
+      "team2Id": "harbor-ghosts",
+      "mapNumber": 1,
+      "heroIds": [72, 85, 1, 3, 17, 31, 77, 86, 63, 15, 87, 58, 84, 4, 79, 80],
+      "curve": [0.654, 0.636, 0.629, 0.649, 0.623, 0.612, 0.622, 0.595, 0.586, 0.582, 0.583, 0.566, 0.568, 0.539, 0.542, 0.533, 0.523],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-52-npr-dsr",
+      "team1Id": "neon-prairie",
+      "team2Id": "desert-relay",
+      "mapNumber": 1,
+      "heroIds": [65, 78, 16, 80, 3, 60, 11, 14, 66, 86, 84, 31, 52, 20, 18, 76],
+      "curve": [0.673, 0.665, 0.681, 0.66, 0.645, 0.672, 0.684, 0.681, 0.663, 0.657, 0.657, 0.656, 0.654, 0.653, 0.648, 0.648, 0.651],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-53-cpm-sgc",
+      "team1Id": "copper-moths",
+      "team2Id": "signal-choir",
+      "mapNumber": 1,
+      "heroIds": [10, 27, 14, 15, 19, 20, 4, 25, 63, 60, 72, 11, 3, 12, 81, 88],
+      "curve": [0.817, 0.813, 0.819, 0.818, 0.81, 0.828, 0.815, 0.822, 0.823, 0.82, 0.829, 0.819, 0.832, 0.823, 0.816, 0.818, 0.82],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-53-cpm-sgc",
+      "team1Id": "copper-moths",
+      "team2Id": "signal-choir",
+      "mapNumber": 2,
+      "heroIds": [13, 81, 63, 76, 35, 12, 20, 10, 1, 25, 7, 14, 88, 72, 31, 84],
+      "curve": [0.792, 0.799, 0.804, 0.804, 0.795, 0.811, 0.798, 0.795, 0.799, 0.797, 0.82, 0.81, 0.809, 0.817, 0.815, 0.82, 0.816],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-53-brl-irg",
+      "team1Id": "brass-lanterns",
+      "team2Id": "iron-gondola",
+      "mapNumber": 1,
+      "heroIds": [14, 31, 8, 4, 18, 1, 65, 13, 63, 77, 2, 11, 10, 60, 6, 88],
+      "curve": [0.756, 0.755, 0.755, 0.775, 0.781, 0.799, 0.776, 0.79, 0.796, 0.798, 0.816, 0.821, 0.801, 0.827, 0.826, 0.827, 0.833],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-53-brl-irg",
+      "team1Id": "brass-lanterns",
+      "team2Id": "iron-gondola",
+      "mapNumber": 2,
+      "heroIds": [60, 1, 8, 77, 18, 6, 63, 2, 65, 84, 31, 12, 11, 80, 14, 10],
+      "curve": [0.724, 0.712, 0.738, 0.721, 0.709, 0.719, 0.71, 0.699, 0.703, 0.706, 0.687, 0.697, 0.695, 0.684, 0.663, 0.671, 0.677],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-53-brl-irg",
+      "team1Id": "brass-lanterns",
+      "team2Id": "iron-gondola",
+      "mapNumber": 3,
+      "heroIds": [80, 11, 27, 77, 86, 65, 8, 6, 1, 18, 2, 13, 25, 20, 66, 52],
+      "curve": [0.732, 0.734, 0.745, 0.733, 0.729, 0.733, 0.723, 0.731, 0.726, 0.715, 0.722, 0.715, 0.728, 0.711, 0.702, 0.697, 0.706],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-53-mdf-sto",
+      "team1Id": "midnight-ferry",
+      "team2Id": "static-orchard",
+      "mapNumber": 1,
+      "heroIds": [78, 25, 76, 27, 7, 60, 4, 8, 72, 10, 35, 31, 3, 77, 1, 16],
+      "curve": [0.649, 0.642, 0.631, 0.643, 0.643, 0.642, 0.65, 0.642, 0.64, 0.642, 0.649, 0.641, 0.635, 0.632, 0.627, 0.631, 0.629],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-53-mdf-sto",
+      "team1Id": "midnight-ferry",
+      "team2Id": "static-orchard",
+      "mapNumber": 2,
+      "heroIds": [25, 4, 1, 27, 10, 16, 60, 7, 15, 8, 78, 72, 3, 79, 18, 6],
+      "curve": [0.517, 0.517, 0.5, 0.5, 0.498, 0.495, 0.486, 0.484, 0.482, 0.467, 0.482, 0.461, 0.449, 0.445, 0.451, 0.448, 0.433],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-53-vlv-hlp",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "hollow-pines",
+      "mapNumber": 1,
+      "heroIds": [8, 2, 25, 79, 11, 4, 20, 15, 50, 86, 69, 13, 27, 6, 17, 81],
+      "curve": [0.674, 0.671, 0.678, 0.69, 0.679, 0.685, 0.688, 0.682, 0.69, 0.686, 0.716, 0.701, 0.698, 0.704, 0.703, 0.71, 0.711],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-53-vlv-hlp",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "hollow-pines",
+      "mapNumber": 2,
+      "heroIds": [15, 4, 76, 69, 79, 13, 20, 11, 8, 6, 17, 81, 25, 2, 86, 77],
+      "curve": [0.63, 0.638, 0.628, 0.643, 0.629, 0.651, 0.654, 0.675, 0.672, 0.643, 0.646, 0.666, 0.677, 0.66, 0.671, 0.677, 0.683],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-53-vlv-hlp",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "hollow-pines",
+      "mapNumber": 3,
+      "heroIds": [31, 3, 15, 6, 78, 25, 81, 13, 4, 35, 69, 27, 77, 11, 8, 20],
+      "curve": [0.656, 0.651, 0.66, 0.664, 0.682, 0.677, 0.678, 0.686, 0.703, 0.701, 0.706, 0.717, 0.728, 0.71, 0.714, 0.728, 0.729],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-53-npr-dsr",
+      "team1Id": "neon-prairie",
+      "team2Id": "desert-relay",
+      "mapNumber": 1,
+      "heroIds": [80, 60, 76, 18, 20, 16, 31, 86, 78, 10, 4, 11, 66, 52, 14, 35],
+      "curve": [0.652, 0.657, 0.675, 0.655, 0.639, 0.643, 0.64, 0.66, 0.666, 0.645, 0.643, 0.649, 0.638, 0.646, 0.666, 0.666, 0.656],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-53-clr-hbg",
+      "team1Id": "coastline-radio",
+      "team2Id": "harbor-ghosts",
+      "mapNumber": 1,
+      "heroIds": [67, 17, 77, 15, 86, 81, 85, 3, 20, 87, 79, 66, 12, 72, 16, 58],
+      "curve": [0.698, 0.687, 0.696, 0.715, 0.706, 0.698, 0.712, 0.722, 0.72, 0.713, 0.736, 0.706, 0.718, 0.73, 0.739, 0.738, 0.733],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-54",
+      "team1Id": "brass-lanterns",
+      "team2Id": "velvet-syndicate",
+      "mapNumber": 1,
+      "heroIds": [25, 10, 8, 20, 13, 1, 11, 58, 19, 66, 77, 78, 2, 4, 81, 6],
+      "curve": [0.578, 0.571, 0.579, 0.569, 0.582, 0.585, 0.582, 0.577, 0.575, 0.6, 0.581, 0.594, 0.59, 0.558, 0.575, 0.575, 0.58],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-54",
+      "team1Id": "brass-lanterns",
+      "team2Id": "velvet-syndicate",
+      "mapNumber": 2,
+      "heroIds": [11, 1, 31, 6, 20, 10, 8, 25, 15, 81, 84, 65, 2, 58, 13, 14],
+      "curve": [0.554, 0.574, 0.553, 0.555, 0.541, 0.554, 0.557, 0.566, 0.572, 0.567, 0.553, 0.567, 0.545, 0.577, 0.569, 0.558, 0.563],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-54",
+      "team1Id": "brass-lanterns",
+      "team2Id": "velvet-syndicate",
+      "mapNumber": 3,
+      "heroIds": [25, 2, 1, 13, 81, 65, 10, 87, 8, 84, 80, 31, 11, 17, 20, 6],
+      "curve": [0.584, 0.592, 0.595, 0.609, 0.598, 0.618, 0.634, 0.635, 0.634, 0.646, 0.649, 0.644, 0.652, 0.66, 0.681, 0.678, 0.691],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-54-sto-mdf",
+      "team1Id": "static-orchard",
+      "team2Id": "midnight-ferry",
+      "mapNumber": 1,
+      "heroIds": [4, 27, 78, 60, 25, 7, 14, 72, 12, 3, 88, 8, 18, 16, 76, 35],
+      "curve": [0.58, 0.576, 0.585, 0.583, 0.575, 0.561, 0.574, 0.562, 0.567, 0.566, 0.565, 0.565, 0.578, 0.572, 0.562, 0.555, 0.558],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-54-sto-mdf",
+      "team1Id": "static-orchard",
+      "team2Id": "midnight-ferry",
+      "mapNumber": 2,
+      "heroIds": [72, 69, 76, 16, 25, 10, 78, 4, 8, 3, 84, 19, 67, 60, 88, 27],
+      "curve": [0.521, 0.534, 0.521, 0.507, 0.511, 0.511, 0.511, 0.476, 0.482, 0.482, 0.493, 0.49, 0.473, 0.477, 0.474, 0.476, 0.465],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-54-sto-mdf",
+      "team1Id": "static-orchard",
+      "team2Id": "midnight-ferry",
+      "mapNumber": 3,
+      "heroIds": [88, 8, 16, 60, 25, 14, 86, 66, 77, 72, 4, 52, 18, 58, 50, 7],
+      "curve": [0.523, 0.511, 0.505, 0.502, 0.504, 0.502, 0.476, 0.493, 0.483, 0.47, 0.471, 0.461, 0.473, 0.468, 0.448, 0.445, 0.434],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-54-hlp-irg",
+      "team1Id": "hollow-pines",
+      "team2Id": "iron-gondola",
+      "mapNumber": 1,
+      "heroIds": [1, 15, 8, 25, 14, 6, 69, 35, 86, 16, 81, 12, 17, 7, 2, 11],
+      "curve": [0.608, 0.605, 0.628, 0.648, 0.646, 0.655, 0.665, 0.684, 0.691, 0.699, 0.719, 0.729, 0.731, 0.734, 0.754, 0.766, 0.764],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-54-hlp-irg",
+      "team1Id": "hollow-pines",
+      "team2Id": "iron-gondola",
+      "mapNumber": 2,
+      "heroIds": [27, 15, 8, 18, 3, 7, 2, 77, 1, 60, 87, 69, 86, 6, 14, 19],
+      "curve": [0.508, 0.503, 0.492, 0.494, 0.5, 0.489, 0.497, 0.493, 0.48, 0.499, 0.476, 0.492, 0.501, 0.462, 0.473, 0.489, 0.483],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-54-cpm-sgc",
+      "team1Id": "copper-moths",
+      "team2Id": "signal-choir",
+      "mapNumber": 1,
+      "heroIds": [10, 14, 63, 86, 25, 3, 79, 15, 84, 35, 12, 88, 27, 77, 72, 6],
+      "curve": [0.826, 0.834, 0.818, 0.823, 0.823, 0.838, 0.823, 0.823, 0.829, 0.823, 0.812, 0.824, 0.824, 0.814, 0.813, 0.824, 0.82],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-54-cpm-sgc",
+      "team1Id": "copper-moths",
+      "team2Id": "signal-choir",
+      "mapNumber": 2,
+      "heroIds": [10, 52, 20, 72, 25, 27, 63, 81, 14, 15, 76, 11, 4, 35, 12, 3],
+      "curve": [0.774, 0.771, 0.783, 0.78, 0.781, 0.78, 0.777, 0.779, 0.775, 0.778, 0.784, 0.778, 0.798, 0.775, 0.767, 0.785, 0.784],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-54-clr-hbg",
+      "team1Id": "coastline-radio",
+      "team2Id": "harbor-ghosts",
+      "mapNumber": 1,
+      "heroIds": [3, 63, 77, 87, 79, 12, 17, 72, 19, 85, 1, 31, 58, 15, 4, 66],
+      "curve": [0.691, 0.69, 0.696, 0.717, 0.714, 0.718, 0.7, 0.717, 0.714, 0.712, 0.726, 0.72, 0.726, 0.737, 0.735, 0.732, 0.735],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-54-npr-dsr",
+      "team1Id": "neon-prairie",
+      "team2Id": "desert-relay",
+      "mapNumber": 1,
+      "heroIds": [87, 76, 66, 63, 80, 78, 16, 65, 31, 86, 4, 1, 15, 13, 2, 11],
+      "curve": [0.686, 0.673, 0.68, 0.661, 0.699, 0.698, 0.689, 0.685, 0.69, 0.674, 0.687, 0.688, 0.687, 0.673, 0.688, 0.706, 0.686],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-55-sto-irg",
+      "team1Id": "static-orchard",
+      "team2Id": "iron-gondola",
+      "mapNumber": 1,
+      "heroIds": [18, 78, 10, 87, 2, 27, 8, 60, 52, 14, 31, 7, 58, 6, 72, 35],
+      "curve": [0.596, 0.598, 0.634, 0.638, 0.626, 0.648, 0.643, 0.654, 0.666, 0.668, 0.676, 0.686, 0.681, 0.709, 0.715, 0.717, 0.732],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-55-sto-irg",
+      "team1Id": "static-orchard",
+      "team2Id": "iron-gondola",
+      "mapNumber": 2,
+      "heroIds": [15, 7, 27, 18, 84, 10, 78, 88, 8, 87, 77, 35, 52, 85, 6, 58],
+      "curve": [0.64, 0.641, 0.643, 0.639, 0.655, 0.656, 0.676, 0.657, 0.665, 0.679, 0.666, 0.657, 0.677, 0.676, 0.693, 0.697, 0.686],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-55-brl-cpm",
+      "team1Id": "brass-lanterns",
+      "team2Id": "copper-moths",
+      "mapNumber": 1,
+      "heroIds": [63, 1, 8, 11, 3, 64, 65, 14, 10, 13, 88, 6, 2, 27, 20, 80],
+      "curve": [0.572, 0.583, 0.557, 0.587, 0.534, 0.551, 0.546, 0.534, 0.52, 0.518, 0.514, 0.511, 0.497, 0.484, 0.476, 0.478, 0.48],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-55-brl-cpm",
+      "team1Id": "brass-lanterns",
+      "team2Id": "copper-moths",
+      "mapNumber": 2,
+      "heroIds": [14, 1, 8, 27, 20, 2, 65, 11, 10, 3, 77, 85, 6, 63, 84, 12],
+      "curve": [0.568, 0.561, 0.579, 0.561, 0.562, 0.552, 0.56, 0.553, 0.538, 0.555, 0.535, 0.567, 0.555, 0.533, 0.568, 0.533, 0.541],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-55-vlv-sgc",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "signal-choir",
+      "mapNumber": 1,
+      "heroIds": [10, 72, 81, 31, 15, 4, 20, 25, 58, 12, 76, 13, 27, 35, 64, 77],
+      "curve": [0.743, 0.754, 0.744, 0.753, 0.757, 0.764, 0.767, 0.782, 0.775, 0.782, 0.772, 0.771, 0.792, 0.807, 0.794, 0.802, 0.81],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-55-vlv-sgc",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "signal-choir",
+      "mapNumber": 2,
+      "heroIds": [25, 4, 20, 12, 81, 77, 13, 72, 27, 8, 10, 15, 58, 35, 63, 87],
+      "curve": [0.69, 0.698, 0.679, 0.669, 0.669, 0.655, 0.663, 0.662, 0.66, 0.635, 0.63, 0.629, 0.622, 0.624, 0.611, 0.601, 0.593],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-55-vlv-sgc",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "signal-choir",
+      "mapNumber": 3,
+      "heroIds": [35, 81, 25, 10, 31, 4, 58, 76, 13, 72, 12, 14, 18, 15, 60, 77],
+      "curve": [0.773, 0.768, 0.773, 0.762, 0.775, 0.778, 0.768, 0.753, 0.764, 0.757, 0.751, 0.757, 0.743, 0.752, 0.761, 0.757, 0.743],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-55-mdf-hlp",
+      "team1Id": "midnight-ferry",
+      "team2Id": "hollow-pines",
+      "mapNumber": 1,
+      "heroIds": [11, 4, 88, 20, 15, 25, 72, 8, 3, 6, 12, 80, 16, 86, 17, 52],
+      "curve": [0.621, 0.65, 0.63, 0.606, 0.633, 0.622, 0.611, 0.617, 0.629, 0.642, 0.642, 0.636, 0.633, 0.638, 0.618, 0.653, 0.635],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-55-mdf-hlp",
+      "team1Id": "midnight-ferry",
+      "team2Id": "hollow-pines",
+      "mapNumber": 2,
+      "heroIds": [15, 72, 76, 69, 52, 67, 16, 11, 25, 17, 84, 4, 85, 6, 27, 60],
+      "curve": [0.645, 0.645, 0.648, 0.634, 0.638, 0.62, 0.62, 0.64, 0.611, 0.602, 0.628, 0.61, 0.614, 0.61, 0.607, 0.623, 0.608],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-55-npr-dsr",
+      "team1Id": "neon-prairie",
+      "team2Id": "desert-relay",
+      "mapNumber": 1,
+      "heroIds": [7, 31, 11, 84, 86, 16, 78, 80, 18, 4, 20, 60, 50, 10, 14, 76],
+      "curve": [0.661, 0.66, 0.65, 0.658, 0.664, 0.658, 0.659, 0.661, 0.648, 0.65, 0.652, 0.66, 0.653, 0.657, 0.636, 0.648, 0.646],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-55-clr-hbg",
+      "team1Id": "coastline-radio",
+      "team2Id": "harbor-ghosts",
+      "mapNumber": 1,
+      "heroIds": [81, 77, 85, 17, 86, 7, 66, 67, 1, 79, 3, 58, 12, 87, 4, 80],
+      "curve": [0.598, 0.589, 0.6, 0.603, 0.59, 0.579, 0.599, 0.602, 0.582, 0.578, 0.577, 0.575, 0.559, 0.583, 0.575, 0.582, 0.571],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-56-brl-irg",
+      "team1Id": "brass-lanterns",
+      "team2Id": "iron-gondola",
+      "mapNumber": 1,
+      "heroIds": [88, 7, 8, 18, 77, 11, 6, 15, 1, 14, 2, 10, 65, 60, 31, 81],
+      "curve": [0.733, 0.726, 0.727, 0.731, 0.737, 0.735, 0.722, 0.735, 0.728, 0.732, 0.716, 0.728, 0.709, 0.704, 0.72, 0.712, 0.719],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-56-brl-irg",
+      "team1Id": "brass-lanterns",
+      "team2Id": "iron-gondola",
+      "mapNumber": 2,
+      "heroIds": [19, 1, 6, 20, 77, 65, 11, 79, 8, 12, 15, 10, 87, 18, 14, 60],
+      "curve": [0.75, 0.745, 0.732, 0.738, 0.755, 0.746, 0.752, 0.741, 0.749, 0.744, 0.74, 0.742, 0.737, 0.725, 0.74, 0.739, 0.733],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-56-vlv-sgc",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "signal-choir",
+      "mapNumber": 1,
+      "heroIds": [52, 58, 20, 10, 15, 4, 25, 7, 81, 86, 12, 77, 60, 66, 2, 27],
+      "curve": [0.76, 0.753, 0.756, 0.765, 0.781, 0.776, 0.785, 0.78, 0.781, 0.79, 0.781, 0.784, 0.795, 0.803, 0.798, 0.814, 0.808],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-56-vlv-sgc",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "signal-choir",
+      "mapNumber": 2,
+      "heroIds": [87, 7, 4, 67, 10, 50, 81, 72, 25, 15, 76, 1, 85, 12, 35, 58],
+      "curve": [0.743, 0.727, 0.733, 0.726, 0.712, 0.715, 0.708, 0.694, 0.7, 0.698, 0.695, 0.688, 0.674, 0.687, 0.668, 0.649, 0.658],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-56-vlv-sgc",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "signal-choir",
+      "mapNumber": 3,
+      "heroIds": [12, 25, 3, 10, 72, 80, 13, 84, 20, 35, 76, 81, 4, 31, 15, 27],
+      "curve": [0.722, 0.723, 0.711, 0.721, 0.705, 0.712, 0.724, 0.723, 0.716, 0.717, 0.702, 0.7, 0.708, 0.716, 0.711, 0.712, 0.703],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-56-cpm-hlp",
+      "team1Id": "copper-moths",
+      "team2Id": "hollow-pines",
+      "mapNumber": 1,
+      "heroIds": [64, 63, 14, 17, 6, 27, 88, 15, 66, 8, 69, 86, 77, 11, 2, 87],
+      "curve": [0.684, 0.672, 0.673, 0.657, 0.677, 0.65, 0.643, 0.647, 0.652, 0.64, 0.614, 0.619, 0.613, 0.613, 0.614, 0.592, 0.591],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-56-cpm-hlp",
+      "team1Id": "copper-moths",
+      "team2Id": "hollow-pines",
+      "mapNumber": 2,
+      "heroIds": [15, 19, 27, 13, 11, 60, 3, 8, 84, 86, 69, 63, 14, 76, 17, 20],
+      "curve": [0.621, 0.628, 0.635, 0.626, 0.637, 0.658, 0.656, 0.647, 0.675, 0.673, 0.671, 0.688, 0.681, 0.669, 0.684, 0.705, 0.696],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-56-cpm-hlp",
+      "team1Id": "copper-moths",
+      "team2Id": "hollow-pines",
+      "mapNumber": 3,
+      "heroIds": [15, 11, 4, 8, 86, 14, 20, 69, 63, 66, 27, 88, 3, 12, 6, 84],
+      "curve": [0.639, 0.635, 0.633, 0.655, 0.649, 0.645, 0.66, 0.653, 0.67, 0.663, 0.675, 0.675, 0.69, 0.682, 0.669, 0.688, 0.687],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-56-mdf-sto",
+      "team1Id": "midnight-ferry",
+      "team2Id": "static-orchard",
+      "mapNumber": 1,
+      "heroIds": [64, 50, 25, 27, 80, 60, 7, 67, 72, 10, 87, 3, 4, 35, 8, 16],
+      "curve": [0.536, 0.549, 0.549, 0.554, 0.576, 0.577, 0.588, 0.595, 0.597, 0.602, 0.605, 0.646, 0.635, 0.664, 0.655, 0.667, 0.673],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-56-mdf-sto",
+      "team1Id": "midnight-ferry",
+      "team2Id": "static-orchard",
+      "mapNumber": 2,
+      "heroIds": [16, 25, 60, 50, 27, 72, 79, 7, 4, 8, 78, 3, 88, 10, 18, 12],
+      "curve": [0.616, 0.614, 0.607, 0.605, 0.585, 0.609, 0.577, 0.567, 0.572, 0.567, 0.562, 0.559, 0.532, 0.547, 0.529, 0.528, 0.523],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-56-npr-dsr",
+      "team1Id": "neon-prairie",
+      "team2Id": "desert-relay",
+      "mapNumber": 1,
+      "heroIds": [80, 31, 11, 14, 86, 16, 78, 50, 35, 20, 2, 18, 60, 84, 4, 65],
+      "curve": [0.763, 0.758, 0.751, 0.767, 0.747, 0.763, 0.765, 0.757, 0.768, 0.743, 0.747, 0.749, 0.743, 0.741, 0.754, 0.742, 0.75],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-56-clr-hbg",
+      "team1Id": "coastline-radio",
+      "team2Id": "harbor-ghosts",
+      "mapNumber": 1,
+      "heroIds": [88, 12, 58, 87, 3, 77, 1, 50, 85, 4, 14, 80, 17, 31, 86, 66],
+      "curve": [0.692, 0.711, 0.697, 0.701, 0.676, 0.693, 0.696, 0.712, 0.698, 0.701, 0.704, 0.724, 0.71, 0.714, 0.701, 0.716, 0.711],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-57-sgc-irg",
+      "team1Id": "signal-choir",
+      "team2Id": "iron-gondola",
+      "mapNumber": 1,
+      "heroIds": [60, 76, 81, 87, 2, 72, 25, 18, 66, 4, 8, 12, 10, 15, 7, 35],
+      "curve": [0.557, 0.569, 0.555, 0.564, 0.599, 0.575, 0.598, 0.61, 0.625, 0.592, 0.624, 0.62, 0.625, 0.633, 0.633, 0.637, 0.642],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-57-sgc-irg",
+      "team1Id": "signal-choir",
+      "team2Id": "iron-gondola",
+      "mapNumber": 2,
+      "heroIds": [77, 10, 25, 8, 18, 72, 7, 6, 15, 60, 31, 69, 12, 2, 14, 81],
+      "curve": [0.552, 0.543, 0.548, 0.543, 0.519, 0.511, 0.534, 0.527, 0.514, 0.512, 0.508, 0.499, 0.503, 0.5, 0.502, 0.48, 0.487],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-57-brl-sto",
+      "team1Id": "brass-lanterns",
+      "team2Id": "static-orchard",
+      "mapNumber": 1,
+      "heroIds": [80, 6, 2, 78, 10, 11, 69, 8, 65, 7, 16, 1, 12, 13, 27, 87],
+      "curve": [0.711, 0.713, 0.707, 0.715, 0.702, 0.708, 0.701, 0.701, 0.689, 0.7, 0.69, 0.699, 0.687, 0.675, 0.674, 0.672, 0.674],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-57-brl-sto",
+      "team1Id": "brass-lanterns",
+      "team2Id": "static-orchard",
+      "mapNumber": 2,
+      "heroIds": [27, 11, 7, 10, 78, 8, 1, 17, 6, 85, 58, 65, 25, 52, 18, 86],
+      "curve": [0.707, 0.707, 0.71, 0.718, 0.692, 0.703, 0.718, 0.711, 0.708, 0.714, 0.712, 0.708, 0.698, 0.695, 0.711, 0.709, 0.707],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-57-vlv-cpm",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "copper-moths",
+      "mapNumber": 1,
+      "heroIds": [79, 81, 25, 63, 11, 20, 58, 14, 72, 19, 3, 4, 77, 8, 88, 15],
+      "curve": [0.543, 0.539, 0.548, 0.565, 0.555, 0.562, 0.572, 0.556, 0.568, 0.551, 0.562, 0.56, 0.584, 0.566, 0.569, 0.587, 0.587],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-57-vlv-cpm",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "copper-moths",
+      "mapNumber": 2,
+      "heroIds": [63, 13, 27, 4, 7, 58, 69, 3, 25, 14, 20, 85, 81, 16, 84, 77],
+      "curve": [0.619, 0.613, 0.614, 0.616, 0.614, 0.603, 0.625, 0.604, 0.608, 0.612, 0.619, 0.6, 0.607, 0.588, 0.616, 0.603, 0.601],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-57-vlv-cpm",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "copper-moths",
+      "mapNumber": 3,
+      "heroIds": [19, 3, 76, 17, 77, 52, 81, 84, 4, 10, 14, 25, 20, 88, 27, 13],
+      "curve": [0.573, 0.565, 0.573, 0.586, 0.577, 0.577, 0.574, 0.614, 0.593, 0.608, 0.605, 0.626, 0.627, 0.625, 0.638, 0.642, 0.638],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-57-mdf-hlp",
+      "team1Id": "midnight-ferry",
+      "team2Id": "hollow-pines",
+      "mapNumber": 1,
+      "heroIds": [17, 4, 25, 2, 15, 50, 1, 86, 60, 8, 11, 72, 18, 65, 69, 88],
+      "curve": [0.681, 0.666, 0.658, 0.652, 0.661, 0.658, 0.646, 0.635, 0.628, 0.644, 0.62, 0.641, 0.619, 0.635, 0.6, 0.618, 0.606],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-57-mdf-hlp",
+      "team1Id": "midnight-ferry",
+      "team2Id": "hollow-pines",
+      "mapNumber": 2,
+      "heroIds": [11, 25, 7, 80, 6, 4, 72, 79, 60, 14, 2, 3, 16, 81, 17, 88],
+      "curve": [0.683, 0.688, 0.693, 0.71, 0.71, 0.709, 0.718, 0.73, 0.734, 0.752, 0.754, 0.749, 0.767, 0.76, 0.774, 0.786, 0.788],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-57-dsr-hbg",
+      "team1Id": "desert-relay",
+      "team2Id": "harbor-ghosts",
+      "mapNumber": 1,
+      "heroIds": [15, 80, 84, 87, 52, 86, 14, 25, 2, 3, 16, 31, 4, 17, 79, 85],
+      "curve": [0.545, 0.566, 0.535, 0.533, 0.552, 0.536, 0.545, 0.539, 0.557, 0.539, 0.532, 0.536, 0.538, 0.533, 0.546, 0.543, 0.534],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-57-clr-npr",
+      "team1Id": "coastline-radio",
+      "team2Id": "neon-prairie",
+      "mapNumber": 1,
+      "heroIds": [2, 52, 85, 76, 60, 58, 17, 31, 77, 16, 78, 12, 66, 35, 80, 1],
+      "curve": [0.534, 0.539, 0.55, 0.554, 0.549, 0.551, 0.573, 0.566, 0.561, 0.568, 0.557, 0.576, 0.585, 0.602, 0.584, 0.595, 0.596],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-58-brl-cpm",
+      "team1Id": "brass-lanterns",
+      "team2Id": "copper-moths",
+      "mapNumber": 1,
+      "heroIds": [63, 2, 1, 14, 3, 11, 65, 4, 85, 27, 88, 10, 7, 84, 20, 12],
+      "curve": [0.699, 0.697, 0.712, 0.704, 0.701, 0.711, 0.716, 0.702, 0.701, 0.695, 0.708, 0.699, 0.689, 0.705, 0.7, 0.71, 0.697],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-58-brl-cpm",
+      "team1Id": "brass-lanterns",
+      "team2Id": "copper-moths",
+      "mapNumber": 2,
+      "heroIds": [14, 1, 20, 88, 84, 2, 11, 4, 78, 63, 3, 6, 7, 27, 52, 65],
+      "curve": [0.69, 0.698, 0.681, 0.699, 0.692, 0.691, 0.712, 0.719, 0.718, 0.726, 0.721, 0.718, 0.726, 0.721, 0.749, 0.734, 0.731],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-58-vlv-mdf",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "midnight-ferry",
+      "mapNumber": 1,
+      "heroIds": [25, 58, 20, 81, 88, 4, 27, 10, 60, 16, 3, 86, 13, 11, 72, 18],
+      "curve": [0.502, 0.509, 0.493, 0.499, 0.512, 0.515, 0.511, 0.503, 0.503, 0.513, 0.512, 0.515, 0.538, 0.519, 0.515, 0.519, 0.519],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-58-vlv-mdf",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "midnight-ferry",
+      "mapNumber": 2,
+      "heroIds": [66, 81, 20, 72, 25, 4, 13, 60, 18, 1, 3, 27, 15, 16, 7, 77],
+      "curve": [0.551, 0.55, 0.55, 0.537, 0.551, 0.532, 0.548, 0.563, 0.552, 0.528, 0.517, 0.521, 0.532, 0.543, 0.534, 0.522, 0.525],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-58-vlv-mdf",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "midnight-ferry",
+      "mapNumber": 3,
+      "heroIds": [25, 1, 81, 72, 16, 13, 4, 3, 85, 60, 76, 18, 58, 7, 88, 20],
+      "curve": [0.533, 0.535, 0.523, 0.512, 0.553, 0.537, 0.547, 0.529, 0.537, 0.557, 0.55, 0.572, 0.552, 0.561, 0.558, 0.545, 0.566],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-58-sto-irg",
+      "team1Id": "static-orchard",
+      "team2Id": "iron-gondola",
+      "mapNumber": 1,
+      "heroIds": [8, 14, 18, 2, 31, 85, 7, 6, 15, 77, 60, 10, 27, 16, 66, 52],
+      "curve": [0.69, 0.694, 0.692, 0.707, 0.709, 0.709, 0.733, 0.725, 0.734, 0.747, 0.758, 0.747, 0.744, 0.772, 0.773, 0.791, 0.791],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-58-sto-irg",
+      "team1Id": "static-orchard",
+      "team2Id": "iron-gondola",
+      "mapNumber": 2,
+      "heroIds": [77, 7, 8, 18, 60, 10, 27, 6, 86, 2, 15, 58, 3, 31, 14, 52],
+      "curve": [0.64, 0.646, 0.639, 0.657, 0.641, 0.639, 0.655, 0.62, 0.651, 0.654, 0.638, 0.653, 0.645, 0.638, 0.661, 0.645, 0.646],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-58-hlp-sgc",
+      "team1Id": "hollow-pines",
+      "team2Id": "signal-choir",
+      "mapNumber": 1,
+      "heroIds": [84, 67, 25, 12, 15, 2, 11, 10, 8, 77, 72, 69, 66, 81, 35, 6],
+      "curve": [0.511, 0.488, 0.495, 0.493, 0.481, 0.48, 0.468, 0.482, 0.466, 0.458, 0.457, 0.426, 0.443, 0.439, 0.431, 0.416, 0.414],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-58-hlp-sgc",
+      "team1Id": "hollow-pines",
+      "team2Id": "signal-choir",
+      "mapNumber": 2,
+      "heroIds": [12, 15, 69, 76, 1, 11, 17, 10, 19, 72, 25, 14, 6, 16, 35, 60],
+      "curve": [0.548, 0.555, 0.54, 0.557, 0.559, 0.549, 0.548, 0.542, 0.548, 0.535, 0.552, 0.558, 0.546, 0.556, 0.536, 0.536, 0.542],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-58-hlp-sgc",
+      "team1Id": "hollow-pines",
+      "team2Id": "signal-choir",
+      "mapNumber": 3,
+      "heroIds": [58, 11, 2, 10, 72, 15, 4, 60, 86, 52, 31, 6, 17, 81, 76, 1],
+      "curve": [0.46, 0.452, 0.439, 0.444, 0.442, 0.415, 0.426, 0.415, 0.398, 0.41, 0.391, 0.401, 0.394, 0.38, 0.371, 0.363, 0.363],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-58-npr-hbg",
+      "team1Id": "neon-prairie",
+      "team2Id": "harbor-ghosts",
+      "mapNumber": 1,
+      "heroIds": [17, 25, 16, 87, 4, 31, 60, 79, 80, 3, 72, 14, 50, 15, 66, 78],
+      "curve": [0.697, 0.703, 0.71, 0.705, 0.721, 0.7, 0.708, 0.707, 0.722, 0.722, 0.709, 0.74, 0.727, 0.741, 0.746, 0.737, 0.741],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-58-clr-dsr",
+      "team1Id": "coastline-radio",
+      "team2Id": "desert-relay",
+      "mapNumber": 1,
+      "heroIds": [77, 31, 58, 20, 84, 12, 85, 80, 1, 86, 66, 17, 50, 14, 7, 65],
+      "curve": [0.64, 0.627, 0.621, 0.651, 0.649, 0.64, 0.634, 0.664, 0.648, 0.656, 0.653, 0.657, 0.672, 0.655, 0.67, 0.664, 0.662],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-59",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "brass-lanterns",
+      "mapNumber": 1,
+      "heroIds": [8, 81, 15, 14, 52, 4, 20, 10, 80, 2, 65, 25, 6, 1, 11, 27],
+      "curve": [0.386, 0.373, 0.359, 0.38, 0.4, 0.392, 0.394, 0.424, 0.404, 0.401, 0.394, 0.423, 0.41, 0.406, 0.41, 0.406, 0.416],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-59",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "brass-lanterns",
+      "mapNumber": 2,
+      "heroIds": [11, 25, 81, 65, 1, 76, 20, 2, 13, 8, 6, 63, 4, 10, 31, 58],
+      "curve": [0.375, 0.366, 0.373, 0.376, 0.378, 0.358, 0.347, 0.35, 0.347, 0.333, 0.343, 0.323, 0.333, 0.336, 0.329, 0.327, 0.326],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-59",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "brass-lanterns",
+      "mapNumber": 3,
+      "heroIds": [31, 81, 19, 8, 11, 25, 20, 1, 77, 65, 10, 27, 4, 2, 6, 17],
+      "curve": [0.433, 0.43, 0.411, 0.408, 0.401, 0.406, 0.405, 0.41, 0.392, 0.385, 0.385, 0.388, 0.389, 0.381, 0.373, 0.374, 0.359],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-59-mdf-hlp",
+      "team1Id": "midnight-ferry",
+      "team2Id": "hollow-pines",
+      "mapNumber": 1,
+      "heroIds": [69, 72, 76, 11, 15, 67, 60, 2, 8, 58, 86, 88, 25, 17, 6, 4],
+      "curve": [0.745, 0.734, 0.744, 0.744, 0.744, 0.725, 0.721, 0.728, 0.728, 0.726, 0.729, 0.725, 0.712, 0.72, 0.72, 0.704, 0.713],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-59-mdf-hlp",
+      "team1Id": "midnight-ferry",
+      "team2Id": "hollow-pines",
+      "mapNumber": 2,
+      "heroIds": [78, 1, 25, 15, 86, 76, 72, 17, 63, 52, 66, 3, 18, 11, 6, 4],
+      "curve": [0.753, 0.756, 0.764, 0.771, 0.774, 0.776, 0.767, 0.764, 0.754, 0.761, 0.764, 0.778, 0.767, 0.777, 0.774, 0.78, 0.785],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-59-mdf-hlp",
+      "team1Id": "midnight-ferry",
+      "team2Id": "hollow-pines",
+      "mapNumber": 3,
+      "heroIds": [76, 25, 3, 6, 17, 72, 7, 15, 4, 77, 11, 13, 88, 69, 8, 60],
+      "curve": [0.731, 0.727, 0.724, 0.717, 0.712, 0.707, 0.702, 0.71, 0.695, 0.7, 0.692, 0.689, 0.689, 0.665, 0.67, 0.667, 0.656],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-59-cpm-sto",
+      "team1Id": "copper-moths",
+      "team2Id": "static-orchard",
+      "mapNumber": 1,
+      "heroIds": [10, 14, 20, 18, 27, 8, 11, 35, 63, 7, 78, 84, 3, 13, 52, 88],
+      "curve": [0.526, 0.513, 0.524, 0.505, 0.509, 0.496, 0.512, 0.51, 0.506, 0.495, 0.49, 0.482, 0.484, 0.486, 0.476, 0.451, 0.469],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-59-cpm-sto",
+      "team1Id": "copper-moths",
+      "team2Id": "static-orchard",
+      "mapNumber": 2,
+      "heroIds": [1, 20, 3, 78, 35, 63, 14, 81, 27, 66, 86, 11, 4, 10, 18, 88],
+      "curve": [0.59, 0.598, 0.6, 0.601, 0.607, 0.608, 0.601, 0.611, 0.624, 0.621, 0.633, 0.609, 0.608, 0.652, 0.63, 0.644, 0.64],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-59-sgc-irg",
+      "team1Id": "signal-choir",
+      "team2Id": "iron-gondola",
+      "mapNumber": 1,
+      "heroIds": [52, 10, 81, 18, 14, 76, 25, 77, 72, 85, 13, 12, 15, 2, 8, 35],
+      "curve": [0.689, 0.694, 0.693, 0.67, 0.682, 0.67, 0.669, 0.674, 0.636, 0.661, 0.648, 0.644, 0.639, 0.669, 0.648, 0.644, 0.635],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-59-sgc-irg",
+      "team1Id": "signal-choir",
+      "team2Id": "iron-gondola",
+      "mapNumber": 2,
+      "heroIds": [10, 72, 8, 77, 18, 76, 12, 2, 50, 14, 15, 35, 81, 60, 6, 25],
+      "curve": [0.6, 0.593, 0.585, 0.603, 0.596, 0.572, 0.592, 0.576, 0.588, 0.579, 0.564, 0.545, 0.562, 0.561, 0.55, 0.569, 0.553],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-59-hbg-clr",
+      "team1Id": "harbor-ghosts",
+      "team2Id": "coastline-radio",
+      "mapNumber": 1,
+      "heroIds": [85, 87, 3, 58, 12, 79, 14, 81, 4, 1, 80, 86, 15, 77, 13, 17],
+      "curve": [0.389, 0.382, 0.408, 0.412, 0.414, 0.402, 0.408, 0.427, 0.421, 0.427, 0.432, 0.428, 0.424, 0.441, 0.446, 0.457, 0.457],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-59-dsr-npr",
+      "team1Id": "desert-relay",
+      "team2Id": "neon-prairie",
+      "mapNumber": 1,
+      "heroIds": [66, 20, 2, 86, 80, 84, 14, 16, 65, 78, 76, 4, 18, 60, 31, 15],
+      "curve": [0.412, 0.401, 0.406, 0.408, 0.384, 0.369, 0.373, 0.368, 0.357, 0.342, 0.351, 0.335, 0.338, 0.348, 0.33, 0.321, 0.31],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-60-sto-sgc",
+      "team1Id": "static-orchard",
+      "team2Id": "signal-choir",
+      "mapNumber": 1,
+      "heroIds": [2, 58, 72, 78, 12, 20, 10, 81, 35, 25, 31, 52, 15, 7, 8, 65, 76, 27],
+      "curve": [0.61, 0.619, 0.617, 0.615, 0.617, 0.602, 0.615, 0.613, 0.599, 0.63, 0.623, 0.619, 0.62, 0.629, 0.613, 0.628, 0.612, 0.603, 0.623],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-60-sto-sgc",
+      "team1Id": "static-orchard",
+      "team2Id": "signal-choir",
+      "mapNumber": 2,
+      "heroIds": [25, 85, 10, 6, 7, 12, 72, 27, 1, 35, 78, 81, 31, 8, 52, 15, 86, 4],
+      "curve": [0.644, 0.643, 0.657, 0.66, 0.659, 0.66, 0.671, 0.659, 0.671, 0.67, 0.695, 0.696, 0.695, 0.696, 0.689, 0.711, 0.715, 0.703, 0.711],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-60-mdf-irg",
+      "team1Id": "midnight-ferry",
+      "team2Id": "iron-gondola",
+      "mapNumber": 1,
+      "heroIds": [60, 72, 11, 16, 4, 18, 25, 7, 3, 17, 2, 77, 6, 76, 88, 31, 1, 27],
+      "curve": [0.786, 0.8, 0.785, 0.786, 0.794, 0.782, 0.79, 0.802, 0.785, 0.782, 0.788, 0.786, 0.793, 0.793, 0.794, 0.785, 0.781, 0.792, 0.791],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-60-mdf-irg",
+      "team1Id": "midnight-ferry",
+      "team2Id": "iron-gondola",
+      "mapNumber": 2,
+      "heroIds": [60, 17, 18, 77, 13, 81, 8, 7, 4, 79, 25, 6, 15, 72, 69, 14, 2, 88],
+      "curve": [0.778, 0.777, 0.795, 0.784, 0.773, 0.783, 0.779, 0.789, 0.787, 0.789, 0.803, 0.792, 0.806, 0.788, 0.8, 0.793, 0.799, 0.805, 0.802],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-60-brl-cpm",
+      "team1Id": "brass-lanterns",
+      "team2Id": "copper-moths",
+      "mapNumber": 1,
+      "heroIds": [63, 67, 20, 1, 2, 14, 27, 16, 65, 4, 86, 3, 88, 66, 69, 84, 8, 11],
+      "curve": [0.737, 0.732, 0.743, 0.722, 0.716, 0.734, 0.729, 0.72, 0.715, 0.708, 0.72, 0.713, 0.706, 0.697, 0.696, 0.686, 0.685, 0.683, 0.691],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-60-brl-cpm",
+      "team1Id": "brass-lanterns",
+      "team2Id": "copper-moths",
+      "mapNumber": 2,
+      "heroIds": [14, 72, 27, 1, 11, 63, 20, 64, 10, 67, 4, 3, 84, 15, 2, 88, 87, 8],
+      "curve": [0.702, 0.696, 0.706, 0.708, 0.719, 0.729, 0.728, 0.728, 0.719, 0.731, 0.717, 0.749, 0.744, 0.748, 0.745, 0.756, 0.755, 0.755, 0.758],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-60-vlv-hlp",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "hollow-pines",
+      "mapNumber": 1,
+      "heroIds": [11, 25, 13, 14, 20, 15, 80, 4, 81, 27, 77, 86, 69, 58, 64, 2, 65, 76],
+      "curve": [0.729, 0.731, 0.721, 0.724, 0.732, 0.741, 0.748, 0.732, 0.723, 0.74, 0.749, 0.736, 0.747, 0.748, 0.749, 0.729, 0.732, 0.746, 0.741],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-60-vlv-hlp",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "hollow-pines",
+      "mapNumber": 2,
+      "heroIds": [8, 3, 16, 31, 11, 60, 12, 35, 13, 15, 27, 69, 17, 4, 88, 6, 64, 25],
+      "curve": [0.738, 0.74, 0.74, 0.737, 0.748, 0.747, 0.752, 0.743, 0.749, 0.752, 0.752, 0.746, 0.762, 0.76, 0.767, 0.76, 0.759, 0.781, 0.77],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-60-vlv-hlp",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "hollow-pines",
+      "mapNumber": 3,
+      "heroIds": [3, 15, 25, 77, 27, 8, 84, 81, 20, 86, 4, 69, 1, 58, 13, 6, 11, 66],
+      "curve": [0.666, 0.666, 0.659, 0.666, 0.66, 0.663, 0.675, 0.66, 0.677, 0.691, 0.665, 0.672, 0.687, 0.663, 0.674, 0.68, 0.683, 0.676, 0.681],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-60-npr-hbg",
+      "team1Id": "neon-prairie",
+      "team2Id": "harbor-ghosts",
+      "mapNumber": 1,
+      "heroIds": [3, 60, 17, 76, 16, 66, 87, 78, 80, 88, 11, 79, 4, 35, 31, 86, 15, 63],
+      "curve": [0.726, 0.74, 0.747, 0.748, 0.743, 0.755, 0.757, 0.749, 0.762, 0.768, 0.764, 0.768, 0.77, 0.792, 0.789, 0.779, 0.779, 0.794, 0.79],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-60-clr-dsr",
+      "team1Id": "coastline-radio",
+      "team2Id": "desert-relay",
+      "mapNumber": 1,
+      "heroIds": [78, 77, 4, 66, 17, 80, 84, 58, 2, 20, 1, 50, 86, 85, 60, 19, 72, 31],
+      "curve": [0.601, 0.601, 0.59, 0.605, 0.612, 0.598, 0.584, 0.595, 0.572, 0.604, 0.575, 0.586, 0.582, 0.584, 0.596, 0.58, 0.579, 0.572, 0.579],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-61-sto-irg",
+      "team1Id": "static-orchard",
+      "team2Id": "iron-gondola",
+      "mapNumber": 1,
+      "heroIds": [18, 10, 8, 27, 88, 7, 4, 81, 35, 14, 78, 77, 31, 60, 52, 15, 2, 58],
+      "curve": [0.672, 0.663, 0.667, 0.653, 0.655, 0.657, 0.648, 0.644, 0.647, 0.641, 0.622, 0.631, 0.63, 0.63, 0.616, 0.627, 0.611, 0.622, 0.61],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-61-sto-irg",
+      "team1Id": "static-orchard",
+      "team2Id": "iron-gondola",
+      "mapNumber": 2,
+      "heroIds": [2, 10, 15, 27, 18, 31, 14, 52, 7, 77, 8, 60, 6, 78, 58, 67, 1, 69],
+      "curve": [0.679, 0.685, 0.684, 0.682, 0.687, 0.693, 0.689, 0.693, 0.691, 0.708, 0.677, 0.703, 0.683, 0.701, 0.707, 0.707, 0.712, 0.695, 0.708],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-61-sto-irg",
+      "team1Id": "static-orchard",
+      "team2Id": "iron-gondola",
+      "mapNumber": 3,
+      "heroIds": [3, 10, 8, 86, 27, 12, 19, 52, 58, 18, 78, 60, 79, 7, 1, 2, 77, 35],
+      "curve": [0.641, 0.644, 0.646, 0.648, 0.637, 0.644, 0.644, 0.647, 0.653, 0.657, 0.663, 0.654, 0.653, 0.656, 0.675, 0.671, 0.677, 0.675, 0.667],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-61-cpm-hlp",
+      "team1Id": "copper-moths",
+      "team2Id": "hollow-pines",
+      "mapNumber": 1,
+      "heroIds": [15, 87, 69, 14, 27, 6, 4, 3, 63, 11, 12, 8, 17, 20, 84, 86, 58, 88],
+      "curve": [0.602, 0.606, 0.613, 0.606, 0.638, 0.625, 0.653, 0.626, 0.651, 0.652, 0.655, 0.651, 0.668, 0.665, 0.675, 0.684, 0.702, 0.709, 0.697],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-61-cpm-hlp",
+      "team1Id": "copper-moths",
+      "team2Id": "hollow-pines",
+      "mapNumber": 2,
+      "heroIds": [60, 14, 8, 27, 20, 17, 78, 15, 16, 86, 63, 87, 79, 88, 84, 69, 6, 11],
+      "curve": [0.571, 0.568, 0.581, 0.578, 0.57, 0.567, 0.556, 0.542, 0.571, 0.577, 0.546, 0.55, 0.565, 0.528, 0.558, 0.556, 0.554, 0.55, 0.55],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-61-cpm-hlp",
+      "team1Id": "copper-moths",
+      "team2Id": "hollow-pines",
+      "mapNumber": 3,
+      "heroIds": [60, 84, 76, 27, 88, 79, 17, 4, 14, 18, 11, 10, 66, 63, 3, 15, 25, 20],
+      "curve": [0.659, 0.671, 0.677, 0.673, 0.697, 0.701, 0.71, 0.711, 0.73, 0.729, 0.737, 0.731, 0.751, 0.75, 0.75, 0.773, 0.773, 0.769, 0.779],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-61-brl-mdf",
+      "team1Id": "brass-lanterns",
+      "team2Id": "midnight-ferry",
+      "mapNumber": 1,
+      "heroIds": [25, 1, 16, 2, 10, 88, 4, 58, 64, 3, 8, 18, 11, 65, 6, 67, 7, 12],
+      "curve": [0.656, 0.666, 0.673, 0.66, 0.66, 0.68, 0.663, 0.655, 0.637, 0.655, 0.681, 0.66, 0.671, 0.679, 0.678, 0.659, 0.677, 0.671, 0.673],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-61-brl-mdf",
+      "team1Id": "brass-lanterns",
+      "team2Id": "midnight-ferry",
+      "mapNumber": 2,
+      "heroIds": [25, 8, 3, 15, 1, 72, 52, 11, 6, 4, 27, 60, 16, 10, 2, 88, 76, 65],
+      "curve": [0.573, 0.571, 0.584, 0.574, 0.596, 0.607, 0.613, 0.617, 0.628, 0.618, 0.636, 0.626, 0.631, 0.649, 0.633, 0.651, 0.655, 0.638, 0.659],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-61-brl-mdf",
+      "team1Id": "brass-lanterns",
+      "team2Id": "midnight-ferry",
+      "mapNumber": 3,
+      "heroIds": [3, 1, 72, 31, 65, 85, 25, 87, 2, 17, 63, 76, 60, 6, 8, 88, 4, 10],
+      "curve": [0.604, 0.599, 0.59, 0.588, 0.6, 0.609, 0.593, 0.596, 0.598, 0.579, 0.587, 0.599, 0.587, 0.593, 0.593, 0.58, 0.594, 0.601, 0.585],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-61-vlv-sgc",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "signal-choir",
+      "mapNumber": 1,
+      "heroIds": [81, 78, 67, 20, 25, 31, 35, 4, 58, 10, 77, 76, 12, 66, 13, 15, 72, 27],
+      "curve": [0.672, 0.675, 0.662, 0.674, 0.677, 0.656, 0.658, 0.657, 0.633, 0.629, 0.632, 0.64, 0.622, 0.623, 0.629, 0.624, 0.614, 0.597, 0.613],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-61-vlv-sgc",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "signal-choir",
+      "mapNumber": 2,
+      "heroIds": [66, 63, 1, 25, 15, 10, 81, 67, 4, 31, 13, 12, 76, 20, 77, 18, 50, 27],
+      "curve": [0.676, 0.676, 0.68, 0.689, 0.681, 0.67, 0.687, 0.695, 0.698, 0.695, 0.684, 0.691, 0.707, 0.689, 0.704, 0.701, 0.7, 0.686, 0.701],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-61-hbg-npr",
+      "team1Id": "harbor-ghosts",
+      "team2Id": "neon-prairie",
+      "mapNumber": 1,
+      "heroIds": [78, 88, 60, 3, 79, 11, 16, 87, 72, 31, 17, 66, 76, 15, 86, 4, 80, 85],
+      "curve": [0.285, 0.284, 0.279, 0.282, 0.28, 0.278, 0.27, 0.273, 0.256, 0.274, 0.257, 0.262, 0.279, 0.273, 0.268, 0.254, 0.256, 0.263, 0.252],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-61-dsr-clr",
+      "team1Id": "desert-relay",
+      "team2Id": "coastline-radio",
+      "mapNumber": 1,
+      "heroIds": [81, 80, 12, 3, 4, 77, 58, 86, 14, 31, 72, 1, 85, 20, 65, 67, 84, 15],
+      "curve": [0.502, 0.512, 0.513, 0.51, 0.482, 0.506, 0.485, 0.506, 0.503, 0.509, 0.491, 0.515, 0.48, 0.479, 0.502, 0.472, 0.505, 0.479, 0.492],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-62-vlv-sgc",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "signal-choir",
+      "mapNumber": 1,
+      "heroIds": [25, 2, 67, 20, 4, 12, 15, 52, 10, 81, 58, 85, 78, 65, 77, 35, 72, 27],
+      "curve": [0.748, 0.736, 0.731, 0.746, 0.748, 0.73, 0.718, 0.715, 0.715, 0.721, 0.702, 0.705, 0.698, 0.685, 0.677, 0.679, 0.681, 0.668, 0.669],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-62-vlv-sgc",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "signal-choir",
+      "mapNumber": 2,
+      "heroIds": [12, 25, 10, 4, 77, 35, 60, 20, 13, 88, 81, 6, 15, 58, 27, 72, 76, 3],
+      "curve": [0.721, 0.72, 0.734, 0.734, 0.728, 0.734, 0.726, 0.724, 0.714, 0.724, 0.739, 0.749, 0.764, 0.745, 0.739, 0.747, 0.741, 0.755, 0.75],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-62-brl-irg",
+      "team1Id": "brass-lanterns",
+      "team2Id": "iron-gondola",
+      "mapNumber": 1,
+      "heroIds": [6, 10, 52, 8, 79, 2, 14, 11, 1, 77, 65, 18, 60, 12, 76, 15, 31, 35],
+      "curve": [0.863, 0.86, 0.855, 0.858, 0.857, 0.868, 0.861, 0.86, 0.858, 0.859, 0.864, 0.866, 0.857, 0.857, 0.852, 0.868, 0.86, 0.865, 0.86],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-62-brl-irg",
+      "team1Id": "brass-lanterns",
+      "team2Id": "iron-gondola",
+      "mapNumber": 2,
+      "heroIds": [2, 1, 18, 8, 11, 63, 76, 12, 4, 77, 65, 60, 14, 31, 86, 15, 6, 85],
+      "curve": [0.861, 0.86, 0.863, 0.853, 0.855, 0.853, 0.846, 0.85, 0.851, 0.847, 0.852, 0.843, 0.846, 0.833, 0.836, 0.847, 0.827, 0.837, 0.829],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-62-cpm-hlp",
+      "team1Id": "copper-moths",
+      "team2Id": "hollow-pines",
+      "mapNumber": 1,
+      "heroIds": [15, 69, 8, 20, 27, 6, 2, 84, 14, 11, 67, 86, 35, 3, 4, 17, 19, 63],
+      "curve": [0.64, 0.654, 0.663, 0.665, 0.664, 0.681, 0.676, 0.687, 0.689, 0.703, 0.704, 0.72, 0.718, 0.733, 0.724, 0.739, 0.755, 0.757, 0.757],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-62-cpm-hlp",
+      "team1Id": "copper-moths",
+      "team2Id": "hollow-pines",
+      "mapNumber": 2,
+      "heroIds": [6, 4, 8, 63, 20, 11, 15, 27, 14, 1, 18, 69, 17, 88, 84, 65, 87, 80],
+      "curve": [0.688, 0.681, 0.691, 0.687, 0.701, 0.708, 0.689, 0.704, 0.718, 0.695, 0.712, 0.729, 0.736, 0.717, 0.744, 0.741, 0.743, 0.728, 0.74],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-62-mdf-sto",
+      "team1Id": "midnight-ferry",
+      "team2Id": "static-orchard",
+      "mapNumber": 1,
+      "heroIds": [78, 60, 27, 25, 76, 86, 8, 7, 17, 52, 88, 35, 10, 16, 84, 63, 58, 3],
+      "curve": [0.634, 0.623, 0.633, 0.62, 0.607, 0.604, 0.618, 0.616, 0.606, 0.6, 0.59, 0.587, 0.602, 0.575, 0.593, 0.57, 0.568, 0.543, 0.561],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-62-mdf-sto",
+      "team1Id": "midnight-ferry",
+      "team2Id": "static-orchard",
+      "mapNumber": 2,
+      "heroIds": [64, 25, 10, 76, 88, 18, 27, 4, 16, 7, 60, 8, 72, 6, 3, 78, 58, 1],
+      "curve": [0.667, 0.663, 0.665, 0.682, 0.671, 0.66, 0.641, 0.633, 0.643, 0.623, 0.607, 0.633, 0.624, 0.626, 0.627, 0.61, 0.62, 0.612, 0.612],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-62-mdf-sto",
+      "team1Id": "midnight-ferry",
+      "team2Id": "static-orchard",
+      "mapNumber": 3,
+      "heroIds": [10, 25, 1, 60, 76, 14, 18, 4, 16, 35, 72, 27, 8, 58, 3, 78, 7, 88],
+      "curve": [0.656, 0.664, 0.659, 0.643, 0.646, 0.629, 0.64, 0.655, 0.644, 0.637, 0.636, 0.636, 0.631, 0.634, 0.644, 0.625, 0.625, 0.624, 0.619],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-62-clr-hbg",
+      "team1Id": "coastline-radio",
+      "team2Id": "harbor-ghosts",
+      "mapNumber": 1,
+      "heroIds": [79, 85, 72, 17, 6, 86, 3, 77, 12, 87, 31, 16, 15, 80, 58, 4, 76, 1],
+      "curve": [0.669, 0.668, 0.664, 0.68, 0.68, 0.677, 0.662, 0.67, 0.668, 0.684, 0.687, 0.68, 0.695, 0.695, 0.702, 0.673, 0.682, 0.675, 0.69],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-62-npr-dsr",
+      "team1Id": "neon-prairie",
+      "team2Id": "desert-relay",
+      "mapNumber": 1,
+      "heroIds": [69, 16, 80, 31, 78, 88, 18, 60, 76, 86, 14, 66, 20, 35, 11, 2, 58, 12],
+      "curve": [0.727, 0.741, 0.743, 0.734, 0.74, 0.74, 0.739, 0.738, 0.746, 0.754, 0.743, 0.756, 0.762, 0.76, 0.751, 0.73, 0.768, 0.769, 0.763],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-63",
+      "team1Id": "brass-lanterns",
+      "team2Id": "velvet-syndicate",
+      "mapNumber": 1,
+      "heroIds": [15, 2, 10, 25, 12, 77, 4, 11, 65, 81, 8, 20, 13, 6, 1, 3, 27, 64],
+      "curve": [0.724, 0.711, 0.729, 0.72, 0.74, 0.724, 0.734, 0.722, 0.727, 0.716, 0.745, 0.721, 0.72, 0.722, 0.728, 0.723, 0.742, 0.739, 0.732],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-63",
+      "team1Id": "brass-lanterns",
+      "team2Id": "velvet-syndicate",
+      "mapNumber": 2,
+      "heroIds": [64, 1, 4, 65, 6, 80, 13, 84, 8, 12, 2, 19, 81, 11, 15, 87, 20, 76],
+      "curve": [0.743, 0.728, 0.745, 0.744, 0.747, 0.744, 0.744, 0.741, 0.735, 0.746, 0.763, 0.753, 0.763, 0.74, 0.74, 0.741, 0.762, 0.75, 0.75],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-63",
+      "team1Id": "brass-lanterns",
+      "team2Id": "velvet-syndicate",
+      "mapNumber": 3,
+      "heroIds": [25, 27, 13, 11, 8, 4, 15, 6, 12, 81, 69, 20, 77, 2, 1, 58, 72, 65],
+      "curve": [0.696, 0.708, 0.71, 0.709, 0.7, 0.713, 0.736, 0.735, 0.742, 0.746, 0.725, 0.757, 0.748, 0.76, 0.761, 0.777, 0.757, 0.769, 0.783],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-63-mdf-sgc",
+      "team1Id": "midnight-ferry",
+      "team2Id": "signal-choir",
+      "mapNumber": 1,
+      "heroIds": [72, 25, 81, 4, 60, 10, 76, 20, 88, 15, 12, 35, 31, 16, 3, 58, 19, 65],
+      "curve": [0.811, 0.828, 0.822, 0.815, 0.806, 0.802, 0.814, 0.795, 0.804, 0.814, 0.805, 0.805, 0.8, 0.804, 0.794, 0.796, 0.805, 0.804, 0.799],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-63-mdf-sgc",
+      "team1Id": "midnight-ferry",
+      "team2Id": "signal-choir",
+      "mapNumber": 2,
+      "heroIds": [72, 76, 10, 3, 16, 35, 81, 60, 25, 65, 84, 88, 4, 7, 8, 15, 19, 11],
+      "curve": [0.788, 0.784, 0.783, 0.801, 0.793, 0.797, 0.805, 0.806, 0.806, 0.812, 0.814, 0.812, 0.81, 0.813, 0.819, 0.826, 0.821, 0.83, 0.829],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-63-sto-hlp",
+      "team1Id": "static-orchard",
+      "team2Id": "hollow-pines",
+      "mapNumber": 1,
+      "heroIds": [69, 27, 11, 8, 78, 15, 72, 7, 10, 17, 18, 2, 86, 35, 58, 6, 60, 64],
+      "curve": [0.674, 0.683, 0.693, 0.679, 0.673, 0.685, 0.674, 0.674, 0.678, 0.692, 0.693, 0.699, 0.682, 0.698, 0.699, 0.693, 0.702, 0.698, 0.701],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-63-sto-hlp",
+      "team1Id": "static-orchard",
+      "team2Id": "hollow-pines",
+      "mapNumber": 2,
+      "heroIds": [8, 31, 18, 2, 7, 15, 77, 10, 27, 69, 78, 87, 11, 76, 52, 17, 6, 35],
+      "curve": [0.591, 0.598, 0.593, 0.585, 0.614, 0.594, 0.609, 0.58, 0.591, 0.602, 0.611, 0.587, 0.615, 0.616, 0.592, 0.606, 0.611, 0.591, 0.612],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-63-sto-hlp",
+      "team1Id": "static-orchard",
+      "team2Id": "hollow-pines",
+      "mapNumber": 3,
+      "heroIds": [17, 7, 8, 14, 10, 86, 11, 69, 16, 84, 78, 2, 27, 18, 35, 77, 6, 52],
+      "curve": [0.62, 0.617, 0.629, 0.607, 0.612, 0.632, 0.638, 0.62, 0.638, 0.63, 0.645, 0.634, 0.633, 0.624, 0.628, 0.659, 0.641, 0.648, 0.644],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-63-cpm-irg",
+      "team1Id": "copper-moths",
+      "team2Id": "iron-gondola",
+      "mapNumber": 1,
+      "heroIds": [10, 20, 31, 88, 63, 2, 60, 11, 14, 77, 27, 69, 18, 3, 4, 66, 6, 84],
+      "curve": [0.71, 0.699, 0.716, 0.71, 0.729, 0.707, 0.711, 0.728, 0.701, 0.703, 0.719, 0.715, 0.706, 0.708, 0.727, 0.719, 0.716, 0.721, 0.716],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-63-cpm-irg",
+      "team1Id": "copper-moths",
+      "team2Id": "iron-gondola",
+      "mapNumber": 2,
+      "heroIds": [35, 18, 77, 52, 3, 84, 8, 20, 72, 60, 1, 31, 2, 14, 64, 15, 4, 63],
+      "curve": [0.774, 0.78, 0.766, 0.789, 0.781, 0.784, 0.788, 0.797, 0.798, 0.8, 0.807, 0.806, 0.796, 0.81, 0.793, 0.801, 0.824, 0.817, 0.815],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-63-npr-dsr",
+      "team1Id": "neon-prairie",
+      "team2Id": "desert-relay",
+      "mapNumber": 1,
+      "heroIds": [79, 16, 80, 72, 77, 27, 65, 60, 66, 84, 31, 20, 63, 78, 35, 2, 86, 76],
+      "curve": [0.673, 0.656, 0.672, 0.692, 0.678, 0.667, 0.699, 0.664, 0.686, 0.687, 0.695, 0.687, 0.704, 0.714, 0.703, 0.695, 0.713, 0.688, 0.708],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-63-clr-hbg",
+      "team1Id": "coastline-radio",
+      "team2Id": "harbor-ghosts",
+      "mapNumber": 1,
+      "heroIds": [15, 3, 86, 85, 58, 79, 17, 12, 77, 87, 66, 72, 4, 1, 80, 16, 63, 31],
+      "curve": [0.629, 0.639, 0.638, 0.634, 0.638, 0.633, 0.64, 0.622, 0.639, 0.641, 0.626, 0.658, 0.637, 0.626, 0.627, 0.644, 0.639, 0.652, 0.638],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-64-vlv-mdf",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "midnight-ferry",
+      "mapNumber": 1,
+      "heroIds": [60, 25, 4, 65, 16, 7, 72, 27, 20, 76, 77, 88, 3, 31, 58, 11, 18, 66],
+      "curve": [0.413, 0.414, 0.407, 0.41, 0.432, 0.41, 0.411, 0.399, 0.405, 0.404, 0.393, 0.414, 0.398, 0.402, 0.386, 0.391, 0.387, 0.394, 0.397],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-64-vlv-mdf",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "midnight-ferry",
+      "mapNumber": 2,
+      "heroIds": [25, 15, 3, 20, 4, 65, 72, 80, 50, 60, 81, 76, 16, 77, 31, 88, 7, 87],
+      "curve": [0.499, 0.492, 0.508, 0.477, 0.485, 0.483, 0.486, 0.463, 0.471, 0.491, 0.478, 0.472, 0.467, 0.459, 0.46, 0.47, 0.449, 0.458, 0.455],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-64-vlv-mdf",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "midnight-ferry",
+      "mapNumber": 3,
+      "heroIds": [25, 64, 72, 50, 4, 16, 60, 13, 20, 58, 19, 88, 76, 81, 11, 3, 7, 27],
+      "curve": [0.525, 0.526, 0.539, 0.564, 0.536, 0.558, 0.56, 0.547, 0.552, 0.578, 0.558, 0.566, 0.573, 0.583, 0.589, 0.597, 0.596, 0.601, 0.606],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-64-irg-cpm",
+      "team1Id": "iron-gondola",
+      "team2Id": "copper-moths",
+      "mapNumber": 1,
+      "heroIds": [18, 8, 20, 72, 2, 25, 3, 77, 14, 84, 60, 27, 31, 6, 15, 58, 63, 67],
+      "curve": [0.305, 0.302, 0.31, 0.298, 0.304, 0.299, 0.304, 0.298, 0.305, 0.309, 0.305, 0.315, 0.308, 0.314, 0.307, 0.313, 0.313, 0.306, 0.31],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-64-irg-cpm",
+      "team1Id": "iron-gondola",
+      "team2Id": "copper-moths",
+      "mapNumber": 2,
+      "heroIds": [4, 77, 78, 8, 18, 15, 86, 84, 14, 2, 60, 20, 27, 6, 31, 88, 11, 52],
+      "curve": [0.296, 0.299, 0.305, 0.302, 0.323, 0.304, 0.297, 0.322, 0.301, 0.313, 0.335, 0.329, 0.337, 0.341, 0.34, 0.35, 0.358, 0.358, 0.353],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-64-irg-cpm",
+      "team1Id": "iron-gondola",
+      "team2Id": "copper-moths",
+      "mapNumber": 3,
+      "heroIds": [84, 15, 63, 6, 60, 3, 20, 77, 2, 27, 86, 14, 88, 8, 18, 11, 4, 31],
+      "curve": [0.294, 0.298, 0.304, 0.302, 0.295, 0.326, 0.328, 0.322, 0.33, 0.342, 0.339, 0.337, 0.351, 0.349, 0.339, 0.342, 0.367, 0.371, 0.369],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-64-sgc-hlp",
+      "team1Id": "signal-choir",
+      "team2Id": "hollow-pines",
+      "mapNumber": 1,
+      "heroIds": [52, 10, 2, 25, 81, 15, 11, 72, 12, 20, 31, 13, 69, 76, 14, 27, 86, 35],
+      "curve": [0.456, 0.449, 0.452, 0.451, 0.453, 0.434, 0.449, 0.445, 0.429, 0.432, 0.43, 0.421, 0.417, 0.415, 0.422, 0.406, 0.405, 0.413, 0.399],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-64-sgc-hlp",
+      "team1Id": "signal-choir",
+      "team2Id": "hollow-pines",
+      "mapNumber": 2,
+      "heroIds": [27, 87, 65, 10, 31, 2, 69, 15, 12, 11, 72, 80, 6, 35, 25, 8, 63, 52],
+      "curve": [0.473, 0.451, 0.468, 0.459, 0.441, 0.457, 0.46, 0.444, 0.44, 0.45, 0.438, 0.421, 0.428, 0.437, 0.439, 0.398, 0.42, 0.415, 0.413],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-64-sgc-hlp",
+      "team1Id": "signal-choir",
+      "team2Id": "hollow-pines",
+      "mapNumber": 3,
+      "heroIds": [15, 12, 84, 72, 25, 78, 20, 76, 31, 86, 10, 6, 77, 35, 81, 17, 11, 87],
+      "curve": [0.481, 0.478, 0.47, 0.491, 0.501, 0.497, 0.505, 0.506, 0.513, 0.53, 0.522, 0.509, 0.504, 0.531, 0.526, 0.543, 0.535, 0.527, 0.548],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-64-brl-sto",
+      "team1Id": "brass-lanterns",
+      "team2Id": "static-orchard",
+      "mapNumber": 1,
+      "heroIds": [8, 6, 10, 1, 65, 17, 69, 4, 31, 3, 60, 76, 35, 2, 11, 27, 52, 12],
+      "curve": [0.791, 0.793, 0.793, 0.795, 0.8, 0.803, 0.81, 0.816, 0.82, 0.831, 0.832, 0.815, 0.827, 0.839, 0.834, 0.833, 0.853, 0.849, 0.848],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-64-brl-sto",
+      "team1Id": "brass-lanterns",
+      "team2Id": "static-orchard",
+      "mapNumber": 2,
+      "heroIds": [35, 1, 72, 8, 6, 10, 27, 11, 65, 78, 16, 7, 18, 14, 31, 58, 52, 2],
+      "curve": [0.831, 0.837, 0.827, 0.818, 0.817, 0.82, 0.8, 0.81, 0.803, 0.8, 0.788, 0.783, 0.798, 0.785, 0.774, 0.78, 0.778, 0.765, 0.766],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-64-brl-sto",
+      "team1Id": "brass-lanterns",
+      "team2Id": "static-orchard",
+      "mapNumber": 3,
+      "heroIds": [10, 11, 60, 1, 65, 8, 7, 6, 31, 27, 63, 64, 78, 16, 2, 18, 52, 12],
+      "curve": [0.779, 0.789, 0.769, 0.764, 0.766, 0.761, 0.77, 0.742, 0.74, 0.736, 0.727, 0.729, 0.721, 0.711, 0.712, 0.694, 0.701, 0.696, 0.692],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-64-dsr-npr",
+      "team1Id": "desert-relay",
+      "team2Id": "neon-prairie",
+      "mapNumber": 1,
+      "heroIds": [86, 80, 63, 85, 2, 16, 78, 14, 20, 60, 66, 31, 10, 84, 4, 6, 35, 65],
+      "curve": [0.37, 0.371, 0.384, 0.358, 0.384, 0.375, 0.372, 0.368, 0.374, 0.38, 0.371, 0.368, 0.366, 0.379, 0.385, 0.38, 0.382, 0.377, 0.373],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-64-clr-hbg",
+      "team1Id": "coastline-radio",
+      "team2Id": "harbor-ghosts",
+      "mapNumber": 1,
+      "heroIds": [63, 58, 3, 16, 17, 79, 80, 85, 31, 7, 65, 87, 2, 81, 77, 86, 78, 12],
+      "curve": [0.572, 0.576, 0.595, 0.58, 0.628, 0.59, 0.627, 0.617, 0.626, 0.643, 0.64, 0.649, 0.67, 0.657, 0.656, 0.679, 0.666, 0.7, 0.694],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-65-vlv-irg",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "iron-gondola",
+      "mapNumber": 1,
+      "heroIds": [18, 25, 87, 4, 50, 64, 8, 72, 20, 77, 81, 14, 60, 13, 10, 2, 31, 15],
+      "curve": [0.75, 0.739, 0.728, 0.727, 0.725, 0.705, 0.706, 0.71, 0.697, 0.693, 0.701, 0.675, 0.685, 0.667, 0.68, 0.657, 0.657, 0.645, 0.635],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-65-vlv-irg",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "iron-gondola",
+      "mapNumber": 2,
+      "heroIds": [8, 16, 18, 20, 25, 31, 2, 81, 27, 6, 4, 14, 86, 66, 77, 60, 15, 13],
+      "curve": [0.804, 0.797, 0.802, 0.807, 0.803, 0.806, 0.811, 0.816, 0.814, 0.812, 0.807, 0.823, 0.826, 0.825, 0.821, 0.827, 0.822, 0.816, 0.826],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-65-mdf-cpm",
+      "team1Id": "midnight-ferry",
+      "team2Id": "copper-moths",
+      "mapNumber": 1,
+      "heroIds": [3, 72, 78, 60, 25, 77, 63, 4, 88, 35, 86, 27, 20, 7, 16, 6, 14, 80],
+      "curve": [0.581, 0.601, 0.573, 0.591, 0.591, 0.585, 0.583, 0.579, 0.583, 0.585, 0.584, 0.578, 0.587, 0.607, 0.602, 0.602, 0.594, 0.597, 0.597],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-65-mdf-cpm",
+      "team1Id": "midnight-ferry",
+      "team2Id": "copper-moths",
+      "mapNumber": 2,
+      "heroIds": [20, 25, 27, 72, 69, 80, 63, 79, 78, 14, 16, 3, 81, 88, 60, 19, 84, 4],
+      "curve": [0.682, 0.681, 0.672, 0.668, 0.686, 0.651, 0.674, 0.663, 0.677, 0.67, 0.663, 0.658, 0.65, 0.644, 0.647, 0.641, 0.642, 0.636, 0.643],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-65-mdf-cpm",
+      "team1Id": "midnight-ferry",
+      "team2Id": "copper-moths",
+      "mapNumber": 3,
+      "heroIds": [4, 31, 14, 88, 25, 63, 3, 72, 60, 27, 81, 20, 11, 16, 7, 65, 84, 76],
+      "curve": [0.617, 0.622, 0.63, 0.615, 0.628, 0.638, 0.63, 0.644, 0.648, 0.621, 0.654, 0.634, 0.637, 0.662, 0.651, 0.647, 0.657, 0.66, 0.667],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-65-brl-sgc",
+      "team1Id": "brass-lanterns",
+      "team2Id": "signal-choir",
+      "mapNumber": 1,
+      "heroIds": [64, 1, 81, 11, 8, 18, 72, 2, 65, 15, 10, 76, 31, 80, 88, 25, 12, 6],
+      "curve": [0.87, 0.868, 0.871, 0.873, 0.866, 0.864, 0.869, 0.862, 0.859, 0.86, 0.861, 0.852, 0.861, 0.853, 0.869, 0.859, 0.852, 0.862, 0.856],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-65-brl-sgc",
+      "team1Id": "brass-lanterns",
+      "team2Id": "signal-choir",
+      "mapNumber": 2,
+      "heroIds": [76, 8, 16, 1, 31, 10, 25, 6, 80, 12, 19, 65, 35, 11, 2, 72, 15, 18],
+      "curve": [0.875, 0.872, 0.87, 0.863, 0.857, 0.856, 0.857, 0.851, 0.84, 0.847, 0.838, 0.829, 0.821, 0.831, 0.824, 0.811, 0.814, 0.796, 0.798],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-65-sto-hlp",
+      "team1Id": "static-orchard",
+      "team2Id": "hollow-pines",
+      "mapNumber": 1,
+      "heroIds": [4, 79, 11, 8, 27, 69, 6, 10, 60, 15, 35, 17, 86, 7, 78, 2, 63, 64],
+      "curve": [0.588, 0.579, 0.582, 0.59, 0.596, 0.573, 0.577, 0.572, 0.582, 0.581, 0.582, 0.583, 0.579, 0.579, 0.577, 0.587, 0.573, 0.574, 0.576],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-65-sto-hlp",
+      "team1Id": "static-orchard",
+      "team2Id": "hollow-pines",
+      "mapNumber": 2,
+      "heroIds": [69, 60, 35, 25, 7, 15, 85, 8, 58, 86, 10, 6, 1, 18, 27, 17, 2, 78],
+      "curve": [0.542, 0.535, 0.552, 0.554, 0.588, 0.559, 0.561, 0.579, 0.579, 0.56, 0.58, 0.592, 0.575, 0.608, 0.591, 0.617, 0.599, 0.615, 0.621],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-65-clr-dsr",
+      "team1Id": "coastline-radio",
+      "team2Id": "desert-relay",
+      "mapNumber": 1,
+      "heroIds": [86, 78, 14, 12, 85, 20, 13, 17, 7, 65, 87, 77, 80, 1, 31, 2, 84, 27],
+      "curve": [0.516, 0.51, 0.519, 0.514, 0.51, 0.515, 0.496, 0.484, 0.495, 0.478, 0.491, 0.5, 0.454, 0.482, 0.487, 0.468, 0.457, 0.445, 0.453],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-65-npr-hbg",
+      "team1Id": "neon-prairie",
+      "team2Id": "harbor-ghosts",
+      "mapNumber": 1,
+      "heroIds": [79, 16, 65, 66, 78, 87, 50, 60, 31, 86, 58, 3, 14, 76, 11, 17, 8, 80],
+      "curve": [0.705, 0.697, 0.727, 0.734, 0.719, 0.71, 0.723, 0.747, 0.741, 0.751, 0.749, 0.759, 0.755, 0.761, 0.761, 0.764, 0.759, 0.775, 0.779],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-66-cpm-sto",
+      "team1Id": "copper-moths",
+      "team2Id": "static-orchard",
+      "mapNumber": 1,
+      "heroIds": [64, 14, 10, 63, 20, 7, 78, 8, 1, 27, 3, 16, 58, 84, 88, 18, 52, 4],
+      "curve": [0.631, 0.629, 0.601, 0.645, 0.636, 0.634, 0.618, 0.612, 0.603, 0.618, 0.618, 0.608, 0.599, 0.606, 0.598, 0.599, 0.58, 0.587, 0.59],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-66-cpm-sto",
+      "team1Id": "copper-moths",
+      "team2Id": "static-orchard",
+      "mapNumber": 2,
+      "heroIds": [27, 20, 14, 35, 4, 10, 18, 3, 63, 13, 88, 84, 78, 11, 69, 52, 7, 58],
+      "curve": [0.59, 0.586, 0.575, 0.581, 0.561, 0.567, 0.573, 0.558, 0.555, 0.563, 0.561, 0.561, 0.528, 0.55, 0.538, 0.547, 0.554, 0.533, 0.533],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-66-cpm-sto",
+      "team1Id": "copper-moths",
+      "team2Id": "static-orchard",
+      "mapNumber": 3,
+      "heroIds": [27, 14, 78, 3, 63, 84, 10, 60, 6, 18, 20, 76, 8, 87, 35, 52, 7, 25],
+      "curve": [0.648, 0.645, 0.63, 0.616, 0.618, 0.597, 0.591, 0.576, 0.597, 0.579, 0.564, 0.542, 0.559, 0.529, 0.524, 0.516, 0.505, 0.506, 0.488],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-66-brl-sgc",
+      "team1Id": "brass-lanterns",
+      "team2Id": "signal-choir",
+      "mapNumber": 1,
+      "heroIds": [16, 19, 12, 11, 4, 72, 31, 10, 7, 81, 85, 35, 15, 1, 2, 25, 76, 8],
+      "curve": [0.889, 0.886, 0.892, 0.896, 0.885, 0.882, 0.888, 0.888, 0.879, 0.891, 0.874, 0.881, 0.88, 0.879, 0.887, 0.883, 0.877, 0.881, 0.881],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-66-brl-sgc",
+      "team1Id": "brass-lanterns",
+      "team2Id": "signal-choir",
+      "mapNumber": 2,
+      "heroIds": [86, 31, 63, 1, 3, 15, 76, 6, 2, 10, 11, 14, 25, 20, 65, 67, 72, 12],
+      "curve": [0.872, 0.861, 0.864, 0.864, 0.847, 0.851, 0.853, 0.84, 0.842, 0.835, 0.83, 0.828, 0.833, 0.821, 0.817, 0.817, 0.802, 0.805, 0.795],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-66-brl-sgc",
+      "team1Id": "brass-lanterns",
+      "team2Id": "signal-choir",
+      "mapNumber": 3,
+      "heroIds": [72, 8, 25, 65, 11, 12, 10, 1, 2, 35, 15, 81, 76, 31, 6, 67, 63, 66],
+      "curve": [0.853, 0.853, 0.855, 0.856, 0.866, 0.857, 0.862, 0.861, 0.869, 0.873, 0.868, 0.871, 0.878, 0.886, 0.886, 0.88, 0.884, 0.886, 0.885],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-66-irg-mdf",
+      "team1Id": "iron-gondola",
+      "team2Id": "midnight-ferry",
+      "mapNumber": 1,
+      "heroIds": [72, 18, 25, 79, 77, 4, 8, 2, 15, 16, 3, 60, 88, 14, 31, 7, 76, 78],
+      "curve": [0.255, 0.247, 0.246, 0.244, 0.244, 0.247, 0.251, 0.249, 0.254, 0.247, 0.255, 0.255, 0.26, 0.247, 0.25, 0.258, 0.249, 0.256, 0.246],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-66-irg-mdf",
+      "team1Id": "iron-gondola",
+      "team2Id": "midnight-ferry",
+      "mapNumber": 2,
+      "heroIds": [72, 17, 81, 18, 6, 25, 3, 77, 85, 60, 1, 4, 88, 2, 14, 76, 7, 8],
+      "curve": [0.231, 0.226, 0.225, 0.234, 0.225, 0.217, 0.231, 0.212, 0.221, 0.218, 0.218, 0.205, 0.218, 0.205, 0.212, 0.209, 0.193, 0.21, 0.203],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-66-vlv-hlp",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "hollow-pines",
+      "mapNumber": 1,
+      "heroIds": [80, 7, 4, 25, 84, 17, 69, 20, 6, 11, 15, 2, 8, 27, 13, 86, 72, 81],
+      "curve": [0.703, 0.691, 0.705, 0.695, 0.685, 0.677, 0.687, 0.692, 0.686, 0.687, 0.68, 0.695, 0.686, 0.687, 0.672, 0.68, 0.672, 0.677, 0.667],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-66-vlv-hlp",
+      "team1Id": "velvet-syndicate",
+      "team2Id": "hollow-pines",
+      "mapNumber": 2,
+      "heroIds": [15, 1, 11, 84, 20, 8, 69, 25, 18, 6, 13, 27, 72, 58, 4, 86, 2, 77],
+      "curve": [0.709, 0.723, 0.712, 0.712, 0.728, 0.717, 0.736, 0.731, 0.718, 0.719, 0.72, 0.731, 0.746, 0.735, 0.729, 0.733, 0.751, 0.746, 0.742],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-66-clr-dsr",
+      "team1Id": "coastline-radio",
+      "team2Id": "desert-relay",
+      "mapNumber": 1,
+      "heroIds": [80, 78, 86, 85, 17, 14, 2, 12, 1, 20, 58, 84, 11, 31, 77, 4, 18, 66],
+      "curve": [0.568, 0.564, 0.582, 0.572, 0.577, 0.586, 0.586, 0.578, 0.59, 0.595, 0.596, 0.593, 0.583, 0.587, 0.605, 0.608, 0.61, 0.637, 0.616],
+      "inTestSet": true
+    },
+    {
+      "matchId": "sample-shift-66-npr-hbg",
+      "team1Id": "neon-prairie",
+      "team2Id": "harbor-ghosts",
+      "mapNumber": 1,
+      "heroIds": [3, 16, 87, 85, 78, 86, 79, 66, 8, 72, 60, 17, 88, 80, 11, 4, 15, 58],
+      "curve": [0.727, 0.722, 0.724, 0.713, 0.736, 0.712, 0.731, 0.737, 0.741, 0.736, 0.736, 0.736, 0.746, 0.744, 0.728, 0.741, 0.744, 0.742, 0.745],
+      "inTestSet": true
+    }
+  ]
+}

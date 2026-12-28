@@ -1,0 +1,67 @@
+import Link from "next/link";
+import { TeamSwatch } from "@/components/marks";
+import { LowDataNote, SplitBar } from "@/components/chance";
+import { doneCount } from "@/lib/draft";
+import { fewestMaps, seriesChanceOf, tooLittleData } from "@/lib/prediction";
+import { mapConfidenceLine, percentPair, seriesHeadline } from "@/lib/probability";
+import type { Prediction, Team } from "@/lib/schemas";
+import type { MatchLite } from "@/lib/teams";
+
+/**
+ * The win chance of an open match in a few lines, for the team and match pages: the series chance, the map being
+ * drafted, and the way into the full prediction on the Predict page. Team 1 and team 2 are the match's.
+ */
+export function ChanceSummary({ match, team1, team2, prediction }: { match: MatchLite; team1: Team; team2: Team; prediction: Prediction }) {
+  const predictLink = (
+    <p>
+      <Link href={`/predict/${match.id}`}>Open the draft and the full prediction on the Predict page</Link>
+    </p>
+  );
+  if (tooLittleData(prediction)) {
+    return (
+      <div className="flex flex-col gap-2">
+        <p className="font-semibold">Not enough DLNS data to call this match yet.</p>
+        {predictLink}
+      </div>
+    );
+  }
+  const fewest = fewestMaps(prediction);
+  const [s1, s2] = percentPair(seriesChanceOf(prediction, match.bestOf, match.score ?? [0, 0]));
+  const [m1, m2] = percentPair(prediction.pTeam1Map);
+  const favourite = s1 >= s2 ? { team: team1, pct: s1 } : { team: team2, pct: s2 };
+  const mapFavourite = m1 >= m2 ? { team: team1, pct: m1 } : { team: team2, pct: m2 };
+  const map = match.currentMap;
+  const done = map ? doneCount(map.steps) : 0;
+  const when = !map ? "" : done === 0 ? "before the draft" : done === map.steps.length ? "after the draft" : `after ${done} of ${map.steps.length} draft steps`;
+  return (
+    <div className="flex flex-col gap-3">
+      <LowDataNote team={fewest.side === 1 ? team1 : team2} maps={fewest.maps} />
+      <div className="flex items-end justify-between gap-4">
+        <span className="flex flex-col leading-tight">
+          <span className="inline-flex items-center gap-1.5 text-meta text-muted">
+            <TeamSwatch side={1} />
+            {team1.name}
+          </span>
+          <span className="text-number font-bold tabular-nums">{s1}%</span>
+        </span>
+        <span className="hidden pb-1 text-center text-meta text-muted sm:block">chance to win the series, best of {match.bestOf}</span>
+        <span className="flex flex-col items-end leading-tight">
+          <span className="inline-flex items-center gap-1.5 text-meta text-muted">
+            {team2.name}
+            <TeamSwatch side={2} />
+          </span>
+          <span className="text-number font-bold tabular-nums">{s2}%</span>
+        </span>
+      </div>
+      <SplitBar left={s1} height="h-2.5" label={`Series win chance: ${team1.name} ${s1} percent, ${team2.name} ${s2} percent`} />
+      <p className="text-meta text-muted sm:hidden">Chance to win the series, best of {match.bestOf}.</p>
+      <p className="font-semibold">{seriesHeadline(favourite.team.name, favourite.pct)}</p>
+      {map ? (
+        <p className="text-muted">
+          Map {map.mapNumber}, {when}: {team1.name} {m1}%, {team2.name} {m2}%. {mapConfidenceLine(mapFavourite.team.name, mapFavourite.pct)}
+        </p>
+      ) : null}
+      {predictLink}
+    </div>
+  );
+}

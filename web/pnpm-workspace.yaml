@@ -1,0 +1,9 @@
+# Same settings as JIJ Werkplezier: a flat node_modules without symlinks is more reliable on
+# Windows and inside a OneDrive folder. sharp ships prebuilt binaries, so no build scripts run.
+nodeLinker: hoisted
+
+allowBuilds:
+  # esbuild (used by tsx for scripts/) ships its binary as an optional package; its install script is not needed.
+  esbuild: false
+  sharp: false
+  unrs-resolver: false

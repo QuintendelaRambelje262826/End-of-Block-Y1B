@@ -1,0 +1,65 @@
+{
+ "source": "Deadlock API /v1/assets/ranks, fetched 16 Dec 2026. Image URLs only.",
+ "ranks": [
+  {
+   "tier": 0,
+   "name": "Obscurus",
+   "badge": "https://assets-bucket.deadlock-api.com/assets-api-res/images/ranks/rank00_lg.webp"
+  },
+  {
+   "tier": 1,
+   "name": "Initiate",
+   "badge": "https://assets-bucket.deadlock-api.com/assets-api-res/images/ranks/rank01_lg.webp"
+  },
+  {
+   "tier": 2,
+   "name": "Seeker",
+   "badge": "https://assets-bucket.deadlock-api.com/assets-api-res/images/ranks/rank02_lg.webp"
+  },
+  {
+   "tier": 3,
+   "name": "Acolyte",
+   "badge": "https://assets-bucket.deadlock-api.com/assets-api-res/images/ranks/rank03_lg.webp"
+  },
+  {
+   "tier": 4,
+   "name": "Sentinel",
+   "badge": "https://assets-bucket.deadlock-api.com/assets-api-res/images/ranks/rank04_lg.webp"
+  },
+  {
+   "tier": 5,
+   "name": "Mystic",
+   "badge": "https://assets-bucket.deadlock-api.com/assets-api-res/images/ranks/rank05_lg.webp"
+  },
+  {
+   "tier": 6,
+   "name": "Ritualist",
+   "badge": "https://assets-bucket.deadlock-api.com/assets-api-res/images/ranks/rank06_lg.webp"
+  },
+  {
+   "tier": 7,
+   "name": "Emissary",
+   "badge": "https://assets-bucket.deadlock-api.com/assets-api-res/images/ranks/rank07_lg.webp"
+  },
+  {
+   "tier": 8,
+   "name": "Oracle",
+   "badge": "https://assets-bucket.deadlock-api.com/assets-api-res/images/ranks/rank08_lg.webp"
+  },
+  {
+   "tier": 9,
+   "name": "Phantom",
+   "badge": "https://assets-bucket.deadlock-api.com/assets-api-res/images/ranks/rank09_lg.webp"
+  },
+  {
+   "tier": 10,
+   "name": "Ascendant",
+   "badge": "https://assets-bucket.deadlock-api.com/assets-api-res/images/ranks/rank10_lg.webp"
+  },
+  {
+   "tier": 11,
+   "name": "Eternus",
+   "badge": "https://assets-bucket.deadlock-api.com/assets-api-res/images/ranks/rank11_lg.webp"
+  }
+ ]
+}
