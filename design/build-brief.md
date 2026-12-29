@@ -9,8 +9,8 @@
 | Owner | Person B (Quinten) |
 | Date | 16 December 2026 |
 | Deadline | DLNS hackathon, 1 January 2027 |
-| Design to build | [chosen/](chosen/): Option A with the draft block from Option C |
-| Reference | [Desktop screenshot](chosen/screens/desktop-1440.webp), [phone screenshot](chosen/screens/phone-390.webp), [standalone preview](chosen/preview.html) (open in a browser), [design canvas](https://claude.ai/artifact/2qYJmJ6T7pkqBW8JqqzdpP) |
+| Design to build | [chosen/](https://github.com/QuintendelaRambelje262826/End-of-Block-Y1B/tree/ba128d4/design/chosen) (in the Git history): Option A with the draft block from Option C |
+| Reference | [Screenshots](https://github.com/QuintendelaRambelje262826/End-of-Block-Y1B/tree/ba128d4/design/chosen/screens) and [preview](https://github.com/QuintendelaRambelje262826/End-of-Block-Y1B/tree/ba128d4/design/chosen) (in the Git history), [design canvas](https://claude.ai/artifact/2qYJmJ6T7pkqBW8JqqzdpP) |
 | Background | [PRODUCT.md](PRODUCT.md), [research.md](research.md), [options.md](options.md) |
 
 Everything in the mockups is sample data with fictional teams. This brief says what to build
@@ -227,8 +227,7 @@ names and badges), `GET /v1/analytics/hero-stats` (ranked win rates),
 
 ## 6. The Predict page, section by section
 
-Build it to match the [desktop](chosen/screens/desktop-1440.webp) and
-[phone](chosen/screens/phone-390.webp) screenshots.
+Build it to match the desktop and phone [screenshots](https://github.com/QuintendelaRambelje262826/End-of-Block-Y1B/tree/ba128d4/design/chosen/screens).
 
 ### 6.1 Top bar
 Wordmark "DLNS Predictor" with the subtitle, navigation (Predict, Teams, Heroes, Matches,
@@ -486,7 +485,7 @@ Charts are plain SVG drawn from data (no chart library needed), each with `role=
 * axe: no violations on Predict, Track record and About.
 
 **Done when** the three must pages work with real data, every test passes, the site is on a
-public URL, and the result has been checked against the screenshots in `chosen/screens/`.
+public URL, and the result has been checked against the screenshots.
 Then run Impeccable's finish steps: `impeccable detect` on the changed files, the
 `impeccable-finish-reviewer` agent, and the `impeccable-documenter` agent, which writes
 `DESIGN.md` from the built site.

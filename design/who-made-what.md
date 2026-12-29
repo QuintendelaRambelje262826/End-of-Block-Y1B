@@ -3,27 +3,46 @@
 The hackathon allows AI for code only: "Any (suspected) use of AI for assets, UI, art, etc. will lead to
 disqualification" ([rules](https://hackathon.dlns.gg/#rules)). This page is our honest list for that rule.
 
-## What is on the site now (28 December 2026)
+## What is on the site now (29 December 2026)
 
 | Part | Made by | Licence or terms |
 |---|---|---|
 | Layout, colours, sizes, the way chances are drawn | **Proposed by Claude, chosen by Quinten** from four options on 16 December ([options.md](options.md)) | Ours |
 | Code of the site | Written by Claude Code for Quinten | Ours |
 | Texts on the site | Written by Claude Code for Quinten | Ours |
-| Charts (win chance per step, track record) | Drawn by our code from the data. Their look is part of the first row | Ours |
+| Charts (win chance per step, track record) | Drawn by our code from the data, in HTML and CSS. Their look is part of the first row | Ours |
 | Hero portraits, hero icons, rank badges | Valve, loaded from the [Deadlock API](https://deadlock-api.com/) while the site runs. Not in Git | Valve's property |
 | Font: Inter | [The Inter Project Authors](https://github.com/rsms/inter) | SIL Open Font License 1.1 |
 | Team names, matches, drafts, results | [Liquipedia](https://liquipedia.net/deadlock), corrected by us | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | Player statistics, ranked win rates | [Deadlock API](https://deadlock-api.com/) | Community project, not endorsed by Valve |
 
 There are no pictures made by AI on the site. On 28 December we removed the small logo, the search icons, the swap
-arrows and the sort arrow, because Claude had drawn those.
+arrows and the sort arrow, because Claude had drawn those. On 29 December we replaced the last four SVG drawings (the two
+charts, a dash in a legend and the line through a banned hero) by HTML and CSS. `web/tests/e2e/code-only.spec.ts` checks
+that the site has no pictures of its own.
 
-On 28 December Quinten decided how we read the rule: the UI may be made with AI as long as it is code, without pictures
-made by AI. So the design stays. The first row is still a risk: the rule names "UI", and only the Night Shift team can
-say if a layout that AI proposed and a person chose is allowed.
+The first design, which Claude proposed, did have a logo and icons that Claude drew. On 29 December Quinten asked to take
+the files that show them out of the project: two screenshots, a preview, the sources of the four options and a file of the
+design skill. They are not in the entry. We don't hide them: they are still in the
+[Git history](https://github.com/QuintendelaRambelje262826/End-of-Block-Y1B/tree/ba128d4/design), and the texts about that design are still in this folder.
 
-**Answer of the Night Shift team:** none yet. Put their words here, with who said it, when, and a link.
+## How the rule is explained
+
+Quinten got this explanation and passed it on, on 29 December 2026:
+
+> Rule #6 includes anything that's not code. Assets, UI and art is not an exhaustive list.
+> Html/css/js would count as code. Images, backgrounds, etc. would be UI
+
+Still to add here: who said it, and a link or a screenshot.
+
+What it means for the table above:
+
+* **Layout, colours and charts:** these are HTML, CSS and JavaScript, so they count as code.
+* **Pictures:** all from Valve, none made by AI.
+* **Texts on the site: still open.** A text is not code, and "anything that's not code" can include it. The safe way is
+  that a person writes the texts again. When that is done, change the row in the table: who did it, and when.
+* **READMEs and other documentation: still open** for the same reason. Claude wrote part of the main
+  README, the READMEs in `web/` and the files in this folder, and changed parts of `service/README.md`.
 
 ## If a person wants to change the look
 

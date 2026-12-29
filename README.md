@@ -140,8 +140,9 @@ The SLMN.GG scraper (485 maps from 317 matches) is not in this repo yet.
 ## How we used AI
 
 The hackathon allows AI for code only ([rules](https://hackathon.dlns.gg/#rules)). For the website, Claude Code wrote the
-code, the tests and the documentation. There are no pictures made by AI in it. The first layout of the site was proposed by
-Claude and chosen by Quinten: [design/who-made-what.md](design/who-made-what.md) tells exactly what was made by whom.
+code, the tests, the texts and the documentation. There are no pictures made by AI in it. The first layout of the site was
+proposed by Claude and chosen by Quinten: [design/who-made-what.md](design/who-made-what.md) tells exactly what was made
+by whom.
 
 ---
 

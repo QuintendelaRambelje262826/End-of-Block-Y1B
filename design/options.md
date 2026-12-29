@@ -8,7 +8,7 @@ All four options show exactly the same content ([content-spec.md](content-spec.m
 data with fictional teams), so they differ only in look, layout, density and one signature
 idea. They live side by side on a Claude design canvas (private to Quinten, who can share
 it): <https://claude.ai/artifact/2qYJmJ6T7pkqBW8JqqzdpP>. The sources are in
-[canvas-source/src](canvas-source/src).
+the [Git history](https://github.com/QuintendelaRambelje262826/End-of-Block-Y1B/tree/ba128d4/design/canvas-source/src).
 
 ## How they were made
 
@@ -55,7 +55,7 @@ Because C's chart needs about 1000px of width, the draft block spans the full pa
 prediction, and "How sure is the model?" moved under the hero pool. C's motion (the newest
 line segment drawing in) was left out, because A has no animation.
 
-Result: [chosen/](chosen/) (preview and screenshots) and the
+Result: [preview and screenshots](https://github.com/QuintendelaRambelje262826/End-of-Block-Y1B/tree/ba128d4/design/chosen) (in the Git history) and the
 [build brief](build-brief.md) for the Next.js site.
 
 ---

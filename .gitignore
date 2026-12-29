@@ -15,6 +15,3 @@ node_modules/
 
 # Working files of the Impeccable design skill (no longer used, see CLAUDE.md)
 .impeccable/
-
-# Output of design/canvas-source/build.py
-design/canvas-source/out/
