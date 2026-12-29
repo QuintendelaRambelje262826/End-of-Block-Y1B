@@ -21,9 +21,10 @@ arrows and the sort arrow, because Claude had drawn those. On 29 December we rep
 charts, a dash in a legend and the line through a banned hero) by HTML and CSS. `web/tests/e2e/code-only.spec.ts` checks
 that the site has no pictures of its own.
 
-The first design is still in this folder, as history. The two screenshots in `chosen/screens/`, `chosen/preview.html` and
-the files in `canvas-source/` still show the logo and the icons that Claude drew. The screenshots also show Valve's hero
-portraits and rank badges. None of these files are on the site.
+The first design, which Claude proposed, did have a logo and icons that Claude drew. On 29 December Quinten asked to take
+the files that show them out of the project: two screenshots, a preview, the sources of the four options and a file of the
+design skill. They are not in the entry. We don't hide them: they are still in the
+[Git history](https://github.com/QuintendelaRambelje262826/End-of-Block-Y1B/tree/ba128d4/design), and the texts about that design are still in this folder.
 
 ## How the rule is explained
 

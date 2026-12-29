@@ -34,8 +34,9 @@ What that means for Claude in this project:
 * Texts on the site are not code. Ask Quinten to write new ones, and say so in `design/who-made-what.md`. Whether AI may
   help with documentation, such as the READMEs, is the same open question. Say in the file that Claude helped.
 * Ask Quinten before a big change of the look. Write in `design/who-made-what.md` who proposed it and who chose it.
-* Say honestly how something was made. The first design came from Claude, and `design/` shows that. Don't remove or
-  reword that history. When something is redesigned by a person, add who did it and when.
+* Say honestly how something was made. The first design came from Claude, and `design/` says so. Don't remove or
+  reword that history. Quinten had the files with drawn pictures taken out on 29 December: don't put them back.
+  When something is redesigned by a person, add who did it and when.
 
 ## Commands
 

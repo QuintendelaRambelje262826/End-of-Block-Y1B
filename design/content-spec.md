@@ -1,4 +1,4 @@
-<!-- Kept for reference: the sample content every design option showed. The build brief (build-brief.md) is the spec for the real site. Image URLs mentioned below refer to the design canvas (canvas-source/asset_map.json). -->
+<!-- Kept for reference: the sample content every design option showed. The build brief (build-brief.md) is the spec for the real site. Image URLs mentioned below refer to the design canvas (canvas-source/asset_map.json, in the Git history). -->
 
 # Shared content spec v2: the "Predict" page of DLNS Predictor
 
