@@ -2,6 +2,8 @@
  * How good the model is, against "team 1 always wins" (build brief, 6.11). Ranges are 95% Wilson intervals,
  * computed here from the counts, so the panel and the numbers can't disagree.
  */
+import { Fragment } from "react";
+import { Chart, Dot, Line, Text } from "@/components/chart";
 import { bandLabel } from "@/lib/format";
 import type { TrackRecord } from "@/lib/schemas";
 import { toPercent } from "@/lib/probability";
@@ -56,31 +58,31 @@ function CalibrationChart({ record }: { record: TrackRecord }) {
     (within === bins.length ? ". All within their likely ranges of the perfect line." : `. ${within} of ${bins.length} within their likely ranges of the perfect line.`);
 
   return (
-    <svg viewBox="0 0 320 240" className="block h-auto w-full max-w-[420px]" role="img" aria-label={label}>
+    <Chart width={320} height={240} label={label} className="w-full max-w-[420px]">
       {yTicks.map((t) => (
-        <line key={t} x1="44" x2="304" y1={y(t)} y2={y(t)} stroke="#2a313c" strokeWidth="1" />
+        <Fragment key={t}>
+          <Line x1={44} x2={304} y1={y(t)} y2={y(t)} className="bg-line" />
+          <Text x={38} y={y(t)} align="end">
+            {Math.round(t * 100)}%
+          </Text>
+        </Fragment>
       ))}
-      <line x1={x(0.5)} x2={x(xHi)} y1={y(0.5)} y2={y(Math.min(xHi, 1))} stroke="#9aa4b2" strokeWidth="1.5" strokeDasharray="6 4" />
-      {yTicks.map((t) => (
-        <text key={t} x="38" y={y(t) + 4} fontSize="13" fill="#9aa4b2" textAnchor="end">
-          {Math.round(t * 100)}%
-        </text>
-      ))}
+      <Line x1={x(0.5)} x2={x(xHi)} y1={y(0.5)} y2={y(Math.min(xHi, 1))} thickness={2} className="dashed-line" />
       {xTicks.map((t, i) => (
-        <text key={t} x={x(t)} y="222" fontSize="13" fill="#9aa4b2" textAnchor={i === xTicks.length - 1 ? "end" : "middle"}>
+        <Text key={t} x={x(t)} y={217} align={i === xTicks.length - 1 ? "end" : "middle"}>
           {Math.round(t * 100)}%
-        </text>
+        </Text>
       ))}
-      <text x="174" y="238" fontSize="13" fill="#9aa4b2" textAnchor="middle">
+      <Text x={174} y={233} align="middle">
         What the model said
-      </text>
+      </Text>
       {bins.map((b) => (
-        <line key={`w${b.from}`} x1={x(b.said)} x2={x(b.said)} y1={y(b.range[1])} y2={y(b.range[0])} stroke="#e6edf3" strokeWidth="1.5" />
+        <Line key={b.from} x1={x(b.said)} x2={x(b.said)} y1={y(b.range[1])} y2={y(b.range[0])} thickness={2} className="bg-ink" />
       ))}
       {bins.map((b) => (
-        <circle key={`d${b.from}`} cx={x(b.said)} cy={y(b.observed)} r={Math.min(12, 3 + 0.9 * Math.sqrt(b.maps))} fill="#e6edf3" stroke="#161b22" strokeWidth="2" />
+        <Dot key={b.from} x={x(b.said)} y={y(b.observed)} size={2 + 2 * Math.min(12, 3 + 0.9 * Math.sqrt(b.maps))} className="bg-ink" />
       ))}
-    </svg>
+    </Chart>
   );
 }
 
@@ -140,9 +142,7 @@ export function TrackRecordPanel({ record }: { record: TrackRecord }) {
           <h3 className="mt-1 text-body font-semibold lg:mt-0">When it says 70%, does that happen 70% of the time?</h3>
           <CalibrationChart record={record} />
           <p className="flex items-center gap-2 text-meta text-muted">
-            <svg width="28" height="4" aria-hidden="true" className="flex-none">
-              <line x1="0" x2="28" y1="2" y2="2" stroke="#9aa4b2" strokeWidth="1.5" strokeDasharray="6 4" />
-            </svg>
+            <span aria-hidden="true" className="dashed-line h-0.5 w-7 flex-none" />
             Dashed line: perfect calibration. Dots: what happened, sized by maps, with likely ranges.
           </p>
         </div>

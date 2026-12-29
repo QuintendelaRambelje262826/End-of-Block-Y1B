@@ -62,7 +62,8 @@ python3 design/canvas-source/flatten.py Chosen design/chosen/preview.html
 
 ## Rules we keep
 
-* No hero art is committed: the preview and the site load it from the Deadlock API.
+* No hero art is committed as separate files: the preview and the site load it from the Deadlock API. It is only visible
+  in the two screenshots.
 * No betting words, no Valve or DLNS logos, and the disclaimer on every page.
 * Fan project for the DLNS hackathon, not affiliated with Valve, Deadlock Night Shift or Liquipedia.
 

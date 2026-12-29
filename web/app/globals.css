@@ -40,6 +40,13 @@
   background-image: repeating-linear-gradient(45deg, rgb(11 13 16 / 0.5) 0 2px, transparent 2px 6px);
 }
 
+/* A dashed line: 6 on, 4 off, in the units of the chart it is in (components/chart.tsx), or in pixels outside one. */
+@utility dashed-line {
+  background-image: repeating-linear-gradient(90deg, var(--color-muted) 0 calc(var(--u, 1px) * 6), transparent 0 calc(var(--u, 1px) * 10));
+  forced-color-adjust: none;
+  print-color-adjust: exact;
+}
+
 @utility page-x {
   padding-inline: clamp(16px, 3vw, 32px);
 }

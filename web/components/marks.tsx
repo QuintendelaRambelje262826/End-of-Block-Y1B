@@ -64,9 +64,7 @@ export function HeroIcon({ hero, size, banned = false, alt = "" }: { hero: Hero;
         style={{ width: size, height: size }}
       />
       {banned ? (
-        <svg viewBox="0 0 40 40" className="absolute inset-0 size-full" aria-hidden="true">
-          <path d="M5 35 35 5" stroke="var(--color-ink)" strokeWidth="2" />
-        </svg>
+        <span aria-hidden="true" className="absolute top-1/2 left-1/2 h-0.5 w-[106%] -translate-1/2 -rotate-45 bg-ink forced-color-adjust-none [print-color-adjust:exact]" />
       ) : null}
     </span>
   );
