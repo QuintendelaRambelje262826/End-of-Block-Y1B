@@ -15,7 +15,12 @@ for (const path of PAGES) {
       page.locator("svg, canvas, video, picture, object, embed, iframe, link[rel*='icon'], meta[property='og:image']"),
     ).toHaveCount(0);
 
-    const pictures = await page.locator("img").evaluateAll((images) => images.map((image) => image.getAttribute("src") ?? ""));
+    const pictures = await page.locator("img").evaluateAll((images) =>
+      images.flatMap((image) => {
+        const candidates = (image.getAttribute("srcset") ?? "").split(", ").map((candidate) => candidate.trim().split(" ")[0]);
+        return [image.getAttribute("src") ?? "", ...candidates.filter(Boolean)];
+      }),
+    );
     expect(pictures.filter((src) => !VALVES.test(src))).toEqual([]);
 
     const fromCss = await page.locator("*").evaluateAll((elements) =>
