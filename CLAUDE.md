@@ -45,6 +45,7 @@ What that means for Claude in this project:
 | Python packages, tests | `uv sync`, `uv run pytest` |
 | Same, with the model that needs jax | `uv run --group experiments pytest` |
 | Compare the five models of iteration 7 | `uv run --group experiments python src/compare_models.py` |
+| Tune, combine and compare everybody's models for our site (iteration 8) | `uv run --group experiments python src/tune_models.py` |
 | Site: install, run | `npx pnpm@12.14.0 --dir web install`, then `... --dir web dev` |
 | Site: quick checks | `... --dir web test`, `... --dir web typecheck`, `... --dir web lint` |
 | Site: browser tests | `DATASET=sample ... --dir web build`, then `... --dir web test:e2e` |

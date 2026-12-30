@@ -43,7 +43,7 @@ What it means for the table above:
   that a person writes the texts again. When that is done, change the row in the table: who did it, and when.
 * **READMEs and other documentation: still open** for the same reason. Claude wrote part of the main
   README, the READMEs in `web/` and the files in this folder, and changed parts of `service/README.md`.
-  On 30 December it also wrote notebook 7 and the parts about iteration 7 in `iterations/README.md`.
+  On 30 December it also wrote notebooks 7 and 8 and the parts about those iterations in `iterations/README.md`.
 
 ## If a person wants to change the look
 

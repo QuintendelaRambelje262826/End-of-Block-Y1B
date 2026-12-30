@@ -21,6 +21,7 @@ favourite won.
 | 5 | [The draft](5_draft.ipynb), by Angel. **This is our final model** | 0.568 (68.5%) | -0.096 to -0.035 | 0.567 (71.7%) |
 | 6 | [Other models and ideas](6_other_ideas.ipynb), by Angel | 0.575 to 0.613 | | not tested, nothing was better |
 | 7 | [Five other models](7_five_models.ipynb), for Quinten, by Claude | 0.564 to 0.576 | -0.103 to -0.021 | 0.563 to 0.578 (68.7% to 72.3%). As good as our final model, not better |
+| 8 | [Tuning, k-fold and combining models](8_tuning_and_combining.ipynb), for Quinten, by Claude | other maps, see "On our site" | | nothing was better than our final model |
 
 * **Backtest:** 340 Night Shift maps, October 2025 to August 2026. This is the test we choose with.
 * **Final test:** the 166 Night Shift maps from September to December 2026. We ran it when all choices were made.
@@ -44,6 +45,23 @@ than 3 Night Shift maps. These are the scores for the maps that it does show:
 On the backtest the site is clearly better than the team Elo. On the final test the difference is so small that it can be luck.
 The percentages can be trusted: over these 373 maps, what the site said and what happened are almost the same (notebook 5).
 
+**Is it the best model of the team for the site?** Yes, as far as we can see. Iteration 8 compared everybody's models in exactly
+this situation, also on the other pro maps where the site would know enough about both teams. The table has the log loss, lower
+is better:
+
+| | Night Shift, final test (122 maps) | All pro maps, final test (472 maps) |
+|---|---|---|
+| **Our final model, by Angel (iteration 5), on the site** | 0.580 | **0.445** |
+| The same without the draft, by Angel (iteration 4) | 0.583 | 0.449 |
+| Best single model of iteration 7 | 0.582 (support vector machine) | 0.446 (gradient boosting) |
+| Average of three rating systems, the challenger of iteration 8 | 0.581 | 0.449 |
+| Logistic regression, by Colin (iteration 1) | 0.613 | 0.535 |
+| Team Elo (iteration 0) | 0.599 | 0.512 |
+
+Iteration 3 is not in it, because the private games are not in Git. The team Elo is a bit worse here than in the table above,
+because here it also works with a file of the day before. The differences at the top are too small to prove anything on
+122 maps. The final model stays because nothing is clearly better, and it is the easiest one to explain.
+
 ## What we learned
 
 1. **Logistic regression.** It looked good on the final test, but with 166 maps that can be luck. On the backtest it was worse
@@ -63,6 +81,10 @@ The percentages can be trusted: over these 373 maps, what the site said and what
    and a network that learns its own rating rules. All five end up at about the score of our final model. So another model is
    probably not what we need: more information and more maps could help. We also found that some columns of
    `model_dataset.csv` can know the result of a map that had not ended. Our final model doesn't use those columns.
+8. **Tuning, k-fold and combining.** An average of three rating systems was better on the backtest, with a range completely below
+   0. On the final test nothing was left of it. Choosing on the same maps that you score on gives a score that is too good, and
+   the best of 20 settings has the same problem. Knowing who plays before the match probably helps more than another model: with
+   the real line-ups the log loss is 0.015 lower on the maps that the site shows (95% range -0.037 to +0.002).
 
 ## How we work
 
@@ -78,7 +100,7 @@ used the ideas.
 
 ## Add your own iteration
 
-Make a notebook in this folder, for example `8_your_idea.ipynb`. A model is a function: it gets the maps to learn from and
+Make a notebook in this folder, for example `9_your_idea.ipynb`. A model is a function: it gets the maps to learn from and
 the maps to predict, and returns the chance that team 1 wins.
 
 ```python
@@ -129,4 +151,4 @@ Two ideas looked good, but we don't use them:
 * **All public games of the players** in the rating. As good for Night Shift and better for other tournaments, but it needs
   the match history of almost 2000 players and is much harder to explain.
 
-*The parts about iteration 7 were written with the help of Claude Opus 5.6 (Anthropic, 2026).*
+*The parts about iterations 7 and 8 were written with the help of Claude Opus 5.6 (Anthropic, 2026).*

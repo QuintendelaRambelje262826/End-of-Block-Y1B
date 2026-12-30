@@ -30,11 +30,13 @@ Otherwise the formula stays, because it is much simpler. What this can't tell us
     * The final test has 122 Night Shift maps that the site would have shown. That is too few to prove a small difference.
       They were also in the final test of iteration 7, with the real line-ups. The other pro maps in it are new.
 
+Result (30 December 2026): all four are no, so the formula stays on the site.
+
 Output: data/processed/tuning_settings.csv    every group of settings that we tried, with its score on the backtest
         data/processed/tuning_maps.csv        one row per map: which test it is in, who won, and the chance of every model
                                               Notebook iterations/8_tuning_and_combining.ipynb reads both files
 
-Takes about 6 minutes with 4 processors, and 8 with --final. Made with the help of Claude Opus 5.6 (Anthropic, 2026).
+Takes about 6 minutes with 4 processors, and 11 with --final. Made with the help of Claude Opus 5.6 (Anthropic, 2026).
 """
 
 from __future__ import annotations

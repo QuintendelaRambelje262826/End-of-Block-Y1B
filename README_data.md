@@ -111,6 +111,9 @@ Per-team features (all computed from **earlier** maps only):
 | `dlns_teams.csv` | Night Shift team | current Elo, Night Shift record, last known lineup |
 | `dlns_players.csv` | Steam account seen at Night Shift | maps, win rate, teams, most played heroes |
 | `strengths.csv` | pro map | our own numbers: `strength1/2` (strength of both teams at the start of the map, with the players who really played if the Deadlock API knows them, and otherwise the last known players), `site1/2` (what our site knew one day before, with the last known players), `draft1/2` (points of the picked heroes) |
+| `five_models.csv` | map in the tests of iteration 7 | which test it is in, who won, and the chance of every model, with the players who really played (`src/compare_models.py`) |
+| `tuning_maps.csv` | map in the tests of iteration 8 | the same, but with what our site knows: the last known players and a file of the day before. `shown`: our site would have shown a chance (`src/tune_models.py`) |
+| `tuning_settings.csv` | group of settings that iteration 8 tried | its log loss on the backtest |
 
 ### `data/player_names.csv`: the names of the players on the site
 
