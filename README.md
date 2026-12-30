@@ -46,8 +46,9 @@ To add a package, run `uv add <package>` and commit `pyproject.toml` and
 `uv.lock`. Everyone else then runs `uv sync` again. Don't commit `.venv`; it is
 in `.gitignore`.
 
-Changed something in `src/` or `service/`? Run the tests, it takes a few
-seconds: `uv run pytest`.
+Changed something in `src/` or `service/`? Run the tests, it takes about two
+minutes: `uv run pytest`. One of the five models of iteration 7 needs an extra
+package. To test that one too: `uv run --group experiments pytest`.
 
 How to rebuild the dataset, and what every column means: see
 [README_data.md](README_data.md).

@@ -1,0 +1,1265 @@
+test,map_uid,series_uid,is_dlns,team1_win,team_elo,formula,random_forest,gradient_boosting,support_vector_machine,whole_history,learned_ratings
+backtest,Deadlock Night Shift/8/EU#2089#map1,Deadlock Night Shift/8/EU#2089,True,1,0.762277,0.859202,0.79502,0.839823,0.818614,0.85109,0.924263
+backtest,Deadlock Night Shift/8/EU#2677#map1,Deadlock Night Shift/8/EU#2677,True,0,0.393736,0.40962,0.406869,0.467444,0.409671,0.405386,0.437112
+backtest,Deadlock Night Shift/8/EU#2677#map2,Deadlock Night Shift/8/EU#2677,True,1,0.359694,0.308273,0.357149,0.349468,0.350248,0.307092,0.356114
+backtest,Deadlock Night Shift/8/EU#2677#map3,Deadlock Night Shift/8/EU#2677,True,0,0.415616,0.391242,0.407027,0.41568,0.399721,0.381227,0.405447
+backtest,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#4317#map1,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#4317,False,1,0.5,0.439992,0.484894,0.439992,0.463831,0.439992,0.443119
+backtest,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#4317#map2,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#4317,False,0,0.545922,0.457505,0.475072,0.457505,0.474404,0.457505,0.461408
+backtest,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#4317#map3,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#4317,False,1,0.495771,0.694177,0.664001,0.66344,0.618601,0.525121,0.674309
+backtest,Deadlock Night Shift/9/EU#2067#map1,Deadlock Night Shift/9/EU#2067,True,0,0.143572,0.036647,0.144415,0.049484,0.108946,0.017293,0.010449
+backtest,Deadlock Night Shift/9/EU#2663#map1,Deadlock Night Shift/9/EU#2663,True,0,0.385216,0.361262,0.386452,0.408027,0.383344,0.358295,0.395124
+backtest,Deadlock Night Shift/9/EU#2663#map2,Deadlock Night Shift/9/EU#2663,True,0,0.352199,0.301441,0.362414,0.327892,0.348146,0.301783,0.352586
+backtest,Deadlock Night Shift/9/NA#1970#map1,Deadlock Night Shift/9/NA#1970,True,1,0.681473,0.75711,0.73056,0.793997,0.701647,0.731293,0.763843
+backtest,Deadlock Night Shift/9/NA#2585#map1,Deadlock Night Shift/9/NA#2585,True,1,0.58308,0.410734,0.483863,0.342749,0.519452,0.469201,0.447534
+backtest,Deadlock Night Shift/9/NA#2585#map2,Deadlock Night Shift/9/NA#2585,True,0,0.619878,0.4461,0.43494,0.514639,0.459037,0.331184,0.517384
+backtest,Deadlock Night Shift/9/NA#2585#map3,Deadlock Night Shift/9/NA#2585,True,1,0.435202,0.490791,0.525308,0.422678,0.503007,0.610532,0.425683
+backtest,Deathys Death Slam/3/North America/Arcanist Ritualist#4130#map1,Deathys Death Slam/3/North America/Arcanist Ritualist#4130,False,1,0.5,0.540637,0.510105,0.540637,0.524476,0.540637,0.538509
+backtest,Deathys Death Slam/3/North America/Arcanist Ritualist#4130#map2,Deathys Death Slam/3/North America/Arcanist Ritualist#4130,False,0,0.545922,0.609033,0.659651,0.623658,0.577653,0.810054,0.59987
+backtest,Deathys Death Slam/3/North America/Arcanist Ritualist#4130#map3,Deathys Death Slam/3/North America/Arcanist Ritualist#4130,False,1,0.495771,0.486044,0.476843,0.486044,0.491599,0.486044,0.487331
+backtest,Deathys Death Slam/3/North America/Arcanist Ritualist#5399#map1,Deathys Death Slam/3/North America/Arcanist Ritualist#5399,False,1,0.5,0.517694,0.515303,0.517694,0.510652,0.517694,0.516764
+backtest,Deathys Death Slam/3/North America/Arcanist Ritualist#5399#map2,Deathys Death Slam/3/North America/Arcanist Ritualist#5399,False,0,0.454078,0.322062,0.353248,0.366439,0.391584,0.153163,0.34135
+backtest,Deathys Death Slam/3/North America/Arcanist Ritualist#6308#map1,Deathys Death Slam/3/North America/Arcanist Ritualist#6308,False,0,0.5,0.520424,0.526185,0.520424,0.512296,0.520424,0.518542
+backtest,Deathys Death Slam/3/North America/Arcanist Ritualist#6308#map2,Deathys Death Slam/3/North America/Arcanist Ritualist#6308,False,0,0.454078,0.459363,0.474794,0.459363,0.475524,0.459363,0.463097
+backtest,Deathys Death Slam/3/North America/Arcanist Ritualist#7225#map1,Deathys Death Slam/3/North America/Arcanist Ritualist#7225,False,1,0.5,0.524589,0.525292,0.524589,0.514804,0.524589,0.522324
+backtest,Deathys Death Slam/3/North America/Arcanist Ritualist#7225#map2,Deathys Death Slam/3/North America/Arcanist Ritualist#7225,False,1,0.545922,0.465946,0.502948,0.465946,0.479493,0.465946,0.469078
+backtest,Deathys Death Slam/3/North America/Arcanist Ritualist#8128#map1,Deathys Death Slam/3/North America/Arcanist Ritualist#8128,False,0,0.521093,0.297456,0.357141,0.35924,0.445009,0.170525,0.340613
+backtest,Deathys Death Slam/3/North America/Arcanist Ritualist#8128#map2,Deathys Death Slam/3/North America/Arcanist Ritualist#8128,False,1,0.526863,0.519275,0.481471,0.530218,0.400256,0.491798,0.487961
+backtest,Deathys Death Slam/3/North America/Arcanist Ritualist#9024#map1,Deathys Death Slam/3/North America/Arcanist Ritualist#9024,False,0,0.456176,0.477278,0.503248,0.477278,0.48632,0.477278,0.479371
+backtest,Deathys Death Slam/3/North America/Arcanist Ritualist#9024#map2,Deathys Death Slam/3/North America/Arcanist Ritualist#9024,False,1,0.585115,0.473401,0.474654,0.473402,0.483985,0.473401,0.475851
+backtest,Deathys Death Slam/3/North America/Arcanist Ritualist#9925#map1,Deathys Death Slam/3/North America/Arcanist Ritualist#9925,False,1,0.456176,0.520711,0.50167,0.520711,0.512469,0.520711,0.519623
+backtest,Deathys Death Slam/3/North America/Arcanist Ritualist#9925#map2,Deathys Death Slam/3/North America/Arcanist Ritualist#9925,False,0,0.493849,0.303871,0.356889,0.388878,0.38017,0.142506,0.335209
+backtest,Deathys Death Slam/3/North America/Arcanist Ritualist#10860#map1,Deathys Death Slam/3/North America/Arcanist Ritualist#10860,False,1,0.456176,0.51525,0.494495,0.51525,0.50918,0.51525,0.514448
+backtest,Deathys Death Slam/3/North America/Arcanist Ritualist#10860#map2,Deathys Death Slam/3/North America/Arcanist Ritualist#10860,False,1,0.506151,0.498273,0.483356,0.498273,0.49896,0.498273,0.498432
+backtest,Deathys Death Slam/3/North America/Arcanist Ritualist#11757#map1,Deathys Death Slam/3/North America/Arcanist Ritualist#11757,False,0,0.53819,0.341197,0.358249,0.391822,0.40349,0.193525,0.374438
+backtest,Deathys Death Slam/3/North America/Arcanist Ritualist#11757#map2,Deathys Death Slam/3/North America/Arcanist Ritualist#11757,False,1,0.511303,0.510936,0.520906,0.534665,0.506583,0.567706,0.507957
+backtest,Deathys Death Slam/3/North America/Arcanist Ritualist#12675#map1,Deathys Death Slam/3/North America/Arcanist Ritualist#12675,False,1,0.5,0.419119,0.470577,0.357078,0.410078,0.416437,0.434477
+backtest,Deathys Death Slam/3/North America/Arcanist Ritualist#12675#map2,Deathys Death Slam/3/North America/Arcanist Ritualist#12675,False,0,0.454078,0.323446,0.376459,0.428185,0.421064,0.184134,0.33083
+backtest,Deathys Death Slam/3/North America/Arcanist Ritualist#13573#map1,Deathys Death Slam/3/North America/Arcanist Ritualist#13573,False,1,0.501352,0.438149,0.503726,0.438149,0.462717,0.438149,0.443803
+backtest,Deathys Death Slam/3/North America/Arcanist Ritualist#13573#map2,Deathys Death Slam/3/North America/Arcanist Ritualist#13573,False,0,0.547139,0.454506,0.503436,0.454506,0.472595,0.454506,0.458682
+backtest,Deathys Death Slam/3/North America/Arcanist Ritualist#13573#map3,Deathys Death Slam/3/North America/Arcanist Ritualist#13573,False,0,0.496886,0.468812,0.474138,0.468812,0.48122,0.468812,0.471682
+backtest,Deathys Death Slam/3/North America/Emissary Archon#4201#map1,Deathys Death Slam/3/North America/Emissary Archon#4201,False,0,0.5,0.463798,0.504136,0.463798,0.478198,0.463798,0.465695
+backtest,Deathys Death Slam/3/North America/Emissary Archon#4201#map2,Deathys Death Slam/3/North America/Emissary Archon#4201,False,0,0.454078,0.31432,0.324987,0.315833,0.386738,0.148591,0.331133
+backtest,Deathys Death Slam/3/North America/Emissary Archon#5112#map1,Deathys Death Slam/3/North America/Emissary Archon#5112,False,1,0.5,0.481875,0.473963,0.481875,0.489089,0.481875,0.482827
+backtest,Deathys Death Slam/3/North America/Emissary Archon#5112#map2,Deathys Death Slam/3/North America/Emissary Archon#5112,False,1,0.545922,0.678063,0.661641,0.656229,0.608495,0.846912,0.649476
+backtest,Deathys Death Slam/3/North America/Emissary Archon#6011#map1,Deathys Death Slam/3/North America/Emissary Archon#6011,False,1,0.5,0.524876,0.526299,0.524876,0.514977,0.524876,0.52357
+backtest,Deathys Death Slam/3/North America/Emissary Archon#6011#map2,Deathys Death Slam/3/North America/Emissary Archon#6011,False,1,0.545922,0.68828,0.672798,0.68755,0.614893,0.852932,0.670528
+backtest,Deathys Death Slam/3/North America/Emissary Archon#6921#map1,Deathys Death Slam/3/North America/Emissary Archon#6921,False,0,0.5,0.470963,0.493868,0.470963,0.482516,0.470963,0.472486
+backtest,Deathys Death Slam/3/North America/Emissary Archon#6921#map2,Deathys Death Slam/3/North America/Emissary Archon#6921,False,0,0.454078,0.319554,0.35101,0.344448,0.390016,0.151675,0.352149
+backtest,Deathys Death Slam/3/North America/Emissary Archon#7834#map1,Deathys Death Slam/3/North America/Emissary Archon#7834,False,1,0.456176,0.357816,0.387495,0.367979,0.313603,0.253746,0.351694
+backtest,Deathys Death Slam/3/North America/Emissary Archon#7834#map2,Deathys Death Slam/3/North America/Emissary Archon#7834,False,0,0.493849,0.390693,0.406947,0.399244,0.505608,0.226906,0.421846
+backtest,Deathys Death Slam/3/North America/Emissary Archon#8742#map1,Deathys Death Slam/3/North America/Emissary Archon#8742,False,1,0.456176,0.358875,0.392841,0.36905,0.314148,0.254619,0.355174
+backtest,Deathys Death Slam/3/North America/Emissary Archon#8742#map2,Deathys Death Slam/3/North America/Emissary Archon#8742,False,0,0.493849,0.466805,0.44749,0.53183,0.551883,0.286092,0.470663
+backtest,Deathys Death Slam/3/North America/Emissary Archon#9665#map1,Deathys Death Slam/3/North America/Emissary Archon#9665,False,1,0.543824,0.690622,0.633375,0.681146,0.711189,0.785313,0.698357
+backtest,Deathys Death Slam/3/North America/Emissary Archon#9665#map2,Deathys Death Slam/3/North America/Emissary Archon#9665,False,0,0.414885,0.238367,0.24025,0.2543,0.281093,0.105228,0.257777
+backtest,Deathys Death Slam/3/North America/Emissary Archon#10562#map1,Deathys Death Slam/3/North America/Emissary Archon#10562,False,0,0.543824,0.48777,0.474764,0.48777,0.492638,0.48777,0.488898
+backtest,Deathys Death Slam/3/North America/Emissary Archon#10562#map2,Deathys Death Slam/3/North America/Emissary Archon#10562,False,1,0.493849,0.626295,0.603538,0.615952,0.678186,0.733065,0.62181
+backtest,Deathys Death Slam/3/North America/Emissary Archon#10562#map3,Deathys Death Slam/3/North America/Emissary Archon#10562,False,1,0.459621,0.259008,0.246358,0.252205,0.292703,0.116098,0.288679
+backtest,Deathys Death Slam/3/North America/Emissary Archon#11834#map1,Deathys Death Slam/3/North America/Emissary Archon#11834,False,0,0.5,0.463225,0.4589,0.403179,0.477853,0.463225,0.454399
+backtest,Deathys Death Slam/3/North America/Emissary Archon#11834#map2,Deathys Death Slam/3/North America/Emissary Archon#11834,False,1,0.454078,0.303506,0.324942,0.304225,0.37994,0.194794,0.328379
+backtest,Deathys Death Slam/3/North America/Emissary Archon#11834#map3,Deathys Death Slam/3/North America/Emissary Archon#11834,False,1,0.495771,0.488201,0.505274,0.488201,0.492898,0.488201,0.489289
+backtest,Deathys Death Slam/3/North America/Emissary Archon#13114#map1,Deathys Death Slam/3/North America/Emissary Archon#13114,False,1,0.442821,0.287687,0.320498,0.26855,0.323894,0.217301,0.301171
+backtest,Deathys Death Slam/3/North America/Emissary Archon#13114#map2,Deathys Death Slam/3/North America/Emissary Archon#13114,False,1,0.506112,0.461937,0.496357,0.519985,0.519409,0.350465,0.490386
+backtest,Deathys Death Slam/3/North America/Emissary Archon#13114#map3,Deathys Death Slam/3/North America/Emissary Archon#13114,False,0,0.448581,0.324707,0.337817,0.303382,0.361146,0.389515,0.351538
+backtest,Deathys Death Slam/3/North America/Emissary Archon#14402#map1,Deathys Death Slam/3/North America/Emissary Archon#14402,False,1,0.467146,0.468382,0.49153,0.468382,0.480961,0.468382,0.471291
+backtest,Deathys Death Slam/3/North America/Emissary Archon#14402#map2,Deathys Death Slam/3/North America/Emissary Archon#14402,False,1,0.516171,0.535486,0.512907,0.535486,0.52137,0.535486,0.532223
+backtest,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#3319#map1,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#3319,False,1,0.5,0.516975,0.520627,0.516975,0.510219,0.516975,0.516083
+backtest,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#3319#map2,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#3319,False,1,0.545922,0.690867,0.677118,0.690141,0.616519,0.854442,0.662305
+backtest,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#4225#map1,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#4225,False,1,0.5,0.505756,0.504263,0.505756,0.503465,0.505756,0.505454
+backtest,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#4225#map2,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#4225,False,0,0.454078,0.517406,0.494551,0.517406,0.510479,0.517406,0.515802
+backtest,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#5123#map1,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#5123,False,0,0.5,0.494675,0.481277,0.494675,0.496795,0.494675,0.495167
+backtest,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#5123#map2,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#5123,False,0,0.545922,0.493237,0.501814,0.493237,0.495929,0.493237,0.49386
+backtest,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#5123#map3,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#5123,False,1,0.495771,0.47656,0.491865,0.47656,0.485888,0.47656,0.478719
+backtest,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#6154#map1,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#6154,False,0,0.5,0.497985,0.511301,0.497985,0.498787,0.497985,0.498091
+backtest,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#6154#map2,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#6154,False,1,0.545922,0.659579,0.63151,0.585047,0.596991,0.835771,0.637625
+backtest,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#7065#map1,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#7065,False,0,0.5,0.473401,0.503323,0.473402,0.483985,0.473401,0.475851
+backtest,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#7065#map2,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#7065,False,1,0.545922,0.560717,0.504287,0.545484,0.578093,0.563431,0.56499
+backtest,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#7972#map1,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#7972,False,0,0.477185,0.35123,0.387762,0.361312,0.310212,0.248335,0.341069
+backtest,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#7972#map2,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#7972,False,1,0.566387,0.751348,0.757125,0.687889,0.713113,0.889398,0.733764
+backtest,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#8883#map1,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#8883,False,1,0.501993,0.511799,0.529177,0.544006,0.483767,0.561669,0.508728
+backtest,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#8883#map2,Deathys Death Slam/3/North America/Initiate Seeker Alchemist#8883,False,1,0.547716,0.539064,0.513662,0.539064,0.523527,0.539064,0.535474
+backtest,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#5576#map1,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#5576,False,0,0.5,0.49741,0.480038,0.49741,0.498441,0.49741,0.497546
+backtest,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#5576#map2,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#5576,False,0,0.545922,0.666779,0.616999,0.560021,0.601461,0.840151,0.66288
+backtest,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#5576#map3,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#5576,False,0,0.504229,0.519993,0.495799,0.519993,0.512036,0.519993,0.518151
+backtest,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#6827#map1,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#6827,False,1,0.5,0.476272,0.486049,0.443096,0.45467,0.482031,0.457783
+backtest,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#6827#map2,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#6827,False,0,0.454078,0.374244,0.337404,0.379743,0.433333,0.192709,0.396373
+backtest,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#7736#map1,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#7736,False,1,0.5,0.535916,0.511915,0.535916,0.521629,0.535916,0.532613
+backtest,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#7736#map2,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#7736,False,1,0.545922,0.536059,0.509949,0.536059,0.521716,0.536059,0.532743
+backtest,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#8660#map1,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#8660,False,1,0.521093,0.40088,0.457085,0.412897,0.511943,0.292215,0.418348
+backtest,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#8660#map2,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#8660,False,1,0.564847,0.643506,0.625942,0.633359,0.687078,0.574044,0.635526
+backtest,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#9547#map1,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#9547,False,1,0.478907,0.502303,0.489625,0.502303,0.501386,0.502303,0.50209
+backtest,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#9547#map2,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#9547,False,1,0.526863,0.497122,0.512467,0.497122,0.498268,0.497122,0.497387
+backtest,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#10436#map1,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#10436,False,1,0.543824,0.75392,0.756821,0.760492,0.714561,0.896578,0.740307
+backtest,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#10436#map2,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#10436,False,1,0.585115,0.650343,0.611214,0.640281,0.690596,0.782756,0.660948
+backtest,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#11336#map1,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#11336,False,0,0.543824,0.501727,0.486718,0.501727,0.50104,0.501727,0.501568
+backtest,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#11336#map2,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#11336,False,0,0.506151,0.452366,0.473747,0.452366,0.471304,0.452366,0.454857
+backtest,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#11336#map3,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#11336,False,1,0.540379,0.677435,0.645492,0.613244,0.608102,0.846538,0.659973
+backtest,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#12600#map1,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#12600,False,1,0.517407,0.649295,0.651818,0.640992,0.71176,0.63495,0.641117
+backtest,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#12600#map2,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#12600,False,1,0.438451,0.634343,0.568814,0.622706,0.510176,0.737641,0.614176
+backtest,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#12600#map3,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#12600,False,0,0.51014,0.411571,0.461726,0.423678,0.51854,0.301466,0.42817
+backtest,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#13851#map1,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#13851,False,0,0.479329,0.389734,0.385873,0.359572,0.382747,0.340001,0.38731
+backtest,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#13851#map2,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#13851,False,1,0.435531,0.518269,0.494829,0.518269,0.510998,0.518269,0.516585
+backtest,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#13851#map3,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#13851,False,0,0.512838,0.493093,0.491395,0.493093,0.495842,0.493093,0.49373
+backtest,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#15099#map1,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#15099,False,0,0.482016,0.471823,0.474511,0.471823,0.483034,0.471823,0.474417
+backtest,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#15099#map2,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#15099,False,0,0.562065,0.490071,0.504972,0.490071,0.494023,0.490071,0.490987
+backtest,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#15099#map3,Deathys Death Slam/3/North America/Oracle Phantom Mid-Ascendant#15099,False,0,0.510617,0.63461,0.653679,0.625695,0.647949,0.782764,0.646451
+backtest,Deadlock Night Shift/10/EU#2086#map1,Deadlock Night Shift/10/EU#2086,True,0,0.24745,0.143111,0.192345,0.168224,0.159657,0.129537,0.063395
+backtest,Deadlock Night Shift/10/EU#2702#map1,Deadlock Night Shift/10/EU#2702,True,0,0.333242,0.284982,0.358064,0.35063,0.339388,0.287196,0.347148
+backtest,Deadlock Night Shift/10/EU#2702#map2,Deadlock Night Shift/10/EU#2702,True,0,0.306543,0.26457,0.281226,0.327672,0.327325,0.267753,0.338066
+backtest,Deadlock Night Shift/10/NA#1910#map1,Deadlock Night Shift/10/NA#1910,True,1,0.64366,0.781312,0.778494,0.755255,0.814238,0.785368,0.836519
+backtest,Deadlock Night Shift/10/NA#2547#map1,Deadlock Night Shift/10/NA#2547,True,0,0.52952,0.424313,0.461282,0.337068,0.497493,0.437696,0.462589
+backtest,Deadlock Night Shift/10/NA#2547#map2,Deadlock Night Shift/10/NA#2547,True,1,0.519207,0.642977,0.563027,0.714102,0.546645,0.634906,0.58864
+backtest,Deadlock Night Shift/Trolli Open/NA#2927#map1,Deadlock Night Shift/Trolli Open/NA#2927,True,0,0.326334,0.069609,0.142613,0.072937,0.111911,0.098425,0.049101
+backtest,Deadlock Night Shift/Trolli Open/NA#7862#map1,Deadlock Night Shift/Trolli Open/NA#7862,True,0,0.384422,0.098506,0.08641,0.101293,0.117301,0.123467,0.059863
+backtest,Deadlock Night Shift/Trolli Open/NA#3472#map1,Deadlock Night Shift/Trolli Open/NA#3472,True,1,0.539322,0.93935,0.883536,0.935858,0.888711,0.911168,0.960764
+backtest,Deadlock Night Shift/Trolli Open/NA#8393#map1,Deadlock Night Shift/Trolli Open/NA#8393,True,0,0.519877,0.537347,0.520019,0.52814,0.45667,0.535961,0.46862
+backtest,Deadlock Night Shift/Trolli Open/NA#5513#map1,Deadlock Night Shift/Trolli Open/NA#5513,True,1,0.545464,0.479576,0.474848,0.492407,0.297637,0.548827,0.414186
+backtest,Deadlock Night Shift/Trolli Open/NA#9827#map1,Deadlock Night Shift/Trolli Open/NA#9827,True,1,0.477368,0.607387,0.543422,0.675496,0.599715,0.503219,0.650805
+backtest,Deadlock Night Shift/Trolli Open/NA#5513#map2,Deadlock Night Shift/Trolli Open/NA#5513,True,0,0.586573,0.490935,0.48446,0.535139,0.411612,0.480952,0.479441
+backtest,Deadlock Night Shift/Trolli Open/NA#9827#map2,Deadlock Night Shift/Trolli Open/NA#9827,True,0,0.474534,0.290171,0.342418,0.300633,0.21143,0.370817,0.225898
+backtest,Deadlock Night Shift/Trolli Open/NA#5513#map3,Deadlock Night Shift/Trolli Open/NA#5513,True,1,0.533379,0.498993,0.468011,0.511831,0.306566,0.567988,0.4314
+backtest,Deadlock Night Shift/Trolli Open/NA#4089#map1,Deadlock Night Shift/Trolli Open/NA#4089,True,1,0.331797,0.48964,0.515542,0.516317,0.507596,0.413607,0.484538
+backtest,Deadlock Night Shift/Trolli Open/NA#8919#map1,Deadlock Night Shift/Trolli Open/NA#8919,True,0,0.356392,0.161214,0.170983,0.169134,0.185483,0.157081,0.165268
+backtest,Deadlock Night Shift/Trolli Open/NA#4089#map2,Deadlock Night Shift/Trolli Open/NA#4089,True,0,0.388436,0.498417,0.510559,0.437497,0.511758,0.449987,0.470872
+backtest,Deadlock Night Shift/Trolli Open/NA#8919#map2,Deadlock Night Shift/Trolli Open/NA#8919,True,1,0.673126,0.835807,0.825106,0.82777,0.81321,0.840001,0.831975
+backtest,Deadlock Night Shift/Trolli Open/NA#4089#map3,Deadlock Night Shift/Trolli Open/NA#4089,True,0,0.355031,0.424313,0.497362,0.453931,0.465981,0.376211,0.423411
+backtest,Deadlock Night Shift/Trolli Open/NA#6785#map1,Deadlock Night Shift/Trolli Open/NA#6785,True,0,0.482638,0.050165,0.118655,0.066724,0.110053,0.037307,0.033605
+backtest,Deadlock Night Shift/Trolli Open/NA#10720#map1,Deadlock Night Shift/Trolli Open/NA#10720,True,0,0.549231,0.459649,0.488373,0.470361,0.439206,0.442406,0.419785
+backtest,Deadlock Night Shift/Trolli Open/NA#6785#map2,Deadlock Night Shift/Trolli Open/NA#6785,True,0,0.438491,0.057639,0.13624,0.060969,0.114923,0.040966,0.040342
+backtest,Deadlock Night Shift/Trolli Open/NA#10720#map2,Deadlock Night Shift/Trolli Open/NA#10720,True,1,0.498805,0.338227,0.375109,0.386293,0.371795,0.31123,0.337229
+backtest,Deadlock Night Shift/Trolli Open/NA#10720#map3,Deadlock Night Shift/Trolli Open/NA#10720,True,1,0.544846,0.574702,0.512948,0.539731,0.501522,0.55479,0.517761
+backtest,Deadlock Night Shift/Trolli Open/NA#12191#map1,Deadlock Night Shift/Trolli Open/NA#12191,True,0,0.331476,0.139135,0.200634,0.150315,0.184264,0.125526,0.140135
+backtest,Deadlock Night Shift/Trolli Open/NA#12191#map2,Deadlock Night Shift/Trolli Open/NA#12191,True,1,0.695008,0.890338,0.84547,0.893005,0.827299,0.90281,0.883154
+backtest,Deadlock Night Shift/Trolli Open/NA#13080#map1,Deadlock Night Shift/Trolli Open/NA#13080,True,0,0.394886,0.120134,0.106243,0.12345,0.121871,0.149558,0.06721
+backtest,Deadlock Night Shift/Trolli Open/NA#13080#map2,Deadlock Night Shift/Trolli Open/NA#13080,True,0,0.360706,0.105952,0.081155,0.108925,0.118863,0.132425,0.059586
+backtest,Deadlock Night Shift/Trolli Open/NA#13973#map1,Deadlock Night Shift/Trolli Open/NA#13973,True,0,0.527311,0.697224,0.58007,0.699928,0.583619,0.689475,0.627262
+backtest,Deadlock Night Shift/Trolli Open/NA#13973#map2,Deadlock Night Shift/Trolli Open/NA#13973,True,0,0.478784,0.690129,0.585355,0.69287,0.578953,0.682281,0.620149
+backtest,Deadlock Night Shift/11/EU#2084#map1,Deadlock Night Shift/11/EU#2084,True,0,0.252454,0.164272,0.213778,0.187422,0.174314,0.150939,0.079022
+backtest,Deadlock Night Shift/11/EU#2693#map1,Deadlock Night Shift/11/EU#2693,True,1,0.707394,0.722581,0.710222,0.671739,0.663834,0.718608,0.640431
+backtest,Deadlock Night Shift/11/EU#2693#map2,Deadlock Night Shift/11/EU#2693,True,0,0.729199,0.77314,0.732748,0.729799,0.694628,0.769632,0.684644
+backtest,Deadlock Night Shift/11/EU#2693#map3,Deadlock Night Shift/11/EU#2693,True,0,0.673029,0.687167,0.627733,0.63092,0.641912,0.688441,0.626345
+backtest,Deadlock Night Shift/11/NA#1977#map1,Deadlock Night Shift/11/NA#1977,True,1,0.761363,0.895457,0.867683,0.890229,0.861573,0.936525,0.931169
+backtest,Deadlock Night Shift/11/NA#2627#map1,Deadlock Night Shift/11/NA#2627,True,1,0.424271,0.484463,0.483707,0.487211,0.461574,0.506463,0.494768
+backtest,Deadlock Night Shift/11/NA#2627#map2,Deadlock Night Shift/11/NA#2627,True,0,0.523273,0.470246,0.492827,0.460032,0.510401,0.457718,0.482791
+backtest,Deadlock Night Shift/Trolli Open/EU#3260#map1,Deadlock Night Shift/Trolli Open/EU#3260,True,0,0.104448,0.021725,0.13544,0.023031,0.108506,0.003625,0.005066
+backtest,Deadlock Night Shift/Trolli Open/EU#7438#map1,Deadlock Night Shift/Trolli Open/EU#7438,True,1,0.856803,0.966019,0.89489,0.964987,0.889446,0.989053,0.991138
+backtest,Deadlock Night Shift/Trolli Open/EU#3814#map1,Deadlock Night Shift/Trolli Open/EU#3814,True,0,0.50578,0.50662,0.490296,0.543238,0.52946,0.602431,0.574185
+backtest,Deadlock Night Shift/Trolli Open/EU#7992#map1,Deadlock Night Shift/Trolli Open/EU#7992,True,0,0.5,0.072612,0.167406,0.053544,0.122072,0.058198,0.024292
+backtest,Deadlock Night Shift/Trolli Open/EU#5370#map1,Deadlock Night Shift/Trolli Open/EU#5370,True,1,0.554256,0.805177,0.788328,0.813484,0.814566,0.857875,0.909809
+backtest,Deadlock Night Shift/Trolli Open/EU#9967#map1,Deadlock Night Shift/Trolli Open/EU#9967,True,0,0.516425,0.424594,0.432523,0.404352,0.395731,0.340963,0.361892
+backtest,Deadlock Night Shift/Trolli Open/EU#5370#map2,Deadlock Night Shift/Trolli Open/EU#5370,True,1,0.59438,0.826931,0.811649,0.822462,0.813454,0.879638,0.90924
+backtest,Deadlock Night Shift/Trolli Open/EU#9967#map2,Deadlock Night Shift/Trolli Open/EU#9967,True,0,0.468907,0.250268,0.291669,0.274406,0.309619,0.133289,0.233196
+backtest,Deadlock Night Shift/Trolli Open/EU#4441#map1,Deadlock Night Shift/Trolli Open/EU#4441,True,1,0.858894,0.886689,0.833934,0.900296,0.851464,0.906867,0.952483
+backtest,Deadlock Night Shift/Trolli Open/EU#8552#map1,Deadlock Night Shift/Trolli Open/EU#8552,True,1,0.848548,0.602296,0.602645,0.591336,0.682743,0.614435,0.644677
+backtest,Deadlock Night Shift/Trolli Open/EU#4441#map2,Deadlock Night Shift/Trolli Open/EU#4441,True,1,0.865077,0.902613,0.83956,0.885337,0.855467,0.923931,0.95719
+backtest,Deadlock Night Shift/Trolli Open/EU#8552#map2,Deadlock Night Shift/Trolli Open/EU#8552,True,0,0.85558,0.664601,0.624609,0.573219,0.705395,0.696588,0.681689
+backtest,Deadlock Night Shift/Trolli Open/EU#8552#map3,Deadlock Night Shift/Trolli Open/EU#8552,True,0,0.812121,0.587593,0.568247,0.522395,0.659471,0.571094,0.637553
+backtest,Deadlock Night Shift/Trolli Open/EU#6278#map1,Deadlock Night Shift/Trolli Open/EU#6278,True,1,0.488887,0.592883,0.562709,0.51484,0.559246,0.569126,0.525113
+backtest,Deadlock Night Shift/Trolli Open/EU#6278#map2,Deadlock Night Shift/Trolli Open/EU#6278,True,1,0.535899,0.644693,0.621214,0.599064,0.591527,0.668369,0.566049
+backtest,Deadlock Night Shift/Trolli Open/EU#10888#map1,Deadlock Night Shift/Trolli Open/EU#10888,True,1,0.809483,0.90241,0.890789,0.904023,0.875225,0.911135,0.975861
+backtest,Deadlock Night Shift/Trolli Open/EU#10888#map2,Deadlock Night Shift/Trolli Open/EU#10888,True,0,0.179926,0.095581,0.113916,0.086632,0.126642,0.081473,0.025305
+backtest,Deadlock Night Shift/Trolli Open/EU#12032#map1,Deadlock Night Shift/Trolli Open/EU#12032,True,0,0.674528,0.711604,0.643089,0.677902,0.667334,0.747854,0.657292
+backtest,Deadlock Night Shift/Trolli Open/EU#12032#map2,Deadlock Night Shift/Trolli Open/EU#12032,True,0,0.382198,0.436307,0.414721,0.4562,0.419684,0.382995,0.453177
+backtest,Deadlock Night Shift/Trolli Open/EU#12032#map3,Deadlock Night Shift/Trolli Open/EU#12032,True,1,0.650454,0.671875,0.630356,0.662136,0.643304,0.707325,0.632863
+backtest,Deadlock Night Shift/Trolli Open/EU#13452#map1,Deadlock Night Shift/Trolli Open/EU#13452,True,1,0.441903,0.784443,0.723074,0.85386,0.71342,0.781459,0.888825
+backtest,Deadlock Night Shift/Trolli Open/EU#13452#map2,Deadlock Night Shift/Trolli Open/EU#13452,True,1,0.506958,0.228987,0.267601,0.167357,0.29344,0.210453,0.127242
+backtest,Deadlock Night Shift/Trolli Open/EU#13452#map3,Deadlock Night Shift/Trolli Open/EU#13452,True,0,0.552178,0.246721,0.297567,0.164306,0.303084,0.28123,0.129439
+backtest,Deadlock Night Shift/Trolli Open/EU#14878#map1,Deadlock Night Shift/Trolli Open/EU#14878,True,1,0.134882,0.318054,0.312621,0.415729,0.275801,0.324444,0.29154
+backtest,Deadlock Night Shift/Trolli Open/EU#14878#map2,Deadlock Night Shift/Trolli Open/EU#14878,True,0,0.823428,0.625082,0.616444,0.534065,0.69373,0.601049,0.682941
+backtest,Deadlock Night Shift/12/EU#2482#map1,Deadlock Night Shift/12/EU#2482,True,1,0.379622,0.800162,0.754768,0.854949,0.739943,0.772117,0.893974
+backtest,Deadlock Night Shift/12/EU#3105#map1,Deadlock Night Shift/12/EU#3105,True,0,0.185506,0.041481,0.092809,0.042731,0.110236,0.018603,0.00915
+backtest,Deadlock Night Shift/12/EU#3105#map2,Deadlock Night Shift/12/EU#3105,True,0,0.824599,0.499424,0.499162,0.479675,0.5832,0.432687,0.568428
+backtest,Deadlock Night Shift/12/EU#3105#map3,Deadlock Night Shift/12/EU#3105,True,1,0.776265,0.448804,0.476811,0.478855,0.551048,0.391786,0.541147
+backtest,Deadlock Night Shift/12/NA#2342#map1,Deadlock Night Shift/12/NA#2342,True,0,0.260063,0.115058,0.124252,0.12074,0.142319,0.068129,0.07315
+backtest,Deadlock Night Shift/12/NA#2967#map1,Deadlock Night Shift/12/NA#2967,True,0,0.487074,0.429947,0.46799,0.469156,0.478057,0.414573,0.457421
+backtest,Deadlock Night Shift/12/NA#2967#map2,Deadlock Night Shift/12/NA#2967,True,0,0.557534,0.646274,0.617193,0.60965,0.569712,0.648749,0.595546
+backtest,Deadlock Night Shift/12/NA#2967#map3,Deadlock Night Shift/12/NA#2967,True,0,0.506439,0.584101,0.531254,0.583651,0.531818,0.60355,0.566548
+backtest,APAC Pro League/Season 5#6346#map1,APAC Pro League/Season 5#6346,False,1,0.5,0.495971,0.466156,0.495971,0.497072,0.495971,0.496306
+backtest,APAC Pro League/Season 5#11164#map1,APAC Pro League/Season 5#11164,False,1,0.5,0.605601,0.573079,0.568442,0.598515,0.388707,0.578546
+backtest,APAC Pro League/Season 5#16096#map1,APAC Pro League/Season 5#16096,False,1,0.83654,0.9141,0.836787,0.919591,0.884662,0.938566,0.895442
+backtest,APAC Pro League/Season 5#21098#map1,APAC Pro League/Season 5#21098,False,1,0.58754,0.905951,0.825486,0.928992,0.872684,0.931379,0.879758
+backtest,APAC Pro League/Season 5#6872#map1,APAC Pro League/Season 5#6872,False,0,0.52301,0.187876,0.235462,0.178852,0.170126,0.119587,0.189904
+backtest,APAC Pro League/Season 5#11688#map1,APAC Pro League/Season 5#11688,False,0,0.583627,0.5799,0.500151,0.60052,0.281258,0.704239,0.538844
+backtest,APAC Pro League/Season 5#16619#map1,APAC Pro League/Season 5#16619,False,1,0.468865,0.541638,0.5683,0.525632,0.682851,0.640093,0.557383
+backtest,APAC Pro League/Season 5#21636#map1,APAC Pro League/Season 5#21636,False,1,0.858793,0.923455,0.845131,0.940342,0.894279,0.987989,0.916415
+backtest,APAC Pro League/Season 5#26348#map1,APAC Pro League/Season 5#26348,False,1,0.514435,0.465373,0.446919,0.465373,0.474839,0.465373,0.468246
+backtest,APAC Pro League/Season 5#7402#map1,APAC Pro League/Season 5#7402,False,0,0.533035,0.555038,0.539256,0.555038,0.539995,0.555038,0.552857
+backtest,APAC Pro League/Season 5#12215#map1,APAC Pro League/Season 5#12215,False,1,0.442919,0.367395,0.400864,0.350252,0.56232,0.182807,0.392731
+backtest,APAC Pro League/Season 5#17150#map1,APAC Pro League/Season 5#17150,False,0,0.397152,0.083799,0.167796,0.068394,0.138654,0.085007,0.119852
+backtest,APAC Pro League/Season 5#22171#map1,APAC Pro League/Season 5#22171,False,0,0.437916,0.531188,0.560253,0.531188,0.522662,0.531188,0.528599
+backtest,APAC Pro League/Season 5#26878#map1,APAC Pro League/Season 5#26878,False,1,0.491465,0.4356,0.466745,0.449147,0.399507,0.482001,0.428629
+backtest,APAC Pro League/Season 5#7934#map1,APAC Pro League/Season 5#7934,False,1,0.497764,0.480007,0.468268,0.480007,0.485473,0.480007,0.481669
+backtest,APAC Pro League/Season 5#12739#map1,APAC Pro League/Season 5#12739,False,1,0.835896,0.926058,0.842231,0.929609,0.892374,0.955197,0.911634
+backtest,APAC Pro League/Season 5#17687#map1,APAC Pro League/Season 5#17687,False,1,0.481233,0.850563,0.768919,0.841947,0.861473,0.896645,0.859319
+backtest,APAC Pro League/Season 5#22708#map1,APAC Pro League/Season 5#22708,False,1,0.502589,0.724308,0.661907,0.761688,0.740501,0.695574,0.706906
+backtest,APAC Pro League/Season 5#27403#map1,APAC Pro League/Season 5#27403,False,0,0.51829,0.427973,0.36876,0.416191,0.35856,0.431917,0.387998
+backtest,APAC Pro League/Season 5#8454#map1,APAC Pro League/Season 5#8454,False,1,0.495715,0.460221,0.455002,0.438741,0.436245,0.455953,0.451352
+backtest,APAC Pro League/Season 5#13255#map1,APAC Pro League/Season 5#13255,False,0,0.442233,0.50849,0.542025,0.50849,0.506169,0.50849,0.507784
+backtest,APAC Pro League/Season 5#18227#map1,APAC Pro League/Season 5#18227,False,1,0.503851,0.458648,0.453902,0.458648,0.469952,0.458648,0.462075
+backtest,APAC Pro League/Season 5#23244#map1,APAC Pro League/Season 5#23244,False,1,0.492621,0.491222,0.469672,0.491222,0.493622,0.491222,0.491953
+backtest,APAC Pro League/Season 5#27942#map1,APAC Pro League/Season 5#27942,False,0,0.499364,0.489496,0.481513,0.491605,0.397999,0.356844,0.453945
+backtest,APAC Pro League/Season 5#8982#map1,APAC Pro League/Season 5#8982,False,1,0.450438,0.532765,0.545658,0.532765,0.523808,0.532765,0.530045
+backtest,APAC Pro League/Season 5#13784#map1,APAC Pro League/Season 5#13784,False,0,0.474321,0.659708,0.595452,0.653099,0.537263,0.847664,0.642375
+backtest,APAC Pro League/Season 5#18778#map1,APAC Pro League/Season 5#18778,False,1,0.484287,0.485613,0.508327,0.492423,0.489546,0.480936,0.47431
+backtest,APAC Pro League/Season 5#23785#map1,APAC Pro League/Season 5#23785,False,0,0.525993,0.558022,0.502957,0.544913,0.521628,0.637023,0.568908
+backtest,APAC Pro League/Season 5#28480#map1,APAC Pro League/Season 5#28480,False,0,0.500512,0.607112,0.585617,0.62474,0.41912,0.800468,0.583372
+backtest,APAC Pro League/Season 5#9508#map1,APAC Pro League/Season 5#9508,False,1,0.826766,0.948474,0.826201,0.951341,0.904503,0.963687,0.945894
+backtest,APAC Pro League/Season 5#14308#map1,APAC Pro League/Season 5#14308,False,1,0.566087,0.582982,0.560635,0.603576,0.535909,0.832479,0.55933
+backtest,APAC Pro League/Season 5#19310#map1,APAC Pro League/Season 5#19310,False,0,0.499003,0.389324,0.325915,0.368331,0.423562,0.292863,0.360779
+backtest,APAC Pro League/Season 5#24308#map1,APAC Pro League/Season 5#24308,False,0,0.525844,0.504317,0.508803,0.504317,0.503137,0.504317,0.503958
+backtest,APAC Pro League/Season 5#29014#map1,APAC Pro League/Season 5#29014,False,1,0.453899,0.533051,0.531123,0.533051,0.524016,0.533051,0.530308
+backtest,APAC Pro League/Season 5#10023#map1,APAC Pro League/Season 5#10023,False,0,0.359803,0.104328,0.172858,0.098828,0.128619,0.143843,0.117509
+backtest,APAC Pro League/Season 5#14846#map1,APAC Pro League/Season 5#14846,False,0,0.523542,0.422065,0.43159,0.485693,0.503302,0.281297,0.433471
+backtest,APAC Pro League/Season 5#19850#map1,APAC Pro League/Season 5#19850,False,0,0.518851,0.469815,0.432273,0.407238,0.478067,0.569163,0.464021
+backtest,APAC Pro League/Season 5#24837#map1,APAC Pro League/Season 5#24837,False,1,0.478619,0.581582,0.621458,0.578809,0.6268,0.628369,0.609605
+backtest,APAC Pro League/Season 5#10513#map1,APAC Pro League/Season 5#10513,False,0,0.45976,0.512662,0.526617,0.534315,0.552209,0.33979,0.512696
+backtest,APAC Pro League/Season 5#15385#map1,APAC Pro League/Season 5#15385,False,0,0.492465,0.509497,0.483102,0.502173,0.426143,0.569337,0.498413
+backtest,APAC Pro League/Season 5#20376#map1,APAC Pro League/Season 5#20376,False,0,0.484507,0.622244,0.61314,0.633784,0.522945,0.805229,0.587692
+backtest,APAC Pro League/Season 5#25363#map1,APAC Pro League/Season 5#25363,False,0,0.491907,0.490359,0.457675,0.490359,0.492995,0.490359,0.491161
+backtest,APAC Pro League/Season 5#29933#map1,APAC Pro League/Season 5#29933,False,1,0.536653,0.925624,0.843763,0.935495,0.863371,0.879455,0.891703
+backtest,APAC Pro League/Season 5#30464#map1,APAC Pro League/Season 5#30464,False,0,0.163746,0.112676,0.169413,0.10138,0.127273,0.030806,0.141911
+backtest,APAC Pro League/Season 5#31870#map1,APAC Pro League/Season 5#31870,False,1,0.549549,0.443683,0.392751,0.446325,0.477986,0.611095,0.438801
+backtest,APAC Pro League/Season 5#31870#map2,APAC Pro League/Season 5#31870,False,0,0.409798,0.340938,0.391153,0.283861,0.367587,0.232258,0.375843
+backtest,APAC Pro League/Season 5#30988#map1,APAC Pro League/Season 5#30988,False,1,0.76396,0.488201,0.545346,0.517181,0.575525,0.715291,0.519687
+backtest,APAC Pro League/Season 5#30988#map2,APAC Pro League/Season 5#30988,False,1,0.77928,0.59038,0.634321,0.657884,0.64164,0.79874,0.586445
+backtest,APAC Pro League/Season 5#32752#map1,APAC Pro League/Season 5#32752,False,1,0.518735,0.503166,0.518888,0.503166,0.5023,0.503166,0.502903
+backtest,APAC Pro League/Season 5#32752#map2,APAC Pro League/Season 5#32752,False,0,0.437262,0.52301,0.536249,0.52301,0.516719,0.52301,0.521097
+backtest,APAC Pro League/Season 5#33645#map1,APAC Pro League/Season 5#33645,False,1,0.763794,0.645089,0.666791,0.693203,0.674592,0.839568,0.623588
+backtest,APAC Pro League/Season 5#33645#map2,APAC Pro League/Season 5#33645,False,1,0.220868,0.322817,0.323022,0.277184,0.307111,0.137716,0.359933
+backtest,APAC Pro League/Season 5#33645#map3,APAC Pro League/Season 5#33645,False,1,0.725831,0.583961,0.627036,0.636848,0.629954,0.727722,0.567438
+backtest,Deadlock Night Shift/13/EU#2368#map1,Deadlock Night Shift/13/EU#2368,True,0,0.546387,0.155385,0.204189,0.168682,0.199438,0.13566,0.081099
+backtest,Deadlock Night Shift/13/EU#2991#map1,Deadlock Night Shift/13/EU#2991,True,1,0.226916,0.456934,0.494916,0.464324,0.386913,0.521293,0.434951
+backtest,Deadlock Night Shift/13/EU#2991#map2,Deadlock Night Shift/13/EU#2991,True,1,0.7193,0.456791,0.459211,0.469281,0.551056,0.405125,0.510596
+backtest,Deadlock Night Shift/13/EU#2991#map3,Deadlock Night Shift/13/EU#2991,True,1,0.260301,0.448376,0.486674,0.45613,0.384867,0.506351,0.428577
+backtest,Deadlock Night Shift/13/NA#2426#map1,Deadlock Night Shift/13/NA#2426,True,0,0.504992,0.631936,0.522543,0.536411,0.585572,0.546768,0.558201
+backtest,Deadlock Night Shift/13/NA#3068#map1,Deadlock Night Shift/13/NA#3068,True,0,0.28605,0.215849,0.210673,0.199861,0.189781,0.193238,0.179746
+backtest,Deadlock Night Shift/13/NA#3068#map2,Deadlock Night Shift/13/NA#3068,True,0,0.265022,0.216044,0.216215,0.226611,0.192144,0.192866,0.192221
+backtest,Deadlock Night Shift/14/EU#2855#map1,Deadlock Night Shift/14/EU#2855,True,1,0.568621,0.21507,0.252231,0.210225,0.256284,0.254818,0.144267
+backtest,Deadlock Night Shift/14/EU#3464#map1,Deadlock Night Shift/14/EU#3464,True,0,0.281993,0.210921,0.203007,0.137062,0.191592,0.260115,0.103356
+backtest,Deadlock Night Shift/14/EU#3464#map2,Deadlock Night Shift/14/EU#3464,True,1,0.738558,0.802088,0.791446,0.832945,0.813835,0.768241,0.896928
+backtest,Deadlock Night Shift/14/NA#2603#map1,Deadlock Night Shift/14/NA#2603,True,1,0.715022,0.656989,0.672154,0.668063,0.723459,0.843947,0.724483
+backtest,Deadlock Night Shift/14/NA#3259#map1,Deadlock Night Shift/14/NA#3259,True,0,0.447732,0.517406,0.534779,0.51511,0.490944,0.547405,0.52772
+backtest,Deadlock Night Shift/14/NA#3259#map2,Deadlock Night Shift/14/NA#3259,True,0,0.592615,0.516256,0.514361,0.517138,0.532839,0.486597,0.484775
+backtest,Deadlock Night Shift/14/NA#3259#map3,Deadlock Night Shift/14/NA#3259,True,1,0.539035,0.445388,0.449817,0.455198,0.480734,0.42442,0.439892
+backtest,Deadlock Night Shift/15/EU#2528#map1,Deadlock Night Shift/15/EU#2528,True,0,0.144681,0.15713,0.227982,0.151703,0.180767,0.202438,0.085534
+backtest,Deadlock Night Shift/15/EU#3166#map1,Deadlock Night Shift/15/EU#3166,True,0,0.661232,0.529181,0.506983,0.531879,0.486463,0.513187,0.52617
+backtest,Deadlock Night Shift/15/EU#3166#map2,Deadlock Night Shift/15/EU#3166,True,1,0.604723,0.481013,0.457804,0.545524,0.452427,0.468893,0.504147
+backtest,Deadlock Night Shift/15/EU#3166#map3,Deadlock Night Shift/15/EU#3166,True,0,0.63895,0.487626,0.481541,0.502177,0.457891,0.477747,0.479693
+backtest,Deadlock Night Shift/15/NA#2906#map1,Deadlock Night Shift/15/NA#2906,True,0,0.460436,0.077445,0.1527,0.081848,0.132345,0.198762,0.067276
+backtest,Deadlock Night Shift/15/NA#3548#map1,Deadlock Night Shift/15/NA#3548,True,1,0.769969,0.678691,0.660612,0.643609,0.745463,0.83498,0.72248
+backtest,Deadlock Night Shift/15/NA#3548#map2,Deadlock Night Shift/15/NA#3548,True,1,0.215365,0.275807,0.290039,0.281793,0.2329,0.137217,0.250686
+backtest,Deadlock Night Shift/15/NA#3548#map3,Deadlock Night Shift/15/NA#3548,True,1,0.731808,0.665114,0.652925,0.623506,0.733263,0.788519,0.711349
+backtest,Deadlock Night Shift/16/EU#2908#map1,Deadlock Night Shift/16/EU#2908,True,0,0.576494,0.168262,0.18329,0.169498,0.167099,0.171247,0.086717
+backtest,Deadlock Night Shift/16/EU#3506#map1,Deadlock Night Shift/16/EU#3506,True,1,0.822058,0.628717,0.626916,0.587608,0.694952,0.651706,0.668677
+backtest,Deadlock Night Shift/16/EU#3506#map2,Deadlock Night Shift/16/EU#3506,True,1,0.831446,0.564259,0.559049,0.583468,0.621804,0.503891,0.577836
+backtest,Deadlock Night Shift/16/NA#2556#map1,Deadlock Night Shift/16/NA#2556,True,0,0.696163,0.647063,0.665233,0.70553,0.648628,0.821465,0.697408
+backtest,Deadlock Night Shift/16/NA#3193#map1,Deadlock Night Shift/16/NA#3193,True,1,0.725992,0.642977,0.639159,0.603792,0.715565,0.738041,0.683485
+backtest,Deadlock Night Shift/16/NA#3193#map2,Deadlock Night Shift/16/NA#3193,True,1,0.745609,0.683443,0.640809,0.567142,0.73634,0.771572,0.705352
+backtest,MaelStorm Masters/3#1852#map1,MaelStorm Masters/3#1852,False,0,0.182699,0.091625,0.147023,0.084489,0.11875,0.11082,0.046879
+backtest,Deadlock Night Shift/17/EU#2942#map1,Deadlock Night Shift/17/EU#2942,True,0,0.463155,0.182234,0.1681,0.172047,0.143802,0.171694,0.075382
+backtest,Deadlock Night Shift/17/EU#3540#map1,Deadlock Night Shift/17/EU#3540,True,0,0.172121,0.223146,0.266887,0.246199,0.217764,0.2642,0.269442
+backtest,Deadlock Night Shift/17/EU#3540#map2,Deadlock Night Shift/17/EU#3540,True,1,0.836728,0.735318,0.723398,0.711801,0.75356,0.688986,0.674525
+backtest,Deadlock Night Shift/17/NA#2742#map1,Deadlock Night Shift/17/NA#2742,True,1,0.338508,0.264011,0.320251,0.276014,0.313649,0.198033,0.234966
+backtest,Deadlock Night Shift/17/NA#3390#map1,Deadlock Night Shift/17/NA#3390,True,1,0.740237,0.711723,0.737063,0.659828,0.775776,0.700675,0.724249
+backtest,Deadlock Night Shift/17/NA#3390#map2,Deadlock Night Shift/17/NA#3390,True,1,0.241788,0.235868,0.231564,0.269249,0.194753,0.241279,0.23604
+backtest,Deadlock Night Shift/17/NA#3390#map3,Deadlock Night Shift/17/NA#3390,True,0,0.296595,0.294458,0.303632,0.378527,0.231359,0.291197,0.259743
+backtest,Deadlock Night Shift/18/EU#3022#map1,Deadlock Night Shift/18/EU#3022,True,1,0.536556,0.90717,0.913687,0.925304,0.924196,0.858064,0.970872
+backtest,Deadlock Night Shift/18/EU#3645#map1,Deadlock Night Shift/18/EU#3645,True,0,0.166747,0.221355,0.26811,0.271957,0.216414,0.270703,0.286518
+backtest,Deadlock Night Shift/18/EU#3645#map2,Deadlock Night Shift/18/EU#3645,True,1,0.841615,0.757216,0.744914,0.750262,0.767987,0.711947,0.676707
+backtest,Deadlock Night Shift/18/NA#2809#map1,Deadlock Night Shift/18/NA#2809,True,0,0.596058,0.623191,0.608208,0.613611,0.585943,0.653261,0.668966
+backtest,Deadlock Night Shift/18/NA#3424#map1,Deadlock Night Shift/18/NA#3424,True,0,0.296705,0.272713,0.282655,0.335342,0.219572,0.27968,0.257924
+backtest,Deadlock Night Shift/18/NA#3424#map2,Deadlock Night Shift/18/NA#3424,True,1,0.725587,0.770097,0.770223,0.752265,0.804721,0.762385,0.770007
+backtest,Deadlock Night Shift/19/EU#2920#map1,Deadlock Night Shift/19/EU#2920,True,0,0.434698,0.117841,0.122445,0.11501,0.089959,0.149239,0.035298
+backtest,Deadlock Night Shift/19/EU#3537#map1,Deadlock Night Shift/19/EU#3537,True,1,0.863783,0.851876,0.812026,0.844446,0.816452,0.777599,0.764185
+backtest,Deadlock Night Shift/19/EU#3537#map2,Deadlock Night Shift/19/EU#3537,True,0,0.130419,0.124334,0.196518,0.1256,0.167182,0.185621,0.207745
+backtest,Deadlock Night Shift/20/EU#2915#map1,Deadlock Night Shift/20/EU#2915,True,0,0.462107,0.296615,0.275688,0.311019,0.157565,0.24628,0.180568
+backtest,Deadlock Night Shift/20/EU#3689#map1,Deadlock Night Shift/20/EU#3689,True,1,0.865319,0.849463,0.814409,0.854993,0.820155,0.782575,0.781986
+backtest,Deadlock Night Shift/20/EU#3689#map2,Deadlock Night Shift/20/EU#3689,True,1,0.870997,0.864816,0.832418,0.875576,0.830847,0.810206,0.798814
+backtest,Deadlock Night Shift/23/EU#3560#map1,Deadlock Night Shift/23/EU#3560,True,1,0.876244,0.852311,0.808261,0.865652,0.819473,0.819298,0.802313
+backtest,Deadlock Night Shift/23/EU#3560#map2,Deadlock Night Shift/23/EU#3560,True,0,0.118896,0.133643,0.175536,0.124864,0.170568,0.160464,0.184004
+backtest,PRSM/1#7021#map1,PRSM/1#7021,False,0,0.5,0.461222,0.467253,0.461222,0.466907,0.461222,0.465858
+backtest,PRSM/1#4449#map1,PRSM/1#4449,False,0,0.47699,0.27317,0.382109,0.255139,0.142142,0.3661,0.229257
+backtest,PRSM/1#4869#map1,PRSM/1#4869,False,0,0.535862,0.492805,0.474865,0.49075,0.259371,0.404755,0.447203
+backtest,PRSM/1#5298#map1,PRSM/1#5298,False,0,0.5,0.47857,0.477423,0.47857,0.481709,0.47857,0.481138
+backtest,PRSM/1#7442#map1,PRSM/1#7442,False,1,0.52301,0.515394,0.522649,0.538589,0.609184,0.598423,0.548759
+backtest,PRSM/1#7886#map1,PRSM/1#7886,False,1,0.452441,0.470532,0.480032,0.493766,0.586727,0.352972,0.471084
+backtest,PRSM/1#8311#map1,PRSM/1#8311,False,1,0.544871,0.578356,0.506193,0.554325,0.468832,0.786719,0.555286
+backtest,PRSM/1#8735#map1,PRSM/1#8735,False,0,0.5,0.483744,0.486196,0.483744,0.486124,0.483744,0.484524
+backtest,PRSM/1#9163#map1,PRSM/1#9163,False,0,0.521414,0.526599,0.489351,0.430264,0.516534,0.703007,0.555492
+backtest,PRSM/1#9595#map1,PRSM/1#9595,False,1,0.502066,0.509785,0.508644,0.488893,0.508352,0.567503,0.517267
+backtest,PRSM/1#5738#map1,PRSM/1#5738,False,1,0.506244,0.51525,0.532092,0.530844,0.659746,0.440364,0.527174
+backtest,PRSM/1#6162#map1,PRSM/1#6162,False,0,0.465781,0.553047,0.544288,0.555078,0.766952,0.63874,0.592447
+backtest,PRSM/1#10036#map1,PRSM/1#10036,False,0,0.525301,0.440134,0.531931,0.384446,0.344462,0.550088,0.395385
+backtest,PRSM/1#10459#map1,PRSM/1#10459,False,0,0.57801,0.597599,0.619728,0.597719,0.417875,0.745474,0.530903
+backtest,PRSM/1#6593#map1,PRSM/1#6593,False,1,0.506472,0.916465,0.901802,0.929972,0.9371,0.942831,0.947809
+backtest,PRSM/1#10898#map1,PRSM/1#10898,False,0,0.529463,0.501151,0.478891,0.499096,0.2644,0.412824,0.454477
+backtest,PRSM/1#11326#map1,PRSM/1#11326,False,0,0.503443,0.174391,0.22576,0.144367,0.153754,0.156055,0.134742
+backtest,PRSM/1#11326#map2,PRSM/1#11326,False,0,0.45718,0.136467,0.19073,0.109959,0.140116,0.121492,0.116891
+backtest,PRSM/1#12080#map1,PRSM/1#12080,False,0,0.488869,0.18665,0.200643,0.169995,0.125336,0.186211,0.181329
+backtest,PRSM/1#12080#map2,PRSM/1#12080,False,1,0.555925,0.86121,0.822758,0.861466,0.892593,0.861624,0.856028
+backtest,Deadlock Night Shift/21/EU#2905#map1,Deadlock Night Shift/21/EU#2905,True,0,0.409606,0.10832,0.117868,0.110064,0.085651,0.152986,0.072538
+backtest,Deadlock Night Shift/21/EU#3490#map1,Deadlock Night Shift/21/EU#3490,True,1,0.122252,0.116412,0.145991,0.106053,0.145993,0.142756,0.165317
+backtest,Deadlock Night Shift/21/EU#3490#map2,Deadlock Night Shift/21/EU#3490,True,1,0.838607,0.849536,0.80316,0.86085,0.831246,0.801304,0.81394
+backtest,Deadlock Night Shift/21/EU#3490#map3,Deadlock Night Shift/21/EU#3490,True,1,0.846493,0.863939,0.816695,0.875805,0.840516,0.824041,0.826594
+backtest,Deadlock Night Shift/23/EU#2891#map1,Deadlock Night Shift/23/EU#2891,True,0,0.377751,0.239204,0.235907,0.219427,0.138629,0.196528,0.151151
+backtest,Deadlock Night Shift/24/EU#2911#map1,Deadlock Night Shift/24/EU#2911,True,1,0.424616,0.631266,0.49176,0.527683,0.526008,0.496521,0.505889
+backtest,Deadlock Night Shift/26/EU#3460#map1,Deadlock Night Shift/26/EU#3460,True,0,0.100571,0.108042,0.149784,0.106297,0.092853,0.131346,0.109924
+backtest,Deadlock Night Shift/26/EU#3460#map2,Deadlock Night Shift/26/EU#3460,True,0,0.097269,0.094098,0.132334,0.092258,0.088345,0.116797,0.099123
+backtest,Deadlock Night Shift/26/NA#2728#map1,Deadlock Night Shift/26/NA#2728,True,0,0.284073,0.174889,0.190416,0.154727,0.153806,0.13785,0.173444
+backtest,Deadlock Night Shift/27/EU#2860#map1,Deadlock Night Shift/27/EU#2860,True,0,0.50625,0.732507,0.614644,0.589943,0.688411,0.643673,0.655899
+backtest,Deadlock Night Shift/27/EU#3506#map1,Deadlock Night Shift/27/EU#3506,True,1,0.911496,0.899326,0.889692,0.903104,0.893481,0.867194,0.860681
+backtest,Deadlock Night Shift/27/EU#3506#map2,Deadlock Night Shift/27/EU#3506,True,0,0.914091,0.913874,0.894392,0.917156,0.899923,0.888893,0.876934
+backtest,Deadlock Night Shift/27/EU#3506#map3,Deadlock Night Shift/27/EU#3506,True,0,0.116307,0.125025,0.159697,0.120455,0.118948,0.171635,0.155426
+backtest,Deadlock Night Shift/27/NA#2717#map1,Deadlock Night Shift/27/NA#2717,True,1,0.359072,0.457219,0.377415,0.40991,0.419427,0.418496,0.442537
+backtest,Deadlock Night Shift/27/NA#3341#map1,Deadlock Night Shift/27/NA#3341,True,1,0.79538,0.784054,0.801296,0.790325,0.832285,0.732887,0.777776
+backtest,Deadlock Night Shift/27/NA#3341#map2,Deadlock Night Shift/27/NA#3341,True,0,0.192624,0.182148,0.190944,0.175679,0.150324,0.194592,0.193495
+backtest,Deadlock Premier Showdown/1/South America/Group Stage#1171#map1,Deadlock Premier Showdown/1/South America/Group Stage#1171,False,0,0.5,0.58018,0.552601,0.580179,0.573043,0.58018,0.576301
+backtest,Deadlock Premier Showdown/1/South America/Group Stage#1171#map2,Deadlock Premier Showdown/1/South America/Group Stage#1171,False,1,0.545922,0.773342,0.668185,0.77297,0.903638,0.52096,0.810494
+backtest,Deadlock Premier Showdown/1/South America/Group Stage#2080#map1,Deadlock Premier Showdown/1/South America/Group Stage#2080,False,1,0.514656,0.46251,0.472872,0.484765,0.530657,0.309549,0.458426
+backtest,Deadlock Premier Showdown/1/South America/Group Stage#2080#map2,Deadlock Premier Showdown/1/South America/Group Stage#2080,False,1,0.559085,0.610813,0.684248,0.662679,0.645979,0.741176,0.620918
+backtest,Deadlock Premier Showdown/1/South America#8804#map1,Deadlock Premier Showdown/1/South America#8804,False,0,0.417226,0.263675,0.393878,0.281659,0.130879,0.439098,0.263496
+backtest,Deadlock Premier Showdown/1/South America#8804#map2,Deadlock Premier Showdown/1/South America#8804,False,0,0.619608,0.769791,0.675088,0.710293,0.863965,0.751298,0.752272
+backtest,Deadlock Premier Showdown/1/South America#8804#map3,Deadlock Premier Showdown/1/South America#8804,False,1,0.564541,0.61491,0.532244,0.618806,0.763316,0.506643,0.616651
+backtest,Deadlock Premier Showdown/1/South America#10059#map1,Deadlock Premier Showdown/1/South America#10059,False,0,0.374727,0.530185,0.549981,0.532728,0.388022,0.566167,0.532101
+backtest,Deadlock Premier Showdown/1/South America#10059#map2,Deadlock Premier Showdown/1/South America#10059,False,1,0.657021,0.724998,0.63973,0.671777,0.772716,0.792703,0.693472
+backtest,Deadlock Premier Showdown/1/South America#10944#map1,Deadlock Premier Showdown/1/South America#10944,False,0,0.444287,0.477565,0.475747,0.477565,0.479509,0.477565,0.48049
+backtest,Deadlock Premier Showdown/1/South America#10944#map2,Deadlock Premier Showdown/1/South America#10944,False,0,0.404328,0.509785,0.466312,0.391245,0.503932,0.47694,0.465124
+backtest,Deadlock Premier Showdown/1/South America#11831#map1,Deadlock Premier Showdown/1/South America#11831,False,1,0.77078,0.926137,0.923891,0.928694,0.924834,0.970123,0.930177
+backtest,Deadlock Premier Showdown/1/South America#11831#map2,Deadlock Premier Showdown/1/South America#11831,False,1,0.785358,0.953052,0.858136,0.952957,0.942833,0.975636,0.947995
+backtest,Deadlock Premier Showdown/1/South America#12714#map1,Deadlock Premier Showdown/1/South America#12714,False,0,0.501524,0.306312,0.380973,0.240875,0.214741,0.446651,0.29797
+backtest,Deadlock Premier Showdown/1/South America#12714#map2,Deadlock Premier Showdown/1/South America#12714,False,0,0.455451,0.204293,0.298959,0.174326,0.161577,0.235875,0.217203
+backtest,Deadlock Premier Showdown/1/South America#13616#map1,Deadlock Premier Showdown/1/South America#13616,False,1,0.723727,0.932123,0.884052,0.931484,0.92987,0.972717,0.931296
+backtest,Deadlock Premier Showdown/1/South America#13616#map2,Deadlock Premier Showdown/1/South America#13616,False,0,0.256392,0.080034,0.100453,0.070823,0.078293,0.030586,0.083785
+backtest,Deadlock Premier Showdown/1/South America#15392#map1,Deadlock Premier Showdown/1/South America#15392,False,1,0.51607,0.509929,0.512889,0.509929,0.509085,0.509929,0.508646
+backtest,Deadlock Premier Showdown/1/South America#15392#map2,Deadlock Premier Showdown/1/South America#15392,False,0,0.439649,0.434043,0.43005,0.403933,0.451508,0.413168,0.429936
+backtest,Deadlock Premier Showdown/1/South America#14495#map1,Deadlock Premier Showdown/1/South America#14495,False,0,0.293779,0.187175,0.16226,0.163548,0.21513,0.06055,0.20107
+backtest,Deadlock Premier Showdown/1/South America#14495#map2,Deadlock Premier Showdown/1/South America#14495,False,1,0.728165,0.808496,0.816921,0.837573,0.786585,0.948646,0.803941
+backtest,Deadlock Night Shift/28/EU#2902#map1,Deadlock Night Shift/28/EU#2902,True,1,0.519194,0.800254,0.774901,0.813236,0.907751,0.792261,0.869544
+backtest,Deadlock Night Shift/28/EU#3581#map1,Deadlock Night Shift/28/EU#3581,True,0,0.878911,0.88335,0.856635,0.887509,0.88548,0.843246,0.85262
+backtest,Deadlock Night Shift/28/EU#3581#map2,Deadlock Night Shift/28/EU#3581,True,0,0.840017,0.829307,0.825946,0.836424,0.857655,0.76755,0.809096
+backtest,Deadlock Night Shift/28/NA#2732#map1,Deadlock Night Shift/28/NA#2732,True,1,0.397368,0.399222,0.360915,0.36087,0.335557,0.380277,0.38171
+backtest,Deadlock Night Shift/28/NA#3401#map1,Deadlock Night Shift/28/NA#3401,True,0,0.198928,0.208061,0.205599,0.194516,0.160333,0.205905,0.219703
+backtest,Deadlock Night Shift/28/NA#3401#map2,Deadlock Night Shift/28/NA#3401,True,0,0.187506,0.204855,0.190646,0.187192,0.159677,0.196782,0.221309
+backtest,FreakFest x frogguap Tournament#2916#map1,FreakFest x frogguap Tournament#2916,False,0,0.141215,0.041619,0.099093,0.057506,0.056063,0.02912,0.040392
+backtest,FreakFest x frogguap Tournament#2916#map2,FreakFest x frogguap Tournament#2916,False,0,0.135022,0.025773,0.098091,0.023928,0.055888,0.017463,0.02603
+backtest,FreakFest x frogguap Tournament#4173#map1,FreakFest x frogguap Tournament#4173,False,0,0.432588,0.12795,0.161775,0.136485,0.069627,0.050508,0.093364
+backtest,FreakFest x frogguap Tournament#4173#map2,FreakFest x frogguap Tournament#4173,False,0,0.393966,0.126735,0.129036,0.124719,0.073853,0.044249,0.098222
+backtest,FreakFest x frogguap Tournament#5450#map1,FreakFest x frogguap Tournament#5450,False,1,0.778123,0.853034,0.796574,0.85797,0.874052,0.846272,0.860225
+backtest,FreakFest x frogguap Tournament#5450#map2,FreakFest x frogguap Tournament#5450,False,1,0.791915,0.872371,0.817626,0.881636,0.884148,0.911788,0.873697
+backtest,FreakFest x frogguap Tournament#6717#map1,FreakFest x frogguap Tournament#6717,False,1,0.741928,0.957194,0.923913,0.961115,0.935399,0.956045,0.963004
+backtest,FreakFest x frogguap Tournament#6717#map2,FreakFest x frogguap Tournament#6717,False,0,0.24029,0.039535,0.086334,0.034745,0.066162,0.041329,0.035065
+backtest,FreakFest x frogguap Tournament#7989#map1,FreakFest x frogguap Tournament#7989,False,0,0.807524,0.783371,0.824123,0.799893,0.82639,0.774929,0.76686
+backtest,FreakFest x frogguap Tournament#7989#map2,FreakFest x frogguap Tournament#7989,False,1,0.242963,0.283459,0.203759,0.263714,0.215452,0.313594,0.280226
+backtest,FreakFest x frogguap Tournament#9261#map1,FreakFest x frogguap Tournament#9261,False,0,0.637169,0.428537,0.449735,0.412147,0.443024,0.501195,0.451994
+backtest,FreakFest x frogguap Tournament#9261#map2,FreakFest x frogguap Tournament#9261,False,0,0.41864,0.613,0.609127,0.571725,0.590799,0.572451,0.576088
+backtest,FreakFest x frogguap Tournament#9261#map3,FreakFest x frogguap Tournament#9261,False,1,0.618359,0.473258,0.457339,0.445514,0.491427,0.533182,0.491243
+backtest,FreakFest x frogguap Tournament#10656#map1,FreakFest x frogguap Tournament#10656,False,1,0.624829,0.673523,0.598479,0.667768,0.697695,0.571508,0.696232
+backtest,FreakFest x frogguap Tournament#10656#map2,FreakFest x frogguap Tournament#10656,False,1,0.656631,0.664345,0.62505,0.680925,0.691965,0.593958,0.67517
+backtest,Deadlock Night Shift/29/EU#2838#map1,Deadlock Night Shift/29/EU#2838,True,0,0.151455,0.270549,0.240955,0.277109,0.180833,0.236172,0.274091
+backtest,Deadlock Night Shift/29/EU#3500#map1,Deadlock Night Shift/29/EU#3500,True,0,0.798474,0.775053,0.786293,0.773167,0.856739,0.729981,0.77463
+backtest,Deadlock Night Shift/29/EU#3500#map2,Deadlock Night Shift/29/EU#3500,True,1,0.746988,0.724423,0.747022,0.70464,0.829355,0.643995,0.745429
+backtest,Deadlock Night Shift/29/EU#3500#map3,Deadlock Night Shift/29/EU#3500,True,1,0.235804,0.195728,0.195032,0.179769,0.134682,0.254261,0.190052
+backtest,Deadlock Night Shift/29/NA#2643#map1,Deadlock Night Shift/29/NA#2643,True,1,0.504816,0.601468,0.597741,0.627772,0.64271,0.532057,0.624351
+backtest,Deadlock Night Shift/29/NA#3232#map1,Deadlock Night Shift/29/NA#3232,True,0,0.293286,0.353068,0.332995,0.358996,0.311395,0.312673,0.364884
+backtest,Deadlock Night Shift/29/NA#3232#map2,Deadlock Night Shift/29/NA#3232,True,0,0.728599,0.710777,0.690544,0.696687,0.737594,0.747842,0.686168
+backtest,Deadlock Night Shift/29/NA#3232#map3,Deadlock Night Shift/29/NA#3232,True,1,0.672409,0.624002,0.630907,0.606561,0.667873,0.663527,0.619136
+backtest,Deadlock Night Shift/30/EU#2844#map1,Deadlock Night Shift/30/EU#2844,True,0,0.823142,0.752208,0.750035,0.746,0.830007,0.793397,0.760193
+backtest,Deadlock Night Shift/30/EU#3423#map1,Deadlock Night Shift/30/EU#3423,True,1,0.620547,0.445673,0.564386,0.412121,0.480902,0.527624,0.440774
+backtest,Deadlock Night Shift/30/EU#3423#map2,Deadlock Night Shift/30/EU#3423,True,1,0.652867,0.545208,0.571216,0.507688,0.568629,0.627785,0.520174
+backtest,Deadlock Night Shift/30/NA#2667#map1,Deadlock Night Shift/30/NA#2667,True,1,0.717295,0.933136,0.924996,0.945195,0.915714,0.932172,0.926997
+backtest,Deadlock Night Shift/30/NA#3255#map1,Deadlock Night Shift/30/NA#3255,True,0,0.68734,0.46437,0.566712,0.454041,0.545275,0.602848,0.483773
+backtest,Deadlock Night Shift/30/NA#3255#map2,Deadlock Night Shift/30/NA#3255,True,1,0.630529,0.549344,0.552764,0.497062,0.618783,0.665465,0.581056
+backtest,Deadlock Night Shift/30/NA#3255#map3,Deadlock Night Shift/30/NA#3255,True,1,0.338361,0.472397,0.437531,0.486866,0.401288,0.364335,0.459467
+backtest,Deadlock Night Shift/31/EU#2835#map1,Deadlock Night Shift/31/EU#2835,True,0,0.202883,0.267042,0.254149,0.279752,0.18703,0.242608,0.254999
+backtest,Deadlock Night Shift/31/EU#3418#map1,Deadlock Night Shift/31/EU#3418,True,0,0.656151,0.672763,0.658872,0.714874,0.762541,0.62583,0.717132
+backtest,Deadlock Night Shift/31/EU#3418#map2,Deadlock Night Shift/31/EU#3418,True,0,0.400243,0.423891,0.381644,0.313954,0.30646,0.471928,0.356709
+backtest,Deadlock Night Shift/31/EU#3418#map3,Deadlock Night Shift/31/EU#3418,True,0,0.634578,0.674661,0.656565,0.767886,0.762347,0.632166,0.709462
+backtest,Deadlock Collegiate Series/Season 2#5658#map1,Deadlock Collegiate Series/Season 2#5658,False,0,0.479884,0.562985,0.539139,0.595247,0.584578,0.549711,0.581313
+backtest,Deadlock Collegiate Series/Season 2#5658#map2,Deadlock Collegiate Series/Season 2#5658,False,1,0.563973,0.702904,0.684304,0.679075,0.638887,0.86214,0.685126
+backtest,Deadlock Night Shift/32/EU#2968#map1,Deadlock Night Shift/32/EU#2968,True,0,0.782293,0.625351,0.616752,0.542239,0.645934,0.655123,0.597469
+backtest,Deadlock Night Shift/32/EU#3546#map1,Deadlock Night Shift/32/EU#3546,True,0,0.693569,0.549629,0.575709,0.479723,0.538738,0.654811,0.548397
+backtest,Deadlock Night Shift/32/EU#3546#map2,Deadlock Night Shift/32/EU#3546,True,0,0.636762,0.452509,0.526943,0.357177,0.46149,0.547964,0.474291
+backtest,Deadlock Collegiate Series/Season 2#4780#map1,Deadlock Collegiate Series/Season 2#4780,False,1,0.601973,0.657378,0.629046,0.680472,0.786458,0.696061,0.657301
+backtest,Deadlock Collegiate Series/Season 2#4780#map2,Deadlock Collegiate Series/Season 2#4780,False,0,0.36347,0.183524,0.205462,0.17002,0.159022,0.100094,0.195648
+backtest,Deadlock Night Shift/32/NA#2662#map1,Deadlock Night Shift/32/NA#2662,True,1,0.605111,0.72235,0.715965,0.736595,0.718773,0.615119,0.702371
+backtest,Deadlock Night Shift/32/NA#3242#map1,Deadlock Night Shift/32/NA#3242,True,1,0.609675,0.592466,0.583851,0.548779,0.63236,0.66634,0.588856
+backtest,Deadlock Night Shift/32/NA#3242#map2,Deadlock Night Shift/32/NA#3242,True,1,0.643307,0.578777,0.570772,0.543762,0.621253,0.644839,0.564424
+backtest,Deadlock Collegiate Series/Season 2#7317#map1,Deadlock Collegiate Series/Season 2#7317,False,0,0.465985,0.564825,0.452584,0.541883,0.356191,0.500713,0.498041
+backtest,Deadlock Collegiate Series/Season 2#7317#map2,Deadlock Collegiate Series/Season 2#7317,False,0,0.423616,0.410595,0.327113,0.386695,0.295237,0.383672,0.371297
+backtest,Deadlock Collegiate Series/Season 2#6430#map1,Deadlock Collegiate Series/Season 2#6430,False,1,0.518725,0.501727,0.518737,0.523036,0.594402,0.649478,0.509553
+backtest,Deadlock Collegiate Series/Season 2#6430#map2,Deadlock Collegiate Series/Season 2#6430,False,0,0.437271,0.346131,0.309689,0.321401,0.311644,0.213583,0.354366
+backtest,Deadlock Collegiate Series/Season 2#11552#map1,Deadlock Collegiate Series/Season 2#11552,False,1,0.477359,0.448234,0.525896,0.500362,0.472081,0.326183,0.475452
+backtest,Deadlock Collegiate Series/Season 2#11552#map2,Deadlock Collegiate Series/Season 2#11552,False,0,0.474542,0.596491,0.490827,0.545275,0.563549,0.712704,0.564166
+backtest,Deadlock Night Shift/33/EU#2758#map1,Deadlock Night Shift/33/EU#2758,True,0,0.396739,0.369806,0.437507,0.284196,0.363458,0.534545,0.350477
+backtest,Deadlock Night Shift/33/EU#3446#map1,Deadlock Night Shift/33/EU#3446,True,0,0.563078,0.348349,0.406163,0.226627,0.346494,0.435637,0.383677
+backtest,Deadlock Night Shift/33/EU#3446#map2,Deadlock Night Shift/33/EU#3446,True,1,0.488448,0.681072,0.607379,0.793712,0.675564,0.606346,0.629934
+backtest,Deadlock Night Shift/33/NA#2786#map1,Deadlock Night Shift/33/NA#2786,True,1,0.708369,0.614092,0.595982,0.746531,0.626871,0.496087,0.658299
+backtest,Deadlock Night Shift/33/NA#3365#map1,Deadlock Night Shift/33/NA#3365,True,0,0.660929,0.469959,0.531446,0.438187,0.51092,0.58537,0.425796
+backtest,Deadlock Night Shift/33/NA#3365#map2,Deadlock Night Shift/33/NA#3365,True,1,0.395574,0.583681,0.487119,0.609846,0.532675,0.473982,0.601974
+backtest,APAC Pro League/Season 7/Division 1#3657#map1,APAC Pro League/Season 7/Division 1#3657,False,0,0.5,0.526886,0.508215,0.526885,0.52128,0.526886,0.523478
+backtest,APAC Pro League/Season 7/Division 1#4257#map1,APAC Pro League/Season 7/Division 1#4257,False,1,0.663819,0.940456,0.894607,0.933259,0.902031,0.962353,0.928349
+backtest,APAC Pro League/Season 7/Division 1#4842#map1,APAC Pro League/Season 7/Division 1#4842,False,1,0.527658,0.510216,0.529947,0.548573,0.546078,0.811913,0.515271
+backtest,APAC Pro League/Season 7/Division 1#5433#map1,APAC Pro League/Season 7/Division 1#5433,False,0,0.162919,0.052835,0.107469,0.051837,0.073917,0.01561,0.061103
+backtest,APAC Pro League/Season 7/Division 1#6014#map1,APAC Pro League/Season 7/Division 1#6014,False,0,0.342948,0.186475,0.18934,0.160501,0.218809,0.269476,0.229751
+backtest,APAC Pro League/Season 7/Division 1#6485#map1,APAC Pro League/Season 7/Division 1#6485,False,0,0.196149,0.322439,0.333001,0.299545,0.299322,0.206051,0.343796
+backtest,APAC Pro League/Season 7/Division 1#7019#map1,APAC Pro League/Season 7/Division 1#7019,False,1,0.710405,0.501151,0.584836,0.501664,0.61186,0.776431,0.516899
+backtest,APAC Pro League/Season 7/Division 1#7019#map2,APAC Pro League/Season 7/Division 1#7019,False,1,0.731852,0.545779,0.627812,0.559711,0.641471,0.806352,0.531705
+backtest,APAC Pro League/Season 7/Division 1#10074#map1,APAC Pro League/Season 7/Division 1#10074,False,0,0.454931,0.381552,0.369387,0.372384,0.207206,0.237288,0.369039
+backtest,Deadlock Collegiate Series/Season 2#10659#map1,Deadlock Collegiate Series/Season 2#10659,False,1,0.527934,0.493237,0.495702,0.56844,0.50021,0.488238,0.478309
+backtest,Deadlock Collegiate Series/Season 2#10659#map2,Deadlock Collegiate Series/Season 2#10659,False,0,0.42904,0.374244,0.340682,0.402187,0.4005,0.278501,0.396953
+backtest,APAC Pro League/Season 7/Division 1#10611#map1,APAC Pro League/Season 7/Division 1#10611,False,1,0.421752,0.41171,0.43809,0.418128,0.448022,0.459977,0.432733
+backtest,APAC Pro League/Season 7/Division 1#10611#map2,APAC Pro League/Season 7/Division 1#10611,False,1,0.525616,0.517263,0.467104,0.558949,0.497714,0.424403,0.516339
+backtest,APAC Pro League/Season 7/Division 1#10611#map3,APAC Pro League/Season 7/Division 1#10611,False,1,0.43111,0.409203,0.447528,0.434742,0.44203,0.459637,0.411106
+backtest,APAC Pro League/Season 7/Division 1#11869#map1,APAC Pro League/Season 7/Division 1#11869,False,0,0.215094,0.309133,0.326604,0.290396,0.289039,0.131747,0.3469
+backtest,APAC Pro League/Season 7/Division 1#11869#map2,APAC Pro League/Season 7/Division 1#11869,False,1,0.797983,0.895565,0.862907,0.903279,0.898178,0.926897,0.862503
+backtest,Deadlock Collegiate Series/Season 2#8872#map1,Deadlock Collegiate Series/Season 2#8872,False,1,0.535266,0.518412,0.472645,0.397459,0.499952,0.378373,0.533182
+backtest,Deadlock Collegiate Series/Season 2#8872#map2,Deadlock Collegiate Series/Season 2#8872,False,1,0.577498,0.688774,0.662884,0.603779,0.637074,0.640727,0.679052
+backtest,Deadlock Collegiate Series/Season 2#13296#map1,Deadlock Collegiate Series/Season 2#13296,False,0,0.43853,0.489064,0.448044,0.496646,0.623836,0.372389,0.511794
+backtest,Deadlock Collegiate Series/Season 2#13296#map2,Deadlock Collegiate Series/Season 2#13296,False,1,0.600774,0.718408,0.707179,0.710788,0.574311,0.794667,0.683744
+backtest,Deadlock Collegiate Series/Season 2#12402#map1,Deadlock Collegiate Series/Season 2#12402,False,0,0.545676,0.545208,0.555535,0.511332,0.419478,0.429827,0.490918
+backtest,Deadlock Collegiate Series/Season 2#12402#map2,Deadlock Collegiate Series/Season 2#12402,False,1,0.504455,0.448234,0.439383,0.482054,0.575484,0.5147,0.503593
+backtest,Death Slam Invitational/Europe/1#3634#map1,Death Slam Invitational/Europe/1#3634,False,0,0.370899,0.124962,0.113907,0.118523,0.1251,0.204226,0.106224
+backtest,Death Slam Invitational/Europe/1#3634#map2,Death Slam Invitational/Europe/1#3634,False,0,0.339616,0.116946,0.119894,0.125992,0.122564,0.173605,0.101811
+backtest,Death Slam Invitational/Europe/1#4819#map1,Death Slam Invitational/Europe/1#4819,False,0,0.239258,0.326604,0.403484,0.260493,0.302488,0.419194,0.260172
+backtest,Death Slam Invitational/Europe/1#4819#map2,Death Slam Invitational/Europe/1#4819,False,0,0.223585,0.306924,0.368658,0.232728,0.289914,0.356603,0.256344
+backtest,Death Slam Invitational/Europe/1#5983#map1,Death Slam Invitational/Europe/1#5983,False,0,0.390197,0.046974,0.09952,0.045785,0.07727,0.041872,0.026086
+backtest,Death Slam Invitational/Europe/1#5983#map2,Death Slam Invitational/Europe/1#5983,False,1,0.643419,0.914055,0.898152,0.917524,0.921029,0.861904,0.958884
+backtest,Death Slam Invitational/Europe/1#7131#map1,Death Slam Invitational/Europe/1#7131,False,1,0.783386,0.934664,0.905593,0.936671,0.925897,0.920043,0.95728
+backtest,Death Slam Invitational/Europe/1#7131#map2,Death Slam Invitational/Europe/1#7131,False,0,0.203378,0.07017,0.105618,0.068025,0.07584,0.077674,0.04768
+backtest,Death Slam Invitational/Europe/1#11916#map1,Death Slam Invitational/Europe/1#11916,False,0,0.417117,0.16794,0.185884,0.177126,0.179589,0.185566,0.176716
+backtest,Death Slam Invitational/Europe/1#11916#map2,Death Slam Invitational/Europe/1#11916,False,1,0.619704,0.830769,0.837066,0.821811,0.818698,0.821742,0.817066
+backtest,Death Slam Invitational/Europe/1#8292#map1,Death Slam Invitational/Europe/1#8292,False,1,0.705112,0.568924,0.516431,0.599098,0.544602,0.593658,0.570315
+backtest,Death Slam Invitational/Europe/1#8292#map2,Death Slam Invitational/Europe/1#8292,False,0,0.727188,0.620484,0.581325,0.647503,0.585752,0.642092,0.603512
+backtest,Death Slam Invitational/Europe/1#8292#map3,Death Slam Invitational/Europe/1#8292,False,1,0.670952,0.543209,0.494517,0.57293,0.524329,0.572043,0.55333
+backtest,Death Slam Invitational/Europe/1#9511#map1,Death Slam Invitational/Europe/1#9511,False,0,0.666026,0.619263,0.571361,0.697448,0.620405,0.587505,0.527609
+backtest,Death Slam Invitational/Europe/1#9511#map2,Death Slam Invitational/Europe/1#9511,False,0,0.609424,0.551481,0.509673,0.676773,0.567699,0.492181,0.481141
+backtest,Death Slam Invitational/Europe/1#14323#map1,Death Slam Invitational/Europe/1#14323,False,1,0.334314,0.513956,0.491897,0.38382,0.456753,0.48326,0.466342
+backtest,Death Slam Invitational/Europe/1#14323#map2,Death Slam Invitational/Europe/1#14323,False,0,0.60909,0.405451,0.453406,0.499994,0.477557,0.43953,0.47058
+backtest,Death Slam Invitational/Europe/1#15485#map1,Death Slam Invitational/Europe/1#15485,False,0,0.30665,0.028395,0.061673,0.027252,0.070294,0.066139,0.016965
+backtest,Death Slam Invitational/Europe/1#15485#map2,Death Slam Invitational/Europe/1#15485,False,0,0.283168,0.025428,0.053028,0.024494,0.070546,0.058154,0.015744
+backtest,Death Slam Invitational/Europe/1#10669#map1,Death Slam Invitational/Europe/1#10669,False,0,0.333367,0.274888,0.312201,0.194294,0.290128,0.345912,0.315248
+backtest,Death Slam Invitational/Europe/1#10669#map2,Death Slam Invitational/Europe/1#10669,False,0,0.693347,0.777651,0.721577,0.77695,0.748117,0.719796,0.734096
+backtest,Death Slam Invitational/Europe/1#10669#map3,Death Slam Invitational/Europe/1#10669,False,0,0.363461,0.31308,0.373626,0.223187,0.31835,0.365739,0.33644
+backtest,Death Slam Invitational/Europe/1#16636#map1,Death Slam Invitational/Europe/1#16636,False,0,0.449804,0.311597,0.345342,0.198914,0.282084,0.352682,0.301062
+backtest,Death Slam Invitational/Europe/1#16636#map2,Death Slam Invitational/Europe/1#16636,False,1,0.590777,0.585778,0.585447,0.624687,0.661099,0.607943,0.680058
+backtest,Death Slam Invitational/Europe/1#17801#map1,Death Slam Invitational/Europe/1#17801,False,0,0.531658,0.721194,0.643981,0.69209,0.714277,0.638366,0.675071
+backtest,Death Slam Invitational/Europe/1#17801#map2,Death Slam Invitational/Europe/1#17801,False,0,0.51726,0.407117,0.421665,0.442319,0.380277,0.483845,0.4297
+backtest,Death Slam Invitational/Europe/1#17801#map3,Death Slam Invitational/Europe/1#17801,False,0,0.530337,0.624947,0.640342,0.598714,0.643618,0.546175,0.588429
+backtest,Death Slam Invitational/Europe/1#19038#map1,Death Slam Invitational/Europe/1#19038,False,0,0.355733,0.344179,0.385108,0.387941,0.345034,0.38393,0.37342
+backtest,Death Slam Invitational/Europe/1#19038#map2,Death Slam Invitational/Europe/1#19038,False,1,0.326295,0.289223,0.334877,0.314131,0.303999,0.332157,0.327495
+backtest,Death Slam Invitational/Europe/1#19038#map3,Death Slam Invitational/Europe/1#19038,False,1,0.616989,0.675419,0.621842,0.63078,0.669635,0.654017,0.656338
+backtest,Death Slam Invitational/Europe/1#19038#map4,Death Slam Invitational/Europe/1#19038,False,1,0.64974,0.721772,0.643008,0.685909,0.704104,0.692232,0.687144
+backtest,Deadlock Night Shift/35/NA#3279#map1,Deadlock Night Shift/35/NA#3279,True,1,0.403935,0.323446,0.305213,0.220526,0.236809,0.308908,0.279376
+backtest,Deadlock Night Shift/35/NA#3279#map2,Deadlock Night Shift/35/NA#3279,True,0,0.457727,0.34379,0.348716,0.237326,0.250191,0.35258,0.268529
+backtest,Deadlock Night Shift/35/NA#3279#map3,Deadlock Night Shift/35/NA#3279,True,1,0.583736,0.664088,0.661013,0.76996,0.752835,0.652321,0.714557
+backtest,Deadlock Night Shift/35/EU#2800#map1,Deadlock Night Shift/35/EU#2800,True,1,0.499346,0.359272,0.407708,0.428601,0.349363,0.425684,0.403247
+backtest,Deadlock Night Shift/35/EU#3418#map1,Deadlock Night Shift/35/EU#3418,True,0,0.658071,0.72235,0.638854,0.676209,0.702544,0.693052,0.681031
+backtest,Deadlock Night Shift/35/EU#3418#map2,Deadlock Night Shift/35/EU#3418,True,1,0.398368,0.358875,0.390989,0.440485,0.358445,0.37168,0.378164
+backtest,Deadlock Collegiate Series/Season 2#9782#map1,Deadlock Collegiate Series/Season 2#9782,False,1,0.595246,0.629389,0.620131,0.717576,0.619491,0.544641,0.542613
+backtest,Deadlock Collegiate Series/Season 2#9782#map2,Deadlock Collegiate Series/Season 2#9782,False,1,0.630605,0.739886,0.708806,0.824242,0.703664,0.686558,0.660574
+backtest,Deadlock Night Shift/35/NA#4576#map1,Deadlock Night Shift/35/NA#4576,True,1,0.489405,0.397566,0.433714,0.522088,0.457066,0.484762,0.434194
+backtest,Deadlock Night Shift/35/NA#5197#map1,Deadlock Night Shift/35/NA#5197,True,0,0.372249,0.531475,0.50893,0.387165,0.473227,0.506188,0.47864
+backtest,Deadlock Night Shift/35/NA#5197#map2,Deadlock Night Shift/35/NA#5197,True,1,0.340802,0.526168,0.480327,0.381563,0.470206,0.508417,0.491077
+backtest,Deadlock Night Shift/35/NA#5197#map3,Deadlock Night Shift/35/NA#5197,True,1,0.397267,0.588151,0.503246,0.445159,0.520828,0.564345,0.539115
+backtest,Deadlock Night Shift/36/NA#3297#map1,Deadlock Night Shift/36/NA#3297,True,1,0.74602,0.788599,0.765809,0.792283,0.807015,0.8622,0.829898
+backtest,Deadlock Night Shift/36/NA#3297#map2,Deadlock Night Shift/36/NA#3297,True,0,0.236662,0.203919,0.231663,0.225137,0.190031,0.129431,0.169219
+backtest,Deadlock Collegiate Series/Season 2#14186#map1,Deadlock Collegiate Series/Season 2#14186,False,0,0.535797,0.571463,0.533373,0.561094,0.436645,0.635413,0.534852
+backtest,Deadlock Collegiate Series/Season 2#14186#map2,Deadlock Collegiate Series/Season 2#14186,False,0,0.486513,0.396601,0.37262,0.378138,0.320415,0.483152,0.405061
+backtest,Deadlock Collegiate Series/Season 2#15073#map1,Deadlock Collegiate Series/Season 2#15073,False,0,0.513635,0.639003,0.639485,0.727414,0.637223,0.475181,0.618819
+backtest,Deadlock Collegiate Series/Season 2#15073#map2,Deadlock Collegiate Series/Season 2#15073,False,1,0.466381,0.430653,0.47206,0.519225,0.472535,0.348332,0.432779
+backtest,Deadlock Collegiate Series/Season 2#15073#map3,Deadlock Collegiate Series/Season 2#15073,False,1,0.515474,0.596075,0.62873,0.692699,0.60095,0.469559,0.549936
+backtest,Deadlock Collegiate Series/Season 2#16288#map1,Deadlock Collegiate Series/Season 2#16288,False,0,0.627946,0.646143,0.582247,0.594755,0.581239,0.688585,0.579229
+backtest,Deadlock Collegiate Series/Season 2#16288#map2,Deadlock Collegiate Series/Season 2#16288,False,1,0.427496,0.592188,0.559046,0.585436,0.605152,0.486644,0.589924
+backtest,Deadlock Night Shift/36/EU#2811#map1,Deadlock Night Shift/36/EU#2811,True,0,0.353315,0.346783,0.452428,0.297563,0.380834,0.375199,0.346753
+backtest,Deadlock Night Shift/36/EU#3431#map1,Deadlock Night Shift/36/EU#3431,True,1,0.56358,0.620077,0.5524,0.725489,0.632293,0.580141,0.609376
+backtest,Deadlock Night Shift/36/EU#3431#map2,Deadlock Night Shift/36/EU#3431,True,1,0.602642,0.606013,0.594938,0.546489,0.621929,0.571346,0.58032
+backtest,Deadlock Night Shift/36/NA#4317#map1,Deadlock Night Shift/36/NA#4317,True,1,0.527108,0.681822,0.569702,0.563156,0.608978,0.600259,0.646399
+backtest,Deadlock Night Shift/36/NA#4945#map1,Deadlock Night Shift/36/NA#4945,True,1,0.596393,0.531045,0.507998,0.639617,0.536758,0.479365,0.550008
+backtest,Deadlock Night Shift/36/NA#4945#map2,Deadlock Night Shift/36/NA#4945,True,0,0.368384,0.429383,0.469223,0.471268,0.4325,0.477426,0.430911
+backtest,Deadlock Night Shift/37/NA#3321#map1,Deadlock Night Shift/37/NA#3321,True,1,0.409932,0.14045,0.184512,0.137108,0.068143,0.142935,0.091944
+backtest,Deadlock Night Shift/37/NA#3321#map2,Deadlock Night Shift/37/NA#3321,True,1,0.536649,0.375728,0.486124,0.411987,0.424756,0.598333,0.424015
+backtest,Deadlock Night Shift/37/NA#3321#map3,Deadlock Night Shift/37/NA#3321,True,0,0.42127,0.550199,0.458175,0.60738,0.522858,0.291792,0.527001
+backtest,R1 Tourney DeadLock/01/Group Stage#1483#map1,R1 Tourney DeadLock/01/Group Stage#1483,False,1,0.81385,0.975811,0.87154,0.976461,0.930127,0.974809,0.992464
+backtest,R1 Tourney DeadLock/01/Group Stage#1483#map2,R1 Tourney DeadLock/01/Group Stage#1483,False,0,0.175983,0.020558,0.111695,0.020003,0.071502,0.021413,0.006536
+backtest,R1 Tourney DeadLock/01/Group Stage#2512#map1,R1 Tourney DeadLock/01/Group Stage#2512,False,1,0.657839,0.960224,0.905778,0.961276,0.933128,0.95877,0.98811
+backtest,R1 Tourney DeadLock/01/Group Stage#2512#map2,R1 Tourney DeadLock/01/Group Stage#2512,False,1,0.685623,0.967299,0.883009,0.96817,0.932387,0.966094,0.99
+backtest,R1 Tourney DeadLock/01/Group Stage#3543#map1,R1 Tourney DeadLock/01/Group Stage#3543,False,0,0.238321,0.284279,0.276554,0.268164,0.180495,0.251771,0.231913
+backtest,R1 Tourney DeadLock/01/Group Stage#3543#map2,R1 Tourney DeadLock/01/Group Stage#3543,False,1,0.777249,0.687291,0.713636,0.704351,0.803693,0.721786,0.746587
+backtest,R1 Tourney DeadLock/01/Group Stage#4582#map1,R1 Tourney DeadLock/01/Group Stage#4582,False,0,0.826663,0.71537,0.727013,0.727356,0.78598,0.683931,0.628034
+backtest,R1 Tourney DeadLock/01/Group Stage#4582#map2,R1 Tourney DeadLock/01/Group Stage#4582,False,0,0.778614,0.769689,0.747535,0.78009,0.819938,0.742086,0.683368
+backtest,R1 Tourney DeadLock/01/Group Stage#5771#map1,R1 Tourney DeadLock/01/Group Stage#5771,False,0,0.513891,0.215849,0.298587,0.196276,0.101649,0.529458,0.077507
+backtest,R1 Tourney DeadLock/01/Group Stage#5771#map2,R1 Tourney DeadLock/01/Group Stage#5771,False,0,0.466613,0.219772,0.302344,0.199933,0.102878,0.535191,0.078937
+backtest,R1 Tourney DeadLock/01/Group Stage#6831#map1,R1 Tourney DeadLock/01/Group Stage#6831,False,1,0.832652,0.831496,0.791192,0.835771,0.878116,0.852167,0.85758
+backtest,R1 Tourney DeadLock/01/Group Stage#6831#map2,R1 Tourney DeadLock/01/Group Stage#6831,False,1,0.841068,0.798685,0.774392,0.803596,0.862613,0.822522,0.833045
+backtest,R1 Tourney DeadLock/01/Group Stage#7894#map1,R1 Tourney DeadLock/01/Group Stage#7894,False,0,0.334102,0.352805,0.38727,0.413442,0.326436,0.384978,0.37031
+backtest,R1 Tourney DeadLock/01/Group Stage#7894#map2,R1 Tourney DeadLock/01/Group Stage#7894,False,0,0.307299,0.34353,0.379719,0.403567,0.318753,0.375347,0.362137
+backtest,R1 Tourney DeadLock/01/Group Stage#8949#map1,R1 Tourney DeadLock/01/Group Stage#8949,False,1,0.516323,0.50072,0.542739,0.61959,0.564226,0.581574,0.662564
+backtest,R1 Tourney DeadLock/01/Group Stage#8949#map2,R1 Tourney DeadLock/01/Group Stage#8949,False,1,0.560578,0.471823,0.519952,0.59197,0.538355,0.553181,0.639928
+backtest,Deadlock Night Shift/37/EU#2968#map1,Deadlock Night Shift/37/EU#2968,True,0,0.457927,0.500432,0.475894,0.51133,0.440986,0.545453,0.50579
+backtest,Deadlock Night Shift/37/EU#3626#map1,Deadlock Night Shift/37/EU#3626,True,1,0.337837,0.378974,0.408572,0.40566,0.390557,0.385283,0.373548
+backtest,Deadlock Night Shift/37/EU#3626#map2,Deadlock Night Shift/37/EU#3626,True,0,0.394366,0.440134,0.465189,0.374211,0.445279,0.445079,0.402643
+backtest,Deadlock Night Shift/37/EU#3626#map3,Deadlock Night Shift/37/EU#3626,True,1,0.360248,0.395362,0.423061,0.486889,0.404596,0.401505,0.382517
+backtest,Deadlock Night Shift/37/NA#4799#map1,Deadlock Night Shift/37/NA#4799,True,1,0.569617,0.673143,0.65337,0.771038,0.708669,0.651234,0.777015
+backtest,Deadlock Night Shift/37/NA#5469#map1,Deadlock Night Shift/37/NA#5469,True,0,0.529978,0.338227,0.367723,0.388883,0.300974,0.409243,0.392373
+backtest,Deadlock Night Shift/37/NA#5469#map2,Deadlock Night Shift/37/NA#5469,True,1,0.51879,0.712784,0.68337,0.686201,0.732162,0.657515,0.648954
+backtest,R1 Tourney DeadLock/01/Group Stage#10143#map1,R1 Tourney DeadLock/01/Group Stage#10143,False,1,0.583849,0.619534,0.596047,0.605212,0.6093,0.620139,0.607806
+backtest,R1 Tourney DeadLock/01/Group Stage#10143#map2,R1 Tourney DeadLock/01/Group Stage#10143,False,0,0.620556,0.630998,0.607426,0.616838,0.61954,0.631595,0.617808
+backtest,R1 Tourney DeadLock/01/Group Stage#10143#map3,R1 Tourney DeadLock/01/Group Stage#10143,False,1,0.434556,0.375053,0.404072,0.389301,0.385862,0.374452,0.387475
+backtest,R1 Tourney DeadLock/01/Group Stage#11613#map1,R1 Tourney DeadLock/01/Group Stage#11613,False,1,0.696895,0.696494,0.693952,0.675412,0.785026,0.748829,0.755389
+backtest,R1 Tourney DeadLock/01/Group Stage#11613#map2,R1 Tourney DeadLock/01/Group Stage#11613,False,1,0.719952,0.703145,0.697115,0.682314,0.789193,0.754736,0.760394
+backtest,R1 Tourney DeadLock/01/Group Stage#12691#map1,R1 Tourney DeadLock/01/Group Stage#12691,False,0,0.23406,0.048438,0.058695,0.04681,0.053981,0.124508,0.014085
+backtest,R1 Tourney DeadLock/01/Group Stage#12691#map2,R1 Tourney DeadLock/01/Group Stage#12691,False,1,0.781043,0.948558,0.94567,0.950282,0.94563,0.868423,0.985137
+backtest,R1 Tourney DeadLock/01/Group Stage#13745#map1,R1 Tourney DeadLock/01/Group Stage#13745,False,0,0.232283,0.043327,0.067073,0.040175,0.053712,0.167632,0.024916
+backtest,R1 Tourney DeadLock/01/Group Stage#13745#map2,R1 Tourney DeadLock/01/Group Stage#13745,False,1,0.782627,0.950921,0.914295,0.954472,0.945571,0.813336,0.972198
+backtest,R1 Tourney DeadLock/01/Group Stage#14945#map1,R1 Tourney DeadLock/01/Group Stage#14945,False,1,0.61195,0.519849,0.540195,0.51018,0.562491,0.48605,0.514638
+backtest,R1 Tourney DeadLock/01/Group Stage#14945#map2,R1 Tourney DeadLock/01/Group Stage#14945,False,0,0.354692,0.495827,0.460552,0.505504,0.451522,0.529605,0.498873
+backtest,R1 Tourney DeadLock/01/Group Stage#15987#map1,R1 Tourney DeadLock/01/Group Stage#15987,False,0,0.515668,0.529181,0.504096,0.446917,0.507259,0.413135,0.358598
+backtest,R1 Tourney DeadLock/01/Group Stage#15987#map2,R1 Tourney DeadLock/01/Group Stage#15987,False,1,0.531779,0.475985,0.495602,0.558199,0.49744,0.59188,0.645498
+backtest,R1 Tourney DeadLock/01/Group Stage#17050#map1,R1 Tourney DeadLock/01/Group Stage#17050,False,0,0.317378,0.36419,0.386429,0.303941,0.319625,0.291853,0.236788
+backtest,R1 Tourney DeadLock/01/Group Stage#17050#map2,R1 Tourney DeadLock/01/Group Stage#17050,False,1,0.707397,0.622244,0.61381,0.683624,0.669325,0.695987,0.75404
+backtest,DLAP X General Cup/1#1711#map1,DLAP X General Cup/1#1711,False,1,0.393118,0.207398,0.258596,0.200276,0.099247,0.410204,0.189079
+backtest,DLAP X General Cup/1#1711#map2,DLAP X General Cup/1#1711,False,1,0.447534,0.337583,0.353469,0.318454,0.161912,0.674498,0.288351
+backtest,DLAP X General Cup/1#2769#map2,DLAP X General Cup/1#2769,False,1,0.20443,0.207682,0.258873,0.177111,0.102209,0.419212,0.205053
+backtest,R1 Tourney DeadLock/01#4281#map1,R1 Tourney DeadLock/01#4281,False,1,0.640705,0.649426,0.609908,0.575096,0.692752,0.614244,0.636841
+backtest,R1 Tourney DeadLock/01#4281#map2,R1 Tourney DeadLock/01#4281,False,0,0.329423,0.352148,0.385874,0.426593,0.308507,0.387394,0.364537
+backtest,R1 Tourney DeadLock/01#5327#map1,R1 Tourney DeadLock/01#5327,False,1,0.259533,0.290408,0.295936,0.305523,0.219558,0.238859,0.235965
+backtest,R1 Tourney DeadLock/01#5327#map2,R1 Tourney DeadLock/01#5327,False,0,0.315269,0.268283,0.299218,0.282711,0.205251,0.219446,0.219315
+backtest,R1 Tourney DeadLock/01#5327#map3,R1 Tourney DeadLock/01#5327,False,0,0.290749,0.296615,0.300943,0.311909,0.223639,0.244343,0.240646
+backtest,R1 Tourney DeadLock/01#6836#map1,R1 Tourney DeadLock/01#6836,False,0,0.539264,0.50259,0.478833,0.394113,0.501648,0.511998,0.551565
+backtest,R1 Tourney DeadLock/01#6836#map2,R1 Tourney DeadLock/01#6836,False,1,0.510321,0.448946,0.512365,0.55861,0.454388,0.439654,0.407422
+backtest,R1 Tourney DeadLock/01#7887#map1,R1 Tourney DeadLock/01#7887,False,1,0.660918,0.63314,0.610677,0.55771,0.681958,0.597407,0.611781
+backtest,R1 Tourney DeadLock/01#7887#map2,R1 Tourney DeadLock/01#7887,False,0,0.311673,0.305334,0.377734,0.375624,0.269695,0.338277,0.333395
+backtest,R1 Tourney DeadLock/01#8940#map1,R1 Tourney DeadLock/01#8940,False,0,0.474567,0.583122,0.553032,0.523422,0.579897,0.580814,0.599487
+backtest,R1 Tourney DeadLock/01#8940#map2,R1 Tourney DeadLock/01#8940,False,0,0.431273,0.536918,0.531175,0.476545,0.538212,0.534559,0.560119
+backtest,R1 Tourney DeadLock/01#8940#map3,R1 Tourney DeadLock/01#8940,False,0,0.392803,0.590936,0.558891,0.531456,0.586915,0.588642,0.606137
+backtest,Deadlock Night Shift/38/EU#2469#map1,Deadlock Night Shift/38/EU#2469,True,1,0.641127,0.659579,0.633705,0.709263,0.636455,0.569753,0.533652
+backtest,Deadlock Night Shift/38/EU#2469#map2,Deadlock Night Shift/38/EU#2469,True,0,0.329053,0.325844,0.345151,0.396463,0.350526,0.421756,0.463654
+backtest,Deadlock Night Shift/38/NA#3952#map1,Deadlock Night Shift/38/NA#3952,True,0,0.505815,0.584241,0.541769,0.544935,0.518796,0.544155,0.557907
+backtest,Deadlock Night Shift/38/NA#4603#map1,Deadlock Night Shift/38/NA#4603,True,0,0.512864,0.382911,0.462807,0.49683,0.417766,0.384404,0.342178
+backtest,Deadlock Night Shift/38/NA#4603#map2,Deadlock Night Shift/38/NA#4603,True,1,0.534315,0.631534,0.571482,0.515296,0.595877,0.629396,0.650662
+backtest,Deadlock Masters/1/SA#3530#map1,Deadlock Masters/1/SA#3530,False,0,0.5,0.37357,0.390763,0.342003,0.305704,0.359053,0.381598
+backtest,Deadlock Masters/1/SA#4038#map1,Deadlock Masters/1/SA#4038,False,1,0.5,0.492517,0.502086,0.526856,0.587551,0.305537,0.503459
+backtest,Deadlock Masters/1/SA#4560#map1,Deadlock Masters/1/SA#4560,False,1,0.5,0.48475,0.464141,0.48475,0.486157,0.48475,0.48686
+backtest,Deadlock Masters/1/SA#5103#map1,Deadlock Masters/1/SA#5103,False,1,0.5,0.813,0.709216,0.823538,0.917654,0.865158,0.849561
+backtest,Deadlock Masters/1/SA#6151#map1,Deadlock Masters/1/SA#6151,False,1,0.5,0.751026,0.697411,0.722762,0.894058,0.844731,0.787481
+backtest,Deadlock Masters/1/SA#5640#map1,Deadlock Masters/1/SA#5640,False,1,0.5,0.425861,0.377036,0.346216,0.415819,0.249137,0.437833
+backtest,Deadlock Masters/1/SA#6686#map1,Deadlock Masters/1/SA#6686,False,1,0.853333,0.911952,0.916284,0.921045,0.932485,0.982974,0.914937
+backtest,Deadlock Masters/1/SA#6686#map2,Deadlock Masters/1/SA#6686,False,1,0.859967,0.910929,0.921712,0.921707,0.929965,0.983189,0.912676
+backtest,Deadlock Masters/1/SA#7538#map1,Deadlock Masters/1/SA#7538,False,1,0.454078,0.420802,0.404217,0.388221,0.267901,0.33396,0.421159
+backtest,Deadlock Masters/1/SA#7538#map2,Deadlock Masters/1/SA#7538,False,0,0.495771,0.495395,0.484247,0.521923,0.64313,0.431534,0.515465
+backtest,Deadlock Masters/1/SA#8417#map1,Deadlock Masters/1/SA#8417,False,0,0.141108,0.166897,0.196851,0.179236,0.119095,0.064802,0.176635
+backtest,Deadlock Masters/1/SA#8417#map2,Deadlock Masters/1/SA#8417,False,1,0.865076,0.85049,0.845783,0.86998,0.884118,0.943265,0.832936
+backtest,Deadlock Night Shift/39/EU#2809#map1,Deadlock Night Shift/39/EU#2809,True,1,0.63209,0.637142,0.618237,0.557455,0.682521,0.647396,0.629514
+backtest,Deadlock Night Shift/39/EU#3380#map1,Deadlock Night Shift/39/EU#3380,True,0,0.68264,0.725915,0.693799,0.661878,0.695362,0.629742,0.584144
+backtest,Deadlock Masters/2/SA#5496#map1,Deadlock Masters/2/SA#5496,False,0,0.422696,0.392339,0.419078,0.373826,0.299831,0.398367,0.387314
+backtest,Deadlock Masters/2/SA#3298#map1,Deadlock Masters/2/SA#3298,False,1,0.5,0.587872,0.585633,0.636049,0.691587,0.537002,0.61669
+backtest,Deadlock Masters/2/SA#3742#map1,Deadlock Masters/2/SA#3742,False,1,0.5,0.587174,0.580058,0.565751,0.760538,0.659472,0.603505
+backtest,Deadlock Masters/2/SA#4186#map1,Deadlock Masters/2/SA#4186,False,1,0.43581,0.554469,0.526839,0.522655,0.479798,0.606508,0.552744
+backtest,Deadlock Masters/2/SA#5041#map1,Deadlock Masters/2/SA#5041,False,0,0.5,0.590797,0.564774,0.6033,0.671772,0.583881,0.61774
+backtest,Deadlock Night Shift/39/NA#4166#map1,Deadlock Night Shift/39/NA#4166,True,0,0.507803,0.612181,0.54621,0.57216,0.51121,0.582842,0.561975
+backtest,Deadlock Night Shift/39/NA#4839#map1,Deadlock Night Shift/39/NA#4839,True,1,0.553668,0.545494,0.583301,0.524804,0.562662,0.540204,0.569935
+backtest,Deadlock Night Shift/39/NA#4839#map2,Deadlock Night Shift/39/NA#4839,True,0,0.406142,0.31061,0.351733,0.317203,0.311942,0.307869,0.312364
+backtest,Deadlock Masters/2/SA#5929#map1,Deadlock Masters/2/SA#5929,False,1,0.865837,0.909991,0.905696,0.923737,0.923312,0.984748,0.908266
+backtest,Deadlock Masters/2/SA#5929#map2,Deadlock Masters/2/SA#5929,False,0,0.128524,0.081357,0.081676,0.068832,0.076269,0.013,0.090375
+backtest,Deadlock Masters/2/SA#6624#map1,Deadlock Masters/2/SA#6624,False,0,0.517048,0.424594,0.398422,0.310521,0.39284,0.239196,0.380285
+backtest,Deadlock Masters/2/SA#6624#map2,Deadlock Masters/2/SA#6624,False,0,0.469471,0.327237,0.289977,0.281676,0.303696,0.179926,0.329221
+backtest,Deadlock Masters/2/SA#7331#map1,Deadlock Masters/2/SA#7331,False,1,0.144986,0.172411,0.198092,0.196144,0.126134,0.057067,0.183318
+backtest,Deadlock Masters/2/SA#7331#map2,Deadlock Masters/2/SA#7331,False,1,0.811453,0.705662,0.716873,0.727339,0.804174,0.807556,0.72867
+backtest,Deadlock Masters/2/SA#7331#map3,Deadlock Masters/2/SA#7331,False,1,0.821851,0.771723,0.771558,0.794831,0.836465,0.859357,0.776674
+backtest,Deadlock Night Shift/40/EU#2803#map1,Deadlock Night Shift/40/EU#2803,True,0,0.661353,0.697831,0.647012,0.628299,0.725897,0.697768,0.679783
+backtest,Deadlock Night Shift/40/EU#3292#map1,Deadlock Night Shift/40/EU#3292,True,1,0.232409,0.206171,0.252569,0.22189,0.204977,0.23268,0.282164
+backtest,Deadlock Night Shift/40/EU#3292#map2,Deadlock Night Shift/40/EU#3292,True,0,0.286598,0.282875,0.26087,0.256826,0.262882,0.297071,0.338804
+backtest,Deadlock Night Shift/40/EU#3292#map3,Deadlock Night Shift/40/EU#3292,True,1,0.265504,0.218589,0.250046,0.244968,0.214374,0.235529,0.281218
+backtest,Deadlock Masters/3/SA#3319#map1,Deadlock Masters/3/SA#3319,False,0,0.5,0.196,0.267356,0.18403,0.090365,0.230271,0.156159
+backtest,Deadlock Masters/3/SA#3766#map1,Deadlock Masters/3/SA#3766,False,1,0.47699,0.623461,0.640858,0.680936,0.730824,0.711339,0.640587
+backtest,Deadlock Night Shift/40/NA#2796#map1,Deadlock Night Shift/40/NA#2796,True,0,0.22726,0.234935,0.306601,0.231036,0.286267,0.243059,0.255168
+backtest,Deadlock Masters/3/SA#5070#map1,Deadlock Masters/3/SA#5070,False,1,0.521952,0.745168,0.703501,0.774739,0.813963,0.766547,0.77557
+backtest,Deadlock Night Shift/40/NA#3468#map1,Deadlock Night Shift/40/NA#3468,True,0,0.408515,0.487338,0.519336,0.432257,0.584098,0.530016,0.546951
+backtest,Deadlock Masters/3/SA#5507#map1,Deadlock Masters/3/SA#5507,False,1,0.486183,0.530615,0.491885,0.556995,0.696526,0.723615,0.564733
+backtest,Deadlock Masters/3/SA#5963#map1,Deadlock Masters/3/SA#5963,False,1,0.461917,0.420381,0.382195,0.347906,0.337685,0.469255,0.413257
+backtest,Deadlock Masters/3/SA#6896#map1,Deadlock Masters/3/SA#6896,False,0,0.440896,0.290171,0.285408,0.301837,0.393751,0.349352,0.316827
+backtest,Deadlock Masters/3/SA#6896#map2,Deadlock Masters/3/SA#6896,False,1,0.598678,0.769485,0.767237,0.773646,0.681063,0.754508,0.738494
+backtest,Deadlock Masters/3/SA#7616#map1,Deadlock Masters/3/SA#7616,False,1,0.57617,0.670096,0.664698,0.667964,0.646347,0.859127,0.652494
+backtest,Deadlock Masters/3/SA#7616#map2,Deadlock Masters/3/SA#7616,False,1,0.613777,0.697588,0.71352,0.699005,0.674029,0.868952,0.659095
+backtest,Deadlock Night Shift/Open#12250#map1,Deadlock Night Shift/Open#12250,True,0,0.441801,0.377891,0.442792,0.31954,0.337843,0.340223,0.358506
+backtest,Deadlock Night Shift/Open#12250#map2,Deadlock Night Shift/Open#12250,True,1,0.597876,0.602985,0.590929,0.529139,0.646013,0.625783,0.598992
+backtest,Deadlock Night Shift/Open#14496#map1,Deadlock Night Shift/Open#14496,True,0,0.417569,0.390008,0.387925,0.299302,0.404251,0.411559,0.439629
+backtest,Deadlock Night Shift/Open#14496#map2,Deadlock Night Shift/Open#14496,True,0,0.380695,0.361528,0.368441,0.419967,0.378683,0.396913,0.42707
+backtest,Deadlock Night Shift/41/EU#2972#map1,Deadlock Night Shift/41/EU#2972,True,0,0.348224,0.35967,0.350324,0.445736,0.37416,0.397132,0.417019
+backtest,Deadlock Night Shift/41/EU#3642#map1,Deadlock Night Shift/41/EU#3642,True,1,0.748141,0.773745,0.733689,0.753849,0.779097,0.74552,0.7016
+backtest,Deadlock Night Shift/41/EU#3642#map2,Deadlock Night Shift/41/EU#3642,True,0,0.234781,0.229089,0.276265,0.239627,0.223133,0.261568,0.311651
+backtest,Deadlock Night Shift/41/NA#2870#map1,Deadlock Night Shift/41/NA#2870,True,0,0.545391,0.78927,0.744634,0.78939,0.903687,0.729221,0.860721
+backtest,Deadlock Night Shift/41/NA#3666#map1,Deadlock Night Shift/41/NA#3666,True,0,0.25955,0.101196,0.107804,0.086714,0.068114,0.270747,0.055132
+backtest,Deadlock Night Shift/41/NA#3666#map2,Deadlock Night Shift/41/NA#3666,True,0,0.241599,0.107379,0.105052,0.101624,0.071307,0.233406,0.062553
+backtest,Deadlock Masters/4/SA#3161#map1,Deadlock Masters/4/SA#3161,False,1,0.525959,0.554043,0.502714,0.508702,0.461165,0.800127,0.541889
+backtest,Deadlock Masters/4/SA#3606#map1,Deadlock Masters/4/SA#3606,False,1,0.514475,0.459077,0.425887,0.40248,0.448501,0.337901,0.459807
+backtest,Deadlock Masters/4/SA#4038#map1,Deadlock Masters/4/SA#4038,False,1,0.479057,0.724883,0.680713,0.729699,0.867426,0.575069,0.730159
+backtest,Deadlock Masters/4/SA#4892#map1,Deadlock Masters/4/SA#4892,False,0,0.523539,0.523297,0.539755,0.498313,0.46152,0.721209,0.510442
+backtest,Deadlock Masters/4/SA#5333#map1,Deadlock Masters/4/SA#5333,False,1,0.503035,0.794864,0.734106,0.815586,0.890041,0.733996,0.797313
+backtest,Deadlock Masters/4/SA#5767#map1,Deadlock Masters/4/SA#5767,False,1,0.464405,0.478714,0.473985,0.503264,0.557322,0.650691,0.535641
+backtest,Deadlock Masters/4/SA#5767#map2,Deadlock Masters/4/SA#5767,False,1,0.513671,0.62616,0.647996,0.639458,0.67647,0.718551,0.630227
+backtest,Deadlock Masters/4/SA#6449#map1,Deadlock Masters/4/SA#6449,False,0,0.351286,0.231948,0.264586,0.21432,0.192228,0.081887,0.237891
+backtest,Deadlock Masters/4/SA#6449#map2,Deadlock Masters/4/SA#6449,False,0,0.32239,0.186213,0.245557,0.148323,0.168051,0.075578,0.201671
+backtest,Deadlock Masters/4/SA#7386#map1,Deadlock Masters/4/SA#7386,False,0,0.33048,0.147544,0.198077,0.144248,0.129379,0.091398,0.190839
+backtest,Deadlock Masters/4/SA#7386#map2,Deadlock Masters/4/SA#7386,False,1,0.695882,0.859481,0.805248,0.883287,0.870764,0.909775,0.819494
+backtest,Deadlock Night Shift/42/EU#2974#map1,Deadlock Night Shift/42/EU#2974,True,1,0.604254,0.579339,0.641733,0.664046,0.700832,0.620144,0.556315
+backtest,Deadlock Night Shift/42/EU#3644#map1,Deadlock Night Shift/42/EU#3644,True,0,0.316071,0.325086,0.33663,0.402389,0.342749,0.370867,0.398116
+backtest,Deadlock Night Shift/42/EU#3644#map2,Deadlock Night Shift/42/EU#3644,True,0,0.291454,0.29112,0.293668,0.335037,0.312947,0.338811,0.374761
+backtest,Deadlock Night Shift/42/NA#2816#map1,Deadlock Night Shift/42/NA#2816,True,1,0.548771,0.304237,0.308095,0.318625,0.263476,0.369152,0.268192
+backtest,Deadlock Night Shift/42/NA#3497#map1,Deadlock Night Shift/42/NA#3497,True,0,0.254193,0.19993,0.262793,0.169162,0.185763,0.230161,0.199087
+backtest,Deadlock Night Shift/42/NA#3497#map2,Deadlock Night Shift/42/NA#3497,True,1,0.763148,0.794864,0.727898,0.779444,0.810863,0.766913,0.789627
+backtest,Deadlock Night Shift/43/EU#3008#map1,Deadlock Night Shift/43/EU#3008,True,1,0.612328,0.619127,0.649011,0.678282,0.731996,0.661396,0.644527
+backtest,Deadlock Night Shift/43/EU#3669#map1,Deadlock Night Shift/43/EU#3669,True,1,0.360872,0.245653,0.344638,0.311904,0.375974,0.340154,0.361333
+backtest,Deadlock Night Shift/43/EU#3669#map2,Deadlock Night Shift/43/EU#3669,True,1,0.583248,0.634343,0.590699,0.560779,0.519822,0.541008,0.545387
+backtest,Deadlock Night Shift/43/EU#3669#map3,Deadlock Night Shift/43/EU#3669,True,1,0.620026,0.65478,0.623139,0.584173,0.549236,0.583496,0.551119
+backtest,Deadlock Night Shift/43/NA#4267#map1,Deadlock Night Shift/43/NA#4267,True,0,0.519428,0.238471,0.309529,0.246348,0.224498,0.306369,0.21912
+backtest,Deadlock Night Shift/43/NA#4970#map1,Deadlock Night Shift/43/NA#4970,True,0,0.224549,0.38864,0.368737,0.303543,0.327584,0.35439,0.417874
+backtest,Deadlock Night Shift/43/NA#4970#map2,Deadlock Night Shift/43/NA#4970,True,1,0.210473,0.350181,0.354826,0.33169,0.298003,0.321886,0.399111
+backtest,Deadlock Night Shift/43/NA#4970#map3,Deadlock Night Shift/43/NA#4970,True,1,0.262851,0.413524,0.40475,0.325941,0.349995,0.378816,0.432003
+backtest,DLAP X General Cup/4#2120#map1,DLAP X General Cup/4#2120,False,1,0.829323,0.459792,0.534057,0.468163,0.654035,0.518474,0.53573
+backtest,DLAP X General Cup/4#2120#map2,DLAP X General Cup/4#2120,False,1,0.83804,0.553758,0.598381,0.553317,0.729588,0.603438,0.576973
+backtest,DLAP X General Cup/4#3219#map1,DLAP X General Cup/4#3219,False,1,0.567374,0.84401,0.793568,0.883972,0.900935,0.882087,0.85312
+backtest,DLAP X General Cup/4#3219#map2,DLAP X General Cup/4#3219,False,1,0.606,0.859828,0.817657,0.889096,0.898565,0.907952,0.862432
+backtest,DLAP X General Cup/4#4319#map1,DLAP X General Cup/4#4319,False,1,0.22267,0.227466,0.264193,0.26628,0.174781,0.238667,0.295878
+backtest,DLAP X General Cup/4#4319#map2,DLAP X General Cup/4#4319,False,0,0.276119,0.294577,0.323042,0.344438,0.220168,0.39284,0.345872
+backtest,DLAP X General Cup/4#4319#map3,DLAP X General Cup/4#4319,False,1,0.743745,0.703265,0.722714,0.662475,0.774434,0.646536,0.642649
+backtest,Deadlock Night Shift/44/EU#3481#map1,Deadlock Night Shift/44/EU#3481,True,0,0.67454,0.812825,0.772523,0.803565,0.896219,0.74386,0.875684
+backtest,Deadlock Night Shift/44/EU#3481#map2,Deadlock Night Shift/44/EU#3481,True,0,0.382186,0.242572,0.266809,0.246921,0.125797,0.364758,0.150546
+backtest,Deadlock Night Shift/44/EU#3481#map3,Deadlock Night Shift/44/EU#3481,True,1,0.349535,0.217216,0.25395,0.214929,0.118911,0.317168,0.14647
+backtest,R1 Tourney DeadLock/02/Group Stage#1407#map1,R1 Tourney DeadLock/02/Group Stage#1407,False,0,0.214217,0.023243,0.077366,0.02368,0.083165,0.024512,0.009579
+backtest,R1 Tourney DeadLock/02/Group Stage#1407#map2,R1 Tourney DeadLock/02/Group Stage#1407,False,0,0.201232,0.025542,0.091415,0.026021,0.082196,0.026934,0.010396
+backtest,R1 Tourney DeadLock/02/Group Stage#2480#map1,R1 Tourney DeadLock/02/Group Stage#2480,False,0,0.231023,0.023295,0.078569,0.023733,0.08314,0.024568,0.009598
+backtest,R1 Tourney DeadLock/02/Group Stage#2480#map2,R1 Tourney DeadLock/02/Group Stage#2480,False,0,0.216249,0.023731,0.086848,0.024177,0.082941,0.025027,0.009753
+backtest,R1 Tourney DeadLock/02/Group Stage#3543#map1,R1 Tourney DeadLock/02/Group Stage#3543,False,1,0.613923,0.951932,0.89468,0.954898,0.935051,0.943813,0.980668
+backtest,R1 Tourney DeadLock/02/Group Stage#3543#map2,R1 Tourney DeadLock/02/Group Stage#3543,False,1,0.647044,0.961244,0.905014,0.963658,0.93503,0.954623,0.983996
+backtest,R1 Tourney DeadLock/02/Group Stage#4617#map1,R1 Tourney DeadLock/02/Group Stage#4617,False,1,0.881411,0.989673,0.895895,0.990232,0.916072,0.98586,0.992871
+backtest,R1 Tourney DeadLock/02/Group Stage#4617#map2,R1 Tourney DeadLock/02/Group Stage#4617,False,0,0.114097,0.011115,0.113181,0.010513,0.082492,0.015213,0.007592
+backtest,R1 Tourney DeadLock/02/Group Stage#5849#map1,R1 Tourney DeadLock/02/Group Stage#5849,False,0,0.481374,0.504317,0.500226,0.504317,0.503946,0.504317,0.503689
+backtest,R1 Tourney DeadLock/02/Group Stage#6813#map1,R1 Tourney DeadLock/02/Group Stage#6813,False,0,0.531056,0.445531,0.480851,0.445532,0.450271,0.445531,0.453406
+backtest,R1 Tourney DeadLock/02/Group Stage#6813#map2,R1 Tourney DeadLock/02/Group Stage#6813,False,1,0.482192,0.489352,0.470346,0.489352,0.490268,0.489352,0.490901
+backtest,R1 Tourney DeadLock/02/Group Stage#6813#map3,R1 Tourney DeadLock/02/Group Stage#6813,False,1,0.529841,0.511367,0.506557,0.511367,0.510389,0.511367,0.509714
+backtest,R1 Tourney DeadLock/02/Group Stage#8292#map1,R1 Tourney DeadLock/02/Group Stage#8292,False,1,0.684692,0.957547,0.895766,0.960181,0.935113,0.950956,0.982667
+backtest,R1 Tourney DeadLock/02/Group Stage#8292#map2,R1 Tourney DeadLock/02/Group Stage#8292,False,0,0.709216,0.968073,0.901846,0.970075,0.9345,0.963053,0.986487
+backtest,R1 Tourney DeadLock/02/Group Stage#8292#map3,R1 Tourney DeadLock/02/Group Stage#8292,False,1,0.652557,0.949588,0.88393,0.952692,0.934972,0.941837,0.97984
+backtest,R1 Tourney DeadLock/02/Group Stage#9782#map1,R1 Tourney DeadLock/02/Group Stage#9782,False,1,0.625647,0.693566,0.646656,0.622113,0.593867,0.635839,0.572369
+backtest,R1 Tourney DeadLock/02/Group Stage#9782#map2,R1 Tourney DeadLock/02/Group Stage#9782,False,1,0.342651,0.287216,0.354729,0.35649,0.387152,0.343113,0.408486
+backtest,R1 Tourney DeadLock/02/Group Stage#9782#map3,R1 Tourney DeadLock/02/Group Stage#9782,False,1,0.600927,0.701219,0.646272,0.6306,0.60141,0.644194,0.579937
+backtest,Deadlock Night Shift/44/EU#4751#map1,Deadlock Night Shift/44/EU#4751,True,0,0.226413,0.275117,0.272391,0.292585,0.154153,0.288137,0.233904
+backtest,Deadlock Night Shift/44/EU#5429#map1,Deadlock Night Shift/44/EU#5429,True,1,0.625895,0.711368,0.627581,0.629038,0.610746,0.654333,0.6051
+backtest,Deadlock Night Shift/44/EU#5429#map2,Deadlock Night Shift/44/EU#5429,True,1,0.657567,0.710185,0.674837,0.642445,0.614552,0.657891,0.594539
+backtest,Deadlock Night Shift/44/NA#2856#map1,Deadlock Night Shift/44/NA#2856,True,1,0.752707,0.773846,0.731981,0.760014,0.780956,0.658867,0.768919
+backtest,Deadlock Night Shift/44/NA#3539#map1,Deadlock Night Shift/44/NA#3539,True,1,0.308918,0.470532,0.501214,0.417488,0.4796,0.502716,0.482028
+backtest,Deadlock Night Shift/44/NA#3539#map2,Deadlock Night Shift/44/NA#3539,True,1,0.365731,0.511511,0.518435,0.448972,0.514472,0.533219,0.495143
+backtest,R1 Tourney DeadLock/02/Group Stage#11445#map1,R1 Tourney DeadLock/02/Group Stage#11445,False,1,0.725382,0.936571,0.884318,0.935429,0.926408,0.935146,0.978868
+backtest,R1 Tourney DeadLock/02/Group Stage#11445#map2,R1 Tourney DeadLock/02/Group Stage#11445,False,0,0.254929,0.045352,0.097927,0.046184,0.073149,0.046391,0.015695
+backtest,R1 Tourney DeadLock/02/Group Stage#12505#map1,R1 Tourney DeadLock/02/Group Stage#12505,False,1,0.577024,0.484463,0.474139,0.484463,0.4858,0.484463,0.486722
+backtest,R1 Tourney DeadLock/02/Group Stage#12505#map2,R1 Tourney DeadLock/02/Group Stage#12505,False,1,0.614531,0.473545,0.473319,0.473546,0.475826,0.473545,0.477389
+backtest,R1 Tourney DeadLock/02/Group Stage#13565#map1,R1 Tourney DeadLock/02/Group Stage#13565,False,1,0.781363,0.976389,0.918674,0.975945,0.917005,0.973925,0.990289
+backtest,R1 Tourney DeadLock/02/Group Stage#13565#map2,R1 Tourney DeadLock/02/Group Stage#13565,False,1,0.794812,0.975716,0.913294,0.97526,0.9173,0.973184,0.99005
+backtest,R1 Tourney DeadLock/02/Group Stage#14624#map1,R1 Tourney DeadLock/02/Group Stage#14624,False,1,0.876395,0.933207,0.88308,0.94555,0.924616,0.861775,0.913739
+backtest,R1 Tourney DeadLock/02/Group Stage#14624#map2,R1 Tourney DeadLock/02/Group Stage#14624,False,0,0.118756,0.07347,0.119417,0.059973,0.077531,0.150889,0.093417
+backtest,R1 Tourney DeadLock/02/Group Stage#15859#map1,R1 Tourney DeadLock/02/Group Stage#15859,False,1,0.655833,0.697709,0.703986,0.723369,0.716652,0.681044,0.651096
+backtest,R1 Tourney DeadLock/02/Group Stage#15859#map2,R1 Tourney DeadLock/02/Group Stage#15859,False,0,0.683861,0.736325,0.716205,0.759834,0.746953,0.720937,0.687117
+backtest,R1 Tourney DeadLock/02/Group Stage#15859#map3,R1 Tourney DeadLock/02/Group Stage#15859,False,0,0.372939,0.269188,0.292456,0.245351,0.257313,0.284773,0.318088
+backtest,R1 Tourney DeadLock/02/Group Stage#17349#map1,R1 Tourney DeadLock/02/Group Stage#17349,False,0,0.198435,0.137147,0.251345,0.164395,0.205916,0.182767,0.254593
+backtest,R1 Tourney DeadLock/02/Group Stage#17349#map2,R1 Tourney DeadLock/02/Group Stage#17349,False,1,0.812937,0.854615,0.744397,0.82606,0.78669,0.806868,0.734236
+backtest,R1 Tourney DeadLock/02/Group Stage#18422#map1,R1 Tourney DeadLock/02/Group Stage#18422,False,1,0.904304,0.991488,0.897771,0.99195,0.911909,0.987773,0.993959
+backtest,R1 Tourney DeadLock/02/Group Stage#18422#map2,R1 Tourney DeadLock/02/Group Stage#18422,False,1,0.907311,0.991009,0.900783,0.991497,0.913146,0.987087,0.993669
+backtest,R1 Tourney DeadLock/02#4495#map1,R1 Tourney DeadLock/02#4495,False,0,0.325626,0.31581,0.325576,0.292598,0.291313,0.327735,0.349994
+backtest,R1 Tourney DeadLock/02#4495#map2,R1 Tourney DeadLock/02#4495,False,1,0.299852,0.315935,0.316493,0.292717,0.291413,0.327862,0.350106
+backtest,R1 Tourney DeadLock/02#4495#map3,R1 Tourney DeadLock/02#4495,False,1,0.643378,0.688403,0.675821,0.711436,0.712051,0.676563,0.653801
+backtest,Deadlock Premier Copa Austral/1#6610#map1,Deadlock Premier Copa Austral/1#6610,False,1,0.900118,0.972046,0.922412,0.974486,0.942171,0.998591,0.971384
+backtest,Deadlock Premier Copa Austral/1#7048#map1,Deadlock Premier Copa Austral/1#7048,False,1,0.722735,0.942704,0.894756,0.948062,0.936688,0.972503,0.93315
+backtest,Deadlock Premier Copa Austral/1#7934#map1,Deadlock Premier Copa Austral/1#7934,False,1,0.494897,0.865622,0.791556,0.892818,0.900507,0.849247,0.872339
+backtest,Deadlock Premier Copa Austral/1#8370#map1,Deadlock Premier Copa Austral/1#8370,False,0,0.5,0.414222,0.404533,0.378561,0.415416,0.44641,0.400024
+backtest,Deadlock Premier Copa Austral/1#8822#map1,Deadlock Premier Copa Austral/1#8822,False,1,0.510291,0.694666,0.697198,0.690479,0.80114,0.791731,0.732315
+backtest,Deadlock Premier Copa Austral/1#9278#map1,Deadlock Premier Copa Austral/1#9278,False,0,0.560624,0.558873,0.473711,0.512263,0.47993,0.696659,0.556253
+backtest,R1 Tourney DeadLock/02#5994#map1,R1 Tourney DeadLock/02#5994,False,1,0.642033,0.5848,0.611381,0.53543,0.736877,0.591173,0.626342
+backtest,R1 Tourney DeadLock/02#5994#map2,R1 Tourney DeadLock/02#5994,False,1,0.671743,0.589126,0.616241,0.539866,0.739755,0.595478,0.629903
+backtest,Deadlock Premier Copa Austral/1#10264#map1,Deadlock Premier Copa Austral/1#10264,False,1,0.734299,0.601192,0.612788,0.617153,0.675259,0.837614,0.620844
+backtest,Deadlock Premier Copa Austral/1#10723#map1,Deadlock Premier Copa Austral/1#10723,False,1,0.495132,0.830202,0.800023,0.860234,0.899151,0.811106,0.843533
+backtest,Deadlock Premier Copa Austral/1#11151#map1,Deadlock Premier Copa Austral/1#11151,False,0,0.442129,0.329395,0.345028,0.293105,0.21948,0.180016,0.287187
+backtest,Deadlock Premier Copa Austral/1#11580#map1,Deadlock Premier Copa Austral/1#11580,False,0,0.490183,0.267944,0.234547,0.221318,0.15321,0.250976,0.220591
+backtest,Deadlock Premier Copa Austral/1#12032#map1,Deadlock Premier Copa Austral/1#12032,False,1,0.539561,0.551624,0.577709,0.548416,0.528683,0.777961,0.571101
+backtest,Deadlock Premier Copa Austral/1#12905#map1,Deadlock Premier Copa Austral/1#12905,False,0,0.497208,0.35967,0.38516,0.375806,0.213594,0.147876,0.321988
+backtest,Deadlock Premier Copa Austral/1#13352#map1,Deadlock Premier Copa Austral/1#13352,False,1,0.499526,0.784151,0.751892,0.818699,0.776438,0.865979,0.767323
+backtest,R1 Tourney DeadLock/02#7073#map1,R1 Tourney DeadLock/02#7073,False,1,0.700166,0.667546,0.680221,0.604554,0.574219,0.627511,0.541445
+backtest,R1 Tourney DeadLock/02#7073#map2,R1 Tourney DeadLock/02#7073,False,0,0.722831,0.705542,0.684113,0.645924,0.611318,0.667806,0.578634
+backtest,R1 Tourney DeadLock/02#7073#map3,R1 Tourney DeadLock/02#7073,False,1,0.333533,0.252326,0.316776,0.307135,0.347055,0.286859,0.377852
+backtest,Deadlocker/Soul Series/1#4810#map1,Deadlocker/Soul Series/1#4810,False,0,0.5,0.560859,0.506805,0.515605,0.463656,0.663232,0.559972
+backtest,Deadlocker/Soul Series/1#4810#map2,Deadlocker/Soul Series/1#4810,False,0,0.454078,0.342363,0.291673,0.283754,0.301771,0.227639,0.355746
+backtest,Deadlocker/Soul Series/1#5954#map1,Deadlocker/Soul Series/1#5954,False,1,0.5,0.526024,0.452044,0.448081,0.483937,0.551542,0.504688
+backtest,Deadlocker/Soul Series/1#5954#map2,Deadlocker/Soul Series/1#5954,False,0,0.454078,0.3137,0.296607,0.330715,0.355889,0.17609,0.336547
+backtest,Deadlocker/Soul Series/1#7096#map1,Deadlocker/Soul Series/1#7096,False,0,0.5,0.512518,0.524004,0.512517,0.511441,0.512518,0.511936
+backtest,Deadlocker/Soul Series/1#7096#map2,Deadlocker/Soul Series/1#7096,False,0,0.454078,0.34392,0.280486,0.324378,0.358649,0.166374,0.349932
+backtest,Deadlocker/Soul Series/1#8236#map1,Deadlocker/Soul Series/1#8236,False,1,0.5,0.526742,0.538045,0.526741,0.524436,0.526742,0.522857
+backtest,Deadlocker/Soul Series/1#8236#map2,Deadlocker/Soul Series/1#8236,False,1,0.545922,0.453079,0.467223,0.453081,0.45715,0.453079,0.459875
+backtest,Deadlocker/Soul Series/1#9359#map1,Deadlocker/Soul Series/1#9359,False,0,0.5,0.515106,0.494052,0.472743,0.486586,0.636325,0.517788
+backtest,Deadlocker/Soul Series/1#9359#map2,Deadlocker/Soul Series/1#9359,False,1,0.454078,0.360731,0.300363,0.31845,0.358012,0.22541,0.388038
+backtest,Deadlocker/Soul Series/1#9359#map3,Deadlocker/Soul Series/1#9359,False,0,0.495771,0.451938,0.466753,0.477918,0.468686,0.492063,0.449233
+backtest,Deadlocker/Soul Series/1#10626#map1,Deadlocker/Soul Series/1#10626,False,1,0.5,0.51223,0.494056,0.488104,0.508259,0.733647,0.514201
+backtest,Deadlocker/Soul Series/1#10626#map2,Deadlocker/Soul Series/1#10626,False,1,0.545922,0.68692,0.716415,0.677761,0.671118,0.876518,0.674015
+backtest,Deadlocker/Soul Series/1#11765#map1,Deadlocker/Soul Series/1#11765,False,0,0.5,0.524876,0.531748,0.568379,0.562191,0.474804,0.520377
+backtest,Deadlocker/Soul Series/1#11765#map2,Deadlocker/Soul Series/1#11765,False,1,0.454078,0.352411,0.302739,0.351484,0.375431,0.169431,0.35628
+backtest,Deadlocker/Soul Series/1#11765#map3,Deadlocker/Soul Series/1#11765,False,1,0.504229,0.602158,0.563522,0.581343,0.603426,0.53634,0.585479
+backtest,Deadlocker/Soul Series/1#13048#map1,Deadlocker/Soul Series/1#13048,False,0,0.5,0.497841,0.48504,0.497841,0.498027,0.497841,0.497942
+backtest,Deadlocker/Soul Series/1#13048#map2,Deadlocker/Soul Series/1#13048,False,0,0.545922,0.663446,0.700581,0.660111,0.647891,0.838131,0.646262
+backtest,Deadlocker/Soul Series/1#13048#map3,Deadlocker/Soul Series/1#13048,False,0,0.504229,0.583122,0.534196,0.571589,0.575774,0.518843,0.573348
+backtest,Deadlocker/Soul Series/1#14301#map1,Deadlocker/Soul Series/1#14301,False,1,0.5,0.557312,0.526447,0.516774,0.521993,0.654865,0.564183
+backtest,Deadlocker/Soul Series/1#14301#map2,Deadlocker/Soul Series/1#14301,False,1,0.454078,0.360466,0.314087,0.436886,0.397371,0.233285,0.395099
+backtest,Deadlocker/Soul Series/1#14301#map3,Deadlocker/Soul Series/1#14301,False,0,0.495771,0.430935,0.465962,0.343458,0.415453,0.526401,0.444063
+backtest,Deadlocker/Soul Series/1#15570#map1,Deadlocker/Soul Series/1#15570,False,0,0.5,0.357023,0.381879,0.344586,0.242816,0.253093,0.349557
+backtest,Deadlocker/Soul Series/1#15570#map2,Deadlocker/Soul Series/1#15570,False,0,0.454078,0.230618,0.216187,0.193721,0.196024,0.101231,0.241031
+backtest,Deadlocker/Soul Series/1#16707#map1,Deadlocker/Soul Series/1#16707,False,0,0.518982,0.52028,0.483206,0.431901,0.505599,0.722146,0.497154
+backtest,Deadlocker/Soul Series/1#16707#map2,Deadlocker/Soul Series/1#16707,False,0,0.528777,0.613819,0.650776,0.602879,0.611166,0.615461,0.590358
+backtest,Deadlocker/Soul Series/1#16707#map3,Deadlocker/Soul Series/1#16707,False,0,0.480117,0.418979,0.462602,0.482305,0.431411,0.42425,0.439519
+backtest,Deadlocker/Soul Series/1#17972#map1,Deadlocker/Soul Series/1#17972,False,1,0.49616,0.440275,0.494915,0.474425,0.435613,0.518966,0.45893
+backtest,Deadlocker/Soul Series/1#17972#map2,Deadlocker/Soul Series/1#17972,False,1,0.542463,0.653087,0.674176,0.635413,0.630459,0.790219,0.641571
+backtest,R1 Tourney DeadLock/02#8581#map1,R1 Tourney DeadLock/02#8581,False,0,0.224012,0.131262,0.241631,0.157879,0.19105,0.154629,0.236323
+backtest,R1 Tourney DeadLock/02#8581#map2,R1 Tourney DeadLock/02#8581,False,0,0.209994,0.139273,0.241683,0.167202,0.197879,0.163797,0.24705
+backtest,R1 Tourney DeadLock/02#9657#map1,R1 Tourney DeadLock/02#9657,False,0,0.371296,0.277188,0.314264,0.338396,0.364196,0.313447,0.401689
+backtest,R1 Tourney DeadLock/02#9657#map2,R1 Tourney DeadLock/02#9657,False,0,0.339965,0.263228,0.305952,0.322732,0.350539,0.298415,0.387239
+backtest,R1 Tourney DeadLock/02#9657#map3,R1 Tourney DeadLock/02#9657,False,0,0.687552,0.70769,0.688517,0.644786,0.62105,0.670356,0.58297
+backtest,R1 Tourney DeadLock/02#9657#map4,R1 Tourney DeadLock/02#9657,False,0,0.630741,0.715839,0.689041,0.653829,0.628995,0.679073,0.591197
+backtest,R1 Tourney DeadLock/02#9657#map5,R1 Tourney DeadLock/02#9657,False,1,0.424819,0.291715,0.312499,0.354555,0.37837,0.329008,0.416432
+backtest,Deadlock Premier Copa Austral/1#21376#map1,Deadlock Premier Copa Austral/1#21376,False,1,0.880936,0.975469,0.93278,0.977848,0.940219,0.997524,0.969506
+backtest,Deadlock Premier Copa Austral/1#21376#map2,Deadlock Premier Copa Austral/1#21376,False,0,0.11454,0.023282,0.060313,0.020816,0.060934,0.002302,0.029406
+backtest,Deadlock Premier Copa Austral/1#22229#map1,Deadlock Premier Copa Austral/1#22229,False,0,0.48663,0.640728,0.643018,0.564222,0.609098,0.546561,0.648711
+backtest,Deadlock Premier Copa Austral/1#22229#map2,Deadlock Premier Copa Austral/1#22229,False,1,0.442068,0.522292,0.440615,0.420696,0.501583,0.43966,0.559635
+backtest,Deadlock Premier Copa Austral/1#22229#map3,Deadlock Premier Copa Austral/1#22229,False,1,0.506805,0.379381,0.403297,0.442568,0.407262,0.472084,0.383129
+backtest,Deadlock Premier Copa Austral/1#24072#map1,Deadlock Premier Copa Austral/1#24072,False,0,0.706395,0.76111,0.785492,0.790494,0.830682,0.838465,0.764481
+backtest,Deadlock Premier Copa Austral/1#24072#map2,Deadlock Premier Copa Austral/1#24072,False,0,0.649694,0.667418,0.695995,0.755292,0.781937,0.624609,0.690402
+backtest,Deadlock Premier Copa Austral/1#24940#map1,Deadlock Premier Copa Austral/1#24940,False,0,0.13168,0.094491,0.076489,0.084255,0.093342,0.023166,0.110015
+backtest,Deadlock Premier Copa Austral/1#24940#map2,Deadlock Premier Copa Austral/1#24940,False,0,0.126231,0.092057,0.063061,0.082666,0.094298,0.023636,0.111473
+backtest,Deadlock Premier Copa Austral/1#25804#map1,Deadlock Premier Copa Austral/1#25804,False,1,0.500891,0.493812,0.486283,0.493812,0.494344,0.493812,0.494712
+backtest,Deadlocker/Soul Series/1#19120#map1,Deadlocker/Soul Series/1#19120,False,0,0.481018,0.497841,0.524752,0.605069,0.556903,0.248714,0.499768
+backtest,Deadlocker/Soul Series/1#19120#map2,Deadlocker/Soul Series/1#19120,False,0,0.562959,0.459363,0.483082,0.459364,0.46288,0.459363,0.465255
+backtest,Deadlocker/Soul Series/1#19120#map3,Deadlocker/Soul Series/1#19120,False,0,0.511442,0.642316,0.65533,0.572894,0.580301,0.83202,0.609404
+backtest,Deadlocker/Soul Series/1#20398#map1,Deadlocker/Soul Series/1#20398,False,1,0.501119,0.548489,0.560263,0.582832,0.605729,0.503423,0.552941
+backtest,Deadlocker/Soul Series/1#20398#map2,Deadlocker/Soul Series/1#20398,False,0,0.453071,0.376944,0.309023,0.368484,0.344432,0.354473,0.398618
+backtest,Deadlocker/Soul Series/1#21544#map1,Deadlocker/Soul Series/1#21544,False,0,0.514124,0.437299,0.484081,0.4373,0.442776,0.437299,0.446346
+backtest,Deadlocker/Soul Series/1#21544#map2,Deadlocker/Soul Series/1#21544,False,0,0.466824,0.468955,0.47799,0.468956,0.471635,0.468955,0.473463
+backtest,Deadlocker/Soul Series/1#21544#map3,Deadlocker/Soul Series/1#21544,False,1,0.424364,0.52502,0.520293,0.525019,0.522863,0.52502,0.521384
+backtest,Deadlocker/Soul Series/1#21544#map4,Deadlocker/Soul Series/1#21544,False,0,0.476814,0.488345,0.474862,0.488346,0.489348,0.488345,0.490041
+backtest,Deadlock Night Shift/45/NA#3364#map1,Deadlock Night Shift/45/NA#3364,True,1,0.521762,0.592744,0.642564,0.672412,0.78687,0.554368,0.71003
+backtest,Deadlock Night Shift/45/NA#3364#map2,Deadlock Night Shift/45/NA#3364,True,0,0.565446,0.685184,0.699666,0.69762,0.825042,0.725079,0.759973
+backtest,Deadlock Night Shift/45/NA#3364#map3,Deadlock Night Shift/45/NA#3364,True,1,0.513741,0.579198,0.622136,0.650803,0.760156,0.593146,0.677502
+backtest,Deadlock Night Shift/45/EU#3084#map1,Deadlock Night Shift/45/EU#3084,True,1,0.868271,0.894863,0.906119,0.904507,0.926564,0.86542,0.914746
+backtest,Deadlock Night Shift/45/EU#3754#map1,Deadlock Night Shift/45/EU#3754,True,1,0.483293,0.462939,0.4785,0.51301,0.464911,0.463247,0.452292
+backtest,Deadlock Night Shift/45/EU#3754#map2,Deadlock Night Shift/45/EU#3754,True,1,0.469162,0.561851,0.537245,0.510383,0.55736,0.583233,0.594947
+backtest,Deadlock Night Shift/45/EU#3754#map3,Deadlock Night Shift/45/EU#3754,True,0,0.518007,0.570899,0.538492,0.511896,0.565477,0.569747,0.577991
+backtest,Deadlock Night Shift/45/NA#4967#map1,Deadlock Night Shift/45/NA#4967,True,0,0.29182,0.278922,0.300424,0.301929,0.230032,0.314011,0.245811
+backtest,Deadlock Night Shift/45/NA#5730#map1,Deadlock Night Shift/45/NA#5730,True,0,0.408382,0.514675,0.495683,0.450798,0.446362,0.508513,0.472577
+backtest,Deadlock Night Shift/45/NA#5730#map2,Deadlock Night Shift/45/NA#5730,True,0,0.627408,0.548917,0.52284,0.623422,0.608104,0.552051,0.561885
+backtest,Deadlock Night Shift/45/NA#5730#map3,Deadlock Night Shift/45/NA#5730,True,1,0.571988,0.445673,0.505462,0.527202,0.516252,0.45638,0.486848
+backtest,APAC Pro League/Season 8/Division 1#3590#map1,APAC Pro League/Season 8/Division 1#3590,False,0,0.168403,0.043447,0.122193,0.041561,0.059574,0.040631,0.047395
+backtest,APAC Pro League/Season 8/Division 1#4109#map1,APAC Pro League/Season 8/Division 1#4109,False,0,0.411731,0.315686,0.333,0.262293,0.232276,0.152384,0.293667
+backtest,APAC Pro League/Season 8/Division 1#4627#map1,APAC Pro League/Season 8/Division 1#4627,False,0,0.392442,0.155158,0.189297,0.109612,0.082589,0.153919,0.138205
+backtest,APAC Pro League/Season 8/Division 1#5157#map1,APAC Pro League/Season 8/Division 1#5157,False,0,0.532258,0.538206,0.488227,0.472524,0.537283,0.481386,0.520521
+backtest,APAC Pro League/Season 8/Division 1#7828#map1,APAC Pro League/Season 8/Division 1#7828,False,1,0.511204,0.49338,0.476731,0.493381,0.494037,0.49338,0.494295
+backtest,APAC Pro League/Season 8/Division 1#8357#map1,APAC Pro League/Season 8/Division 1#8357,False,1,0.479938,0.550912,0.512872,0.570414,0.763372,0.37278,0.561135
+backtest,APAC Pro League/Season 8/Division 1#5693#map1,APAC Pro League/Season 8/Division 1#5693,False,1,0.767697,0.878336,0.845796,0.917828,0.915904,0.809429,0.853805
+backtest,APAC Pro League/Season 8/Division 1#6207#map1,APAC Pro League/Season 8/Division 1#6207,False,0,0.355477,0.154631,0.172181,0.111159,0.119888,0.091016,0.15086
+backtest,APAC Pro League/Season 8/Division 1#8899#map1,APAC Pro League/Season 8/Division 1#8899,False,1,0.447642,0.719222,0.657312,0.756412,0.834854,0.680606,0.800009
+backtest,APAC Pro League/Season 8/Division 1#9431#map1,APAC Pro League/Season 8/Division 1#9431,False,1,0.390157,0.254068,0.281848,0.233096,0.273628,0.101649,0.262962
+backtest,APAC Pro League/Season 8/Division 1#9956#map1,APAC Pro League/Season 8/Division 1#9956,False,1,0.526223,0.460364,0.485224,0.458004,0.458097,0.38098,0.457798
+backtest,APAC Pro League/Season 8/Division 1#9956#map2,APAC Pro League/Season 8/Division 1#9956,False,1,0.430568,0.335655,0.347751,0.324825,0.356704,0.441032,0.361958
+backtest,APAC Pro League/Season 8/Division 1#9956#map3,APAC Pro League/Season 8/Division 1#9956,False,0,0.48257,0.427128,0.466382,0.434207,0.382477,0.525898,0.458063
+backtest,APAC Pro League/Season 8/Division 1#6729#map1,APAC Pro League/Season 8/Division 1#6729,False,1,0.749505,0.736995,0.736381,0.707708,0.783125,0.708035,0.685319
+backtest,APAC Pro League/Season 8/Division 1#6729#map2,APAC Pro League/Season 8/Division 1#6729,False,1,0.766429,0.70146,0.724513,0.663467,0.756619,0.675948,0.639191
+backtest,APAC Pro League/Season 8/Division 1#11206#map1,APAC Pro League/Season 8/Division 1#11206,False,1,0.588759,0.823192,0.792138,0.853043,0.854511,0.882818,0.825114
+backtest,APAC Pro League/Season 8/Division 1#11206#map2,APAC Pro League/Season 8/Division 1#11206,False,0,0.375113,0.123023,0.155519,0.095607,0.119579,0.081917,0.128999
+backtest,APAC Pro League/Season 8/Division 1#12322#map1,APAC Pro League/Season 8/Division 1#12322,False,1,0.244261,0.223745,0.250429,0.23469,0.200621,0.230575,0.285584
+backtest,APAC Pro League/Season 8/Division 1#12322#map2,APAC Pro League/Season 8/Division 1#12322,False,0,0.299216,0.287451,0.298578,0.292401,0.246392,0.315704,0.326063
+backtest,APAC Pro League/Season 8/Division 1#12322#map3,APAC Pro League/Season 8/Division 1#12322,False,0,0.276624,0.285099,0.280403,0.285876,0.246144,0.305926,0.334146
+backtest,Deadlock Night Shift/46/EU#3500#map1,Deadlock Night Shift/46/EU#3500,True,0,0.320198,0.343141,0.35807,0.370029,0.222613,0.307205,0.380246
+backtest,Deadlock Night Shift/46/EU#3500#map2,Deadlock Night Shift/46/EU#3500,True,1,0.704917,0.64995,0.66666,0.628805,0.770072,0.685672,0.601958
+backtest,Deadlock Night Shift/46/EU#4253#map1,Deadlock Night Shift/46/EU#4253,True,0,0.273209,0.198095,0.249641,0.199861,0.204301,0.196933,0.212311
+backtest,Deadlock Night Shift/46/EU#4935#map1,Deadlock Night Shift/46/EU#4935,True,0,0.517107,0.504893,0.494472,0.58864,0.512553,0.435841,0.466159
+backtest,Deadlock Night Shift/46/EU#4935#map2,Deadlock Night Shift/46/EU#4935,True,1,0.469524,0.475411,0.497162,0.552051,0.485951,0.426647,0.461566
+backtest,Deadlock Night Shift/46/EU#4935#map3,Deadlock Night Shift/46/EU#4935,True,1,0.481663,0.531045,0.51339,0.445631,0.519906,0.59701,0.571207
+backtest,Deadlock Night Shift/46/NA#4401#map1,Deadlock Night Shift/46/NA#4401,True,0,0.357586,0.186912,0.223281,0.181111,0.104543,0.185352,0.134134
+backtest,Deadlock Night Shift/46/NA#5053#map1,Deadlock Night Shift/46/NA#5053,True,1,0.594303,0.503022,0.494938,0.428351,0.574574,0.501481,0.514258
+backtest,Deadlock Night Shift/46/NA#5053#map2,Deadlock Night Shift/46/NA#5053,True,0,0.629774,0.564967,0.518333,0.492347,0.626807,0.559074,0.548416
+backtest,Deadlock Night Shift/46/NA#5053#map3,Deadlock Night Shift/46/NA#5053,True,0,0.425746,0.510792,0.50997,0.518982,0.439255,0.506812,0.501918
+backtest,Guildlock Invitational/2026/Open Qualifier#6970#map1,Guildlock Invitational/2026/Open Qualifier#6970,False,0,0.368959,0.170693,0.222712,0.14848,0.092209,0.251334,0.168376
+backtest,Guildlock Invitational/2026/Open Qualifier#11921#map1,Guildlock Invitational/2026/Open Qualifier#11921,False,0,0.474547,0.213423,0.310807,0.186903,0.12021,0.300986,0.186009
+backtest,Guildlock Invitational/2026/Open Qualifier#7438#map1,Guildlock Invitational/2026/Open Qualifier#7438,False,1,0.5,0.493812,0.479258,0.452493,0.356166,0.491978,0.48743
+backtest,Guildlock Invitational/2026/Open Qualifier#12383#map1,Guildlock Invitational/2026/Open Qualifier#12383,False,0,0.5,0.573576,0.583188,0.619388,0.62167,0.5812,0.579286
+backtest,Guildlock Invitational/2026/Open Qualifier#7908#map1,Guildlock Invitational/2026/Open Qualifier#7908,False,1,0.539932,0.601192,0.624878,0.612312,0.575143,0.808343,0.591797
+backtest,Guildlock Invitational/2026/Open Qualifier#12872#map1,Guildlock Invitational/2026/Open Qualifier#12872,False,1,0.524284,0.676302,0.654281,0.710273,0.80509,0.428944,0.708387
+backtest,Guildlock Invitational/2026/Open Qualifier#8359#map1,Guildlock Invitational/2026/Open Qualifier#8359,False,1,0.646719,0.661128,0.715647,0.724324,0.677189,0.652425,0.562792
+backtest,Guildlock Invitational/2026/Open Qualifier#13344#map1,Guildlock Invitational/2026/Open Qualifier#13344,False,0,0.456016,0.699164,0.673708,0.763709,0.722617,0.806362,0.715405
+backtest,Guildlock Invitational/2026/Open Qualifier#8849#map1,Guildlock Invitational/2026/Open Qualifier#8849,False,1,0.439811,0.530758,0.480511,0.550177,0.668134,0.339733,0.60437
+backtest,Guildlock Invitational/2026/Open Qualifier#13821#map1,Guildlock Invitational/2026/Open Qualifier#13821,False,0,0.587171,0.532622,0.510673,0.405878,0.473522,0.602395,0.479126
+backtest,Guildlock Invitational/2026/Open Qualifier#9314#map1,Guildlock Invitational/2026/Open Qualifier#9314,False,0,0.484852,0.538492,0.456292,0.46976,0.486047,0.414985,0.525801
+backtest,Guildlock Invitational/2026/Open Qualifier#14276#map1,Guildlock Invitational/2026/Open Qualifier#14276,False,1,0.591229,0.845595,0.822017,0.881152,0.880216,0.874688,0.848685
+backtest,Guildlock Invitational/2026/Open Qualifier#16885#map1,Guildlock Invitational/2026/Open Qualifier#16885,False,0,0.5,0.536918,0.538836,0.536917,0.533245,0.536918,0.535403
+backtest,Guildlock Invitational/2026/Open Qualifier#21808#map1,Guildlock Invitational/2026/Open Qualifier#21808,False,0,0.5,0.46437,0.445199,0.333774,0.451772,0.559028,0.47732
+backtest,Guildlock Invitational/2026/Open Qualifier#15229#map1,Guildlock Invitational/2026/Open Qualifier#15229,False,1,0.525048,0.599397,0.593495,0.539951,0.556377,0.676845,0.564459
+backtest,Guildlock Invitational/2026/Open Qualifier#14771#map1,Guildlock Invitational/2026/Open Qualifier#14771,False,0,0.518053,0.372762,0.30078,0.296172,0.336333,0.283638,0.343477
+backtest,Guildlock Invitational/2026/Open Qualifier#10271#map1,Guildlock Invitational/2026/Open Qualifier#10271,False,0,0.43042,0.148415,0.172864,0.111436,0.11811,0.068444,0.115358
+backtest,Guildlock Invitational/2026/Open Qualifier#17350#map1,Guildlock Invitational/2026/Open Qualifier#17350,False,0,0.5,0.642052,0.602854,0.623654,0.439694,0.768388,0.607899
+backtest,Guildlock Invitational/2026/Open Qualifier#9800#map1,Guildlock Invitational/2026/Open Qualifier#9800,False,0,0.337934,0.118501,0.169993,0.10506,0.111607,0.109651,0.130134
+backtest,Guildlock Invitational/2026/Open Qualifier#16177#map1,Guildlock Invitational/2026/Open Qualifier#16177,False,1,0.585867,0.787831,0.753794,0.826753,0.777821,0.895376,0.76768
+backtest,Guildlock Invitational/2026/Open Qualifier#22366#map1,Guildlock Invitational/2026/Open Qualifier#22366,False,0,0.5,0.483312,0.499787,0.523033,0.510755,0.42727,0.480495
+backtest,Guildlock Invitational/2026/Open Qualifier#15715#map1,Guildlock Invitational/2026/Open Qualifier#15715,False,1,0.621627,0.700495,0.675185,0.747032,0.738466,0.71177,0.677256
+backtest,Guildlock Invitational/2026/Open Qualifier#11219#map1,Guildlock Invitational/2026/Open Qualifier#11219,False,1,0.658882,0.844615,0.810721,0.857409,0.890809,0.831411,0.830847
+backtest,Guildlock Invitational/2026/Open Qualifier#17833#map1,Guildlock Invitational/2026/Open Qualifier#17833,False,1,0.545922,0.547349,0.551575,0.599813,0.662893,0.51889,0.569712
+backtest,Guildlock Invitational/2026/Open Qualifier#18291#map1,Guildlock Invitational/2026/Open Qualifier#18291,False,0,0.47699,0.483169,0.504102,0.55371,0.55162,0.314305,0.499802
+backtest,Guildlock Invitational/2026/Open Qualifier#10755#map1,Guildlock Invitational/2026/Open Qualifier#10755,False,0,0.454516,0.214585,0.254236,0.210272,0.173371,0.176379,0.175388
+backtest,Guildlock Invitational/2026/Open Qualifier#22828#map1,Guildlock Invitational/2026/Open Qualifier#22828,False,0,0.5,0.60133,0.553023,0.520092,0.587985,0.699166,0.611483
+backtest,Guildlock Invitational/2026/Open Qualifier#23292#map1,Guildlock Invitational/2026/Open Qualifier#23292,False,1,0.5,0.41968,0.382169,0.293144,0.385862,0.413937,0.409975
+backtest,Guildlock Invitational/2026/Open Qualifier#18767#map1,Guildlock Invitational/2026/Open Qualifier#18767,False,1,0.521957,0.697831,0.685634,0.753676,0.722494,0.838178,0.717903
+backtest,Guildlock Invitational/2026/Open Qualifier#23862#map1,Guildlock Invitational/2026/Open Qualifier#23862,False,0,0.5,0.578777,0.55335,0.576983,0.59417,0.599184,0.575281
+backtest,Guildlock Invitational/2026/Open Qualifier#19227#map1,Guildlock Invitational/2026/Open Qualifier#19227,False,1,0.567601,0.771723,0.758486,0.790179,0.777723,0.941472,0.757388
+backtest,Guildlock Invitational/2026/Open Qualifier#24407#map1,Guildlock Invitational/2026/Open Qualifier#24407,False,1,0.591076,0.759642,0.767053,0.762454,0.719021,0.94327,0.735153
+backtest,Guildlock Invitational/2026/Open Qualifier#20181#map1,Guildlock Invitational/2026/Open Qualifier#20181,False,1,0.456224,0.476416,0.46836,0.476416,0.478757,0.476416,0.479671
+backtest,Guildlock Invitational/2026/Open Qualifier#19712#map1,Guildlock Invitational/2026/Open Qualifier#19712,False,1,0.522997,0.504605,0.502612,0.504605,0.504149,0.504605,0.503969
+backtest,Guildlock Invitational/2026/Open Qualifier#21109#map1,Guildlock Invitational/2026/Open Qualifier#21109,False,1,0.545932,0.695885,0.717437,0.72928,0.744122,0.837317,0.697788
+backtest,Guildlock Invitational/2026/Open Qualifier#20651#map1,Guildlock Invitational/2026/Open Qualifier#20651,False,0,0.45412,0.365657,0.379,0.483588,0.435406,0.140113,0.37592
+backtest,Guildlock Invitational/2026/Open Qualifier#24976#map1,Guildlock Invitational/2026/Open Qualifier#24976,False,1,0.668788,0.847241,0.81009,0.861011,0.887185,0.786136,0.835224
+backtest,Guildlock Invitational/2026/Open Qualifier#25489#map1,Guildlock Invitational/2026/Open Qualifier#25489,False,1,0.5456,0.531332,0.520395,0.531331,0.528218,0.531332,0.527011
+backtest,Guildlock Invitational/2026/Open Qualifier#26003#map1,Guildlock Invitational/2026/Open Qualifier#26003,False,1,0.559206,0.721078,0.678976,0.754209,0.712775,0.788056,0.702323
+backtest,Guildlock Invitational/2026/Open Qualifier#26519#map1,Guildlock Invitational/2026/Open Qualifier#26519,False,0,0.514598,0.462223,0.500888,0.434952,0.259975,0.676997,0.375596
+backtest,Guildlock Invitational/2026/Open Qualifier#27711#map1,Guildlock Invitational/2026/Open Qualifier#27711,False,0,0.551621,0.567511,0.497255,0.543542,0.460215,0.611582,0.53398
+backtest,Guildlock Invitational/2026/Open Qualifier#28926#map1,Guildlock Invitational/2026/Open Qualifier#28926,False,0,0.48861,0.35123,0.378709,0.404559,0.350763,0.265884,0.383461
+backtest,Guildlock Invitational/2026/Open Qualifier#29428#map1,Guildlock Invitational/2026/Open Qualifier#29428,False,0,0.515479,0.474837,0.480018,0.474837,0.477335,0.474837,0.478309
+backtest,Guildlock Invitational/2026/Open Qualifier#27190#map1,Guildlock Invitational/2026/Open Qualifier#27190,False,1,0.605599,0.702303,0.73147,0.783276,0.812826,0.564502,0.690718
+backtest,Guildlock Invitational/2026/Open Qualifier#30558#map1,Guildlock Invitational/2026/Open Qualifier#30558,False,1,0.460939,0.352017,0.344185,0.39805,0.403352,0.249818,0.371691
+backtest,Guildlock Invitational/2026/Open Qualifier#30013#map1,Guildlock Invitational/2026/Open Qualifier#30013,False,1,0.558447,0.565391,0.53383,0.687512,0.647114,0.585705,0.604401
+backtest,Guildlock Invitational/2026/Open Qualifier#28312#map1,Guildlock Invitational/2026/Open Qualifier#28312,False,1,0.370297,0.411013,0.343532,0.400499,0.412072,0.391836,0.437961
+backtest,Guildlock Invitational/2026/Open Qualifier#31099#map1,Guildlock Invitational/2026/Open Qualifier#31099,False,1,0.453682,0.323446,0.335026,0.278417,0.304908,0.206478,0.327708
+backtest,Guildlock Invitational/2026/Open Qualifier#31910#map1,Guildlock Invitational/2026/Open Qualifier#31910,False,0,0.498776,0.301441,0.329675,0.287626,0.237978,0.222922,0.313257
+backtest,Guildlock Invitational/2026/Open Qualifier#31910#map2,Guildlock Invitational/2026/Open Qualifier#31910,False,1,0.547023,0.775754,0.762058,0.793383,0.809648,0.811445,0.75157
+backtest,Deadlock Night Shift/47/EU#3593#map1,Deadlock Night Shift/47/EU#3593,True,1,0.693359,0.973241,0.955074,0.976043,0.943615,0.931661,0.991398
+backtest,Deadlock Night Shift/47/EU#3593#map2,Deadlock Night Shift/47/EU#3593,True,0,0.28316,0.022931,0.035772,0.020915,0.056638,0.053375,0.007634
+backtest,Deadlock Night Shift/47/EU#4673#map1,Deadlock Night Shift/47/EU#4673,True,1,0.720279,0.69698,0.678669,0.668091,0.693049,0.682631,0.639117
+backtest,Deadlock Night Shift/47/EU#5435#map1,Deadlock Night Shift/47/EU#5435,True,0,0.516508,0.502734,0.492734,0.451854,0.493849,0.562036,0.528816
+backtest,Deadlock Night Shift/47/EU#5435#map2,Deadlock Night Shift/47/EU#5435,True,0,0.531018,0.5164,0.503627,0.577047,0.523334,0.453788,0.462369
+backtest,Deadlock Night Shift/47/EU#5435#map3,Deadlock Night Shift/47/EU#5435,True,1,0.517843,0.484463,0.478909,0.429986,0.47748,0.531382,0.510339
+backtest,Deadlock Night Shift/47/NA#2767#map1,Deadlock Night Shift/47/NA#2767,True,1,0.264541,0.404064,0.452291,0.421998,0.404306,0.481231,0.429641
+backtest,Deadlock Night Shift/47/NA#2767#map2,Deadlock Night Shift/47/NA#2767,True,0,0.320485,0.490071,0.495365,0.378577,0.480206,0.553714,0.486762
+backtest,Deadlock Night Shift/47/NA#2767#map3,Deadlock Night Shift/47/NA#2767,True,0,0.704666,0.575265,0.521341,0.689122,0.579057,0.513582,0.550203
+backtest,Deadlock Night Shift/48/EU#3557#map1,Deadlock Night Shift/48/EU#3557,True,0,0.271638,0.239938,0.255904,0.252356,0.135169,0.247795,0.292442
+backtest,Deadlock Night Shift/48/EU#3557#map2,Deadlock Night Shift/48/EU#3557,True,0,0.747704,0.73262,0.743103,0.710358,0.850257,0.724714,0.666751
+backtest,Deadlock Night Shift/48/EU#3557#map3,Deadlock Night Shift/48/EU#3557,True,0,0.69231,0.722465,0.717092,0.707713,0.843011,0.715718,0.686375
+backtest,Deadlock Night Shift/48/EU#4544#map1,Deadlock Night Shift/48/EU#4544,True,1,0.849223,0.832221,0.80893,0.804454,0.892665,0.81887,0.769301
+backtest,Deadlock Night Shift/48/EU#5134#map1,Deadlock Night Shift/48/EU#5134,True,0,0.555091,0.556033,0.464559,0.446741,0.491666,0.499505,0.53649
+backtest,Deadlock Night Shift/48/EU#5134#map2,Deadlock Night Shift/48/EU#5134,True,1,0.504189,0.56171,0.464522,0.454827,0.497499,0.52139,0.573401
+backtest,Deadlock Night Shift/48/EU#5134#map3,Deadlock Night Shift/48/EU#5134,True,0,0.549691,0.613546,0.478806,0.498681,0.545795,0.568273,0.599003
+backtest,Deadlock Night Shift/48/NA#3035#map1,Deadlock Night Shift/48/NA#3035,True,1,0.703385,0.728541,0.690534,0.75773,0.746538,0.619132,0.815704
+backtest,Deadlock Night Shift/48/NA#3721#map1,Deadlock Night Shift/48/NA#3721,True,1,0.660303,0.439708,0.400615,0.432752,0.380202,0.425207,0.481413
+backtest,Deadlock Night Shift/48/NA#3721#map2,Deadlock Night Shift/48/NA#3721,True,1,0.312213,0.531188,0.583982,0.558519,0.586411,0.525655,0.515149
+backtest,Deadlock Night Shift/48/NA#3721#map3,Deadlock Night Shift/48/NA#3721,True,0,0.630976,0.492661,0.413367,0.507532,0.440542,0.490587,0.526566
+backtest,Deadlock Premier Showdown/2/North America#5187#map1,Deadlock Premier Showdown/2/North America#5187,False,0,0.5,0.496546,0.503639,0.536225,0.522661,0.433178,0.493186
+backtest,Deadlock Premier Showdown/2/North America#5613#map1,Deadlock Premier Showdown/2/North America#5613,False,1,0.5,0.458934,0.48917,0.57059,0.612513,0.3568,0.486395
+backtest,Deadlock Premier Showdown/2/North America#12367#map1,Deadlock Premier Showdown/2/North America#12367,False,1,0.5,0.461222,0.466147,0.399449,0.429113,0.54238,0.484423
+backtest,Deadlock Premier Showdown/2/North America#6039#map1,Deadlock Premier Showdown/2/North America#6039,False,0,0.5,0.532908,0.508807,0.493213,0.503881,0.641612,0.534682
+backtest,Deadlock Premier Showdown/2/North America#12792#map1,Deadlock Premier Showdown/2/North America#12792,False,0,0.502018,0.546493,0.493492,0.505164,0.355471,0.666003,0.52396
+backtest,Deadlock Premier Showdown/2/North America#6480#map1,Deadlock Premier Showdown/2/North America#6480,False,0,0.454078,0.457362,0.417865,0.465201,0.489197,0.254243,0.462328
+backtest,Deadlock Premier Showdown/2/North America#13237#map1,Deadlock Premier Showdown/2/North America#13237,False,0,0.580263,0.69099,0.659912,0.746757,0.737035,0.736028,0.689574
+backtest,Deadlock Premier Showdown/2/North America#6899#map1,Deadlock Premier Showdown/2/North America#6899,False,0,0.5,0.533911,0.502128,0.506029,0.514301,0.503073,0.533286
+backtest,Deadlock Premier Showdown/2/North America#7329#map1,Deadlock Premier Showdown/2/North America#7329,False,1,0.5,0.55717,0.531558,0.596496,0.673195,0.450031,0.583669
+backtest,Deadlock Premier Showdown/2/North America#14085#map1,Deadlock Premier Showdown/2/North America#14085,False,0,0.544013,0.581582,0.652181,0.653183,0.637907,0.576558,0.57404
+backtest,Deadlock Premier Showdown/2/North America#7773#map1,Deadlock Premier Showdown/2/North America#7773,False,1,0.589029,0.796921,0.788864,0.823272,0.760648,0.958717,0.799861
+backtest,Deadlock Premier Showdown/2/North America#14526#map1,Deadlock Premier Showdown/2/North America#14526,False,1,0.57657,0.751241,0.772059,0.786527,0.852067,0.913865,0.780132
+backtest,Deadlock Premier Showdown/2/North America#8194#map1,Deadlock Premier Showdown/2/North America#8194,False,0,0.456176,0.456505,0.416761,0.419911,0.465941,0.563953,0.426886
+backtest,Deadlock Premier Showdown/2/North America#14957#map1,Deadlock Premier Showdown/2/North America#14957,False,0,0.446506,0.196909,0.279523,0.277395,0.28968,0.119501,0.230601
+backtest,Deadlock Premier Showdown/2/North America#8617#map1,Deadlock Premier Showdown/2/North America#8617,False,1,0.545922,0.697709,0.750197,0.76044,0.755513,0.653901,0.709784
+backtest,Deadlock Premier Showdown/2/North America#9070#map1,Deadlock Premier Showdown/2/North America#9070,False,1,0.541758,0.614638,0.636655,0.60027,0.593785,0.806068,0.604139
+backtest,Deadlock Premier Showdown/2/North America#15819#map1,Deadlock Premier Showdown/2/North America#15819,False,1,0.618957,0.792033,0.766774,0.79825,0.778849,0.857901,0.784123
+backtest,Deadlock Premier Showdown/2/North America#9490#map1,Deadlock Premier Showdown/2/North America#9490,False,0,0.371039,0.118501,0.150217,0.088588,0.130335,0.064887,0.119503
+backtest,Deadlock Premier Showdown/2/North America#16243#map1,Deadlock Premier Showdown/2/North America#16243,False,1,0.542322,0.683318,0.693108,0.746895,0.732379,0.837178,0.69428
+backtest,Deadlock Premier Showdown/2/North America#10369#map1,Deadlock Premier Showdown/2/North America#10369,False,1,0.499916,0.458791,0.489267,0.411167,0.382915,0.725094,0.472327
+backtest,Deadlock Premier Showdown/2/North America#17114#map1,Deadlock Premier Showdown/2/North America#17114,False,0,0.430234,0.340292,0.325799,0.340793,0.283068,0.265626,0.338208
+backtest,Deadlock Premier Showdown/2/North America#10792#map1,Deadlock Premier Showdown/2/North America#10792,False,0,0.500187,0.476129,0.44036,0.412111,0.417273,0.433376,0.438367
+backtest,Deadlock Premier Showdown/2/North America#11223#map1,Deadlock Premier Showdown/2/North America#11223,False,0,0.503883,0.437299,0.524917,0.541056,0.494955,0.26399,0.442691
+backtest,DLAP X General Cup/5#1990#map1,DLAP X General Cup/5#1990,False,0,0.150993,0.056616,0.077157,0.049347,0.062894,0.040828,0.0748
+backtest,DLAP X General Cup/5#1990#map2,DLAP X General Cup/5#1990,False,0,0.143999,0.072535,0.086185,0.059772,0.069087,0.050989,0.095256
+backtest,DLAP X General Cup/5#3116#map1,DLAP X General Cup/5#3116,False,1,0.537069,0.582982,0.637921,0.625415,0.831078,0.568304,0.662812
+backtest,DLAP X General Cup/5#3116#map2,DLAP X General Cup/5#3116,False,1,0.420895,0.312214,0.29446,0.295586,0.145846,0.296783,0.284999
+backtest,DLAP X General Cup/5#3116#map3,DLAP X General Cup/5#3116,False,0,0.473587,0.453222,0.399613,0.353644,0.226599,0.495735,0.392909
+backtest,DLAP X General Cup/5#4375#map1,DLAP X General Cup/5#4375,False,1,0.741098,0.769076,0.73112,0.782153,0.786321,0.746181,0.71368
+backtest,DLAP X General Cup/5#4375#map2,DLAP X General Cup/5#4375,False,1,0.241026,0.260447,0.273072,0.252126,0.235721,0.275343,0.323578
+backtest,DLAP X General Cup/5#4375#map3,DLAP X General Cup/5#4375,False,1,0.704214,0.710777,0.718094,0.720235,0.742125,0.681469,0.67424
+backtest,Deadlock Premier Showdown/2/South America#11950#map1,Deadlock Premier Showdown/2/South America#11950,False,1,0.692963,0.86985,0.839164,0.919394,0.910111,0.897711,0.876864
+backtest,Deadlock Premier Showdown/2/South America#5487#map1,Deadlock Premier Showdown/2/South America#5487,False,1,0.5,0.675166,0.652434,0.690148,0.724042,0.794345,0.686987
+backtest,Deadlock Premier Showdown/2/South America#12389#map1,Deadlock Premier Showdown/2/South America#12389,False,1,0.605427,0.84582,0.830467,0.878433,0.897734,0.839716,0.82938
+backtest,Deadlock Premier Showdown/2/South America#12812#map1,Deadlock Premier Showdown/2/South America#12812,False,1,0.551326,0.54478,0.601131,0.580846,0.677484,0.555076,0.556405
+backtest,Deadlock Premier Showdown/2/South America#6369#map1,Deadlock Premier Showdown/2/South America#6369,False,1,0.914573,0.975136,0.922371,0.982077,0.930932,0.992898,0.967261
+backtest,Deadlock Premier Showdown/2/South America#13256#map1,Deadlock Premier Showdown/2/South America#13256,False,1,0.591399,0.586057,0.595946,0.69938,0.658846,0.717132,0.637983
+backtest,Deadlock Premier Showdown/2/South America#6800#map1,Deadlock Premier Showdown/2/South America#6800,False,1,0.605667,0.667802,0.703573,0.71424,0.685082,0.794963,0.593914
+backtest,Deadlock Premier Showdown/2/South America#13703#map1,Deadlock Premier Showdown/2/South America#13703,False,0,0.498042,0.544066,0.564527,0.56989,0.628455,0.498781,0.594967
+backtest,Deadlock Premier Showdown/2/South America#7222#map1,Deadlock Premier Showdown/2/South America#7222,False,1,0.545922,0.725571,0.676662,0.737082,0.857125,0.897702,0.766761
+backtest,Deadlock Premier Showdown/2/South America#14115#map1,Deadlock Premier Showdown/2/South America#14115,False,0,0.593781,0.729792,0.74736,0.764724,0.855309,0.748239,0.734215
+backtest,Deadlock Premier Showdown/2/South America#7672#map1,Deadlock Premier Showdown/2/South America#7672,False,1,0.906782,0.940359,0.923375,0.956021,0.907439,0.982706,0.924736
+backtest,Deadlock Premier Showdown/2/South America#14562#map1,Deadlock Premier Showdown/2/South America#14562,False,0,0.249372,0.103523,0.114536,0.077284,0.110258,0.05461,0.135563
+backtest,Deadlock Premier Showdown/2/South America#8094#map1,Deadlock Premier Showdown/2/South America#8094,False,0,0.48303,0.444109,0.422585,0.324739,0.301018,0.282929,0.394687
+backtest,Deadlock Premier Showdown/2/South America#14998#map1,Deadlock Premier Showdown/2/South America#14998,False,0,0.443248,0.243525,0.333939,0.290837,0.320835,0.252756,0.297032
+backtest,Deadlock Premier Showdown/2/South America#15437#map1,Deadlock Premier Showdown/2/South America#15437,False,1,0.499622,0.454221,0.52597,0.472942,0.513314,0.497307,0.484814
+backtest,Deadlock Premier Showdown/2/South America#8979#map1,Deadlock Premier Showdown/2/South America#8979,False,1,0.929322,0.982379,0.924305,0.987194,0.940351,0.997942,0.979004
+backtest,Deadlock Premier Showdown/2/South America#15872#map1,Deadlock Premier Showdown/2/South America#15872,False,0,0.294036,0.165541,0.196905,0.136764,0.192415,0.089861,0.192431
+backtest,Deadlock Premier Showdown/2/South America#9404#map1,Deadlock Premier Showdown/2/South America#9404,False,1,0.570658,0.560576,0.554757,0.562002,0.576801,0.682254,0.55702
+backtest,Deadlock Premier Showdown/2/South America#16326#map1,Deadlock Premier Showdown/2/South America#16326,False,0,0.536582,0.552335,0.506047,0.486326,0.509029,0.609031,0.51765
+backtest,Deadlock Premier Showdown/2/South America#16739#map1,Deadlock Premier Showdown/2/South America#16739,False,1,0.593834,0.751886,0.735807,0.806227,0.795018,0.666655,0.740007
+backtest,Deadlock Premier Showdown/2/South America#10297#map1,Deadlock Premier Showdown/2/South America#10297,False,1,0.876392,0.915402,0.911491,0.930078,0.894236,0.961798,0.898099
+backtest,Deadlock Premier Showdown/2/South America#17631#map1,Deadlock Premier Showdown/2/South America#17631,False,1,0.664907,0.814657,0.785022,0.860609,0.792874,0.805439,0.783356
+backtest,Deadlock Premier Showdown/2/South America#11214#map1,Deadlock Premier Showdown/2/South America#11214,False,0,0.543059,0.395087,0.394375,0.305529,0.384013,0.408478,0.365314
+backtest,Deadlock Premier Showdown/2/South America#18054#map1,Deadlock Premier Showdown/2/South America#18054,False,1,0.502302,0.510648,0.53639,0.606368,0.648605,0.419692,0.559277
+backtest,Deadlock Night Shift/49/EU#3525#map1,Deadlock Night Shift/49/EU#3525,True,0,0.358091,0.228683,0.268651,0.231014,0.121945,0.29851,0.205126
+backtest,Deadlock Night Shift/49/EU#3525#map2,Deadlock Night Shift/49/EU#3525,True,0,0.328366,0.23164,0.254765,0.240583,0.127794,0.294962,0.21803
+backtest,Deadlock Night Shift/49/EU#4601#map1,Deadlock Night Shift/49/EU#4601,True,0,0.234506,0.205324,0.269352,0.236097,0.222058,0.191786,0.247567
+backtest,Deadlock Night Shift/49/EU#5296#map1,Deadlock Night Shift/49/EU#5296,True,0,0.489975,0.469959,0.52888,0.580523,0.481532,0.437321,0.449193
+backtest,Deadlock Night Shift/49/EU#5296#map2,Deadlock Night Shift/49/EU#5296,True,0,0.445068,0.414222,0.475303,0.522732,0.431249,0.393409,0.423378
+backtest,Deadlock Night Shift/49/NA#2941#map1,Deadlock Night Shift/49/NA#2941,True,0,0.472092,0.254941,0.303601,0.213594,0.180487,0.326445,0.186827
+backtest,Deadlock Night Shift/49/NA#3638#map1,Deadlock Night Shift/49/NA#3638,True,1,0.403499,0.575124,0.60439,0.539967,0.605172,0.577174,0.515198
+backtest,Deadlock Night Shift/49/NA#3638#map2,Deadlock Night Shift/49/NA#3638,True,0,0.457317,0.576249,0.612258,0.543374,0.60327,0.579259,0.501564
+backtest,Deadlock Night Shift/49/NA#3638#map3,Deadlock Night Shift/49/NA#3638,True,0,0.415899,0.588011,0.593266,0.54047,0.611047,0.590581,0.54325
+backtest,DeadChaps/Gauntlet/Qualifier#5686#map1,DeadChaps/Gauntlet/Qualifier#5686,False,1,0.473815,0.838942,0.774979,0.860112,0.918708,0.880523,0.912147
+backtest,DeadChaps/Gauntlet/Qualifier#6112#map1,DeadChaps/Gauntlet/Qualifier#6112,False,1,0.5,0.502878,0.493983,0.502878,0.502593,0.502878,0.50276
+backtest,DeadChaps/Gauntlet/Qualifier#6542#map1,DeadChaps/Gauntlet/Qualifier#6542,False,1,0.5,0.480007,0.501359,0.522352,0.578546,0.539864,0.480415
+backtest,DeadChaps/Gauntlet/Qualifier#7280#map1,DeadChaps/Gauntlet/Qualifier#7280,False,0,0.527135,0.600778,0.517464,0.556601,0.295424,0.40401,0.51565
+backtest,DeadChaps/Gauntlet/Qualifier#7896#map1,DeadChaps/Gauntlet/Qualifier#7896,False,1,0.441773,0.495107,0.51405,0.542627,0.558667,0.448159,0.491344
+backtest,DeadChaps/Gauntlet/Qualifier#8326#map1,DeadChaps/Gauntlet/Qualifier#8326,False,1,0.5,0.453222,0.491074,0.499331,0.54147,0.478507,0.470408
+backtest,DeadChaps/Gauntlet/Qualifier#11440#map1,DeadChaps/Gauntlet/Qualifier#11440,False,0,0.497319,0.509353,0.512648,0.551408,0.508426,0.429964,0.502807
+backtest,DeadChaps/Gauntlet/Qualifier#10524#map1,DeadChaps/Gauntlet/Qualifier#10524,False,1,0.501206,0.419259,0.454378,0.377026,0.427408,0.370972,0.428018
+backtest,DeadChaps/Gauntlet/Qualifier#8760#map1,DeadChaps/Gauntlet/Qualifier#8760,False,0,0.524983,0.157207,0.218977,0.115762,0.086756,0.172534,0.086279
+backtest,DeadChaps/Gauntlet/Qualifier#9200#map1,DeadChaps/Gauntlet/Qualifier#9200,False,1,0.5,0.62089,0.647597,0.682509,0.636987,0.692196,0.61503
+backtest,DeadChaps/Gauntlet/Qualifier#9629#map1,DeadChaps/Gauntlet/Qualifier#9629,False,0,0.502886,0.423751,0.440426,0.329828,0.193247,0.260984,0.347442
+backtest,DeadChaps/Gauntlet/Qualifier#10084#map1,DeadChaps/Gauntlet/Qualifier#10084,False,0,0.55558,0.509929,0.511877,0.535502,0.535303,0.67688,0.510505
+backtest,DeadChaps/Gauntlet/Qualifier#12982#map1,DeadChaps/Gauntlet/Qualifier#12982,False,1,0.500056,0.379652,0.396203,0.42358,0.432212,0.46025,0.380057
+backtest,DeadChaps/Gauntlet/Qualifier#13739#map1,DeadChaps/Gauntlet/Qualifier#13739,False,1,0.521702,0.616136,0.664928,0.68368,0.692267,0.732697,0.627302
+backtest,DeadChaps/Gauntlet/Qualifier#14169#map1,DeadChaps/Gauntlet/Qualifier#14169,False,0,0.476981,0.427691,0.379277,0.35441,0.404684,0.43989,0.421741
+backtest,DeadChaps/Gauntlet/Qualifier#12046#map1,DeadChaps/Gauntlet/Qualifier#12046,False,0,0.472555,0.59995,0.58661,0.608114,0.398935,0.437156,0.529767
+backtest,DeadChaps/Gauntlet/Qualifier#12046#map2,DeadChaps/Gauntlet/Qualifier#12046,False,1,0.429477,0.31308,0.391245,0.280572,0.210688,0.258111,0.305339
+backtest,DeadChaps/Gauntlet/Qualifier#16255#map1,DeadChaps/Gauntlet/Qualifier#16255,False,1,0.56403,0.404202,0.409071,0.50136,0.414262,0.460687,0.40221
+backtest,DeadChaps/Gauntlet#4188#map1,DeadChaps/Gauntlet#4188,False,1,0.905286,0.989859,0.9319,0.987466,0.934477,0.985708,0.996273
+backtest,DeadChaps/Gauntlet#4617#map1,DeadChaps/Gauntlet#4617,False,1,0.472754,0.84597,0.80254,0.893057,0.85148,0.833363,0.948775
+backtest,DeadChaps/Gauntlet#5061#map1,DeadChaps/Gauntlet#5061,False,1,0.63581,0.851148,0.809504,0.881664,0.879866,0.704674,0.903489
+backtest,DeadChaps/Gauntlet#5492#map1,DeadChaps/Gauntlet#5492,False,0,0.189286,0.030111,0.061321,0.026887,0.0576,0.044207,0.008322
+backtest,DeadChaps/Gauntlet#9014#map1,DeadChaps/Gauntlet#9014,False,1,0.51294,0.461365,0.508736,0.510162,0.584212,0.495261,0.505469
+backtest,DeadChaps/Gauntlet#9014#map2,DeadChaps/Gauntlet#9014,False,1,0.557547,0.690375,0.658823,0.743178,0.754823,0.620951,0.683405
+backtest,DeadChaps/Gauntlet#9946#map1,DeadChaps/Gauntlet#9946,False,1,0.547823,0.232358,0.283986,0.20436,0.155209,0.198413,0.140703
+backtest,DeadChaps/Gauntlet#9946#map2,DeadChaps/Gauntlet#9946,False,1,0.411331,0.60821,0.599934,0.656468,0.748534,0.596154,0.763837
+backtest,DeadChaps/Gauntlet#9946#map3,DeadChaps/Gauntlet#9946,False,0,0.535339,0.308395,0.323953,0.260183,0.205721,0.310063,0.210085
+backtest,DeadChaps/Gauntlet#5920#map1,DeadChaps/Gauntlet#5920,False,1,0.896169,0.939481,0.928535,0.935611,0.930781,0.916794,0.92317
+backtest,DeadChaps/Gauntlet#5920#map2,DeadChaps/Gauntlet#5920,False,1,0.899675,0.937353,0.922657,0.935931,0.929634,0.909585,0.918381
+backtest,DeadChaps/Gauntlet#6833#map1,DeadChaps/Gauntlet#6833,False,1,0.26408,0.348349,0.341637,0.302621,0.27181,0.313825,0.305248
+backtest,DeadChaps/Gauntlet#6833#map2,DeadChaps/Gauntlet#6833,False,0,0.679995,0.56171,0.592101,0.629319,0.652176,0.58165,0.63977
+backtest,DeadChaps/Gauntlet#7745#map1,DeadChaps/Gauntlet#7745,False,1,0.762932,0.734645,0.70393,0.70654,0.787797,0.719837,0.754878
+backtest,DeadChaps/Gauntlet#7745#map2,DeadChaps/Gauntlet#7745,False,1,0.221635,0.23072,0.29206,0.251092,0.192468,0.235749,0.223935
+backtest,DeadChaps/Gauntlet#7745#map3,DeadChaps/Gauntlet#7745,False,1,0.725,0.678817,0.663788,0.634593,0.729949,0.691043,0.722784
+backtest,DeadChaps/Gauntlet#10877#map1,DeadChaps/Gauntlet#10877,False,0,0.191343,0.060715,0.053937,0.061352,0.058723,0.069271,0.015443
+backtest,DeadChaps/Gauntlet#10877#map2,DeadChaps/Gauntlet#10877,False,1,0.819328,0.952742,0.952863,0.953976,0.943325,0.946583,0.987447
+backtest,DeadChaps/Gauntlet#12041#map1,DeadChaps/Gauntlet#12041,False,1,0.44194,0.542638,0.547045,0.593352,0.549458,0.546186,0.761205
+backtest,DeadChaps/Gauntlet#12041#map2,DeadChaps/Gauntlet#12041,False,1,0.493077,0.547206,0.577454,0.593671,0.547922,0.527592,0.72794
+backtest,Deadlock Premier Showdown/2#4892#map1,Deadlock Premier Showdown/2#4892,False,1,0.859468,0.903168,0.906229,0.930283,0.921916,0.982928,0.91264
+backtest,Deadlock Premier Showdown/2#4892#map2,Deadlock Premier Showdown/2#4892,False,1,0.865606,0.898121,0.917235,0.925553,0.917836,0.980627,0.904428
+backtest,Deadlock Premier Showdown/2#5804#map1,Deadlock Premier Showdown/2#5804,False,0,0.446268,0.358213,0.332436,0.316773,0.223496,0.351705,0.374346
+backtest,Deadlock Premier Showdown/2#5804#map2,Deadlock Premier Showdown/2#5804,False,0,0.593914,0.706617,0.763828,0.710935,0.801482,0.737774,0.673946
+backtest,Deadlock Premier Showdown/2#5804#map3,Deadlock Premier Showdown/2#5804,False,1,0.459746,0.352805,0.348329,0.278446,0.283481,0.534509,0.373964
+backtest,Deadlock Premier Showdown/2#7016#map1,Deadlock Premier Showdown/2#7016,False,1,0.699409,0.818109,0.807174,0.822641,0.886054,0.925648,0.809906
+backtest,Deadlock Premier Showdown/2#7016#map2,Deadlock Premier Showdown/2#7016,False,1,0.722165,0.863533,0.830293,0.857253,0.908342,0.944794,0.847387
+backtest,Deadlock Premier Showdown/2#7879#map1,Deadlock Premier Showdown/2#7879,False,0,0.481208,0.495395,0.531176,0.591212,0.628728,0.655546,0.524959
+backtest,Deadlock Premier Showdown/2#7879#map2,Deadlock Premier Showdown/2#7879,False,0,0.562789,0.498129,0.472243,0.402543,0.365895,0.338628,0.469596
+backtest,Deadlock Premier Showdown/2#7879#map3,Deadlock Premier Showdown/2#7879,False,1,0.488715,0.515969,0.548645,0.553464,0.617851,0.621418,0.55561
+backtest,DeadChaps/Gauntlet#13188#map1,DeadChaps/Gauntlet#13188,False,0,0.808041,0.831577,0.814685,0.845501,0.899191,0.79235,0.860607
+backtest,DeadChaps/Gauntlet#13188#map2,DeadChaps/Gauntlet#13188,False,0,0.242387,0.22076,0.256081,0.228845,0.121465,0.233939,0.141645
+backtest,DeadChaps/Gauntlet#13188#map3,DeadChaps/Gauntlet#13188,False,0,0.226367,0.11308,0.107051,0.113665,0.075489,0.14681,0.159153
+backtest,Deadlock Premier Showdown/2#9995#map1,Deadlock Premier Showdown/2#9995,False,0,0.322402,0.243102,0.224985,0.207305,0.150269,0.273157,0.216454
+backtest,Deadlock Premier Showdown/2#9995#map2,Deadlock Premier Showdown/2#9995,False,0,0.297019,0.202707,0.203205,0.159934,0.138504,0.220455,0.188932
+backtest,Deadlock Premier Showdown/2#11776#map1,Deadlock Premier Showdown/2#11776,False,1,0.507789,0.63794,0.687505,0.731337,0.684731,0.6838,0.653792
+backtest,Deadlock Premier Showdown/2#11776#map2,Deadlock Premier Showdown/2#11776,False,0,0.447075,0.279617,0.225046,0.193948,0.254251,0.266563,0.297373
+backtest,Deadlock Premier Showdown/2#12605#map1,Deadlock Premier Showdown/2#12605,False,1,0.542798,0.584381,0.524621,0.478764,0.515207,0.646564,0.529862
+backtest,Deadlock Premier Showdown/2#12605#map2,Deadlock Premier Showdown/2#12605,False,1,0.415797,0.291834,0.30822,0.396332,0.360253,0.268519,0.355767
+backtest,Deadlock Premier Showdown/2#9125#map1,Deadlock Premier Showdown/2#9125,False,1,0.863343,0.893392,0.872367,0.906509,0.925632,0.978802,0.904791
+backtest,Deadlock Premier Showdown/2#9125#map2,Deadlock Premier Showdown/2#9125,False,1,0.869175,0.86052,0.84319,0.896944,0.913311,0.970297,0.869314
+backtest,Deadlock Premier Showdown/2#10888#map1,Deadlock Premier Showdown/2#10888,False,0,0.242671,0.22848,0.260033,0.214951,0.225401,0.120716,0.275566
+backtest,Deadlock Premier Showdown/2#10888#map2,Deadlock Premier Showdown/2#10888,False,1,0.77338,0.763197,0.731754,0.777076,0.768259,0.874247,0.716513
+backtest,Deadlock Premier Showdown/2#13671#map1,Deadlock Premier Showdown/2#13671,False,0,0.412948,0.308518,0.37444,0.314499,0.39699,0.46567,0.351393
+backtest,Deadlock Premier Showdown/2#13671#map2,Deadlock Premier Showdown/2#13671,False,1,0.376618,0.303263,0.371414,0.309187,0.391868,0.459517,0.346649
+backtest,Deadlock Premier Showdown/2#15041#map1,Deadlock Premier Showdown/2#15041,False,0,0.379438,0.413384,0.403946,0.390285,0.339075,0.253955,0.394655
+backtest,Deadlock Premier Showdown/2#15041#map2,Deadlock Premier Showdown/2#15041,False,1,0.65288,0.652956,0.680431,0.670776,0.710885,0.785233,0.650397
+backtest,Deadlock Premier Showdown/2#15912#map1,Deadlock Premier Showdown/2#15912,False,1,0.235566,0.261002,0.250608,0.250394,0.238785,0.133452,0.26445
+backtest,Deadlock Premier Showdown/2#15912#map2,Deadlock Premier Showdown/2#15912,False,0,0.710028,0.628583,0.661526,0.655064,0.673438,0.712393,0.649589
+backtest,DeadChaps/Gauntlet#14452#map1,DeadChaps/Gauntlet#14452,False,1,0.613063,0.54635,0.559303,0.636913,0.628965,0.571242,0.650835
+backtest,DeadChaps/Gauntlet#14452#map2,DeadChaps/Gauntlet#14452,False,1,0.353713,0.422065,0.421833,0.338168,0.347582,0.404276,0.352766
+backtest,DeadChaps/Gauntlet#14452#map3,DeadChaps/Gauntlet#14452,False,0,0.590167,0.630328,0.666037,0.689821,0.720051,0.665882,0.655716
+backtest,DeadChaps/Gauntlet#15714#map1,DeadChaps/Gauntlet#15714,False,0,0.286135,0.278806,0.31602,0.311757,0.245948,0.268861,0.26415
+backtest,DeadChaps/Gauntlet#15714#map2,DeadChaps/Gauntlet#15714,False,1,0.734904,0.724883,0.685951,0.684106,0.755132,0.730375,0.721647
+backtest,DeadChaps/Gauntlet#15714#map3,DeadChaps/Gauntlet#15714,False,1,0.75349,0.73922,0.696564,0.703222,0.764306,0.73986,0.720526
+backtest,Deadlock Night Shift/50/EU#3163#map1,Deadlock Night Shift/50/EU#3163,True,1,0.573019,0.540065,0.558335,0.507676,0.610862,0.563286,0.58303
+backtest,Deadlock Night Shift/50/EU#3856#map1,Deadlock Night Shift/50/EU#3856,True,1,0.697474,0.732507,0.712332,0.659784,0.700591,0.701573,0.638948
+backtest,Deadlock Night Shift/50/EU#3856#map2,Deadlock Night Shift/50/EU#3856,True,0,0.279539,0.211689,0.277804,0.278026,0.250556,0.241444,0.306366
+backtest,Deadlock Night Shift/50/NA#3050#map1,Deadlock Night Shift/50/NA#3050,True,0,0.538973,0.271915,0.256766,0.244569,0.235818,0.281298,0.243314
+backtest,Deadlock Night Shift/50/NA#3761#map1,Deadlock Night Shift/50/NA#3761,True,1,0.402858,0.517263,0.574023,0.523964,0.55046,0.521345,0.485497
+backtest,Deadlock Night Shift/50/NA#3761#map2,Deadlock Night Shift/50/NA#3761,True,0,0.543285,0.403509,0.398393,0.40198,0.381159,0.402915,0.455151
+backtest,Guildlock Invitational/2026#4958#map1,Guildlock Invitational/2026#4958,False,0,0.27562,0.018825,0.047753,0.01364,0.058272,0.010093,0.006131
+backtest,Guildlock Invitational/2026#4958#map2,Guildlock Invitational/2026#4958,False,1,0.744185,0.982498,0.951027,0.987324,0.94237,0.991095,0.994271
+backtest,Guildlock Invitational/2026#5889#map1,Guildlock Invitational/2026#5889,False,0,0.591032,0.537204,0.536933,0.600643,0.605789,0.681215,0.5612
+backtest,Guildlock Invitational/2026#5889#map2,Guildlock Invitational/2026#5889,False,1,0.537551,0.403787,0.442781,0.460918,0.482416,0.542031,0.455725
+backtest,Guildlock Invitational/2026#5889#map3,Guildlock Invitational/2026#5889,False,1,0.579534,0.573999,0.544887,0.621868,0.631968,0.648475,0.565404
+backtest,Guildlock Invitational/2026#7180#map1,Guildlock Invitational/2026#7180,False,0,0.458215,0.39867,0.447801,0.424019,0.636494,0.210227,0.448526
+backtest,Guildlock Invitational/2026#7180#map2,Guildlock Invitational/2026#7180,False,0,0.416698,0.382639,0.436801,0.407661,0.622847,0.199263,0.434518
+backtest,Guildlock Invitational/2026#8106#map1,Guildlock Invitational/2026#8106,False,1,0.576059,0.539064,0.544565,0.552808,0.688057,0.642195,0.546981
+backtest,Guildlock Invitational/2026#8106#map2,Guildlock Invitational/2026#8106,False,0,0.386321,0.209202,0.237475,0.190064,0.18456,0.313409,0.301739
+backtest,Guildlock Invitational/2026#12215#map1,Guildlock Invitational/2026#12215,False,0,0.332089,0.066506,0.068149,0.045358,0.083305,0.049318,0.102608
+backtest,Guildlock Invitational/2026#12215#map2,Guildlock Invitational/2026#12215,False,0,0.305531,0.071726,0.069458,0.049005,0.085532,0.053266,0.109086
+backtest,Guildlock Invitational/2026#13153#map1,Guildlock Invitational/2026#13153,False,0,0.363162,0.170205,0.17985,0.138587,0.138132,0.065051,0.177367
+backtest,Guildlock Invitational/2026#13153#map2,Guildlock Invitational/2026#13153,False,0,0.332819,0.142759,0.176812,0.11553,0.123687,0.053469,0.153155
+backtest,Guildlock Invitational/2026#9059#map1,Guildlock Invitational/2026#9059,False,0,0.503109,0.232051,0.263048,0.196192,0.13704,0.275673,0.080968
+backtest,Guildlock Invitational/2026#9059#map2,Guildlock Invitational/2026#9059,False,0,0.456878,0.221852,0.249125,0.170891,0.133964,0.250002,0.081044
+backtest,Guildlock Invitational/2026#9984#map1,Guildlock Invitational/2026#9984,False,1,0.663054,0.605738,0.589697,0.57214,0.781368,0.61398,0.464529
+backtest,Guildlock Invitational/2026#9984#map2,Guildlock Invitational/2026#9984,False,1,0.309796,0.308887,0.33769,0.317252,0.195507,0.325719,0.466487
+backtest,Guildlock Invitational/2026#9984#map3,Guildlock Invitational/2026#9984,False,1,0.366609,0.462366,0.468865,0.467692,0.315353,0.461569,0.540823
+backtest,Guildlock Invitational/2026#14090#map1,Guildlock Invitational/2026#14090,False,0,0.435522,0.457648,0.481471,0.446635,0.375324,0.271437,0.384678
+backtest,Guildlock Invitational/2026#14090#map2,Guildlock Invitational/2026#14090,False,0,0.396563,0.353331,0.346109,0.318672,0.300025,0.267299,0.370635
+backtest,Guildlock Invitational/2026#15033#map1,Guildlock Invitational/2026#15033,False,0,0.554111,0.573999,0.644049,0.594015,0.701644,0.559868,0.510968
+backtest,Guildlock Invitational/2026#15033#map2,Guildlock Invitational/2026#15033,False,0,0.503288,0.512086,0.584476,0.514427,0.64202,0.459936,0.475276
+backtest,Guildlock Invitational/2026#11261#map1,Guildlock Invitational/2026#11261,False,1,0.64033,0.798222,0.746693,0.793694,0.902658,0.666336,0.874631
+backtest,Guildlock Invitational/2026#11261#map2,Guildlock Invitational/2026#11261,False,1,0.670248,0.829795,0.779817,0.84488,0.909433,0.72491,0.887261
+backtest,Guildlock Invitational/2026#15967#map1,Guildlock Invitational/2026#15967,False,1,0.56308,0.512086,0.542822,0.581455,0.639813,0.626142,0.572701
+backtest,Guildlock Invitational/2026#15967#map2,Guildlock Invitational/2026#15967,False,1,0.6022,0.603261,0.596038,0.587199,0.704722,0.680098,0.625491
+backtest,Guildlock Invitational/2026#16931#map1,Guildlock Invitational/2026#16931,False,0,0.678628,0.556317,0.56903,0.554006,0.666662,0.506933,0.462418
+backtest,Guildlock Invitational/2026#16931#map2,Guildlock Invitational/2026#16931,False,0,0.621862,0.449231,0.523643,0.464395,0.567561,0.411046,0.396074
+backtest,Guildlock Invitational/2026#17893#map1,Guildlock Invitational/2026#17893,False,1,0.643648,0.765685,0.728029,0.790128,0.879688,0.672917,0.851331
+backtest,Guildlock Invitational/2026#17893#map2,Guildlock Invitational/2026#17893,False,1,0.673161,0.783371,0.729044,0.791642,0.88388,0.702964,0.851881
+backtest,Deadlock Night Shift/51/EU#3520#map1,Deadlock Night Shift/51/EU#3520,True,1,0.68633,0.667674,0.667948,0.731327,0.800939,0.626492,0.787016
+backtest,Deadlock Night Shift/51/EU#3520#map2,Deadlock Night Shift/51/EU#3520,True,0,0.289343,0.265467,0.295488,0.25645,0.164646,0.30238,0.185921
+backtest,Deadlock Night Shift/51/EU#4597#map1,Deadlock Night Shift/51/EU#4597,True,0,0.441966,0.456648,0.494759,0.365232,0.43496,0.459853,0.449473
+backtest,Deadlock Night Shift/51/EU#5279#map1,Deadlock Night Shift/51/EU#5279,True,1,0.724785,0.744621,0.729368,0.697453,0.722825,0.768465,0.659373
+backtest,Deadlock Night Shift/51/EU#5279#map2,Deadlock Night Shift/51/EU#5279,True,0,0.255457,0.231538,0.264814,0.263864,0.256954,0.214126,0.32645
+backtest,Deadlock Night Shift/51/NA#2909#map1,Deadlock Night Shift/51/NA#2909,True,0,0.672664,0.653217,0.632448,0.674009,0.683324,0.609925,0.699039
+backtest,Deadlock Night Shift/51/NA#3602#map1,Deadlock Night Shift/51/NA#3602,True,1,0.759602,0.758589,0.703829,0.769757,0.779194,0.725576,0.777551
+backtest,Deadlock Night Shift/51/NA#3602#map2,Deadlock Night Shift/51/NA#3602,True,0,0.224598,0.233593,0.285936,0.2283,0.21565,0.257114,0.224739
+backtest,Deadlock Night Shift/52/EU#4104#map1,Deadlock Night Shift/52/EU#4104,True,0,0.449229,0.396326,0.464393,0.340138,0.407203,0.39825,0.393018
+backtest,Deadlock Night Shift/52/EU#4764#map1,Deadlock Night Shift/52/EU#4764,True,1,0.746698,0.728883,0.725436,0.692736,0.705746,0.73527,0.626105
+backtest,Deadlock Night Shift/52/EU#4764#map2,Deadlock Night Shift/52/EU#4764,True,0,0.236061,0.209297,0.243431,0.228976,0.241349,0.206099,0.310613
+backtest,Deadlock Night Shift/52/NA#2997#map1,Deadlock Night Shift/52/NA#2997,True,0,0.378836,0.099533,0.093392,0.074262,0.07128,0.206817,0.037435
+backtest,Deadlock Night Shift/52/NA#3740#map1,Deadlock Night Shift/52/NA#3740,True,0,0.333159,0.354121,0.364337,0.398541,0.364299,0.336755,0.419698
+backtest,Deadlock Night Shift/52/NA#3740#map2,Deadlock Night Shift/52/NA#3740,True,1,0.30647,0.389871,0.367092,0.442135,0.396711,0.373416,0.468333
+backtest,Deadlock Night Shift/52/NA#3740#map3,Deadlock Night Shift/52/NA#3740,True,1,0.363277,0.417158,0.403836,0.462951,0.421742,0.396265,0.463166
+backtest,W Tourney Deadlock/01/Group Stage#7908#map1,W Tourney Deadlock/01/Group Stage#7908,False,0,0.202717,0.025701,0.078261,0.024256,0.085652,0.029741,0.007619
+backtest,W Tourney Deadlock/01/Group Stage#7908#map2,W Tourney Deadlock/01/Group Stage#7908,False,1,0.809086,0.981111,0.941993,0.98218,0.910247,0.978117,0.994148
+backtest,W Tourney Deadlock/01/Group Stage#8906#map1,W Tourney Deadlock/01/Group Stage#8906,False,1,0.51107,0.812738,0.778336,0.824951,0.921842,0.856927,0.889882
+backtest,W Tourney Deadlock/01/Group Stage#8906#map2,W Tourney Deadlock/01/Group Stage#8906,False,1,0.44413,0.16262,0.221044,0.151714,0.073524,0.123363,0.096761
+backtest,W Tourney Deadlock/01/Group Stage#8906#map3,W Tourney Deadlock/01/Group Stage#8906,False,1,0.495093,0.142688,0.226264,0.132907,0.069926,0.107625,0.085969
+backtest,W Tourney Deadlock/01/Group Stage#1517#map1,W Tourney Deadlock/01/Group Stage#1517,False,1,0.947556,0.993629,0.947283,0.994187,0.927474,0.990766,0.994954
+backtest,W Tourney Deadlock/01/Group Stage#1517#map2,W Tourney Deadlock/01/Group Stage#1517,False,0,0.051493,0.006739,0.059807,0.006148,0.071291,0.009765,0.00529
+backtest,Deadlock Night Shift/53/EU#3472#map1,Deadlock Night Shift/53/EU#3472,True,1,0.754435,0.928923,0.931024,0.934553,0.9418,0.909072,0.979131
+backtest,Deadlock Night Shift/53/EU#3472#map2,Deadlock Night Shift/53/EU#3472,True,1,0.770807,0.9331,0.927579,0.935809,0.942073,0.914275,0.97963
+backtest,W Tourney Deadlock/01/Group Stage#10303#map1,W Tourney Deadlock/01/Group Stage#10303,False,0,0.497135,0.15974,0.214192,0.148993,0.072996,0.121154,0.095202
+backtest,W Tourney Deadlock/01/Group Stage#10303#map2,W Tourney Deadlock/01/Group Stage#10303,False,0,0.4515,0.166098,0.218087,0.155002,0.074166,0.126207,0.098644
+backtest,W Tourney Deadlock/01/Group Stage#2551#map1,W Tourney Deadlock/01/Group Stage#2551,False,0,0.214617,0.046563,0.057462,0.041095,0.057712,0.064724,0.021943
+backtest,W Tourney Deadlock/01/Group Stage#2551#map2,W Tourney Deadlock/01/Group Stage#2551,False,0,0.201591,0.048068,0.049825,0.042431,0.057968,0.066775,0.022556
+backtest,W Tourney Deadlock/01/Group Stage#11318#map1,W Tourney Deadlock/01/Group Stage#11318,False,1,0.208075,0.020077,0.073948,0.018942,0.088835,0.023277,0.006165
+backtest,W Tourney Deadlock/01/Group Stage#11318#map2,W Tourney Deadlock/01/Group Stage#11318,False,1,0.739778,0.975606,0.924695,0.97698,0.913746,0.971738,0.992715
+backtest,W Tourney Deadlock/01/Group Stage#11318#map3,W Tourney Deadlock/01/Group Stage#11318,False,0,0.242195,0.020156,0.072722,0.019017,0.088778,0.023369,0.006186
+backtest,Deadlock Night Shift/53/EU#4475#map1,Deadlock Night Shift/53/EU#4475,True,0,0.5335,0.552335,0.502296,0.576677,0.547992,0.528243,0.53443
+backtest,Deadlock Night Shift/53/EU#5201#map1,Deadlock Night Shift/53/EU#5201,True,1,0.785373,0.795239,0.750204,0.772331,0.770908,0.793005,0.68694
+backtest,Deadlock Night Shift/53/EU#5201#map2,Deadlock Night Shift/53/EU#5201,True,0,0.201599,0.195637,0.240691,0.218492,0.221699,0.197209,0.308403
+backtest,Deadlock Night Shift/53/NA#2865#map1,Deadlock Night Shift/53/NA#2865,True,0,0.241527,0.077981,0.042586,0.054074,0.069511,0.113816,0.035427
+backtest,Deadlock Night Shift/53/NA#3538#map1,Deadlock Night Shift/53/NA#3538,True,1,0.59172,0.553047,0.560413,0.525261,0.553471,0.574922,0.523464
+backtest,Deadlock Night Shift/53/NA#3538#map2,Deadlock Night Shift/53/NA#3538,True,0,0.372502,0.378568,0.353081,0.416234,0.385281,0.363067,0.429252
+backtest,W Tourney Deadlock/01/Group Stage#3591#map1,W Tourney Deadlock/01/Group Stage#3591,False,1,0.826137,0.968899,0.956429,0.969666,0.94565,0.955799,0.987837
+backtest,W Tourney Deadlock/01/Group Stage#3591#map2,W Tourney Deadlock/01/Group Stage#3591,False,0,0.164854,0.02658,0.041933,0.025921,0.054705,0.037849,0.010628
+backtest,W Tourney Deadlock/01/Group Stage#4663#map1,W Tourney Deadlock/01/Group Stage#4663,False,1,0.948965,0.989024,0.949602,0.991056,0.938327,0.984381,0.989802
+backtest,W Tourney Deadlock/01/Group Stage#4663#map2,W Tourney Deadlock/01/Group Stage#4663,False,1,0.949868,0.987666,0.941439,0.989947,0.939694,0.982459,0.988747
+backtest,W Tourney Deadlock/01/Group Stage#12712#map1,W Tourney Deadlock/01/Group Stage#12712,False,1,0.60011,0.533911,0.515651,0.533909,0.530922,0.533911,0.528617
+backtest,W Tourney Deadlock/01/Group Stage#12712#map2,W Tourney Deadlock/01/Group Stage#12712,False,1,0.634889,0.465516,0.476909,0.465518,0.468556,0.465516,0.470899
+backtest,W Tourney Deadlock/01/Group Stage#5707#map1,W Tourney Deadlock/01/Group Stage#5707,False,0,0.532454,0.723388,0.695259,0.775116,0.72503,0.699062,0.762738
+backtest,W Tourney Deadlock/01/Group Stage#5707#map2,W Tourney Deadlock/01/Group Stage#5707,False,0,0.483465,0.720847,0.689087,0.772901,0.722952,0.696392,0.760799
+backtest,W Tourney Deadlock/01/Group Stage#13731#map1,W Tourney Deadlock/01/Group Stage#13731,False,1,0.764337,0.899065,0.868729,0.888277,0.922308,0.848117,0.942485
+backtest,W Tourney Deadlock/01/Group Stage#13731#map2,W Tourney Deadlock/01/Group Stage#13731,False,1,0.779616,0.895295,0.87043,0.884156,0.921109,0.842777,0.940588
+backtest,W Tourney Deadlock/01/Group Stage#6737#map1,W Tourney Deadlock/01/Group Stage#6737,False,0,0.803268,0.814135,0.769671,0.793708,0.786612,0.811651,0.680665
+backtest,W Tourney Deadlock/01/Group Stage#6737#map2,W Tourney Deadlock/01/Group Stage#6737,False,1,0.247701,0.195366,0.244384,0.216559,0.221058,0.197946,0.330733
+backtest,W Tourney Deadlock/01#5043#map1,W Tourney Deadlock/01#5043,False,1,0.612386,0.50849,0.455421,0.490662,0.21813,0.449578,0.429662
+backtest,W Tourney Deadlock/01#5043#map2,W Tourney Deadlock/01#5043,False,1,0.645692,0.451226,0.451223,0.433635,0.189314,0.393635,0.382967
+backtest,W Tourney Deadlock/01#7057#map1,W Tourney Deadlock/01#7057,False,1,0.766503,0.973166,0.924985,0.974673,0.916673,0.969637,0.992436
+backtest,W Tourney Deadlock/01#7057#map2,W Tourney Deadlock/01#7057,False,0,0.218455,0.024948,0.074784,0.023544,0.084115,0.028235,0.007105
+backtest,W Tourney Deadlock/01#6052#map1,W Tourney Deadlock/01#6052,False,1,0.919011,0.975634,0.926057,0.974711,0.940323,0.95697,0.972865
+backtest,W Tourney Deadlock/01#6052#map2,W Tourney Deadlock/01#6052,False,1,0.921204,0.976041,0.921337,0.975133,0.940322,0.957676,0.973247
+backtest,W Tourney Deadlock/01#8066#map1,W Tourney Deadlock/01#8066,False,1,0.247164,0.208631,0.230545,0.219734,0.232496,0.197941,0.346809
+backtest,W Tourney Deadlock/01#8066#map2,W Tourney Deadlock/01#8066,False,1,0.697715,0.805357,0.773118,0.794805,0.7789,0.815498,0.669609
+backtest,W Tourney Deadlock/01#8066#map3,W Tourney Deadlock/01#8066,False,0,0.279326,0.179759,0.214572,0.189694,0.209078,0.17023,0.312391
+backtest,Team Inferno/Cash Cup#3178#map1,Team Inferno/Cash Cup#3178,False,0,0.353401,0.045476,0.101517,0.042969,0.066651,0.065103,0.011192
+backtest,Team Inferno/Cash Cup#6454#map1,Team Inferno/Cash Cup#6454,False,1,0.528538,0.714079,0.698529,0.745782,0.713157,0.681249,0.642063
+backtest,W Tourney Deadlock/01#11574#map1,W Tourney Deadlock/01#11574,False,0,0.741322,0.947395,0.919092,0.950638,0.940605,0.836957,0.985748
+backtest,W Tourney Deadlock/01#11574#map2,W Tourney Deadlock/01#11574,False,0,0.314376,0.071039,0.09331,0.066739,0.060914,0.211535,0.018587
+backtest,W Tourney Deadlock/01#11574#map3,W Tourney Deadlock/01#11574,False,0,0.289964,0.067732,0.094658,0.063618,0.06058,0.203116,0.017815
+backtest,W Tourney Deadlock/01#11574#map4,W Tourney Deadlock/01#11574,False,1,0.731527,0.929717,0.905092,0.933974,0.939164,0.790379,0.98159
+backtest,W Tourney Deadlock/01#9455#map1,W Tourney Deadlock/01#9455,False,0,0.321172,0.181549,0.229618,0.204284,0.210396,0.183497,0.316492
+backtest,W Tourney Deadlock/01#9455#map2,W Tourney Deadlock/01#9455,False,0,0.704062,0.804996,0.759834,0.78103,0.778734,0.802938,0.667222
+backtest,W Tourney Deadlock/01#9455#map3,W Tourney Deadlock/01#9455,False,0,0.352668,0.146461,0.22568,0.1657,0.182472,0.148102,0.271603
+backtest,W Tourney Deadlock/01#9455#map4,W Tourney Deadlock/01#9455,False,0,0.676396,0.853539,0.771882,0.8343,0.817528,0.851898,0.728397
+backtest,W Tourney Deadlock/01#9455#map5,W Tourney Deadlock/01#9455,False,0,0.61965,0.754027,0.750281,0.725945,0.736779,0.751597,0.609357
+backtest,Team Inferno/Cash Cup#9301#map1,Team Inferno/Cash Cup#9301,False,1,0.526995,0.846644,0.838567,0.898471,0.896178,0.901322,0.862543
+backtest,Team Inferno/Cash Cup#8777#map1,Team Inferno/Cash Cup#8777,False,1,0.694923,0.914416,0.940493,0.933125,0.933354,0.856689,0.965063
+backtest,Team Inferno/Cash Cup#9725#map1,Team Inferno/Cash Cup#9725,False,0,0.370396,0.227669,0.261189,0.184345,0.105567,0.370351,0.075438
+backtest,Team Inferno/Cash Cup#9725#map2,Team Inferno/Cash Cup#9725,False,1,0.660826,0.790131,0.779869,0.841469,0.897056,0.707112,0.925308
+final,Deadlock Night Shift/54/EU#2912#map1,Deadlock Night Shift/54/EU#2912,True,0,0.37229,0.397015,0.355568,0.389094,0.372411,0.363573,0.438269
+final,Deadlock Night Shift/54/EU#3541#map1,Deadlock Night Shift/54/EU#3541,True,1,0.452345,0.451653,0.462783,0.507468,0.444135,0.383131,0.422732
+final,Deadlock Night Shift/54/EU#3541#map2,Deadlock Night Shift/54/EU#3541,True,0,0.502641,0.454792,0.486251,0.504637,0.446938,0.374101,0.40029
+final,Deadlock Night Shift/54/EU#3541#map3,Deadlock Night Shift/54/EU#3541,True,0,0.456457,0.444393,0.472839,0.500218,0.43783,0.384466,0.41329
+final,Deadlock Night Shift/54/NA#2841#map1,Deadlock Night Shift/54/NA#2841,True,1,0.7439,0.909138,0.936012,0.925672,0.926886,0.880411,0.952811
+final,Deadlock Night Shift/54/NA#3478#map1,Deadlock Night Shift/54/NA#3478,True,0,0.446088,0.392476,0.361379,0.422471,0.410984,0.389179,0.43174
+final,Deadlock Night Shift/54/NA#3478#map2,Deadlock Night Shift/54/NA#3478,True,1,0.594075,0.649033,0.659433,0.617027,0.625495,0.648357,0.593076
+final,Deadlock Night Shift/55/EU#3377#map1,Deadlock Night Shift/55/EU#3377,True,1,0.796003,0.670096,0.645799,0.663208,0.703288,0.580047,0.705344
+final,Deadlock Night Shift/55/EU#3377#map2,Deadlock Night Shift/55/EU#3377,True,1,0.807935,0.708761,0.661591,0.706285,0.732388,0.628691,0.726057
+final,Deadlock Night Shift/55/EU#4451#map1,Deadlock Night Shift/55/EU#4451,True,1,0.375002,0.393437,0.354827,0.412603,0.323792,0.280057,0.45185
+final,Deadlock Night Shift/55/EU#5077#map1,Deadlock Night Shift/55/EU#5077,True,1,0.676661,0.679319,0.675235,0.667214,0.738678,0.799702,0.644593
+final,Deadlock Night Shift/55/EU#5077#map2,Deadlock Night Shift/55/EU#5077,True,0,0.702157,0.684811,0.710988,0.674361,0.741671,0.794147,0.634632
+final,Deadlock Night Shift/55/EU#5077#map3,Deadlock Night Shift/55/EU#5077,True,1,0.645406,0.63314,0.653188,0.620274,0.703253,0.755442,0.621824
+final,Deadlock Night Shift/55/NA#2836#map1,Deadlock Night Shift/55/NA#2836,True,1,0.29123,0.497122,0.450293,0.508786,0.318965,0.343804,0.471899
+final,Deadlock Night Shift/55/NA#3470#map1,Deadlock Night Shift/55/NA#3470,True,0,0.215981,0.305579,0.331782,0.335954,0.199553,0.244753,0.342069
+final,Deadlock Night Shift/55/NA#3470#map2,Deadlock Night Shift/55/NA#3470,True,1,0.797188,0.68865,0.678091,0.668383,0.792251,0.756169,0.637081
+final,Deadlock Night Shift/56/EU#2958#map1,Deadlock Night Shift/56/EU#2958,True,0,0.870242,0.724423,0.721175,0.700674,0.761295,0.726279,0.693445
+final,Deadlock Night Shift/56/EU#3583#map1,Deadlock Night Shift/56/EU#3583,True,0,0.187445,0.381009,0.401192,0.444961,0.393795,0.469145,0.36656
+final,Deadlock Night Shift/56/EU#3583#map2,Deadlock Night Shift/56/EU#3583,True,0,0.177153,0.332965,0.376804,0.370146,0.3514,0.414272,0.333072
+final,Deadlock Night Shift/56/NA#2866#map1,Deadlock Night Shift/56/NA#2866,True,0,0.409433,0.263787,0.269891,0.22377,0.222871,0.286347,0.221375
+final,Deadlock Night Shift/56/NA#3499#map1,Deadlock Night Shift/56/NA#3499,True,1,0.65986,0.693198,0.687356,0.669207,0.677049,0.669736,0.600653
+final,Deadlock Night Shift/56/NA#3499#map2,Deadlock Night Shift/56/NA#3499,True,1,0.687398,0.758062,0.737082,0.729728,0.731353,0.740807,0.66143
+final,Deadlock Night Shift/57/EU#3927#map1,Deadlock Night Shift/57/EU#3927,True,1,0.836934,0.68692,0.66588,0.678846,0.73752,0.705788,0.675426
+final,Deadlock Night Shift/57/EU#4535#map1,Deadlock Night Shift/57/EU#4535,True,0,0.401373,0.486619,0.432899,0.425914,0.398943,0.377146,0.488386
+final,Deadlock Night Shift/57/EU#4535#map2,Deadlock Night Shift/57/EU#4535,True,1,0.633583,0.553474,0.555571,0.567607,0.633169,0.65058,0.529633
+final,Deadlock Night Shift/57/NA#2885#map1,Deadlock Night Shift/57/NA#2885,True,0,0.391002,0.323446,0.323181,0.304417,0.279305,0.354764,0.270731
+final,Deadlock Night Shift/57/NA#3515#map1,Deadlock Night Shift/57/NA#3515,True,0,0.390391,0.299143,0.324275,0.339782,0.329401,0.32177,0.379123
+final,Deadlock Night Shift/57/NA#3515#map2,Deadlock Night Shift/57/NA#3515,True,1,0.643249,0.739664,0.707637,0.714655,0.713056,0.724048,0.617121
+final,Deadlock Night Shift/58/EU#2996#map1,Deadlock Night Shift/58/EU#2996,True,1,0.662751,0.638206,0.650357,0.62971,0.652028,0.684453,0.621038
+final,Deadlock Night Shift/58/EU#3703#map1,Deadlock Night Shift/58/EU#3703,True,1,0.563605,0.616136,0.552124,0.667812,0.604735,0.538119,0.545462
+final,Deadlock Night Shift/58/EU#3703#map2,Deadlock Night Shift/58/EU#3703,True,1,0.602665,0.573717,0.588625,0.616901,0.567397,0.496056,0.48849
+final,Deadlock Night Shift/58/NA#3032#map1,Deadlock Night Shift/58/NA#3032,True,0,0.365954,0.245759,0.24368,0.213907,0.133491,0.252159,0.144221
+final,Deadlock Night Shift/58/NA#3667#map1,Deadlock Night Shift/58/NA#3667,True,1,0.594383,0.869393,0.80391,0.877974,0.85824,0.803248,0.847407
+final,Deadlock Night Shift/58/NA#3667#map2,Deadlock Night Shift/58/NA#3667,True,1,0.629844,0.866823,0.801628,0.876607,0.856251,0.806429,0.839865
+final,Deadlock Night Shift/59/EU#3333#map1,Deadlock Night Shift/59/EU#3333,True,0,0.32998,0.315437,0.359489,0.301361,0.270651,0.334924,0.28348
+final,Deadlock Night Shift/59/EU#3333#map2,Deadlock Night Shift/59/EU#3333,True,0,0.696322,0.591632,0.63606,0.625544,0.657905,0.571148,0.615352
+final,Deadlock Night Shift/59/EU#3333#map3,Deadlock Night Shift/59/EU#3333,True,1,0.639526,0.631936,0.612523,0.652496,0.689136,0.619765,0.683165
+final,Deadlock Night Shift/59/NA#3512#map1,Deadlock Night Shift/59/NA#3512,True,0,0.901031,0.780228,0.707306,0.781539,0.785156,0.722421,0.667722
+final,Deadlock Night Shift/59/NA#3512#map2,Deadlock Night Shift/59/NA#3512,True,1,0.132759,0.258015,0.327595,0.244203,0.249422,0.426196,0.351495
+final,Deadlock Night Shift/59/EU#4555#map1,Deadlock Night Shift/59/EU#4555,True,1,0.656408,0.565957,0.620114,0.552268,0.589058,0.611182,0.543726
+final,Deadlock Night Shift/59/EU#5185#map1,Deadlock Night Shift/59/EU#5185,True,0,0.622382,0.680446,0.646825,0.721962,0.660214,0.608781,0.590189
+final,Deadlock Night Shift/59/EU#5185#map2,Deadlock Night Shift/59/EU#5185,True,1,0.432814,0.384408,0.451053,0.336256,0.396276,0.448173,0.437945
+final,Deadlock Night Shift/59/NA#4395#map1,Deadlock Night Shift/59/NA#4395,True,1,0.467613,0.559157,0.543971,0.515901,0.377267,0.576046,0.519682
+final,Deadlock Night Shift/59/NA#5017#map1,Deadlock Night Shift/59/NA#5017,True,1,0.668094,0.802636,0.76165,0.798814,0.877831,0.716382,0.808047
+final,Deadlock Night Shift/59/NA#5017#map2,Deadlock Night Shift/59/NA#5017,True,0,0.30537,0.166338,0.231009,0.17629,0.111919,0.230744,0.172751
+final,Deadlock Night Shift/60/EU#3285#map1,Deadlock Night Shift/60/EU#3285,True,0,0.344609,0.368332,0.355125,0.349476,0.267335,0.378298,0.308602
+final,Deadlock Night Shift/60/EU#3285#map2,Deadlock Night Shift/60/EU#3285,True,1,0.683473,0.71537,0.662373,0.727809,0.786473,0.703021,0.751587
+final,Deadlock Night Shift/60/NA#3600#map1,Deadlock Night Shift/60/NA#3600,True,0,0.390916,0.232461,0.237655,0.227494,0.131114,0.23354,0.141399
+final,Deadlock Night Shift/60/NA#3600#map2,Deadlock Night Shift/60/NA#3600,True,0,0.357213,0.173894,0.210377,0.18018,0.111398,0.166515,0.112785
+final,Deadlock Night Shift/60/EU#4232#map1,Deadlock Night Shift/60/EU#4232,True,0,0.282383,0.301199,0.311065,0.235637,0.304796,0.293055,0.376579
+final,Deadlock Night Shift/60/EU#4862#map1,Deadlock Night Shift/60/EU#4862,True,0,0.471671,0.490935,0.476476,0.441915,0.48995,0.545712,0.509723
+final,Deadlock Night Shift/60/EU#4862#map2,Deadlock Night Shift/60/EU#4862,True,0,0.571312,0.553616,0.534552,0.607005,0.549512,0.498769,0.513333
+final,Deadlock Night Shift/60/EU#4862#map3,Deadlock Night Shift/60/EU#4862,True,0,0.519172,0.560008,0.52403,0.608162,0.555142,0.518539,0.548993
+final,Deadlock Night Shift/60/NA#4474#map1,Deadlock Night Shift/60/NA#4474,True,0,0.547058,0.367395,0.455849,0.412786,0.536515,0.362305,0.405334
+final,Deadlock Night Shift/60/NA#5105#map1,Deadlock Night Shift/60/NA#5105,True,0,0.302887,0.203359,0.236377,0.209444,0.131327,0.265422,0.204289
+final,Deadlock Night Shift/60/NA#5105#map2,Deadlock Night Shift/60/NA#5105,True,0,0.279856,0.177227,0.234843,0.180172,0.121812,0.229384,0.189283
+final,Deadlock Night Shift/61/EU#3332#map1,Deadlock Night Shift/61/EU#3332,True,1,0.302721,0.330286,0.325491,0.321118,0.242957,0.345852,0.296681
+final,Deadlock Night Shift/61/EU#3332#map2,Deadlock Night Shift/61/EU#3332,True,0,0.359511,0.379381,0.362042,0.39096,0.276856,0.3907,0.318925
+final,Deadlock Night Shift/61/EU#3332#map3,Deadlock Night Shift/61/EU#3332,True,1,0.329613,0.299505,0.345647,0.286701,0.224397,0.314198,0.265961
+final,Deadlock Night Shift/61/NA#3481#map1,Deadlock Night Shift/61/NA#3481,True,1,0.485604,0.629254,0.491654,0.566728,0.353929,0.548212,0.572153
+final,Deadlock Night Shift/61/NA#3481#map2,Deadlock Night Shift/61/NA#3481,True,1,0.46707,0.273513,0.396175,0.336097,0.502674,0.233504,0.33391
+final,Deadlock Night Shift/61/NA#3481#map3,Deadlock Night Shift/61/NA#3481,True,1,0.483898,0.474406,0.447389,0.40135,0.310088,0.465267,0.463385
+final,Deadlock Night Shift/61/EU#4550#map1,Deadlock Night Shift/61/EU#4550,True,1,0.82798,0.82336,0.782307,0.830914,0.857368,0.828848,0.814857
+final,Deadlock Night Shift/61/EU#5177#map1,Deadlock Night Shift/61/EU#5177,True,0,0.479298,0.467665,0.530257,0.518678,0.473687,0.437598,0.49241
+final,Deadlock Night Shift/61/EU#5177#map2,Deadlock Night Shift/61/EU#5177,True,1,0.435502,0.45522,0.531742,0.509689,0.46262,0.433748,0.510303
+final,Deadlock Night Shift/61/EU#5177#map3,Deadlock Night Shift/61/EU#5177,True,1,0.512864,0.541209,0.486394,0.48605,0.534237,0.571575,0.512038
+final,Deadlock Night Shift/61/NA#4545#map1,Deadlock Night Shift/61/NA#4545,True,0,0.356651,0.195275,0.205012,0.156461,0.124609,0.203734,0.13936
+final,Deadlock Night Shift/61/NA#5177#map1,Deadlock Night Shift/61/NA#5177,True,1,0.72736,0.764236,0.71896,0.766241,0.839326,0.756351,0.767364
+final,Deadlock Night Shift/61/NA#5177#map2,Deadlock Night Shift/61/NA#5177,True,1,0.746818,0.799055,0.745188,0.825016,0.855473,0.793887,0.79387
+final,Deadlock Night Shift/62/EU#2966#map1,Deadlock Night Shift/62/EU#2966,True,1,0.838578,0.831657,0.786231,0.833344,0.861745,0.841118,0.833447
+final,Deadlock Night Shift/62/EU#3613#map1,Deadlock Night Shift/62/EU#3613,True,0,0.53956,0.461651,0.459592,0.410301,0.463225,0.481435,0.410652
+final,Deadlock Night Shift/62/EU#3613#map2,Deadlock Night Shift/62/EU#3613,True,0,0.489949,0.496834,0.474572,0.491421,0.49445,0.523291,0.482489
+final,Deadlock Night Shift/62/NA#3000#map1,Deadlock Night Shift/62/NA#3000,True,0,0.842805,0.384681,0.421574,0.399154,0.387199,0.266107,0.326912
+final,Deadlock Night Shift/62/NA#3691#map1,Deadlock Night Shift/62/NA#3691,True,0,0.158403,0.239309,0.283404,0.239453,0.151328,0.268397,0.275131
+final,Deadlock Night Shift/62/NA#3691#map2,Deadlock Night Shift/62/NA#3691,True,1,0.849222,0.742646,0.728296,0.739752,0.834306,0.728038,0.698588
+final,Deadlock Night Shift/63/NA#3548#map1,Deadlock Night Shift/63/NA#3548,True,0,0.583912,0.705423,0.696936,0.729711,0.796068,0.784389,0.79118
+final,Deadlock Night Shift/63/NA#3548#map2,Deadlock Night Shift/63/NA#3548,True,0,0.469107,0.281243,0.281147,0.272165,0.219091,0.197832,0.1842
+final,Deadlock Night Shift/63/NA#3548#map3,Deadlock Night Shift/63/NA#3548,True,0,0.4264,0.313452,0.317417,0.288239,0.215073,0.231084,0.221078
+final,Deadlock Night Shift/63/EU#3166#map1,Deadlock Night Shift/63/EU#3166,True,0,0.166393,0.204761,0.233548,0.203959,0.166176,0.173712,0.23594
+final,Deadlock Night Shift/63/EU#3852#map1,Deadlock Night Shift/63/EU#3852,True,1,0.633928,0.63006,0.596143,0.528686,0.593307,0.655286,0.556108
+final,Deadlock Night Shift/63/EU#3852#map2,Deadlock Night Shift/63/EU#3852,True,1,0.335376,0.355175,0.39359,0.44496,0.393372,0.344314,0.451767
+final,Deadlock Night Shift/63/EU#3852#map3,Deadlock Night Shift/63/EU#3852,True,1,0.391952,0.382911,0.413413,0.473164,0.418172,0.348263,0.440047
+final,Deadlock Night Shift/63/NA#4870#map1,Deadlock Night Shift/63/NA#4870,True,0,0.399646,0.798778,0.645284,0.744031,0.707538,0.7553,0.793835
+final,Deadlock Night Shift/63/NA#5510#map1,Deadlock Night Shift/63/NA#5510,True,0,0.213576,0.091721,0.112128,0.081585,0.108986,0.127605,0.112388
+final,Deadlock Night Shift/63/NA#5510#map2,Deadlock Night Shift/63/NA#5510,True,1,0.799342,0.922925,0.89334,0.931953,0.898598,0.895527,0.904282
+final,Deadlock Night Shift/1/APAC#2633#map1,Deadlock Night Shift/1/APAC#2633,True,1,0.748503,0.756369,0.708054,0.74213,0.854868,0.81232,0.71646
+final,Deadlock Night Shift/1/APAC#3269#map1,Deadlock Night Shift/1/APAC#3269,True,1,0.421949,0.434185,0.433599,0.341445,0.410134,0.450228,0.432049
+final,Deadlock Night Shift/1/APAC#3269#map2,Deadlock Night Shift/1/APAC#3269,True,1,0.525432,0.590658,0.607947,0.69175,0.627894,0.595543,0.606422
+final,Deadlock Night Shift/1/APAC#3269#map3,Deadlock Night Shift/1/APAC#3269,True,1,0.431274,0.354384,0.348446,0.262563,0.327599,0.341895,0.359942
+final,Deadlock Night Shift/64/EU#3042#map1,Deadlock Night Shift/64/EU#3042,True,1,0.81441,0.790989,0.762893,0.805388,0.805806,0.830287,0.757476
+final,Deadlock Night Shift/64/EU#3699#map1,Deadlock Night Shift/64/EU#3699,True,0,0.559357,0.59746,0.49183,0.494732,0.564733,0.653174,0.572407
+final,Deadlock Night Shift/64/EU#3699#map2,Deadlock Night Shift/64/EU#3699,True,0,0.491881,0.491078,0.544862,0.522403,0.514185,0.41774,0.482261
+final,Deadlock Night Shift/64/EU#3699#map3,Deadlock Night Shift/64/EU#3699,True,1,0.553221,0.585499,0.481585,0.575921,0.554173,0.634951,0.563391
+final,Deadlock Night Shift/64/NA#3028#map1,Deadlock Night Shift/64/NA#3028,True,1,0.382755,0.738887,0.65599,0.709836,0.710785,0.622446,0.738888
+final,Deadlock Night Shift/64/NA#3661#map1,Deadlock Night Shift/64/NA#3661,True,0,0.53454,0.196,0.242801,0.208568,0.171973,0.18002,0.234802
+final,Deadlock Night Shift/64/NA#3661#map2,Deadlock Night Shift/64/NA#3661,True,1,0.514634,0.814657,0.77616,0.80488,0.833186,0.832384,0.77366
+final,Deadlock Night Shift/2/APAC#3023#map1,Deadlock Night Shift/2/APAC#3023,True,1,0.842857,0.923496,0.918172,0.924316,0.93143,0.899681,0.905191
+final,Deadlock Night Shift/2/APAC#3658#map1,Deadlock Night Shift/2/APAC#3658,True,0,0.613063,0.60821,0.645443,0.6183,0.650817,0.626554,0.600844
+final,Deadlock Night Shift/2/APAC#3658#map2,Deadlock Night Shift/2/APAC#3658,True,1,0.558319,0.48245,0.526256,0.497313,0.543282,0.475307,0.507282
+final,Deadlock Night Shift/2/APAC#3658#map3,Deadlock Night Shift/2/APAC#3658,True,1,0.597982,0.596075,0.614945,0.613076,0.639276,0.59622,0.596243
+final,Deadlock Night Shift/3/APAC#3204#map1,Deadlock Night Shift/3/APAC#3204,True,0,0.425991,0.157054,0.215661,0.143907,0.122529,0.325095,0.141503
+final,Deadlock Night Shift/3/APAC#3204#map2,Deadlock Night Shift/3/APAC#3204,True,1,0.611867,0.802545,0.802971,0.846991,0.853487,0.657075,0.818292
+final,Deadlock Night Shift/65/EU#3058#map1,Deadlock Night Shift/65/EU#3058,True,0,0.169353,0.152536,0.2158,0.139705,0.150289,0.15572,0.192472
+final,Deadlock Night Shift/65/EU#3705#map1,Deadlock Night Shift/65/EU#3705,True,1,0.654515,0.516256,0.546575,0.610735,0.535577,0.432702,0.495056
+final,Deadlock Night Shift/65/EU#3705#map2,Deadlock Night Shift/65/EU#3705,True,1,0.682704,0.633942,0.648457,0.695056,0.637402,0.496084,0.542515
+final,Deadlock Night Shift/65/NA#3060#map1,Deadlock Night Shift/65/NA#3060,True,0,0.607864,0.234522,0.310846,0.232617,0.249157,0.304201,0.227634
+final,Deadlock Night Shift/65/NA#3696#map1,Deadlock Night Shift/65/NA#3696,True,1,0.531308,0.790703,0.762332,0.796063,0.808288,0.798398,0.736837
+final,Deadlock Night Shift/65/NA#3696#map2,Deadlock Night Shift/65/NA#3696,True,1,0.42603,0.178912,0.231807,0.171557,0.172561,0.170122,0.233667
+final,Deadlock Night Shift/65/NA#3696#map3,Deadlock Night Shift/65/NA#3696,True,0,0.478361,0.233799,0.254994,0.234569,0.209426,0.23304,0.266615
+final,Deadlock Night Shift/3/APAC#3970#map1,Deadlock Night Shift/3/APAC#3970,True,0,0.327716,0.300836,0.324341,0.320298,0.208479,0.247825,0.402264
+final,Deadlock Night Shift/3/APAC#4603#map1,Deadlock Night Shift/3/APAC#4603,True,1,0.618882,0.626699,0.589636,0.589097,0.61346,0.608011,0.610598
+final,Deadlock Night Shift/3/APAC#4603#map2,Deadlock Night Shift/3/APAC#4603,True,0,0.651404,0.666523,0.627285,0.638787,0.648264,0.66345,0.636928
+final,Deadlock Night Shift/3/APAC#4603#map3,Deadlock Night Shift/3/APAC#4603,True,0,0.595134,0.547776,0.515835,0.503691,0.544179,0.541353,0.548352
+final,Deadlock Night Shift/66/EU#3470#map1,Deadlock Night Shift/66/EU#3470,True,1,0.782364,0.519418,0.557732,0.613348,0.620155,0.516299,0.46316
+final,Deadlock Night Shift/66/EU#3470#map2,Deadlock Night Shift/66/EU#3470,True,1,0.795707,0.540637,0.573851,0.625369,0.63598,0.541536,0.464682
+final,Deadlock Night Shift/66/NA#3517#map1,Deadlock Night Shift/66/NA#3517,True,1,0.568781,0.25135,0.322549,0.258238,0.334165,0.414914,0.343969
+final,Deadlock Night Shift/66/NA#3517#map2,Deadlock Night Shift/66/NA#3517,True,1,0.392755,0.659579,0.579534,0.60436,0.582943,0.448621,0.582409
+final,Deadlock Night Shift/66/NA#3517#map3,Deadlock Night Shift/66/NA#3517,True,0,0.552809,0.911905,0.866069,0.914914,0.931065,0.935307,0.939008
+final,Deadlock Night Shift/66/EU#4163#map1,Deadlock Night Shift/66/EU#4163,True,0,0.237908,0.211401,0.243232,0.191457,0.198199,0.160155,0.224127
+final,Deadlock Night Shift/66/EU#4813#map1,Deadlock Night Shift/66/EU#4813,True,0,0.43904,0.416039,0.427685,0.422252,0.406334,0.48378,0.442378
+final,Deadlock Night Shift/66/EU#4813#map2,Deadlock Night Shift/66/EU#4813,True,0,0.600322,0.609718,0.641832,0.607673,0.615865,0.531269,0.560404
+final,Deadlock Night Shift/66/EU#4813#map3,Deadlock Night Shift/66/EU#4813,True,0,0.453722,0.387819,0.425369,0.303207,0.382076,0.438106,0.402333
+final,Deadlock Night Shift/66/NA#4823#map1,Deadlock Night Shift/66/NA#4823,True,1,0.464932,0.532335,0.563859,0.60528,0.612665,0.620099,0.625096
+final,Deadlock Night Shift/66/NA#5429#map1,Deadlock Night Shift/66/NA#5429,True,1,0.540978,0.813787,0.756759,0.814876,0.820644,0.817568,0.782884
+final,Deadlock Night Shift/66/NA#5429#map2,Deadlock Night Shift/66/NA#5429,True,1,0.582584,0.773644,0.743947,0.777151,0.793271,0.779548,0.7323
+final,Deadlock Night Shift/4/APAC#2890#map1,Deadlock Night Shift/4/APAC#2890,True,1,0.824173,0.919542,0.914131,0.91406,0.924094,0.942372,0.91154
+final,Deadlock Night Shift/4/APAC#3522#map1,Deadlock Night Shift/4/APAC#3522,True,0,0.527245,0.50331,0.50258,0.513612,0.48507,0.473366,0.466269
+final,Deadlock Night Shift/4/APAC#3522#map2,Deadlock Night Shift/4/APAC#3522,True,0,0.521276,0.482594,0.511451,0.484484,0.502318,0.50822,0.501399
+final,Deadlock Night Shift/4/APAC#3522#map3,Deadlock Night Shift/4/APAC#3522,True,0,0.526697,0.554327,0.509449,0.577135,0.530651,0.526867,0.515116
+final,Deadlock Night Shift/67/EU#3165#map1,Deadlock Night Shift/67/EU#3165,True,0,0.685653,0.747891,0.735805,0.772322,0.771852,0.816951,0.7267
+final,Deadlock Night Shift/67/EU#3824#map1,Deadlock Night Shift/67/EU#3824,True,0,0.146731,0.141007,0.2138,0.133325,0.145121,0.151811,0.191179
+final,Deadlock Night Shift/67/EU#3824#map2,Deadlock Night Shift/67/EU#3824,True,0,0.859909,0.825857,0.775626,0.834186,0.834254,0.811819,0.764278
+final,Deadlock Night Shift/67/EU#3824#map3,Deadlock Night Shift/67/EU#3824,True,0,0.182764,0.19947,0.242024,0.185294,0.181955,0.200742,0.229594
+final,Deadlock Night Shift/67/NA#3202#map1,Deadlock Night Shift/67/NA#3202,True,0,0.546662,0.448234,0.412515,0.362263,0.371436,0.350002,0.385331
+final,Deadlock Night Shift/5/APAC#3365#map1,Deadlock Night Shift/5/APAC#3365,True,0,0.326566,0.559441,0.564633,0.572899,0.62693,0.501909,0.489444
+final,Deadlock Night Shift/5/APAC#3365#map2,Deadlock Night Shift/5/APAC#3365,True,0,0.699321,0.518269,0.501626,0.484533,0.443028,0.591282,0.533251
+final,Deadlock Night Shift/5/APAC#3365#map3,Deadlock Night Shift/5/APAC#3365,True,1,0.357455,0.583262,0.552796,0.653796,0.639462,0.520852,0.528109
+final,Deadlock Night Shift/67/NA#3821#map1,Deadlock Night Shift/67/NA#3821,True,0,0.404567,0.178321,0.235974,0.171999,0.175194,0.172953,0.222104
+final,Deadlock Night Shift/67/NA#3821#map2,Deadlock Night Shift/67/NA#3821,True,1,0.63077,0.828327,0.765436,0.835444,0.828694,0.834891,0.7813
+final,Deadlock Night Shift/5/APAC#4390#map1,Deadlock Night Shift/5/APAC#4390,True,1,0.802376,0.56256,0.573695,0.572296,0.597208,0.70481,0.536183
+final,Deadlock Night Shift/5/APAC#5009#map1,Deadlock Night Shift/5/APAC#5009,True,1,0.487315,0.463082,0.491181,0.454814,0.428478,0.42221,0.451713
+final,Deadlock Night Shift/5/APAC#5009#map2,Deadlock Night Shift/5/APAC#5009,True,1,0.534478,0.509353,0.458688,0.406857,0.469466,0.469555,0.478744
+final,Deadlock Night Shift/68/NA#3541#map1,Deadlock Night Shift/68/NA#3541,True,0,0.653182,0.522579,0.474358,0.516507,0.483997,0.632032,0.541398
+final,Deadlock Night Shift/68/NA#3541#map2,Deadlock Night Shift/68/NA#3541,True,0,0.596864,0.47699,0.462531,0.472593,0.445966,0.539908,0.514433
+final,Deadlock Night Shift/68/EU#3442#map1,Deadlock Night Shift/68/EU#3442,True,0,0.081242,0.125214,0.20987,0.117904,0.11418,0.097309,0.214304
+final,Deadlock Night Shift/68/EU#3442#map2,Deadlock Night Shift/68/EU#3442,True,1,0.920965,0.808763,0.747209,0.815575,0.837545,0.863392,0.783319
+final,Deadlock Night Shift/68/EU#4382#map1,Deadlock Night Shift/68/EU#4382,True,0,0.399386,0.428114,0.377132,0.399415,0.363691,0.311304,0.346561
+final,Deadlock Night Shift/68/EU#5039#map1,Deadlock Night Shift/68/EU#5039,True,0,0.228245,0.272485,0.279161,0.250624,0.284765,0.393009,0.373234
+final,Deadlock Night Shift/68/EU#5039#map2,Deadlock Night Shift/68/EU#5039,True,1,0.786228,0.765065,0.725069,0.787164,0.745731,0.652276,0.664397
+final,Deadlock Night Shift/68/NA#4442#map1,Deadlock Night Shift/68/NA#4442,True,0,0.588701,0.426424,0.418359,0.334098,0.356197,0.355729,0.340583
+final,Deadlock Night Shift/68/NA#5073#map1,Deadlock Night Shift/68/NA#5073,True,1,0.362829,0.248974,0.257983,0.239579,0.226113,0.235335,0.294327
+final,Deadlock Night Shift/68/NA#5073#map2,Deadlock Night Shift/68/NA#5073,True,1,0.418638,0.326604,0.278077,0.335361,0.283183,0.31908,0.337598
+final,Deadlock Night Shift/6/APAC#3070#map1,Deadlock Night Shift/6/APAC#3070,True,1,0.215727,0.431782,0.394321,0.360009,0.238506,0.410068,0.393555
+final,Deadlock Night Shift/6/APAC#3832#map1,Deadlock Night Shift/6/APAC#3832,True,0,0.843988,0.660741,0.636489,0.645058,0.79003,0.658843,0.692112
+final,Deadlock Night Shift/6/APAC#3832#map2,Deadlock Night Shift/6/APAC#3832,True,1,0.201448,0.50331,0.454384,0.470286,0.322088,0.459397,0.396265
+final,Deadlock Night Shift/69/NA#3455#map1,Deadlock Night Shift/69/NA#3455,True,1,0.463499,0.71054,0.727927,0.730923,0.785647,0.765061,0.800126
+final,Deadlock Night Shift/69/NA#3455#map2,Deadlock Night Shift/69/NA#3455,True,1,0.512844,0.792223,0.759297,0.778222,0.830879,0.831668,0.847819
+final,Deadlock Night Shift/69/EU#3112#map1,Deadlock Night Shift/69/EU#3112,True,1,0.521746,0.472971,0.528693,0.493781,0.548833,0.602391,0.574192
+final,Deadlock Night Shift/69/EU#3768#map1,Deadlock Night Shift/69/EU#3768,True,1,0.85413,0.859897,0.779329,0.861227,0.817644,0.660787,0.754856
+final,Deadlock Night Shift/69/EU#3768#map2,Deadlock Night Shift/69/EU#3768,True,1,0.860699,0.84983,0.767637,0.850126,0.809682,0.648935,0.739425
+final,Deadlock Night Shift/69/NA#4403#map1,Deadlock Night Shift/69/NA#4403,True,1,0.637673,0.881077,0.802067,0.874194,0.893095,0.90138,0.874031
+final,Deadlock Night Shift/69/NA#5043#map1,Deadlock Night Shift/69/NA#5043,True,0,0.306772,0.203172,0.254778,0.188507,0.19991,0.201071,0.218296
+final,Deadlock Night Shift/69/NA#5043#map2,Deadlock Night Shift/69/NA#5043,True,0,0.283275,0.177731,0.251419,0.165861,0.182895,0.177751,0.192171
+final,Deadlock Night Shift/7/APAC#2040#map1,Deadlock Night Shift/7/APAC#2040,True,0,0.405204,0.400189,0.442412,0.500063,0.438837,0.434555,0.4494
+final,Deadlock Night Shift/7/APAC#2670#map1,Deadlock Night Shift/7/APAC#2670,True,0,0.239083,0.560008,0.487942,0.553715,0.332434,0.450519,0.421701
+final,Deadlock Night Shift/7/APAC#2670#map2,Deadlock Night Shift/7/APAC#2670,True,1,0.776571,0.470102,0.513189,0.540173,0.650997,0.552876,0.600967
