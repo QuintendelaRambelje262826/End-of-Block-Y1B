@@ -26,7 +26,7 @@ import pandas as pd
 import evaluation
 import player_ratings
 from features import MatchHistory, PlayerGame, TeamSide
-from player_ratings import PROCESSED, PlayerRatings, chance, load_pro_maps
+from player_ratings import FILE_AGE, PROCESSED, PlayerRatings, chance, load_pro_maps
 
 LOG_ODDS_PER_POINT = np.log(10) / 400  # the Elo formula, written as log-odds
 RATED_FROM = "2025"  # in 2024 the ratings had only just started
@@ -49,25 +49,33 @@ FROM_HISTORY = {"team_elo": "elo", "form": "form", "hero_meta": "hero_meta_wr", 
                 "damage": "player_dmg_per_min", "win_rate": "player_wr"}
 
 
-def timeline(maps: pd.DataFrame) -> list[tuple[pd.Timestamp, bool, tuple]]:
+def timeline(maps: pd.DataFrame, file_age: pd.Timedelta = pd.Timedelta(0)) -> list[tuple[pd.Timestamp, bool, tuple]]:
     """Every map twice, in the order in which it really happened: (time, learn, map).
 
     `learn` is False at the start of a map, when we predict, and True at the end, when we may use the result. When a map
     starts at the moment that another one ends, the learning comes first. The same rule as `replay` in player_ratings.py.
+    With a `file_age` we predict that long before the start, like our site does with its file of the day before.
     """
     LEARN, PREDICT = 0, 1
-    events = [(game.start, PREDICT, game) for game in maps.itertuples()]
+    events = [(game.start - file_age, PREDICT, game) for game in maps.itertuples()]
     events += [(game.end, LEARN, game) for game in maps.itertuples()]
     return [(time, what == LEARN, game) for time, what, game in sorted(events, key=lambda event: event[:2])]
 
 
 @cache
-def load_features() -> pd.DataFrame:
-    """Every pro map with the columns above, `map_uid` as index. Unknown is 0: no difference that we know of."""
+def load_features(file_age: pd.Timedelta | None = None) -> pd.DataFrame:
+    """Every pro map with the columns above, `map_uid` as index. Unknown is 0: no difference that we know of.
+
+    With a `file_age` the columns only hold what our site can know: a file that was made that long before the start, and
+    the last known players of both teams.
+    """
     data = evaluation.load_data().set_index("map_uid")
     strengths = pd.read_csv(PROCESSED / "strengths.csv", index_col="map_uid").loc[data.index]
+    if file_age is not None:
+        assert file_age == FILE_AGE, "strengths.csv only has the strengths for a file of one day old"
+        strengths[["strength1", "strength2"]] = strengths[["site1", "site2"]]
     maps = load_pro_maps()
-    players, before = player_table(maps).loc[data.index], history_table(maps).loc[data.index]
+    players, before = player_table(maps, file_age).loc[data.index], history_table(maps, file_age).loc[data.index]
 
     x = pd.DataFrame(index=data.index)
     x["strength"] = strengths["strength1"] - strengths["strength2"]
@@ -86,15 +94,16 @@ def load_features() -> pd.DataFrame:
     return x[DIFFERENCES + SHARED].astype(float).fillna(0)
 
 
-def player_table(maps: pd.DataFrame) -> pd.DataFrame:
+def player_table(maps: pd.DataFrame, file_age: pd.Timedelta | None = None) -> pd.DataFrame:
     """The rating of every player from best to worst, and how much they have played, when a map starts.
 
     A team without known players only has one rating, for the team name, and that rating then counts for all six.
     """
     ratings, rows = PlayerRatings(), {}
-    for _, learn, game in timeline(maps):
-        players1 = game.players1 or ratings.lineup(game.team1)
-        players2 = game.players2 or ratings.lineup(game.team2)
+    for _, learn, game in timeline(maps, file_age or pd.Timedelta(0)):
+        only_names = file_age is not None and not learn
+        players1 = ratings.lineup(game.team1) if only_names or not game.players1 else game.players1
+        players2 = ratings.lineup(game.team2) if only_names or not game.players2 else game.players2
         if learn:
             ratings.learn(*((players1, players2) if game.team1_win else (players2, players1)))
             ratings.last_lineup[game.team1], ratings.last_lineup[game.team2] = players1, players2
@@ -110,16 +119,17 @@ def player_table(maps: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame.from_dict(rows, orient="index")
 
 
-def history_table(maps: pd.DataFrame) -> pd.DataFrame:
+def history_table(maps: pd.DataFrame, file_age: pd.Timedelta | None = None) -> pd.DataFrame:
     """The columns that Colin's `MatchHistory` works out for model_dataset.csv, but on the real timeline.
 
     model_dataset.csv follows the times on Liquipedia and learns every result at once. For about 3 in 100 maps it then
     already knows the result of a map that had not ended yet.
     """
     history, statistics, rows = MatchHistory(), player_statistics(), {}
-    for time, learn, game in timeline(maps):
-        side1 = TeamSide(game.team1, game.heroes1, game.players1 or [])
-        side2 = TeamSide(game.team2, game.heroes2, game.players2 or [])
+    for time, learn, game in timeline(maps, file_age or pd.Timedelta(0)):
+        only_names = file_age is not None and not learn  # without players MatchHistory takes the last known ones
+        side1 = TeamSide(game.team1, game.heroes1, [] if only_names else game.players1 or [])
+        side2 = TeamSide(game.team2, game.heroes2, [] if only_names else game.players2 or [])
         if learn:
             history.update(side1, side2, time, game.team1_win, statistics.get(game.map_uid))
         else:
@@ -168,9 +178,9 @@ def fair_chance(chance_of: Callable[[pd.DataFrame], np.ndarray], x: pd.DataFrame
     return (chance_of(x) + 1 - chance_of(swap(x))) / 2
 
 
-def formula(train: pd.DataFrame, test: pd.DataFrame) -> np.ndarray:
+def formula(train: pd.DataFrame, test: pd.DataFrame, file_age: pd.Timedelta | None = None) -> np.ndarray:
     """Our final model of iteration 5: player ratings plus the draft."""
-    x = load_features().loc[test["map_uid"]]
+    x = load_features(file_age).loc[test["map_uid"]]
     return chance(x["strength"] + x["draft"], 0).to_numpy()
 
 

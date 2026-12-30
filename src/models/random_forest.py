@@ -60,13 +60,15 @@ SEED = 0
 STRONGER_IS_BETTER = ["formula", "strength", "draft", "player1", "player2", "player3", "player4", "player5", "player6"]
 
 
-def fit_forest(train: pd.DataFrame) -> RandomForestClassifier:
-    """Learn from every map in `train`, seen from both sides."""
-    x, won = both_ways(load_features().loc[train["map_uid"]], train["team1_win"])
+def fit_forest(train: pd.DataFrame, x: pd.DataFrame, rows_per_leaf: int = ROWS_PER_LEAF, share_of_rows: float = SHARE_OF_ROWS,
+               columns_per_split: float | str = "sqrt", trees: int = TREES) -> RandomForestClassifier:
+    """Learn from every map in `train`, seen from both sides. `x` has the columns of all maps."""
+    x, won = both_ways(x.loc[train["map_uid"]], train["team1_win"])
     forest = RandomForestClassifier(
-        n_estimators=TREES,
-        min_samples_leaf=ROWS_PER_LEAF,
-        max_samples=SHARE_OF_ROWS,
+        n_estimators=trees,
+        min_samples_leaf=rows_per_leaf,
+        max_samples=share_of_rows,
+        max_features=columns_per_split,
         monotonic_cst=[int(name in STRONGER_IS_BETTER) for name in x.columns],  # 1: only up, 0: no rule
         random_state=SEED,
         n_jobs=1,
@@ -74,10 +76,12 @@ def fit_forest(train: pd.DataFrame) -> RandomForestClassifier:
     return forest.fit(x, won)
 
 
-def predict(train: pd.DataFrame, test: pd.DataFrame) -> np.ndarray:
-    """The chance that team 1 wins, for every row of `test`."""
-    forest = fit_forest(finished(train[train["datetime_utc"] >= RATED_FROM], test))
-    return fair_chance(lambda x: forest.predict_proba(x)[:, 1], load_features().loc[test["map_uid"]])
+def predict(train: pd.DataFrame, test: pd.DataFrame, file_age: pd.Timedelta | None = None,
+            **settings: float | str) -> np.ndarray:
+    """The chance that team 1 wins, for every row of `test`. `settings` go to `fit_forest`, to try other ones."""
+    x = load_features(file_age)
+    forest = fit_forest(finished(train[train["datetime_utc"] >= RATED_FROM], test), x, **settings)
+    return fair_chance(lambda maps: forest.predict_proba(maps)[:, 1], x.loc[test["map_uid"]])
 
 
 if __name__ == "__main__":

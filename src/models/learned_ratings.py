@@ -107,13 +107,14 @@ def load_maps() -> pd.DataFrame:
     return maps
 
 
-def make_timeline(maps: pd.DataFrame) -> tuple[Events, pd.DataFrame]:
+def make_timeline(maps: pd.DataFrame, file_age: pd.Timedelta | None = None) -> tuple[Events, pd.DataFrame]:
     """Every map twice, at its start (to predict) and at its end (to learn), in the order in which it really happened.
+    With a `file_age` we predict like our site: that long before the start, and only with the names of the teams.
 
     Returns the numbers per event, and a table that says for every
     event which map it is and if it is a prediction. When we learn, the winner is always the first of the two teams.
     """
-    in_order = timeline(maps)
+    in_order = timeline(maps, file_age or pd.Timedelta(0))
     per_player, per_map = (len(in_order), 2, TEAM_SIZE), (len(in_order), 1, 1)
     events = {"who": np.zeros(per_player, int), "stats": np.zeros((*per_player, len(STATS)))}
     events |= {name: np.zeros(per_player) for name in ("here", "played")}
@@ -123,9 +124,10 @@ def make_timeline(maps: pd.DataFrame) -> tuple[Events, pd.DataFrame]:
     last_lineup: dict[str, list] = {}
 
     for i, (_, learn, game) in enumerate(in_order):
-        teams = [game.players1 or last_lineup.get(game.team1, [game.team1]),
-                 game.players2 or last_lineup.get(game.team2, [game.team2])]
-        events["learn"][i], events["known"][i] = learn, bool(game.players1)
+        known = bool(game.players1) and (learn or file_age is None)
+        teams = [game.players1 if known else last_lineup.get(game.team1, [game.team1]),
+                 game.players2 if known else last_lineup.get(game.team2, [game.team2])]
+        events["learn"][i], events["known"][i] = learn, known
         events["draft"][i], events["team1_win"][i] = game.draft * LOG_ODDS_PER_POINT, game.team1_win
         if learn:
             last_lineup[game.team1], last_lineup[game.team2] = teams
@@ -236,14 +238,14 @@ def replay(weights: Weights, events: Events, players: int) -> jax.Array:
 
 
 @partial(jax.jit, static_argnames="players")
-def learn_weights(events: Events, scored: jax.Array, players: int) -> Weights:
+def learn_weights(events: Events, scored: jax.Array, players: int, stay_close: float) -> Weights:
     """Find the weights that predict the `scored` maps best and stay close to our own rules, with Adam."""
     start, as_weights = ravel_pytree(elo_rules())
 
     def loss(numbers: jax.Array) -> jax.Array:
         log_odds = replay(as_weights(numbers), events, players)
         wrong = jax.nn.softplus(jnp.where(events["team1_win"] > 0, -log_odds, log_odds))  # the log loss of every map
-        return ((wrong * scored).sum() + STAY_CLOSE * (numbers ** 2).sum()) / scored.sum()
+        return ((wrong * scored).sum() + stay_close * (numbers ** 2).sum()) / scored.sum()
 
     def one_step(state: tuple, step: jax.Array) -> tuple[tuple, None]:
         numbers, average, square = state
@@ -256,30 +258,31 @@ def learn_weights(events: Events, scored: jax.Array, players: int) -> Weights:
     return as_weights(jax.lax.scan(one_step, state, jnp.arange(1, STEPS + 1))[0][0])
 
 
-def fit(maps: pd.DataFrame) -> Weights:
+def fit(maps: pd.DataFrame, file_age: pd.Timedelta | None = None, stay_close: float = STAY_CLOSE) -> Weights:
     """Learn the weights from these maps."""
-    events, table = make_timeline(maps)
+    events, table = make_timeline(maps, file_age)
     batched, place = side_by_side(events)
     scored = np.zeros_like(batched["learn"])
     scored[place] = (table["predict"] & (table["start"] >= LEARN_FROM)).to_numpy()[:, None, None]
-    return learn_weights(batched, scored, events["who"].max() + 1)
+    return learn_weights(batched, scored, events["who"].max() + 1, stay_close)
 
 
-def chances(weights: Weights, maps: pd.DataFrame) -> pd.Series:
+def chances(weights: Weights, maps: pd.DataFrame, file_age: pd.Timedelta | None = None) -> pd.Series:
     """The chance that team 1 wins for all these maps, each one with only the maps that ended before it."""
-    events, table = make_timeline(maps)
+    events, table = make_timeline(maps, file_age)
     batched, place = side_by_side(events)
     log_odds = np.asarray(jax.jit(replay, static_argnames="players")(weights, batched, events["who"].max() + 1))[place]
     chance = pd.Series(1 / (1 + np.exp(-log_odds.ravel().astype(float))), index=table["map_uid"])
     return chance[table["predict"].to_numpy()]
 
 
-def predict(train: pd.DataFrame, test: pd.DataFrame) -> np.ndarray:
+def predict(train: pd.DataFrame, test: pd.DataFrame, file_age: pd.Timedelta | None = None,
+            stay_close: float = STAY_CLOSE) -> np.ndarray:
     """The chance that team 1 wins for every row of `test`."""
     maps = load_maps()
-    weights = fit(maps[maps.index.isin(finished(train, test)["map_uid"])])
+    weights = fit(maps[maps.index.isin(finished(train, test)["map_uid"])], file_age, stay_close)
     last_start = maps.loc[test["map_uid"], "start"].max()
-    return chances(weights, maps[maps["start"] <= last_start]).loc[test["map_uid"]].clip(0.001, 0.999).to_numpy()
+    return chances(weights, maps[maps["start"] <= last_start], file_age).loc[test["map_uid"]].clip(0.001, 0.999).to_numpy()
 
 
 if __name__ == "__main__":

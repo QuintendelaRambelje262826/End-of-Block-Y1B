@@ -54,32 +54,37 @@ def to_chance(log_odds: np.ndarray) -> np.ndarray:
     return 1 / (1 + np.exp(-log_odds))
 
 
-def learn_corrections(x: pd.DataFrame, won: np.ndarray) -> list[DecisionTreeRegressor]:
+def learn_corrections(x: pd.DataFrame, won: np.ndarray, trees: int = TREES, step: float = STEP, depth: int = DEPTH,
+                      min_leaf: int = MIN_LEAF) -> list[DecisionTreeRegressor]:
     """Boosting: every tree learns the mistake that the formula and the trees before it still make."""
     columns, log_odds = x[COLUMNS].to_numpy(), x["formula"].to_numpy()
     maps = len(x) // 2  # rows i and i + maps are the same map from both sides, so we draw them together
     rng = np.random.default_rng(SEED)
-    trees = []
-    for _ in range(TREES):
+    fitted = []
+    for _ in range(trees):
         drawn = rng.permutation(maps)[: maps // 2]
         rows = np.concatenate([drawn, drawn + maps])
         mistake = won - to_chance(log_odds)
-        tree = DecisionTreeRegressor(max_depth=DEPTH, min_samples_leaf=MIN_LEAF, random_state=SEED)
-        trees.append(tree.fit(columns[rows], mistake[rows]))
-        log_odds = log_odds + STEP * tree.predict(columns)
-    return trees
+        tree = DecisionTreeRegressor(max_depth=depth, min_samples_leaf=min_leaf, random_state=SEED)
+        fitted.append(tree.fit(columns[rows], mistake[rows]))
+        log_odds = log_odds + step * tree.predict(columns)
+    return fitted
 
 
-def corrections(trees: list[DecisionTreeRegressor], x: pd.DataFrame) -> np.ndarray:
+def corrections(trees: list[DecisionTreeRegressor], x: pd.DataFrame, step: float = STEP) -> np.ndarray:
     """What the trees together add to the log-odds of the formula."""
-    return STEP * sum(tree.predict(x[COLUMNS].to_numpy()) for tree in trees)
+    return step * sum(tree.predict(x[COLUMNS].to_numpy()) for tree in trees)
 
 
-def predict(train: pd.DataFrame, test: pd.DataFrame) -> np.ndarray:
-    """The chance that team 1 wins: the formula, corrected by trees that learned from the maps in `train`."""
-    x, known = load_features(), finished(usable(train), test)
-    trees = learn_corrections(*both_ways(x.loc[known["map_uid"]], known["team1_win"]))
-    chance = fair_chance(lambda maps: to_chance(maps["formula"].to_numpy() + corrections(trees, maps)),
+def predict(train: pd.DataFrame, test: pd.DataFrame, file_age: pd.Timedelta | None = None, step: float = STEP,
+            **settings: int) -> np.ndarray:
+    """The chance that team 1 wins: the formula, corrected by trees that learned from the maps in `train`.
+
+    `step` and `settings` go to `learn_corrections`, to try other ones.
+    """
+    x, known = load_features(file_age), finished(usable(train), test)
+    trees = learn_corrections(*both_ways(x.loc[known["map_uid"]], known["team1_win"]), step=step, **settings)
+    chance = fair_chance(lambda maps: to_chance(maps["formula"].to_numpy() + corrections(trees, maps, step)),
                          x.loc[test["map_uid"]])
     return chance.clip(LOWEST, HIGHEST)
 

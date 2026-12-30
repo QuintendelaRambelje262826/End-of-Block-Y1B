@@ -68,14 +68,15 @@ def folds(train: pd.DataFrame) -> list[tuple[np.ndarray, np.ndarray]]:
     return [(fit, skipped[newest[skipped]]) for fit, skipped in splits]
 
 
-def predict(train: pd.DataFrame, test: pd.DataFrame) -> np.ndarray:
+def predict(train: pd.DataFrame, test: pd.DataFrame, file_age: pd.Timedelta | None = None, c: float = C,
+            gamma: float = GAMMA) -> np.ndarray:
     """The chance that team 1 wins for every row of `test`."""
-    x = load_features()[COLUMNS]
+    x = load_features(file_age)[COLUMNS]
     train = finished(usable(train), test)
     twice, won = both_ways(x.loc[train["map_uid"]], train["team1_win"])
 
     # in `twice` the average difference is exactly 0, so the scaler doesn't move the 0
-    machine = make_pipeline(StandardScaler(), SVC(C=C, gamma=GAMMA))
+    machine = make_pipeline(StandardScaler(), SVC(C=c, gamma=gamma))
     model = CalibratedClassifierCV(machine, method="temperature", cv=folds(train), ensemble=True).fit(twice, won)
     return fair_chance(lambda maps: model.predict_proba(maps)[:, 1], x.loc[test["map_uid"]])
 

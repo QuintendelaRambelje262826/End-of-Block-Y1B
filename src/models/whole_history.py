@@ -69,6 +69,14 @@ CLOSE_ENOUGH = 0.01  # stop when no strength moves more than this (2 rating poin
 MANY = 100_000  # more than the number of maps and weeks, to put two whole numbers together in one
 
 
+class Settings(NamedTuple):
+    """The three numbers of "common sense", to try other ones."""
+
+    prior_sd: float = PRIOR_SD
+    drift: float = DRIFT
+    mates_sd: float = MATES_SD
+
+
 class History(NamedTuple):
     """All pro maps in the order in which they ended, as arrays with a row per map and a column per team."""
 
@@ -93,11 +101,12 @@ def load_history() -> History:
     return History(maps, week, team, players, players[:, :, 0] >= 0)
 
 
-def lineups(history: History, rows: np.ndarray, ended: int) -> np.ndarray:
+def lineups(history: History, rows: np.ndarray, ended: int, only_names: bool = False) -> np.ndarray:
     """Who played in these maps, as far as we can know when the first `ended` maps have ended. Shape: maps, 2, 6.
 
     Unknown line-up? Then the known one of that team that is closest in time, before or after. A team without any known
-    line-up is one stand-in: the number of the team name, and five times -1.
+    line-up is one stand-in: the number of the team name, and five times -1. With `only_names` we only know the names of
+    the teams for the maps that have not ended, like our site.
     """
     where, side = np.nonzero(history.known[:ended])
     keys = history.team[where, side] * MANY + where  # sorted by team, and then by time
@@ -116,10 +125,11 @@ def lineups(history: History, rows: np.ndarray, ended: int) -> np.ndarray:
     stand_in = np.full((*team.shape, TEAM_SIZE), -1)
     stand_in[:, :, 0] = team
     found = np.where(np.minimum(*distance)[:, :, None] < MANY, history.players[where[closest], side[closest]], stand_in)
-    return np.where(history.known[rows][:, :, None], history.players[rows], found)
+    known = history.known[rows] & ((rows < ended) | (not only_names))[:, None]
+    return np.where(known[:, :, None], history.players[rows], found)
 
 
-def common_sense(keys: np.ndarray, together: sparse.csr_matrix) -> sparse.csc_matrix:
+def common_sense(keys: np.ndarray, together: sparse.csr_matrix, settings: Settings) -> sparse.csc_matrix:
     """What we believe about the strengths before we see a result, as a matrix P: the penalty is x @ P @ x / 2.
 
     `keys` has the player and the week of every strength, sorted. `together` has a row per team per map with a 1 for
@@ -134,14 +144,14 @@ def common_sense(keys: np.ndarray, together: sparse.csr_matrix) -> sparse.csc_ma
     player, week = np.divmod(keys, MANY)
     first = np.diff(player, prepend=-1) != 0
     weeks = np.diff(week, prepend=0)
-    new = np.where(first, sure / (PRIOR_SD * points) ** 2, 0)
-    step = np.where(first, 0, sure / (DRIFT * points**2 * DAYS * np.where(first, 1, weeks)))
+    new = np.where(first, sure / (settings.prior_sd * points) ** 2, 0)
+    step = np.where(first, 0, sure / (settings.drift * points**2 * DAYS * np.where(first, 1, weeks)))
     after_me = np.append(step[1:], 0)
     alone = sparse.diags([new + step + after_me, -step[1:], -step[1:]], [0, 1, -1])
 
     # The squared distance to the average of the team, added up over all teams and maps.
     mates = sparse.diags(together.sum(axis=0).A1) - together.T @ sparse.diags(1 / size) @ together
-    return (alone + mates / (MATES_SD * points) ** 2).tocsc()
+    return (alone + mates / (settings.mates_sd * points) ** 2).tocsc()
 
 
 def most_likely(prior: sparse.csc_matrix, seen: sparse.csr_matrix, won: np.ndarray, x: np.ndarray) -> np.ndarray:
@@ -163,17 +173,21 @@ def most_likely(prior: sparse.csc_matrix, seen: sparse.csr_matrix, won: np.ndarr
         x = x + step
 
 
-def strength_differences(map_uids: pd.Series) -> pd.Series:
-    """Team 1 minus team 2 at the start of every map, in log-odds. Solves the puzzle again for every start time."""
+def team_strengths(map_uids: pd.Series, file_age: pd.Timedelta | None = None, settings: Settings = Settings()) -> pd.DataFrame:
+    """The strength of team 1 and team 2 for every map, in log-odds. Solves the puzzle again for every start time.
+
+    With a `file_age` it is what our site can know: a file that was made that long before the start, and only the names of
+    the teams.
+    """
     history = load_history()
     won = history.maps["team1_win"].to_numpy()
     keys, x = np.array([-1]), np.zeros(1)
-    differences = []
+    strengths = []
     for start, asked in history.maps[history.maps["map_uid"].isin(map_uids)].groupby("start"):
-        ended = history.maps["end"].searchsorted(start, side="right")
+        ended = history.maps["end"].searchsorted(start - (file_age or pd.Timedelta(0)), side="right")
         rows = np.concatenate([np.arange(ended), asked.index])
         # Two rows per map, one per team. The maps we ask about are in it too, but without a result.
-        members = lineups(history, rows, ended).reshape(-1, TEAM_SIZE)
+        members = lineups(history, rows, ended, only_names=file_age is not None).reshape(-1, TEAM_SIZE)
         row, place = np.nonzero(members >= 0)
         old_keys, old_x = keys, x
         keys, column = np.unique(members[row, place] * MANY + history.week[rows][row // 2], return_inverse=True)
@@ -184,16 +198,17 @@ def strength_differences(map_uids: pd.Series) -> pd.Series:
         # Start from the last answer: then a few steps are enough. Somebody new starts at 0, the average.
         latest = np.searchsorted(old_keys, keys, side="right") - 1
         x = np.where(old_keys[latest] // MANY == keys // MANY, old_x[latest], 0)
-        x = most_likely(common_sense(keys, together), difference[:ended], won[:ended], x)
-        differences.append(pd.Series(difference[ended:] @ x, index=asked["map_uid"]))
-    return pd.concat(differences)
+        x = most_likely(common_sense(keys, together, settings), difference[:ended], won[:ended], x)
+        strengths.append(pd.DataFrame((team_strength[2 * ended:] @ x).reshape(-1, 2), index=asked["map_uid"],
+                                      columns=["strength1", "strength2"]))
+    return pd.concat(strengths)
 
 
-def predict(train: pd.DataFrame, test: pd.DataFrame) -> np.ndarray:
-    """The chance that team 1 wins. `train` isn't used, see above."""
-    strength = strength_differences(test["map_uid"]).loc[test["map_uid"]].to_numpy()
-    draft = LOG_ODDS_PER_POINT * load_features().loc[test["map_uid"], "draft"].to_numpy()
-    return expit(strength + draft).clip(0.001, 0.999)
+def predict(train: pd.DataFrame, test: pd.DataFrame, file_age: pd.Timedelta | None = None, **settings: float) -> np.ndarray:
+    """The chance that team 1 wins. `train` isn't used, see above. `settings` go to `Settings`, to try other ones."""
+    strength = team_strengths(test["map_uid"], file_age, Settings(**settings)).loc[test["map_uid"]]
+    draft = LOG_ODDS_PER_POINT * load_features().loc[test["map_uid"], "draft"]
+    return expit(strength["strength1"] - strength["strength2"] + draft).clip(0.001, 0.999).to_numpy()
 
 
 if __name__ == "__main__":
