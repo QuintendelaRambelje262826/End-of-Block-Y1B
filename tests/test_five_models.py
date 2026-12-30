@@ -13,6 +13,7 @@ from models import common
 MODELS = ["random_forest", "gradient_boosting", "support_vector_machine", "whole_history", "learned_ratings"]
 MONTH = "2026-05"
 DAY = "2026-05-16"
+BUSY_MOMENT = pd.Timestamp("2025-10-11 18:32:03", tz="UTC")  # 11 maps were being played
 
 
 def load(name: str):
@@ -28,10 +29,14 @@ def forget_everything(module) -> None:
             thing.cache_clear()
 
 
-def train_and_test() -> tuple[pd.DataFrame, pd.DataFrame]:
+def predictions(model, month: str) -> pd.Series:
+    """The chance for every map of a month, worked out from the files as they are now."""
+    forget_everything(model)
     data = evaluation.load_data()
-    test = data[data["datetime_utc"].str.startswith(MONTH) & data["has_draft"]]
-    return data[data["datetime_utc"] < MONTH], test.drop(columns="team1_win")
+    test = data[data["datetime_utc"].str.startswith(month) & data["has_draft"]]
+    chances = model.predict(data[data["datetime_utc"] < month], test.drop(columns="team1_win"))
+    forget_everything(model)
+    return pd.Series(chances, index=test["map_uid"])
 
 
 def test_a_map_from_the_other_side_is_the_same_map():
@@ -50,13 +55,18 @@ def test_the_player_table_has_the_same_strength_as_our_final_model():
         assert best_three.to_numpy() == pytest.approx(strengths[f"strength{side}"].to_numpy(), abs=0.051)
 
 
+def read_files_from(folder, monkeypatch) -> None:
+    monkeypatch.setattr(evaluation, "DATASET", folder / "model_dataset.csv")
+    monkeypatch.setattr(player_ratings, "PROCESSED", folder)
+    monkeypatch.setattr(player_ratings, "API_DIR", folder)
+    monkeypatch.setattr(common, "PROCESSED", folder)
+
+
 @pytest.mark.parametrize("name", MODELS)
 def test_deleting_the_future_changes_no_earlier_prediction(name, tmp_path, monkeypatch):
     """Throw away everything after a day from every input file. Predictions from before that day must stay the same."""
     model = load(name)
-    forget_everything(model)
-    train, test = train_and_test()
-    with_future = pd.Series(model.predict(train, test), index=test["map_uid"])
+    with_future = predictions(model, MONTH)
     assert with_future.between(0.001, 0.999).all()
 
     maps = player_ratings.load_pro_maps()
@@ -66,15 +76,39 @@ def test_deleting_the_future_changes_no_earlier_prediction(name, tmp_path, monke
         table[table["map_uid"].isin(earlier)].to_csv(tmp_path / file, index=False)
     matches = pd.read_csv(player_ratings.API_DIR / "match_players.csv")
     matches[matches["start_time"] < pd.Timestamp(DAY).timestamp()].to_csv(tmp_path / "match_players.csv", index=False)
-    monkeypatch.setattr(evaluation, "DATASET", tmp_path / "model_dataset.csv")
-    monkeypatch.setattr(player_ratings, "PROCESSED", tmp_path)
-    monkeypatch.setattr(player_ratings, "API_DIR", tmp_path)
-    monkeypatch.setattr(common, "PROCESSED", tmp_path)
-
-    forget_everything(model)
-    train, test = train_and_test()
-    without_future = pd.Series(model.predict(train, test), index=test["map_uid"])
-    forget_everything(model)
+    read_files_from(tmp_path, monkeypatch)
+    without_future = predictions(model, MONTH)
 
     assert 20 < len(without_future) < len(with_future)
     np.testing.assert_allclose(without_future, with_future.loc[without_future.index], atol=1e-4)
+
+
+@pytest.mark.parametrize("name", MODELS)
+def test_a_result_that_is_not_known_yet_changes_nothing(name, tmp_path, monkeypatch):
+    """Stand still on an evening when several maps are being played, and give all maps that have not ended another winner.
+
+    The predictions for every map that had started by then must stay the same. This is stricter than the test per day:
+    the columns in model_dataset.csv fail it, because they follow the times on Liquipedia.
+    """
+    model = load(name)
+    maps = player_ratings.load_pro_maps().set_index("map_uid")
+    assert ((maps["start"] < BUSY_MOMENT) & (maps["end"] > BUSY_MOMENT) & maps["players1"].notna()).sum() == 11
+    unknown = set(maps.index[maps["end"] > BUSY_MOMENT])
+    month = f"{BUSY_MOMENT:%Y-%m}"
+    before, columns = predictions(model, month), common.load_features()
+
+    dataset = pd.read_csv(evaluation.DATASET)
+    dataset["team1_win"] = dataset["team1_win"].where(~dataset["map_uid"].isin(unknown), 1 - dataset["team1_win"])
+    dataset.to_csv(tmp_path / "model_dataset.csv", index=False)
+    players = pd.read_csv(player_ratings.PROCESSED / "map_players.csv")
+    players.loc[players["map_uid"].isin(unknown), ["won", "kills", "net_worth", "player_damage"]] = 0
+    players.to_csv(tmp_path / "map_players.csv", index=False)
+    for folder, file in ((player_ratings.PROCESSED, "strengths.csv"), (player_ratings.API_DIR, "match_players.csv")):
+        (tmp_path / file).write_bytes((folder / file).read_bytes())
+    read_files_from(tmp_path, monkeypatch)
+    after = predictions(model, month)
+
+    started = [map_uid for map_uid in before.index if maps.loc[map_uid, "start"] <= BUSY_MOMENT]
+    assert len(started) > 20
+    np.testing.assert_allclose(after[started], before[started], atol=1e-4)
+    assert not np.allclose(common.load_features(), columns)  # later maps do change: the other winners were really read

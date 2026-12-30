@@ -3,7 +3,9 @@
 Every model is a file in this folder with one function `predict(train, test)`, see evaluation.py. It returns the chance
 that team 1 wins for every row of `test`.
 
+    timeline(maps)     the start and the end of every map in the real order. This keeps the future out
     load_features()    one row per map with everything we knew when the map started
+    finished(...)      the maps that a model may learn from
     both_ways(x, y)    every map twice, once from each side, so a model can't prefer "team 1"
     fair_chance(...)   ask a model from both sides and take the middle, so A against B and B against A add up to 100%
     formula            our final model (iteration 5). This is what the five have to beat
@@ -14,6 +16,7 @@ Made with the help of Claude Opus 5.6 (Anthropic, 2026).
 
 from __future__ import annotations
 
+from collections import defaultdict
 from collections.abc import Callable
 from functools import cache
 
@@ -21,6 +24,8 @@ import numpy as np
 import pandas as pd
 
 import evaluation
+import player_ratings
+from features import MatchHistory, PlayerGame, TeamSide
 from player_ratings import PROCESSED, PlayerRatings, chance, load_pro_maps
 
 LOG_ODDS_PER_POINT = np.log(10) / 400  # the Elo formula, written as log-odds
@@ -38,6 +43,22 @@ DIFFERENCES = [
 ]
 # The same number for both teams.
 SHARED = ["both_strength", "both_experience", "map_number"]
+# Our name for a difference, and the name in features.py.
+FROM_HISTORY = {"team_elo": "elo", "form": "form", "hero_meta": "hero_meta_wr", "hero_games": "team_hero_games",
+                "hero_win_rate": "team_hero_wr", "kda": "player_kda", "souls": "player_nw_per_min",
+                "damage": "player_dmg_per_min", "win_rate": "player_wr"}
+
+
+def timeline(maps: pd.DataFrame) -> list[tuple[pd.Timestamp, bool, tuple]]:
+    """Every map twice, in the order in which it really happened: (time, learn, map).
+
+    `learn` is False at the start of a map, when we predict, and True at the end, when we may use the result. When a map
+    starts at the moment that another one ends, the learning comes first. The same rule as `replay` in player_ratings.py.
+    """
+    LEARN, PREDICT = 0, 1
+    events = [(game.start, PREDICT, game) for game in maps.itertuples()]
+    events += [(game.end, LEARN, game) for game in maps.itertuples()]
+    return [(time, what == LEARN, game) for time, what, game in sorted(events, key=lambda event: event[:2])]
 
 
 @cache
@@ -45,7 +66,8 @@ def load_features() -> pd.DataFrame:
     """Every pro map with the columns above, `map_uid` as index. Unknown is 0: no difference that we know of."""
     data = evaluation.load_data().set_index("map_uid")
     strengths = pd.read_csv(PROCESSED / "strengths.csv", index_col="map_uid").loc[data.index]
-    players = player_table(load_pro_maps()).loc[data.index]
+    maps = load_pro_maps()
+    players, before = player_table(maps).loc[data.index], history_table(maps).loc[data.index]
 
     x = pd.DataFrame(index=data.index)
     x["strength"] = strengths["strength1"] - strengths["strength2"]
@@ -53,14 +75,10 @@ def load_features() -> pd.DataFrame:
     x["formula"] = LOG_ODDS_PER_POINT * (x["strength"] + x["draft"])
     for name in ["player1", "player2", "player3", "player4", "player5", "player6", "experience", "least_experience"]:
         x[name] = players[f"t1_{name}"] - players[f"t2_{name}"]
-    x["team_elo"] = data["diff_elo"]
-    x["form"] = data["diff_form"]
-    x["head_to_head"] = data["h2h_t1_wr"] - 0.5
+    for name, column in FROM_HISTORY.items():
+        x[name] = before[f"diff_{column}"]
+    x["head_to_head"] = before["h2h_t1_wr"] - 0.5
     x["side"] = 2 * data["t1_is_amber"] - 1
-    for name, column in {"hero_meta": "hero_meta_wr", "hero_games": "team_hero_games", "hero_win_rate": "team_hero_wr",
-                         "kda": "player_kda", "souls": "player_nw_per_min", "damage": "player_dmg_per_min",
-                         "win_rate": "player_wr"}.items():
-        x[name] = data[f"diff_{column}"]
 
     x["both_strength"] = (strengths["strength1"] + strengths["strength2"]) / 2
     x["both_experience"] = players[["t1_experience", "t2_experience"]].min(axis=1)
@@ -71,19 +89,13 @@ def load_features() -> pd.DataFrame:
 def player_table(maps: pd.DataFrame) -> pd.DataFrame:
     """The rating of every player from best to worst, and how much they have played, when a map starts.
 
-    The same timeline as `replay` in player_ratings.py: predict at the start, learn at the end. A team without known
-    players only has one rating, for the team name, and that rating then counts for all six.
+    A team without known players only has one rating, for the team name, and that rating then counts for all six.
     """
-    LEARN, PREDICT = 0, 1
-    timeline = [(game.start, PREDICT, game) for game in maps.itertuples()]
-    timeline += [(game.end, LEARN, game) for game in maps.itertuples()]
-    timeline.sort(key=lambda event: event[:2])
-
     ratings, rows = PlayerRatings(), {}
-    for _, what, game in timeline:
+    for _, learn, game in timeline(maps):
         players1 = game.players1 or ratings.lineup(game.team1)
         players2 = game.players2 or ratings.lineup(game.team2)
-        if what == LEARN:
+        if learn:
             ratings.learn(*((players1, players2) if game.team1_win else (players2, players1)))
             ratings.last_lineup[game.team1], ratings.last_lineup[game.team2] = players1, players2
             continue
@@ -98,9 +110,47 @@ def player_table(maps: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame.from_dict(rows, orient="index")
 
 
+def history_table(maps: pd.DataFrame) -> pd.DataFrame:
+    """The columns that Colin's `MatchHistory` works out for model_dataset.csv, but on the real timeline.
+
+    model_dataset.csv follows the times on Liquipedia and learns every result at once. For about 3 in 100 maps it then
+    already knows the result of a map that had not ended yet.
+    """
+    history, statistics, rows = MatchHistory(), player_statistics(), {}
+    for time, learn, game in timeline(maps):
+        side1 = TeamSide(game.team1, game.heroes1, game.players1 or [])
+        side2 = TeamSide(game.team2, game.heroes2, game.players2 or [])
+        if learn:
+            history.update(side1, side2, time, game.team1_win, statistics.get(game.map_uid))
+        else:
+            rows[game.map_uid] = history.features(side1, side2, time)
+    return pd.DataFrame.from_dict(rows, orient="index")
+
+
+def player_statistics() -> dict[str, dict[int, PlayerGame]]:
+    """For every map how its players did, worked out in the same way as in build_dataset.py."""
+    games = defaultdict(dict)
+    for p in pd.read_csv(player_ratings.PROCESSED / "map_players.csv").itertuples():
+        minutes = max(p.duration_s / 60, 1)
+        games[p.map_uid][p.account_id] = PlayerGame(p.won, (p.kills + p.assists) / max(p.deaths, 1),
+                                                    p.net_worth / minutes, p.player_damage / minutes)
+    return games
+
+
 def usable(train: pd.DataFrame) -> pd.DataFrame:
     """The maps that are worth learning from: with a known draft, and from after the ratings had settled."""
     return train[train["has_draft"] & (train["datetime_utc"] >= RATED_FROM)]
+
+
+def finished(train: pd.DataFrame, test: pd.DataFrame) -> pd.DataFrame:
+    """The maps of `train` that had ended when the first map of `test` started.
+
+    Almost all of them had. But when we don't know the real time of a map, we stay two days away from the time on
+    Liquipedia (see `load_pro_maps`), and then the last days of `train` are not over yet.
+    """
+    times = load_pro_maps().set_index("map_uid")
+    first_start = times.loc[test["map_uid"], "start"].min()
+    return train[(times.loc[train["map_uid"], "end"] < first_start).to_numpy()]
 
 
 def swap(x: pd.DataFrame) -> pd.DataFrame:
