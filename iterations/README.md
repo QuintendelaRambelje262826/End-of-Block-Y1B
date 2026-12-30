@@ -20,6 +20,7 @@ favourite won.
 | 4 | [Better rules for the ratings](4_rating_rules.ipynb), without private games, by Angel | 0.569 (68.8%) | -0.093 to -0.035 | 0.567 (71.7%) |
 | 5 | [The draft](5_draft.ipynb), by Angel. **This is our final model** | 0.568 (68.5%) | -0.096 to -0.035 | 0.567 (71.7%) |
 | 6 | [Other models and ideas](6_other_ideas.ipynb), by Angel | 0.575 to 0.613 | | not tested, nothing was better |
+| 7 | [Five other models](7_five_models.ipynb), for Quinten, by Claude | 0.564 to 0.576 | -0.103 to -0.021 | 0.563 to 0.578 (68.7% to 72.3%). As good as our final model, not better |
 
 * **Backtest:** 340 Night Shift maps, October 2025 to August 2026. This is the test we choose with.
 * **Final test:** the 166 Night Shift maps from September to December 2026. We ran it when all choices were made.
@@ -58,6 +59,10 @@ The percentages can be trusted: over these 373 maps, what the site said and what
 5. **The draft.** Who plays matters much more than which heroes they pick. A full draft changes the chance by 2 points on
    average.
 6. **Other models and ideas.** More columns and more complicated models are worse. We have too few maps for them.
+7. **Five other models.** A random forest, gradient boosting, a support vector machine, a rating system from the game of Go
+   and a network that learns its own rating rules. All five end up at about the score of our final model. So another model is
+   probably not what we need: more information and more maps could help. We also found that some columns of
+   `model_dataset.csv` can know the result of a map that had not ended. Our final model doesn't use those columns.
 
 ## How we work
 
@@ -73,7 +78,7 @@ used the ideas.
 
 ## Add your own iteration
 
-Make a notebook in this folder, for example `7_your_idea.ipynb`. A model is a function: it gets the maps to learn from and
+Make a notebook in this folder, for example `8_your_idea.ipynb`. A model is a function: it gets the maps to learn from and
 the maps to predict, and returns the chance that team 1 wins.
 
 ```python
@@ -123,3 +128,5 @@ Two ideas looked good, but we don't use them:
   of iteration 4 it adds nothing for Night Shift, because new players already move faster.
 * **All public games of the players** in the rating. As good for Night Shift and better for other tournaments, but it needs
   the match history of almost 2000 players and is much harder to explain.
+
+*The parts about iteration 7 were written with the help of Claude Opus 5.6 (Anthropic, 2026).*
