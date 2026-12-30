@@ -1,6 +1,7 @@
-"""The rules for every model of iteration 7: treat both teams the same, and never use something from the future."""
+"""The rules for every model of iterations 7 and 8: treat both teams the same, and never use something from the future."""
 
 import importlib
+import sys
 
 import numpy as np
 import pandas as pd
@@ -8,7 +9,7 @@ import pytest
 
 import evaluation
 import player_ratings
-from models import common
+from models import common, earlier
 
 MODELS = ["random_forest", "gradient_boosting", "support_vector_machine", "whole_history", "learned_ratings"]
 SITUATIONS = {"with the real line-ups": None, "like our site": player_ratings.FILE_AGE}
@@ -17,25 +18,27 @@ DAY = "2026-05-16"
 BUSY_MOMENT = pd.Timestamp("2025-10-11 18:32:03", tz="UTC")  # 11 maps were being played
 
 
-def load(name: str):
+def load(name: str) -> evaluation.Model:
+    if name in earlier.EARLIER:
+        return earlier.EARLIER[name]
     if name == "learned_ratings":
         pytest.importorskip("jax", reason="run with: uv run --group experiments pytest")
-    return importlib.import_module(f"models.{name}")
+    return importlib.import_module(f"models.{name}").predict
 
 
-def forget_everything(module) -> None:
+def forget_everything(model: evaluation.Model) -> None:
     """Empty every cache, so that a model reads the files again."""
-    for thing in [*vars(common).values(), *vars(module).values()]:
+    for thing in [*vars(common).values(), *vars(sys.modules[model.__module__]).values()]:
         if hasattr(thing, "cache_clear"):
             thing.cache_clear()
 
 
-def predictions(model, month: str, file_age: pd.Timedelta | None = None) -> pd.Series:
+def predictions(model: evaluation.Model, month: str, file_age: pd.Timedelta | None = None) -> pd.Series:
     """The chance for every map of a month, worked out from the files as they are now."""
     forget_everything(model)
     data = evaluation.load_data()
     test = data[data["datetime_utc"].str.startswith(month) & data["has_draft"]]
-    chances = model.predict(data[data["datetime_utc"] < month], test.drop(columns="team1_win"), file_age=file_age)
+    chances = model(data[data["datetime_utc"] < month], test.drop(columns="team1_win"), file_age=file_age)
     forget_everything(model)
     return pd.Series(chances, index=test["map_uid"])
 
@@ -85,7 +88,7 @@ def test_deleting_the_future_changes_no_earlier_prediction(name, tmp_path, monke
 
 
 @pytest.mark.parametrize("situation", SITUATIONS)
-@pytest.mark.parametrize("name", MODELS)
+@pytest.mark.parametrize("name", [*MODELS, *earlier.EARLIER])
 def test_a_result_that_is_not_known_yet_changes_nothing(name, situation, tmp_path, monkeypatch):
     """Stand still on an evening when several maps are being played, and give all maps that have not ended another winner.
 

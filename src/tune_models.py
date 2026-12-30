@@ -5,8 +5,9 @@ and it works with a file of the day before (`FILE_AGE`). Here every model learns
 
     1. Every model of iteration 7 with other settings (GRIDS). The folds are months, see models/tuning.py.
     2. "tuned": every month uses the settings that were best in the months before it.
-    3. Combinations: the plain average of the log-odds, and "stacked" with learned weights. Of all models, and of only the
-       three rating systems (RATINGS). Those three give every team ONE strength, so the site can use them as it is.
+    3. The earlier models of Colin and Angel, see models/earlier.py. The formula is also Angel's, from iteration 5.
+    4. Combinations: the plain average of the log-odds, and "stacked" with learned weights. Of the formula with the five
+       models of iteration 7, and of only the three rating systems (RATINGS). Those three give every team ONE strength, so the site can use them as it is.
 
     uv run --group experiments python src/tune_models.py            the backtest, to choose with
     uv run --group experiments python src/tune_models.py --final    also the maps from September 2026 on
@@ -26,7 +27,7 @@ Output: data/processed/tuning_settings.csv    every group of settings that we tr
         data/processed/tuning_maps.csv        one row per map: which test it is in, who won, and the chance of every model
                                               Notebook iterations/8_tuning_and_combining.ipynb reads both files
 
-Takes about 6 minutes with 4 processors. Made with the help of Claude Opus 5.6 (Anthropic, 2026).
+Takes about 6 minutes with 4 processors, and 8 with --final. Made with the help of Claude Opus 5.6 (Anthropic, 2026).
 """
 
 from __future__ import annotations
@@ -44,6 +45,7 @@ import pandas as pd
 import evaluation
 from build_model import shown_on_site
 from models import common, tuning
+from models.earlier import EARLIER
 from player_ratings import FILE_AGE, PROCESSED
 
 SETTINGS_FILE, MAPS_FILE = PROCESSED / "tuning_settings.csv", PROCESSED / "tuning_maps.csv"
@@ -94,8 +96,8 @@ def predictions(name: str, settings: dict, test: str) -> pd.Series:
     """The log-odds of one model for all maps of that test."""
     data = evaluation.load_data()
     maps = like_our_site(data)
-    model = partial(importlib.import_module(f"models.{name}").predict, file_age=FILE_AGE, **settings)
-    return tuning.walk_forward(data, maps[maps["test"] == test], model)
+    model = EARLIER.get(name) or importlib.import_module(f"models.{name}").predict
+    return tuning.walk_forward(data, maps[maps["test"] == test], partial(model, file_age=FILE_AGE, **settings))
 
 
 def run_all(tasks: list[tuple[str, dict, str]]) -> list[pd.Series]:
@@ -122,6 +124,14 @@ def try_settings(maps: pd.DataFrame, final: bool) -> dict[str, pd.DataFrame]:
             new = {json.dumps(settings): result for (model, settings, _), result in zip(again, run_all(again)) if model == name}
             tried[name] = pd.concat([tried[name], pd.DataFrame(new)])
     return {name: table.loc[maps["map_uid"]] for name, table in tried.items()}
+
+
+def earlier_models(maps: pd.DataFrame) -> pd.DataFrame:
+    """The log-odds of the models from before iteration 7: a row per map and a column per model."""
+    tests = maps["test"].unique()
+    results = run_all([(name, {}, test) for name in EARLIER for test in tests])
+    parts = [results[i:i + len(tests)] for i in range(0, len(results), len(tests))]
+    return pd.DataFrame({name: pd.concat(part) for name, part in zip(EARLIER, parts)}).loc[maps["map_uid"]]
 
 
 def combine(maps: pd.DataFrame, tried: dict[str, pd.DataFrame]) -> pd.DataFrame:
@@ -159,7 +169,7 @@ def main() -> None:
     maps = like_our_site(evaluation.load_data())
     maps = maps if final else maps[maps["test"] == "backtest"]
     tried = try_settings(maps, final)
-    chances = tuning.to_chance(combine(maps, tried))
+    chances = tuning.to_chance(combine(maps, tried).join(earlier_models(maps)))
     table = maps[ABOUT_THE_MAP].merge(chances.round(6), left_on="map_uid", right_index=True, validate="one_to_one")
     table.to_csv(MAPS_FILE, index=False)
 
