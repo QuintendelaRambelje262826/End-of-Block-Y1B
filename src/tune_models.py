@@ -7,21 +7,28 @@ and it works with a file of the day before (`FILE_AGE`). Here every model learns
     2. "tuned": every month uses the settings that were best in the months before it.
     3. The earlier models of Colin and Angel, see models/earlier.py. The formula is also Angel's, from iteration 5.
     4. Combinations: the plain average of the log-odds, and "stacked" with learned weights. Of the formula with the five
-       models of iteration 7, and of only the three rating systems (RATINGS). Those three give every team ONE strength, so the site can use them as it is.
+       models of iteration 7, and of only the three rating systems (RATINGS). Those three give every team ONE strength,
+       so the site can use them as it is.
 
     uv run --group experiments python src/tune_models.py            the backtest, to choose with
     uv run --group experiments python src/tune_models.py --final    also the maps from September 2026 on
 
-How we choose, written down and committed before the final test. One challenger, the best combination on the backtest that
-the site can use: the plain average of the three rating systems. It takes the place of the formula when all three are true:
+How we choose, written down and committed before the final test. The champion is the formula of iteration 5, the best of the
+earlier models. There is one challenger: the plain average of the three rating systems. It is the simplest of the three
+combinations that the site can use, and they score about the same on the backtest. It only takes the place of the formula
+when all of this is true:
 
-    1. On the backtest and the final test together the whole 95% range of the difference in log loss is below 0,
-       over all maps like our site.
-    2. On the final test alone the log loss is lower over all maps like our site.
-    3. On the final test alone the log loss is lower over the Night Shift maps that our site would have shown.
+    1. Over all maps like our site, backtest and final test together, the whole 95% range of the difference is below 0.
+    2. Over all maps like our site, the final test alone, the log loss is lower.
+    3. Over the Night Shift maps that our site would have shown, the final test alone, the log loss is lower.
+    4. The same as 3, for the backtest and the final test together.
 
-Otherwise the formula stays, because it is much simpler. Rule 3 only looks at the final test, because the settings of the
-formula were chosen on the Night Shift maps of the backtest. On those maps the formula has an advantage.
+Otherwise the formula stays, because it is much simpler. What this can't tell us:
+
+    * The backtest is used twice, to pick the challenger and in rules 1 and 4. The settings of the formula and of the
+      challenger were chosen on it too. So only the final test is fair, and passing rule 1 is less proof than "95%" sounds.
+    * The final test has 122 Night Shift maps that the site would have shown. That is too few to prove a small difference.
+      They were also in the final test of iteration 7, with the real line-ups. The other pro maps in it are new.
 
 Output: data/processed/tuning_settings.csv    every group of settings that we tried, with its score on the backtest
         data/processed/tuning_maps.csv        one row per map: which test it is in, who won, and the chance of every model
@@ -153,11 +160,11 @@ def combine(maps: pd.DataFrame, tried: dict[str, pd.DataFrame]) -> pd.DataFrame:
 
 
 def verdict(table: pd.DataFrame) -> None:
-    """Print the three rules at the top of this file."""
-    final = table["test"] == "final"
+    """Print the four rules at the top of this file."""
+    final, shown = table["test"] == "final", table["shown"]
     differences = [evaluation.compare(maps.assign(p=maps[CHALLENGER]), maps.assign(p=maps["formula"]))
-                   for maps in (table, table[final], table[final & table["shown"]])]
-    rules = [differences[0]["high"] < 0, differences[1]["difference"] < 0, differences[2]["difference"] < 0]
+                   for maps in (table, table[final], table[final & shown], table[shown])]
+    rules = [differences[0]["high"] < 0, *(d["difference"] < 0 for d in differences[1:])]
     print(f"\n{CHALLENGER} against the formula")
     for number, (passed, d) in enumerate(zip(rules, differences), start=1):
         print(f"rule {number}: {d['difference']:+.4f} (95%: {d['low']:+.4f} to {d['high']:+.4f}) {'yes' if passed else 'no'}")

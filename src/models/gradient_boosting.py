@@ -82,7 +82,7 @@ def predict(train: pd.DataFrame, test: pd.DataFrame, file_age: pd.Timedelta | No
 
     `step` and `settings` go to `learn_corrections`, to try other ones.
     """
-    x, known = load_features(file_age), finished(usable(train), test)
+    x, known = load_features(file_age), finished(usable(train), test, file_age)
     trees = learn_corrections(*both_ways(x.loc[known["map_uid"]], known["team1_win"]), step=step, **settings)
     chance = fair_chance(lambda maps: to_chance(maps["formula"].to_numpy() + corrections(trees, maps, step)),
                          x.loc[test["map_uid"]])

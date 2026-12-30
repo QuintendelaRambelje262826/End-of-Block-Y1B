@@ -280,7 +280,8 @@ def predict(train: pd.DataFrame, test: pd.DataFrame, file_age: pd.Timedelta | No
             stay_close: float = STAY_CLOSE) -> np.ndarray:
     """The chance that team 1 wins for every row of `test`."""
     maps = load_maps()
-    weights = fit(maps[maps.index.isin(finished(train, test)["map_uid"])], file_age, stay_close)
+    known = finished(train, test, file_age)["map_uid"]
+    weights = fit(maps[maps.index.isin(known)], file_age, stay_close)
     last_start = maps.loc[test["map_uid"], "start"].max()
     return chances(weights, maps[maps["start"] <= last_start], file_age).loc[test["map_uid"]].clip(0.001, 0.999).to_numpy()
 

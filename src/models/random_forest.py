@@ -80,7 +80,8 @@ def predict(train: pd.DataFrame, test: pd.DataFrame, file_age: pd.Timedelta | No
             **settings: float | str) -> np.ndarray:
     """The chance that team 1 wins, for every row of `test`. `settings` go to `fit_forest`, to try other ones."""
     x = load_features(file_age)
-    forest = fit_forest(finished(train[train["datetime_utc"] >= RATED_FROM], test), x, **settings)
+    known = finished(train[train["datetime_utc"] >= RATED_FROM], test, file_age)
+    forest = fit_forest(known, x, **settings)
     return fair_chance(lambda maps: forest.predict_proba(maps)[:, 1], x.loc[test["map_uid"]])
 
 

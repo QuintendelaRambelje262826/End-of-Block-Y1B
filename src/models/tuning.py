@@ -18,6 +18,8 @@ scikit-learn has the same idea in `TimeSeriesSplit`. We use months, because the 
 
 So the settings for October 2025 come from April to September 2025, and the score of October is an honest score. With
 one choice for the whole backtest, the choice would already know the answers ("nested" cross-validation solves that).
+(On the last evening of a month a few results came in after the first chance of the next month was made. That is so for 18
+of the 586 maps, and it changes the log loss by less than 0.0001.)
 
 Sources:
     Cawley and Talbot (2010), On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation:

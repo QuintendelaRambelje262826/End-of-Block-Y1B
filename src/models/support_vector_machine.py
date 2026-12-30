@@ -72,7 +72,7 @@ def predict(train: pd.DataFrame, test: pd.DataFrame, file_age: pd.Timedelta | No
             gamma: float = GAMMA) -> np.ndarray:
     """The chance that team 1 wins for every row of `test`."""
     x = load_features(file_age)[COLUMNS]
-    train = finished(usable(train), test)
+    train = finished(usable(train), test, file_age)
     twice, won = both_ways(x.loc[train["map_uid"]], train["team1_win"])
 
     # in `twice` the average difference is exactly 0, so the scaler doesn't move the 0

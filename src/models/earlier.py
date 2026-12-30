@@ -65,7 +65,7 @@ def team_elo(train: pd.DataFrame, test: pd.DataFrame, file_age: pd.Timedelta | N
 
 def logistic_regression(train: pd.DataFrame, test: pd.DataFrame, file_age: pd.Timedelta | None = None) -> np.ndarray:
     x = colins_columns(file_age)
-    known = finished(train[train["has_draft"]], test)
+    known = finished(train[train["has_draft"]], test, file_age)
     pipe = make_pipeline(SimpleImputer(strategy="median", keep_empty_features=True), StandardScaler(),
                          LogisticRegression(max_iter=5000))
     model = tune(pipe, x.loc[known["map_uid"]], known["team1_win"], [1, 3, 10, 30, 100, 300, 1000])
@@ -92,7 +92,7 @@ def rating_rules(train: pd.DataFrame, test: pd.DataFrame, file_age: pd.Timedelta
 
 def rating_regression(train: pd.DataFrame, test: pd.DataFrame, file_age: pd.Timedelta | None = None) -> np.ndarray:
     x = load_features(file_age)[["strength", "draft"]]
-    known = finished(usable(train), test)
+    known = finished(usable(train), test, file_age)
     pipe = make_pipeline(StandardScaler(with_mean=False), LogisticRegression(fit_intercept=False))
     model = tune(pipe, x.loc[known["map_uid"]], known["team1_win"], [1, 10, 100, 1000])
     return model.predict_proba(x.loc[test["map_uid"]])[:, 1]

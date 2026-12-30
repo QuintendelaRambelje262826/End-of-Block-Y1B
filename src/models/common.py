@@ -66,8 +66,9 @@ def timeline(maps: pd.DataFrame, file_age: pd.Timedelta = pd.Timedelta(0)) -> li
 def load_features(file_age: pd.Timedelta | None = None) -> pd.DataFrame:
     """Every pro map with the columns above, `map_uid` as index. Unknown is 0: no difference that we know of.
 
-    With a `file_age` the columns only hold what our site can know: a file that was made that long before the start, and
-    the last known players of both teams.
+    With a `file_age` the columns only hold what our site can know: a file that was made that long before the start, the
+    last known players of both teams, and not which side they play on. One small difference with a real file: the hero
+    points are from the day of the map, like in `site_test` in build_model.py. That is the same for every model.
     """
     data = evaluation.load_data().set_index("map_uid")
     strengths = pd.read_csv(PROCESSED / "strengths.csv", index_col="map_uid").loc[data.index]
@@ -86,7 +87,7 @@ def load_features(file_age: pd.Timedelta | None = None) -> pd.DataFrame:
     for name, column in FROM_HISTORY.items():
         x[name] = before[f"diff_{column}"]
     x["head_to_head"] = before["h2h_t1_wr"] - 0.5
-    x["side"] = 2 * data["t1_is_amber"] - 1
+    x["side"] = 2 * data["t1_is_amber"] - 1 if file_age is None else 0
 
     x["both_strength"] = (strengths["strength1"] + strengths["strength2"]) / 2
     x["both_experience"] = players[["t1_experience", "t2_experience"]].min(axis=1)
@@ -152,15 +153,15 @@ def usable(train: pd.DataFrame) -> pd.DataFrame:
     return train[train["has_draft"] & (train["datetime_utc"] >= RATED_FROM)]
 
 
-def finished(train: pd.DataFrame, test: pd.DataFrame) -> pd.DataFrame:
-    """The maps of `train` that had ended when the first map of `test` started.
+def finished(train: pd.DataFrame, test: pd.DataFrame, file_age: pd.Timedelta | None = None) -> pd.DataFrame:
+    """The maps of `train` that had ended when the first map of `test` started, or `file_age` before that.
 
     Almost all of them had. But when we don't know the real time of a map, we stay two days away from the time on
     Liquipedia (see `load_pro_maps`), and then the last days of `train` are not over yet.
     """
     times = load_pro_maps().set_index("map_uid")
-    first_start = times.loc[test["map_uid"], "start"].min()
-    return train[(times.loc[train["map_uid"], "end"] < first_start).to_numpy()]
+    first_moment = times.loc[test["map_uid"], "start"].min() - (file_age or pd.Timedelta(0))
+    return train[(times.loc[train["map_uid"], "end"] < first_moment).to_numpy()]
 
 
 def swap(x: pd.DataFrame) -> pd.DataFrame:

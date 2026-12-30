@@ -59,6 +59,17 @@ def test_the_player_table_has_the_same_strength_as_our_final_model():
         assert best_three.to_numpy() == pytest.approx(strengths[f"strength{side}"].to_numpy(), abs=0.051)
 
 
+def test_our_site_only_learns_from_maps_of_the_day_before():
+    """At the end of July 2026 there were maps that a model may learn from at the start of the next map, but not a day earlier."""
+    data, maps = evaluation.load_data(), player_ratings.load_pro_maps().set_index("map_uid")
+    train, test = data[data["datetime_utc"] < "2026-08"], data[data["datetime_utc"].str.startswith("2026-08")]
+    first_start = maps.loc[test["map_uid"], "start"].min()
+    for file_age in (pd.Timedelta(0), player_ratings.FILE_AGE):
+        known = common.finished(train, test, file_age)
+        assert maps.loc[known["map_uid"], "end"].max() < first_start - file_age
+    assert len(known) < len(common.finished(train, test))
+
+
 def read_files_from(folder, monkeypatch) -> None:
     monkeypatch.setattr(evaluation, "DATASET", folder / "model_dataset.csv")
     monkeypatch.setattr(player_ratings, "PROCESSED", folder)
